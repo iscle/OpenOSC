@@ -1,14 +1,121 @@
 #include "openosc/application/controller.hpp"
 #include "openosc/i18n/text.hpp"
 #include "openosc/measurement/meter_function.hpp"
+#include "openosc/measurement/dmm/terminals.hpp"
 #include "openosc/platform/input.hpp"
+#include "openosc/ui/components/meter_cards.hpp"
 #include "openosc/ui/editors/meter_properties.hpp"
 #include <cstdio>
 
 namespace openosc {
 static_assert(MeterPreferences::TrendSpans == dmm::History::SpanCount && MeterPreferences::DefaultTrendSpan == dmm::History::DefaultSpan);
+namespace {
+constexpr uint32_t FunctionKeys = Keypad::F1 | Keypad::F2 | Keypad::F3 | Keypad::F4;
+constexpr uint32_t keyBit(unsigned key) { return key == 0 ? Keypad::F1 : key == 1 ? Keypad::F2 : key == 2 ? Keypad::F3 : Keypad::F4; }
+} // namespace
+// The picker on the screen as MeterPicker has it; a screen that cannot show it closes it.
+bool ApplicationController::showMeterPicker() {
+    if (view_.meterPicker(meterPicker_.key(), meterPicker_.index(), meterPickerCurrentInput_, prefs_.meter.temperature.fahrenheit,
+                          meterPicker_.since(), MeterPicker::TakeMs)) return true;
+    meterPicker_.close();
+    return false;
+}
+void ApplicationController::closeMeterPicker() {
+    meterPicker_.close();
+    view_.dismissMeterPicker();
+}
+// An F1-F4 press with the DMM's Adjustment pop-ups on: that key's list, the candidate the function
+// the press would have gone to: the next of the key's group when the DMM is on one of them (round
+// the list), else the one last used there (DMM: remember function) or the group's first. Nothing is
+// sent until the candidate is taken. False: no list could be shown, the press acts as without it.
+bool ApplicationController::openMeterPicker(unsigned key, uint32_t now) {
+    using F = dmm::Function;
+    const bool currentInput = data_.meter().latest().currentInput;
+    ui::MeterGroups::Entry entries[ui::MeterGroups::Maximum];
+    const unsigned count = ui::MeterGroups::functions(key, currentInput, entries);
+    const auto current = meterMode();
+    unsigned highlighted = count;
+    for (unsigned i = 0; i < count; ++i)
+        if (entries[i].function == current.function && entries[i].vfc == current.vfc) highlighted = (i + 1) % count;
+    if (highlighted == count) {
+        highlighted = 0;
+        const F last = prefs_.meterRememberFunction ? meterGroupLast_[unsigned(ui::MeterGroups::group(key, currentInput))] : F::Unknown;
+        const bool usable = last != F::Unknown && (last != F::Temperature || prefs_.meter.temperature.configured());
+        for (unsigned i = 0; usable && i < count; ++i) if (!entries[i].vfc && entries[i].function == last) highlighted = i;
+    }
+    meterPickerCurrentInput_ = currentInput;
+    meterPicker_.open(key, count, highlighted, now);
+    return meterPicker_.shown() && showMeterPicker();
+}
+// The keys while the picker shows: its own key the next function, Up/Down another, MENU takes the
+// candidate now, the cancel key (F4; F1 for F4's list) closes it. Any other key closes it too and
+// then does what it does (another function key opens that key's list). The keys left to act on.
+uint32_t ApplicationController::meterPickerKeys(uint32_t keys, uint32_t now) {
+    const unsigned key = meterPicker_.key();
+    if (keys & keyBit(MeterPicker::cancelKey(key))) { closeMeterPicker(); return 0; }
+    if (keys & keyBit(key)) { meterPicker_.next(now); showMeterPicker(); return 0; }
+    if (keys & (Keypad::Up | Keypad::Down)) { meterPicker_.move(keys & Keypad::Up ? -1 : 1, now); showMeterPicker(); return 0; }
+    if (keys & Keypad::Menu) { takeMeterPicker(now); return 0; }
+    closeMeterPicker();
+    return keys;
+}
+// The candidate is taken (MENU, or the countdown ran out): the DMM is sent to it, and its report is
+// awaited as after any function key (meterFunctionChosen: the lead notice when the red lead has to
+// move). The DMM's chip only knows its group keys: the next function of the group is one key, any
+// other is selected by as many as it takes (DataAccess::selectDmmFunction); AC V.F.C. (ZT706S) is the
+// key after V AC, so from elsewhere V AC is selected first and the key follows once it shows.
+void ApplicationController::takeMeterPicker(uint32_t now) {
+    using F = dmm::Function;
+    const unsigned key = meterPicker_.key(), index = meterPicker_.index();
+    ui::MeterGroups::Entry entries[ui::MeterGroups::Maximum];
+    const unsigned count = ui::MeterGroups::functions(key, meterPickerCurrentInput_, entries);
+    closeMeterPicker();
+    if (index >= count) return;
+    const auto entry = entries[index];
+    const auto origin = meterMode();
+    if (entry.function == origin.function && entry.vfc == origin.vfc) return; // Already there.
+    if (data_.meter().functionLockedByHold()) { view_.notify(Tooltip::Unavailable, tr(TextId::MsgReleaseHoldToChangeFunction), now); return; }
+    if (entry.function == F::Temperature && !prefs_.meter.temperature.configured()) {
+        view_.notify(Tooltip::Usage, tr(TextId::MsgThermocoupleSetManualJunctionInMenu), now);
+        return;
+    }
+    const auto group = ui::MeterGroups::group(key, meterPickerCurrentInput_);
+    unsigned at = count;
+    for (unsigned i = 0; i < count; ++i) if (entries[i].function == origin.function && entries[i].vfc == origin.vfc) at = i;
+    const bool next = at < count && (at + 1) % count == index; // One press of the key from here.
+    meterFollow_ = {};
+    bool accepted;
+    if (origin.function == F::Unknown || (next && group != dmm::CommandGroup::Millivolts)) accepted = data_.sendDmmGroup(group);
+    else if (entry.vfc) { // From V DC or another group: V AC first, then the key once more.
+        accepted = data_.selectDmmFunction(F::VoltageAc);
+        meterFollow_ = {F::VoltageAc, group, now + MeterFunctionPopup::DeadlineMs, accepted};
+    } else if (origin.vfc && entry.function == F::VoltageAc) { // V.F.C. -> V DC -> V AC.
+        accepted = data_.sendDmmGroup(group);
+        meterFollow_ = {F::VoltageDc, group, now + MeterFunctionPopup::DeadlineMs, accepted};
+    } else accepted = data_.selectDmmFunction(entry.function);
+    if (!meterFunctionChosen(accepted, origin, now)) view_.notify(Tooltip::Unavailable, tr(TextId::MsgMeasurementCommandBusy), now);
+    else if (entry.function == F::Temperature) notifyJunctionWindow(now);
+}
+// Each loop pass: the picker goes when the DMM's own screen is left (a panel, the settings, Remote,
+// another mode, the view took it away) and takes its candidate when its time is up; the key that
+// follows a selection (AC V.F.C.) goes out once the DMM shows the function it follows.
+void ApplicationController::serviceMeterPicker(uint32_t now) {
+    if (meterPicker_.shown()) {
+        if (!meterRangeContext() || !data_.meterEnabled() || shutdown_ != Shutdown::None || recoveryPending_ || !view_.meterPickerShown())
+            closeMeterPicker();
+        else if (meterPicker_.due(now) && !shots_.busy()) takeMeterPicker(now);
+    }
+    if (!meterFollow_.armed) return;
+    if (int32_t(now - meterFollow_.deadline) >= 0 || !meterRangeContext()) { meterFollow_.armed = false; return; }
+    if (data_.dmmFunctionPending() || data_.dmmSelectionStatus() == DataStatus::Busy) return;
+    const auto mode = meterMode();
+    if (mode.function != meterFollow_.after || mode.vfc) return;
+    if (meterFunctionChosen(data_.sendDmmGroup(meterFollow_.group), mode, now)) meterFollow_.armed = false;
+}
 void ApplicationController::meterKeys(uint32_t keys, uint32_t now) {
-    constexpr uint32_t FunctionKeys = Keypad::F1 | Keypad::F2 | Keypad::F3 | Keypad::F4;
+    if (meterPicker_.shown()) keys = meterPickerKeys(keys, now);
+    if (!keys) return;
+    meterFollow_.armed = false; // Any other key: the user is somewhere else.
     const auto &meter = data_.meter();
     const bool functionKey = keys & FunctionKeys;
     const bool wasHeld = functionKey && meter.functionLockedByHold();
@@ -42,9 +149,10 @@ void ApplicationController::meterKeys(uint32_t keys, uint32_t now) {
         if (!data_.relativeMeter(enabled)) view_.notify(Tooltip::Unavailable, tr(TextId::MsgRelNeedsAValidCurrentReading), now);
         dataRefresh_ = true;
     }
-    if (keys & Keypad::Menu) {
+    if (keys & Keypad::Menu) { // The trend's hint says "logging": its panel opens on that row.
         meterEditor_ = meterProperties();
-        openPanel(Panel::Meter, meterEditor_);
+        if (trend) openPanel(Panel::Meter, meterEditor_, ui::MeterProperties::SessionLog);
+        else openPanel(Panel::Meter, meterEditor_);
         return;
     }
     if (keys & Keypad::HoldSave) meterHoldKey(now);
@@ -60,6 +168,10 @@ void ApplicationController::meterKeys(uint32_t keys, uint32_t now) {
         view_.notify(Tooltip::Unavailable, tr(TextId::MsgMeasurementCommandBusy), now);
         return;
     }
+    // The picker (the DMM's Adjustment pop-ups): the key's list, nothing sent yet. Without it, or
+    // where the screen cannot show it, the key acts at once as below.
+    const unsigned pressed = keys & Keypad::F1 ? 0 : keys & Keypad::F2 ? 1 : keys & Keypad::F3 ? 2 : 3;
+    if (prefs_.meterAdjustmentPopups && openMeterPicker(pressed, now)) return;
     using F = dmm::Function;
     const auto origin = meterMode();
     const auto current = origin.function;
@@ -99,24 +211,30 @@ MeterFunctionPopup::Mode ApplicationController::meterMode() const {
     if (!latest.sequence) return {};
     return {meter.thermocouple() ? dmm::Function::Temperature : dmm::Functions::identify(latest), dmm::Functions::vfc(latest)};
 }
-// An F1-F4 command: accepted, it waits for the function the DMM reports (GitHub #395), with the DMM's Adjustment
-// pop-ups on (GitHub #418).
+// An F1-F4 command: accepted, it waits for the function the DMM reports (GitHub #395) for the lead
+// notice, with the Advisory tips shown.
 // A press in a burst keeps the pop-up the earlier presses armed (meterCommand cancels it for every other command).
 bool ApplicationController::meterFunctionChosen(bool accepted, MeterFunctionPopup::Mode origin, uint32_t now) {
     const auto burst = meterFunctionPopup_;
     if (!meterCommand(accepted)) return false;
-    if (!prefs_.meterAdjustmentPopups) return true;
+    if (!meterFunctionConfirmed()) return true;
     meterFunctionPopup_ = burst;
     if (!burst.armed()) { meterPopupRestarts_ = data_.dmmRestarts(); meterPopupReselects_ = data_.dmmReselects(); }
     meterFunctionPopup_.arm(origin, data_.meter().latest().sequence, now);
     return true;
 }
+// Something is shown for a confirmed function: the lead notice (an Advisory tip).
+bool ApplicationController::meterFunctionConfirmed() const {
+    return Tooltips::shown(prefs_.tooltipsHidden, Tooltip::Advisory);
+}
 // Each loop pass (serviceInstruments): the pending pop-up is dropped once the DMM screen is left (a panel,
-// the settings, Remote, another mode), the setting is off, the DMM stopped or restarted, or its function
-// was reselected; otherwise it is shown when the DMM settles on another function.
+// the settings, Remote, another mode), the settings are off, the DMM stopped or restarted, or its function
+// was reselected; otherwise, when the DMM settles on another function: the lead notice where that
+// function measures through another jack than the one the press started from (the red lead has to
+// move; ApplicationView::leadNotice: an Advisory tip). The function itself is on the screen and its key.
 void ApplicationController::serviceMeterFunctionPopup(uint32_t now) {
     if (!meterFunctionPopup_.armed()) return;
-    if (!meterRangeContext() || !prefs_.meterAdjustmentPopups || !data_.meterEnabled() ||
+    if (!meterRangeContext() || !meterFunctionConfirmed() || !data_.meterEnabled() ||
         shutdown_ != Shutdown::None || recoveryPending_ ||
         data_.dmmRestarts() != meterPopupRestarts_ || data_.dmmReselects() != meterPopupReselects_) {
         meterFunctionPopup_.cancel();
@@ -126,9 +244,11 @@ void ApplicationController::serviceMeterFunctionPopup(uint32_t now) {
     const auto mode = meterMode();
     if (!meterFunctionPopup_.confirm(data_.dmmSelectionStatus(), data_.dmmFunctionPending(), mode,
                                      data_.meter().latest().sequence, now)) return;
-    char value[48];
-    std::snprintf(value, sizeof value, "%s%s", tr(MeterFunctions[unsigned(mode.function)].name), mode.vfc ? " VFC" : "");
-    view_.showAdjustment(tr(TextId::MeterMeasurement), value, now);
+    // The DMM cannot tell where the leads are, with one exception: it reports its current input
+    // (Result::currentInput, what makes F4 the mA key). A change to mA under that flag asks for no move.
+    const bool currentInput = data_.meter().latest().currentInput;
+    const bool there = currentInput && dmm::Terminals::live(mode.function) == dmm::Jack::Milliamps;
+    if (!there) view_.leadNotice(meterFunctionPopup_.origin().function, mode.function, now);
 }
 // AUTO/RANGE qualified press (~50 ms): the factory's 20 20 (703S 08044274, 706S 08044BE4) opens the
 // stroke; busy: said once here, its release and hold then do nothing. Not on another screen or panel,

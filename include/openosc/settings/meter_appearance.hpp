@@ -19,7 +19,7 @@ enum class MeterRole : uint8_t {
     Mode,                             // AUTO / MANUAL.
     Details,                          // The info line: jacks, RMS.
     Bar,                              // The bargraph's lit segments and the trend's line.
-    CardActive, CardInactive,         // The F1..F4 cards' function signs: the decoded one, the others.
+    CardActive, CardInactive,         // The F1..F4 cards' titles (their keys' groups): the selected card's (when set), the others'.
     CardText,                         // The cards' text (F1..F4, the unit on the selected one).
     CardSelection,                    // The selected card's frame and text (DMM only).
     Count

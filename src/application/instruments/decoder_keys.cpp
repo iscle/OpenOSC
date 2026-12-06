@@ -115,10 +115,10 @@ __attribute__((noinline)) void ApplicationController::decoderPanelKeys(uint32_t 
     decoderSummary();
     view_.properties(decoderEditor_, navigator_);
 }
-// Plan §4.4. F1 Protocol and F2 View open the panel on their row; F3 Jump; F4 leaves the decoder (the
-// job stops and lets its record go, the settings and the last view stay saved), or Detail; MENU opens
+// Plan §4.4. F1 Protocol and F2 View open the panel on their row (Protocol Off or the Wave view
+// leave the decoder's screen); F3 Jump; F4 saves the result as CSV, or leaves Detail; MENU opens
 // the selected event's Detail and closes it again; Up/Down choose an event (Detail: scroll), Left/Right
-// a page (Detail: the event before or after); HOLD as on the Scope.
+// the error before or after it (Detail: the event before or after); HOLD as on the Scope.
 // Out of line: its buffers stay out of panelKeys' frame (on the deepest run() chain, test_stack_budget).
 __attribute__((noinline)) void ApplicationController::decoderKeys(uint32_t keys, uint32_t now) {
     if (holdKeys(keys, now)) return;
@@ -126,12 +126,7 @@ __attribute__((noinline)) void ApplicationController::decoderKeys(uint32_t keys,
     if (keys & Keypad::F2) { decoderDetail_ = false; openDecoder(ui::DecoderProperties(prefs_.scope.decoder).index(ui::DecoderProperties::Row::View)); return; }
     if (keys & Keypad::F3) { jumpToEvent(now); return; }
     if (decoderDetail_ && (keys & (Keypad::F4 | Keypad::Menu))) { decoderDetail_ = false; return; } // Back to the table only.
-    if (keys & Keypad::F4) {
-        auto settings = prefs_.scope.decoder;
-        settings.enabled = 0;
-        applyDecoder(settings, now);
-        return;
-    }
+    if (keys & Keypad::F4) { saveDecoderCsv(now); return; } // Export: the result on show (F1, Protocol Off, leaves the decoder).
     const auto *shown = decoderResult();
     const unsigned count = shown ? shown->count() : 0, page = view_.decodeTable().rows();
     if (!count) return;
@@ -141,7 +136,7 @@ __attribute__((noinline)) void ApplicationController::decoderKeys(uint32_t keys,
         if (keys & Keypad::Up) decoderLine_ = uint16_t(decoderLine_ ? decoderLine_ - 1 : 0);
         if (keys & Keypad::Down) {
             decoding::TableText::Line line; // Scrolled while a page more is there.
-            if (decoding::TableText::detail(*shown, row, prefs_.scope.decoder, decoderLine_ + page, line)) ++decoderLine_;
+            if (decoding::TableText::detail(*shown, row, prefs_.scope.decoder, decoderLine_ + page + 1, line)) ++decoderLine_;
         }
         if (keys & (Keypad::Left | Keypad::Right)) {
             row = keys & Keypad::Left ? (row ? row - 1 : 0) : (row + 1 < count ? row + 1 : count - 1);
@@ -152,8 +147,10 @@ __attribute__((noinline)) void ApplicationController::decoderKeys(uint32_t keys,
     }
     if (keys & Keypad::Up) row = row ? row - 1 : 0;
     if (keys & Keypad::Down) row = row + 1 < count ? row + 1 : count - 1;
-    if (keys & Keypad::Left) row = row > page ? row - page : 0;
-    if (keys & Keypad::Right) row = row + page < count ? row + page : count - 1;
+    // Left and Right: the frame with an error before or after this one (none that way: it stays).
+    (void)page;
+    if (keys & Keypad::Left) { for (unsigned i = row; i-- > 0;) if (decoding::TableText::error(shown->event(i))) { row = i; break; } }
+    if (keys & Keypad::Right) { for (unsigned i = row + 1; i < count; ++i) if (decoding::TableText::error(shown->event(i))) { row = i; break; } }
     decoderRow_ = uint16_t(row);
 }
 // F3 Jump (plan §5.5): the trace at the selected event, only on the very record it was decoded from:
@@ -230,6 +227,42 @@ const decoding::ResultSet *ApplicationController::decoderResult() const {
     const auto &model = view_.waveform().model();
     return model.hasFrame() ? decoder_.shows(model.metadata()) : nullptr;
 }
+// The status bar's line on the decoder's own screens: "CAN 500 kbit/s, 8 frames, 2 errors" for a
+// result read whole, with what was lost or doubtful after it; else the decoder's state (TableText::info).
+// Out of line: its buffers stay out of the display pass's frame.
+[[gnu::noinline]] void ApplicationController::decoderBar(const decoding::ResultSet *shown, const decoding::TableText::Counters &counters, char *out, size_t capacity) {
+    using Row = ui::DecoderProperties::Row;
+    const auto &settings = decoder_.settings();
+    const ui::DecoderProperties rows(settings);
+    char rate[24] = "";
+    for (const Row row : {Row::CanBitrate, Row::UartBaud, Row::LinBaud})
+        if (rows.index(row) < rows.count()) { rows.value(rows.index(row), rate, sizeof rate); break; }
+    size_t used = size_t(std::snprintf(out, capacity, "%s%s%s, ", decoding::Protocols::name(settings.protocol), rate[0] ? " " : "", rate));
+    if (used >= capacity) return;
+    if (!shown || shown->status != decoding::DecodeStatus::Done || decoder_.decoding()) { // Its state: waiting, decoding, why not.
+        decoding::TableText::Line line;
+        decoding::TableText::info(settings, shown, decoder_.decoding(), counters, line);
+        std::snprintf(out + used, capacity - used, "%s", line);
+        return;
+    }
+    if (decoder_.results().revision() != decoderErrorsAt_) { // Counted once a result, not once a pass.
+        decoderErrorsAt_ = decoder_.results().revision();
+        decoderErrors_ = 0;
+        for (unsigned i = 0; i < shown->count(); ++i) decoderErrors_ += decoding::TableText::error(shown->event(i));
+    }
+    i18n::format<TextId::DecodeFramesErrors>(out + used, capacity - used, i18n::Integer(long(shown->count())), i18n::Integer(long(decoderErrors_)));
+    used += std::strlen(out + used);
+    const auto word = [&](const char *name, uint32_t count) {
+        if (used >= capacity) return;
+        used += size_t(count ? std::snprintf(out + used, capacity - used, ", %s %lu", name, static_cast<unsigned long>(count)) : std::snprintf(out + used, capacity - used, ", %s", name));
+    };
+    if (shown->lost() + shown->dropped) word("EVT>", shown->lost() + shown->dropped);
+    if (shown->overflows) word("OVR", shown->overflows);
+    if (shown->clipped) word("CLIP", 0);
+    if (shown->flagsSeen & decoding::protocols::FsLow) word("FsLOW", 0);
+    if (shown->glitches) word("GL", shown->glitches);
+    if (counters.skipped) word("skip", counters.skipped);
+}
 void ApplicationController::showDecoder(uint32_t now) {
     const auto &settings = prefs_.scope.decoder;
     if (panel_ == Panel::Decoder && settings.enabled) { // The panel's live values (search progress, result).
@@ -254,12 +287,12 @@ void ApplicationController::showDecoder(uint32_t now) {
     counters.age = decoderRate_.age(now, counters.ageMs);
     counters.skipped = decoder_.skipped();
     counters.exporting = decoder_.results().held(); // The decoder waits for an export (EXPORT).
-    decoding::TableText::Line info;
-    decoding::TableText::info(decoder_.settings(), shown, decoder_.decoding(), counters, info);
     ui::DecodeTable::Content table;
     table.set = shown; table.sets = &results; table.revision = results.revision(); table.selected = decoderRow_;
     table.empty = tr(decoding::TableText::empty(shown, decoder_.running()));
     table.settings = &decoder_.settings(); table.detail = decoderDetail_; table.detailLine = decoderLine_;
+    char info[112];
+    decoderBar(shown, counters, info, sizeof info);
     view_.decoderResults(table, info, view_.traceDrawn() ? shown : nullptr);
 }
 } // namespace openosc

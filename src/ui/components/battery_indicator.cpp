@@ -16,7 +16,8 @@ void BatteryIndicator::create(lv_obj_t *parent) {
     },LV_EVENT_DELETE,this);
     bar_=lv_bar_create(root_);
     lv_obj_remove_style_all(bar_);
-    lv_obj_set_pos(bar_,0,2); lv_obj_set_size(bar_,13,10);
+    lv_obj_set_pos(bar_,0,2); lv_obj_set_size(bar_,16,10);
+    lv_obj_set_style_radius(bar_,2,0);
     lv_bar_set_range(bar_,0,5);
     lv_obj_set_style_border_width(bar_,1,0);
     lv_obj_set_style_border_color(bar_,lv_color_hex(outline_),0);
@@ -24,16 +25,16 @@ void BatteryIndicator::create(lv_obj_t *parent) {
     lv_obj_set_style_bg_opa(bar_,LV_OPA_COVER,LV_PART_INDICATOR);
     cap_=lv_obj_create(root_);
     lv_obj_remove_style_all(cap_);
-    lv_obj_set_pos(cap_,13,5); lv_obj_set_size(cap_,2,4);
+    lv_obj_set_pos(cap_,16,5); lv_obj_set_size(cap_,2,4);
     lv_obj_set_style_bg_color(cap_,lv_color_hex(outline_),0);
     lv_obj_set_style_bg_opa(cap_,LV_OPA_COVER,0);
     symbol_=Elements::label(root_,"?",0,0);
-    lv_obj_set_size(symbol_,13,14);
+    lv_obj_set_size(symbol_,16,14);
     lv_obj_set_style_text_font(symbol_,Elements::font(12),0);
     lv_obj_set_style_text_align(symbol_,LV_TEXT_ALIGN_CENTER,0);
     text_=Elements::label(root_,"",0,1);
     lv_obj_set_size(text_,StatusBarLayout::BatteryText.width,14);
-    lv_obj_set_style_text_font(text_,Elements::font(12),0);
+    lv_obj_set_style_text_font(text_,Elements::font(11),0);
     lv_obj_set_style_text_align(text_,LV_TEXT_ALIGN_RIGHT,0); // Ends at the panel edge, like the icon.
     applyMode(); update(state_);
 }
@@ -41,7 +42,7 @@ void BatteryIndicator::applyMode() {
     if (!root_) return;
     const bool icon=mode_==0;
     const auto column=StatusBarLayout::battery(!icon);
-    lv_obj_set_pos(root_,column.x,3); lv_obj_set_size(root_,column.width,14);
+    lv_obj_set_pos(root_,column.x,2); lv_obj_set_size(root_,column.width,14);
     lv_obj_set_hidden(bar_,!icon); lv_obj_set_hidden(cap_,!icon);
     lv_obj_set_hidden(symbol_,!icon); lv_obj_set_hidden(text_,icon);
     cached_=0xffffffffU;

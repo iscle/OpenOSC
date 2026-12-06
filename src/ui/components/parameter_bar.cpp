@@ -65,10 +65,10 @@ lv_obj_t *ParameterBar::create(lv_obj_t *parent) {
         lv_obj_set_style_radius(cards_[i], Radius, 0);
         titles_[i] = Elements::label(cards_[i], "");
         values_[i] = Elements::label(cards_[i], "");
-        lv_obj_set_style_text_font(titles_[i], Elements::font(12), 0);
+        lv_obj_set_style_text_font(titles_[i], titleFace_, 0);
         lv_obj_set_style_text_font(values_[i], Elements::font(12), 0);
     }
-    titleFace_ = valueFace_ = Elements::font(12);
+    valueFace_ = Elements::font(12); titleFace_ = Elements::font(11);
     for (auto &t : tints_) t = Tint::Highlight;
     bottom_ = false;
     // On the bottom edge the cards reach Radius past the bar, so their lower corners fall outside
@@ -80,7 +80,7 @@ lv_obj_t *ParameterBar::create(lv_obj_t *parent) {
 }
 void ParameterBar::arrange() {
     const int width = lv_obj_get_width(root_), height = lv_obj_get_height(root_);
-    const int gap = width >= 80 ? 4 : 0;
+    const int gap = width >= 80 ? 2 : 0; // ScreenLayout::ButtonGap.
     const int available = std::max<int>(4, width - 3 * gap);
     for (unsigned i = 0; i < Count; ++i) { // Equal zones: one per key under the screen.
         const int x = int(i) * available / int(Count) + int(i) * gap;
@@ -88,10 +88,10 @@ void ParameterBar::arrange() {
         widths_[i] = w;
         lv_obj_set_pos(cards_[i], x, 0);
         lv_obj_set_size(cards_[i], w, height + (bottom_ ? Radius : 0));
-        lv_obj_set_pos(titles_[i], 4, 1);
-        lv_obj_set_size(titles_[i], std::max(1, w - 8), 14);
+        lv_obj_set_pos(titles_[i], 4, 2);
+        lv_obj_set_size(titles_[i], std::max(1, w - 8), 13);
         const int line = lv_font_get_line_height(valueFace_); // The set face's: a smaller one chosen by fit() moves nothing.
-        const int top = height >= line + 16 ? 16 : 1;
+        const int top = height >= line + 15 ? 15 : 1; // The caption's 13 rows from y 2, the value right under them.
         lv_obj_set_hidden(titles_[i], top == 1);
         lv_obj_set_pos(values_[i], 4, top);
         heights_[i] = std::max(1, std::min(line, height - top));
@@ -112,10 +112,11 @@ void ParameterBar::fit(unsigned i) {
         const bool fixed = customFont_ || (nominal != Elements::font(12) && nominal != Elements::font(11));
         const bool condensed = part && !context_ && screen_[i].condensed;
         auto policy = fixed ? TextPolicy::faces(nominal, Elements::font(12), !part)
-                    : condensed ? TextPolicy::single(Elements::font(11)) : TextPolicy::faces(Elements::font(12), Elements::font(11), !part);
+                    : condensed ? TextPolicy::single(Elements::font(11))
+                    : part ? TextPolicy::faces(Elements::font(12), Elements::font(11)) : TextPolicy::single(Elements::font(11), true); // The caption: the condensed face.
         if (fixed && policy.fonts[policy.fontCount - 1] != Elements::font(11)) policy.fonts[policy.fontCount++] = Elements::font(11);
         policy.critical = part != 0; // A value (a setting, a reading) is never cut; a title may end in an ellipsis.
-        const int width = widths_[i] - 8, height = part ? heights_[i] : 14;
+        const int width = widths_[i] - 8, height = part ? heights_[i] : 13;
         if (widths_[i] <= 8) { // Not arranged yet: the text alone; arrange() fits it in its card.
             TextFit::apply(label, {candidates.text[0], nominal});
             if (lv_obj_get_style_pad_top(label, LV_PART_MAIN)) lv_obj_set_style_pad_top(label, 0, 0);
@@ -146,14 +147,15 @@ void ParameterBar::palette(const Theme &theme, const ElementStyle &style, Surfac
     channels_[0] = theme.channel1; channels_[1] = theme.channel2;
     neutral_ = theme.foreground;
     math_ = theme.math;
-    selectedText_ = customFont_ = false;
-    titleFace_ = Elements::font(12);
+    themeAccent_ = theme.accent;
+    selectedText_ = customFont_ = selectedTitle_ = false;
+    titleFace_ = Elements::font(11); // The caption: the condensed face, the value under it in the theme's.
     valueFace_ = Elements::font(style.font);
     if (screenSelected_ >= Count) screenSelected_ = 0;
     if (!context_) selected_ = screenSelected_;
     for (unsigned i = 0; i < Count; ++i) {
         lv_obj_set_style_text_font(values_[i], Elements::font(style.font), 0);
-        lv_obj_set_style_text_font(titles_[i], Elements::font(12), 0);
+        lv_obj_set_style_text_font(titles_[i], titleFace_, 0);
     }
     paint();
     arrange();
@@ -170,12 +172,18 @@ void ParameterBar::text(const lv_font_t *font, uint32_t color, bool selected) {
     paint();
     arrange();
 }
+void ParameterBar::selectedTitle(uint32_t color) {
+    if (selectedTitle_ && selectedTitleColor_ == color) return;
+    selectedTitle_ = true; selectedTitleColor_ = color;
+    paint();
+}
 uint32_t ParameterBar::accent(unsigned index) const {
     switch (context_ ? Tint::Highlight : tints_[index]) {
     case Tint::Channel1: return channels_[0];
     case Tint::Channel2: return channels_[1];
     case Tint::Neutral: return neutral_;
     case Tint::Math: return math_;
+    case Tint::Accent: return themeAccent_;
     default: return highlight_;
     }
 }
@@ -190,8 +198,8 @@ void ParameterBar::paint() {
     const uint32_t background = menu ? menu_.surface : background_, liveFill = menu ? menu_.selection : border_,
                    edge = menu ? menu_.frame : border_, foreground = menu ? menu_.text : foreground_, muted = menu ? menu_.secondary : muted_;
     for (unsigned i = 0; i < Count; ++i) {
-        const bool live = live_[i], selected = accented(i), marked = !context_ && screen_[i].marked;
-        const uint32_t fill = !live ? background : selected ? (menu ? menu_.accent : accent(i)) : liveFill;
+        const bool live = live_[i], lit = !context_ && lit_[i], selected = accented(i) || lit, marked = !context_ && screen_[i].marked;
+        const uint32_t fill = !live ? background : lit ? litColors_[i] : selected ? (menu ? menu_.accent : accent(i)) : liveFill;
         fills_[i] = fill;
         fillColor(cards_[i], fill);
         frameColor(cards_[i], edge);
@@ -200,7 +208,9 @@ void ParameterBar::paint() {
         textColor(values_[i], !live ? readable(muted, fill)
                         : selected ? (!menu && selectedText_ && contrast(foreground, fill) >= MinimumContrast ? foreground : on)
                         : readable(foreground, fill));
-        textColor(titles_[i], !live ? readable(muted, fill) : selected ? on : readable(marked ? highlight_ : muted, fill));
+        textColor(titles_[i], !live ? readable(muted, fill)
+                        : selected ? (!context_ && selectedTitle_ ? readable(selectedTitleColor_, fill) : on)
+                        : readable(marked ? highlight_ : muted, fill));
         underline(titles_[i], selected && marked);
     }
 }
@@ -208,6 +218,14 @@ void ParameterBar::tint(unsigned index, Tint tint) {
     if (index >= Count || tints_[index] == tint) return;
     tints_[index] = tint;
     if (!context_ && index == selected_) paint();
+}
+void ParameterBar::lit(unsigned index, bool on, uint32_t color) {
+    if (index >= Count || (lit_[index] == on && (!on || litColors_[index] == color))) return;
+    lit_[index] = on; litColors_[index] = color;
+    if (!context_) paint();
+}
+void ParameterBar::unlit() {
+    for (unsigned i = 0; i < Count; ++i) lit(i, false);
 }
 void ParameterBar::untinted() {
     for (unsigned i = 0; i < Count; ++i) tint(i, Tint::Highlight);

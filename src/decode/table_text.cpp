@@ -11,6 +11,7 @@
 #include <cstdarg>
 #include <cstdio>
 #include <cstring>
+#include <initializer_list>
 
 // Integers only in the formats: the firmware's nano printf has no %f or %g.
 namespace openosc::decoding {
@@ -532,6 +533,31 @@ void TableText::label(const ResultSet &set, unsigned index, char *out, unsigned 
                                                e.kind == CanFragment || e.kind == DmxFragment || e.kind == OneWireFragment || e.kind == ModbusFragment || e.kind == Ws2812Fragment || e.kind == IrFragment || e.kind == MdioFragment ? ".." : data);
     }
 }
+void TableText::cells(const ResultSet &set, unsigned index, const Unit &unit, unsigned dataWidth, Cells &out) {
+    out.time[0] = '?'; out.time[1] = 0; out.id[0] = out.data[0] = 0; out.code = ""; out.error = false;
+    if (index >= set.count()) { out.time[0] = 0; return; }
+    const auto &e = set.event(index);
+    if (set.samplesPerSecond.valid()) {
+        const double value = seconds(set, int64_t(e.first) - int64_t(set.timeOrigin())) * scale(unit.exponent) * 100;
+        if (std::fabs(value) <= TimeLimit) hundredths(long(std::lround(value)), out.time, sizeof out.time);
+    }
+    describe(set, index, out.id, sizeof out.id, out.data, dataWidth < DataCapacity ? dataWidth : DataCapacity - 1);
+    out.code = code(set, index);
+    out.error = error(e);
+}
+unsigned TableText::timeWidth(const ResultSet &set, const Unit &unit) {
+    unsigned width = 4;
+    if (!set.samplesPerSecond.valid()) return width;
+    char text[16];
+    for (const int64_t end : {-int64_t(set.timeOrigin()), int64_t(set.samples) - int64_t(set.timeOrigin())}) {
+        const double value = seconds(set, end) * scale(unit.exponent) * 100;
+        if (std::fabs(value) > TimeLimit) continue; // Shown as "?".
+        hundredths(long(std::lround(value)), text, sizeof text);
+        width = std::max(width, unsigned(std::strlen(text)));
+    }
+    return std::min(width, Time);
+}
+unsigned TableText::idColumn(const ResultSet *set) { return idWidth(set); }
 void TableText::row(const ResultSet &set, unsigned index, const Unit &unit, bool selected, Line &out) {
     std::memset(out, ' ', Columns);
     out[Columns] = 0;

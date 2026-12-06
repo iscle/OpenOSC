@@ -1,41 +1,79 @@
 #include "openosc/ui/editors/frequency_editor.hpp"
 #include <algorithm>
-#include <cstdio>
 
 namespace openosc::ui {
+namespace {
+unsigned highest(uint64_t value) { // The power of ten of the value's first digit (0 for 0..9).
+    unsigned power = 0;
+    while (value >= 10) { value /= 10; ++power; }
+    return power;
+}
+uint64_t power10(unsigned power) {
+    uint64_t result = 1;
+    while (power--) result *= 10;
+    return result;
+}
+} // namespace
 void FrequencyEditor::begin(uint64_t millihertz, uint64_t maximum, uint64_t minimum, bool samples) {
     samples_ = samples;
+    begun_ = true;
     maximum_ = std::clamp<uint64_t>(maximum, 1, samples ? 200000000000ULL : 10000000000ULL);
     minimum_ = std::clamp<uint64_t>(minimum, 1, maximum_);
     value_ = std::clamp<uint64_t>(millihertz, minimum_, maximum_);
-    power_ = 3;
     unit_ = value_ >= 1000000000 ? 2 : value_ >= 1000000 ? 1 : 0;
+    power_ = uint8_t(std::max(highest(value_), unitPower()));
+    settle();
 }
-uint64_t FrequencyEditor::step() const {
-    uint64_t result = 1;
-    for (unsigned i = 0; i < power_; ++i) result *= 10;
-    return result;
+void FrequencyEditor::sync(uint64_t millihertz, uint64_t maximum, uint64_t minimum, bool samples) {
+    if (!begun_ || samples != samples_) { begin(millihertz, maximum, minimum, samples); return; }
+    maximum_ = std::clamp<uint64_t>(maximum, 1, samples ? 200000000000ULL : 10000000000ULL);
+    minimum_ = std::clamp<uint64_t>(minimum, 1, maximum_);
+    value_ = std::clamp<uint64_t>(millihertz, minimum_, maximum_);
+    settle();
+}
+uint64_t FrequencyEditor::step() const { return power10(power_); }
+unsigned FrequencyEditor::top() const { return std::max({highest(value_), unitPower(), unsigned(power_)}); }
+// The unit's usual digits (1.000 Hz, 1.000 00 kHz, 1.000 000 MHz; a sample rate has none below
+// 1 S/s), more where the value has digits below them, fewer where the digits before the point need
+// the room: Digits::Maximum in all.
+unsigned FrequencyEditor::fraction() const {
+    const unsigned lowest = samples_ ? 3 : 0, full = unitPower() - lowest;
+    unsigned shown = samples_ ? full : unit_ == 0 ? 3 : unit_ == 1 ? 5 : 6;
+    while (shown < full && value_ % power10(unitPower() - shown)) ++shown;
+    const unsigned integer = top() - unitPower() + 1;
+    return integer >= Digits::Maximum ? 0 : std::min(shown, Digits::Maximum - integer);
+}
+void FrequencyEditor::settle() {
+    const unsigned limit = highest(maximum_);
+    if (power_ > limit && power_ > unitPower()) power_ = uint8_t(std::max(limit, unitPower()));
+    // Raising the digit never adds one before the point, so the digits after it stay as counted.
+    power_ = uint8_t(std::max<unsigned>(power_, unitPower() - fraction()));
 }
 void FrequencyEditor::move(int direction) {
     if (!direction) return;
-    power_ = unsigned(std::clamp<int>(int(power_) + (direction < 0 ? 1 : -1), samples_ ? 3 : 0, int(digits()) - 1));
+    if (direction < 0) { // Left: at most the first digit the limit has, and never a tenth digit.
+        const unsigned limit = std::max(highest(maximum_), unitPower());
+        if (power_ < limit && power_ + 1 - unitPower() < Digits::Maximum) ++power_;
+    } else if (power_ > unitPower() - fraction()) --power_;
+    settle();
 }
 void FrequencyEditor::adjust(int direction) {
     if (!direction) return;
     const int64_t next = int64_t(value_) + int64_t(step()) * (direction > 0 ? 1 : -1);
     value_ = uint64_t(std::clamp<int64_t>(next, int64_t(minimum_), int64_t(maximum_)));
+    settle();
 }
-// The firmware's printf (newlib-nano) has no 64-bit conversions ("%llu" printed "lu"), so both parts
-// go as 32-bit unsigned long: value_ <= 2e11 (begin), so the whole part is at most 2e8 (S/s), 2e5 or
-// 200 and the fraction below the scale, 1e9 at most: each below 2^32. A sample rate's thousandths are
-// zero and not shown ("1024000" S/s, "1.024000" MS/s).
-void FrequencyEditor::text(char *output, size_t capacity) const {
-    uint64_t scale = 1000;
-    for (unsigned i = 0; i < unit_; ++i) scale *= 1000;
-    static_assert(200000000000ULL / 1000 < (1ULL << 32) && 1000000000ULL < (1ULL << 32), "Both parts fit 32 bits");
-    const auto whole = static_cast<unsigned long>(value_ / scale);
-    if (!fractionDigits()) { std::snprintf(output, capacity, "%0*lu", int(integerDigits()), whole); return; }
-    std::snprintf(output, capacity, "%0*lu.%0*lu", int(integerDigits()), whole, int(fractionDigits()),
-                  static_cast<unsigned long>(value_ % scale / (samples_ ? 1000 : 1)));
+FrequencyEditor::Digits FrequencyEditor::digits() const {
+    Digits result;
+    const unsigned first = top(), after = fraction(), last = unitPower() - after;
+    result.integer = uint8_t(first - unitPower() + 1);
+    result.fraction = uint8_t(after);
+    unsigned count = 0;
+    for (unsigned power = first + 1; power-- > last && count < Digits::Maximum;) {
+        if (power == power_) result.cursor = uint8_t(count);
+        result.digit[count++] = char('0' + value_ / power10(power) % 10);
+    }
+    result.digit[count] = 0;
+    return result;
 }
 } // namespace openosc::ui

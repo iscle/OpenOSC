@@ -17,29 +17,33 @@
         "locked": "Locked",
         "temperature": "Temperature",
         "no_data": "NO DATA",
-        "more_below": "More ↓",
         "battery_charging": {
             "full": "CHG",
             "note": "Battery text while charging (status bar, about 30 px)"
         },
-        "generator_preview": "PREVIEW",
         "decode_detail_hint": {
-            "full": "DETAIL  Up/Down scroll  MENU/F4 back",
-            "note": "Up/Down, MENU and F4 are key names"
+            "full": "scroll",
+            "note": "Key hint on the decoder's frame detail: Up/Down scroll its lines"
         },
         "function_voltage_dc": "DC voltage",
         "function_voltage_ac": "AC voltage",
         "function_resistance": "Resistance",
         "function_continuity": "Continuity",
         "function_diode": "Diode",
-        "function_capacitance": "Capacitance",
+        "function_capacitance": {
+            "full": "Capacitance",
+            "short": "Capacit."
+        },
         "function_current_dc": "DC current",
         "function_current_ac": "AC current",
         "function_millivolts_dc": "DC millivolts",
         "function_millivolts_ac": "AC millivolts",
         "function_milliamps_dc": "DC milliamps",
         "function_milliamps_ac": "AC milliamps",
-        "function_thermocouple": "Thermocouple",
+        "function_thermocouple": {
+            "full": "Thermocouple",
+            "short": "Thermo."
+        },
         "dial_thousand_counts": "x1000 counts",
         "face_ibm": {
             "full": "IBM",
@@ -154,7 +158,6 @@
         "settings_left_key_in_menus": "Left key in menus",
         "settings_swap_ch1_ch2": "Swap CH1/CH2",
         "settings_adjustment_popups": {"full": "Adjustment pop-ups", "note": "Settings > Display choice (Off, DMM, Scope, Both: the wake_* texts): a short pop-up with the new scope value, scope mode, or multimeter function"},
-        "settings_scope_shortcuts": "Scope shortcuts",
         "settings_generator_layout": "Generator layout",
         "settings_tooltips": "Tooltips",
         "settings_menu_contrast": "Menu contrast",
@@ -219,7 +222,6 @@
         "settings_channel": "Channel",
         "settings_v_div": "V/div",
         "settings_reference_at_tip": "Reference at tip",
-        "settings_reference_step": "Reference step",
         "settings_probe": "Probe",
         "settings_expected_span": "Expected span",
         "settings_gain_in_force": "Gain in force",
@@ -279,8 +281,14 @@
         "interleave_auto_factory": "Auto: factory rules",
         "interleave_auto_ch1": "Auto: CH1, 10/25 ns",
         "interleave_on_alone": "On: CH1 alone",
-        "auto_key_quick": "Quick: tap setup",
-        "auto_key_classic": "Classic: hold setup",
+        "auto_key_quick": {
+            "full": "Quick: tap setup",
+            "compact": "Quick"
+        },
+        "auto_key_classic": {
+            "full": "Classic: hold setup",
+            "compact": "Classic"
+        },
         "reset_home_view": "Home view",
         "reset_zoom_pan": "Reset zoom & pan",
         "shortcut_cursor_settings": "Cursor settings",
@@ -817,13 +825,25 @@
         "measure_ac_rms": "AC RMS",
         "measure_duty": "Duty",
         "measure_pulses": "Pulses (rising edges)",
-        "measure_counter_frequency": "Hardware frequency / FCNT",
-        "measure_amplitude": "Amplitude (Top - Bottom)",
+        "measure_counter_frequency": {
+            "full": "Hardware frequency / FCNT",
+            "short": "FCNT frequency"
+        },
+        "measure_amplitude": {
+            "full": "Amplitude (Top - Bottom)",
+            "short": "Amplitude"
+        },
         "measure_top": "Top (robust high)",
         "measure_bottom": "Bottom (robust low)",
         "measurements_title": "MEASUREMENTS",
-        "basis_record": "Full record (every point)",
-        "basis_screen": "Screen (visible window, fast)",
+        "basis_record": {
+            "full": "Full record (every point)",
+            "short": "Full record"
+        },
+        "basis_screen": {
+            "full": "Screen (visible window, fast)",
+            "short": "Screen (fast)"
+        },
         "from_counter": "From the counter",
         "measure_over": "Measure over",
         "short_window": "Short window f/T",
@@ -842,7 +862,10 @@
         "scale_per_division": "Scale / div",
         "analog_zero": "Analog zero",
         "invert": "Invert",
-        "trace_brightness": "Trace brightness",
+        "trace_brightness": {
+            "full": "Trace brightness",
+            "short": "Brightness"
+        },
         "density": "Density",
         "density_color": "Density color",
         "density_colors": "Colors",
@@ -999,21 +1022,11 @@
         "arbitrary_dac_codes_detail": "AWG: the waveform's DAC codes 0-4095",
         "arbitrary_module_codes": "Codes 8-bit",
         "arbitrary_module_codes_detail": "AWG: codes 0-4095 sent as module bytes 0-255",
-        "level_module_nominal": "Amplitude {volts} V, module nominal",
         "level_custom_range": {
             "full": "Custom DAC {low}-{high}",
             "args": [
                 "low",
                 "high"
-            ]
-        },
-        "level_pwm_label": "PWM logic level, factory label {label}V",
-        "level_dac_label": {
-            "full": "DAC {low}-{high}, factory label {label}V",
-            "args": [
-                "low",
-                "high",
-                "label"
             ]
         },
         "awg_not_text": "not a text file",
@@ -1478,8 +1491,8 @@
         "role_range_mode": "AUTO / MANUAL",
         "role_info_line": "Info line",
         "role_bar": "Bar / trend",
-        "role_card_lit": "Card sign lit",
-        "role_card_signs": "Card signs",
+        "role_card_lit": "Card title lit",
+        "role_card_signs": "Card titles",
         "role_card_text": "Card text",
         "role_card_frame": "Card frame",
         "screenshots_title": "SCREENSHOTS",
@@ -1532,6 +1545,32 @@
         "card_zoom": "Zoom {factor}",
         "card_cursor": "Cursor",
         "card_analyze": "Analyze",
+        "hint_hold": {
+            "full": "Hold {key}",
+            "note": "Key hint line: the key {key} (F1, AUTO: never translated) held down"
+        },
+        "hint_volts_div": {
+            "full": "V/div",
+            "note": "Key hint line: what Up/Down change"
+        },
+        "hint_time_div": "time/div",
+        "hint_zero": {
+            "full": "Zero line",
+            "note": "Key hint line: Up/Down move the channel's zero line"
+        },
+        "hint_pan": {
+            "full": "Pan",
+            "note": "Key hint line: Left/Right move the view along the record"
+        },
+        "hint_next": {
+            "full": "Next",
+            "note": "Key hint line: the key selects the next cursor line"
+        },
+        "hint_reset": {
+            "full": "Reset view",
+            "short": "Reset",
+            "note": "Key hint line: the held key puts the view back (home view, or zoom and pan, as set in Settings)"
+        },
         "cursor_time_a": "Time A",
         "cursor_time_b": "Time B",
         "cursor_frequency_a": "Freq A",
@@ -1633,12 +1672,9 @@
         "card_shape_invalid": "Invalid",
         "card_parameters": "Params",
         "card_output": "Output",
-        "generator_set_frequency": "SET FREQUENCY",
-        "generator_repetition_rate": "REPETITION RATE",
         "generator_output_error": "OUTPUT ERROR",
         "generator_no_ack": "NO ACK",
         "generator_sending": "SENDING",
-        "generator_applied": "Applied {frequency}",
         "generator_applied_points": {
             "full": "Applied {frequency}, {points} pts at {rate}",
             "args": [
@@ -1955,7 +1991,6 @@
         },
         "sample_rate_title": "SAMPLE RATE",
         "frequency_title": "FREQUENCY",
-        "frequency_draft": "Draft",
         "decoder_data_line": {
             "full": "Data",
             "note": "The SPI data line"
@@ -1984,9 +2019,441 @@
         "generator_fault_underrun": "Generator stopped: DAC underrun",
         "generator_fault_transfer": "Generator stopped: DMA transfer error",
         "generator_fault_limit": "Generator off: frequency above this clock's DAC limit",
+        "meter_key_volts": {
+            "full": "Volts",
+            "note": "DMM soft key F1: the title of its group (DC V, AC V)"
+        },
+        "meter_key_ohms": {
+            "full": "Ω Cont Cap",
+            "compact": "Ω C",
+            "note": "DMM soft key F2: resistance, continuity, diode, capacitance. Keep it very short; the Compact version is symbols only"
+        },
+        "meter_key_amps": {
+            "full": "Amps 10A",
+            "note": "DMM soft key F3: current through the 10A jack"
+        },
+        "meter_key_millivolts": {
+            "full": "mV Temp",
+            "note": "DMM soft key F4: millivolts and the thermocouple temperature"
+        },
+        "meter_key_milliamps": {
+            "full": "Amps mA",
+            "note": "DMM soft key F4 with the lead in the mA jack: milliamps"
+        },
+        "hint_range": {
+            "full": "Range",
+            "note": "Key hint line (DMM): Up/Down or the AUTO key step the manual range"
+        },
+        "hint_relative": {
+            "full": "Zero",
+            "note": "Key hint line (DMM): REL takes the reading as the zero (relative mode)"
+        },
+        "hint_auto_range": {
+            "full": "Auto range",
+            "short": "Auto",
+            "note": "Key hint line (DMM): holding AUTO returns to automatic ranging"
+        },
+        "hint_window": {
+            "full": "Window",
+            "note": "Key hint line (DMM trend): Up/Down change the time window"
+        },
+        "meter_move_lead": {
+            "full": "Move the red lead to {jack}",
+            "note": "DMM notice after a function change; {jack} is the input's name as printed (mA, 10A, VΩ)"
+        },
+        "meter_lead_caution": {
+            "full": "Never connect the {jack} jack across a voltage source.",
+            "note": "DMM notice under the jack drawing for current functions; {jack} is mA or 10A"
+        },
         "msg_language_fonts_missing": {
             "full": "Language fonts not found; install the firmware .OSC in Recovery",
             "note": "The font pack (/openosc/FONTS) of this firmware is missing or damaged. Localized fonts stay unavailable until Recovery installs the firmware .OSC again."
+        },
+        "generator_output_on": {
+            "full": "OUTPUT ON",
+            "short": "ON",
+            "note": "Generator screen: a filled pill on the frequency title row"
+        },
+        "generator_output_off": {
+            "full": "OUTPUT OFF",
+            "short": "OFF"
+        },
+        "hint_edit": {
+            "full": "Edit",
+            "note": "Key hint: the key opens the digit editor of the frequency"
+        },
+        "number_was": {
+            "full": "was {value}",
+            "note": "Number edit box: the value before the edit"
+        },
+        "number_step": {
+            "full": "step {value}",
+            "note": "Number edit box: the step of the Left and Right keys"
+        },
+        "settings_key_guide": {
+            "full": "Key guide",
+            "note": "Settings row: opens the list of what every key does"
+        },
+        "key_guide_title": "KEYS",
+        "key_tap": {
+            "full": "TAP",
+            "note": "Key guide column: what a short press does"
+        },
+        "key_hold": {
+            "full": "HOLD {time}",
+            "note": "Key guide column: what holding the key for {time} does"
+        },
+        "key_next_trace": {
+            "full": "next trace",
+            "note": "Key guide: the key pressed again selects the next trace"
+        },
+        "key_next_mode": "next mode",
+        "key_next_line": {
+            "full": "next line",
+            "note": "Key guide: the next cursor line"
+        },
+        "key_next_function": {
+            "full": "next function",
+            "note": "Key guide: the next multimeter function of the key"
+        },
+        "key_panel": {
+            "full": "Panel of the selected card",
+            "short": "Card's panel",
+            "note": "Key guide: MENU opens the panel of the selected card"
+        },
+        "key_adjust_card": {
+            "full": "Adjust the selected card",
+            "short": "Adjust card",
+            "note": "Key guide: the arrow keys change the value of the selected card"
+        },
+        "key_screenshot": "Screenshot",
+        "key_auto_setup": "Auto Setup",
+        "key_zoom_pan": "Zoom & Pan",
+        "key_next_page": {
+            "full": "Next readout page",
+            "short": "Next readouts",
+            "note": "Key guide: REL shows the next page of the Scope readouts"
+        },
+        "instrument_generator": "Generator",
+        "switcher_title": {
+            "full": "INSTRUMENTS",
+            "note": "Instrument switcher overlay"
+        },
+        "hint_row": {
+            "full": "row",
+            "note": "Key hint in a menu or panel: Up and Down move to another row"
+        },
+        "hint_change": {
+            "full": "change",
+            "note": "Key hint: Left and Right change the value of the selected row"
+        },
+        "hint_full_list": {
+            "full": "full list",
+            "short": "list",
+            "note": "Key hint: MENU opens the list of all options of the selected row"
+        },
+        "hint_option": {
+            "full": "option",
+            "note": "Key hint in an open option list: Up and Down move to another option"
+        },
+        "hint_take": {
+            "full": "select",
+            "note": "Key hint in an open option list: MENU takes the highlighted option"
+        },
+        "hint_keep": {
+            "full": "keep",
+            "note": "Key hint while a number is edited: MENU keeps the value"
+        },
+        "hint_open": {
+            "full": "open",
+            "note": "Key hint: the key opens the page of the selected row"
+        },
+        "hint_run": {
+            "full": "run",
+            "note": "Key hint: MENU runs the action of the selected row"
+        },
+        "panel_live_note": {
+            "full": "Live, centre {shown} of {total} div",
+            "short": "Live, {shown} of {total} div",
+            "args": ["shown", "total"],
+            "note": "Scope side panel: under the narrow live plot, how many of the plot divisions it shows"
+        },
+        "key_go_to": {
+            "full": "Go to {target}",
+            "args": ["target"],
+            "note": "Soft key of the Channel side panel: switches the panel to the other channel. {target}: CH1 or CH2"
+        },
+        "key_this_row": {
+            "full": "This row",
+            "short": "Row",
+            "note": "Soft key title in a side panel: the key acts on the selected row"
+        },
+        "key_default": {
+            "full": "Default",
+            "note": "Soft key in a side panel: sets the selected row back to its default value"
+        },
+        "key_help": {
+            "full": "Help",
+            "note": "Soft key title in a side panel: opens the key guide"
+        },
+        "key_keys": {
+            "full": "Keys",
+            "note": "Soft key value in a side panel under Help: the key guide"
+        },
+        "key_close": {
+            "full": "Close",
+            "note": "Soft key title in a side panel: closes the panel"
+        },
+        "meter_rate": {
+            "full": "{count} readings/s",
+            "short": "{count}/s",
+            "note": "Status bar of the multimeter: readings per second"
+        },
+        "picker_header": {
+            "full": "{key} group, {index} of {count}",
+            "short": "{key}, {index} of {count}",
+            "compact": "{key} {index}/{count}",
+            "args": [
+                "key",
+                "index",
+                "count"
+            ],
+            "note": "Header of the multimeter function picker: the soft key and the position in its group"
+        },
+        "picker_beep": {
+            "full": "beep",
+            "note": "Function picker, unit column of the continuity test"
+        },
+        "hint_next_function": {
+            "full": "next",
+            "note": "Key hint line of the function picker: the same F key again"
+        },
+        "hint_choose": {
+            "full": "choose",
+            "note": "Key hint line of the function picker: Up/Down"
+        },
+        "hint_take_now": {
+            "full": "take now",
+            "note": "Key hint line of the function picker: MENU switches at once"
+        },
+        "hint_cancel": {
+            "full": "cancel",
+            "note": "Key hint line of the function picker"
+        },
+        "hint_window_span": {
+            "full": "window {span}",
+            "note": "Key hint line (DMM trend): Up/Down change the time window, now {span}"
+        },
+        "hint_view_of": {
+            "full": "view {index} of {count}",
+            "short": "view {index}/{count}",
+            "args": [
+                "index",
+                "count"
+            ],
+            "note": "Key hint line (DMM): Left/Right change the view"
+        },
+        "hint_logging": {
+            "full": "logging",
+            "note": "Key hint line (DMM trend): MENU opens the logging settings"
+        },
+        "trend_maximum": {
+            "full": "max {value}",
+            "note": "Under the DMM trend plot: the largest value in the window"
+        },
+        "trend_minimum": "min {value}",
+        "trend_log_rows": {
+            "full": "{interval}, {rows} rows",
+            "args": [
+                "interval",
+                "rows"
+            ],
+            "note": "Status bar while the multimeter logs: the interval and the rows written"
+        },
+        "trend_log_events": {
+            "full": "{rows} rows",
+            "note": "Status bar while the multimeter logs events: the rows written"
+        },
+        "trend_recording": {
+            "full": "REC {time}",
+            "note": "Status bar while the multimeter logs: the elapsed time"
+        },
+        "trend_range_mode": {
+            "full": "{range}, {mode}",
+            "args": [
+                "range",
+                "mode"
+            ],
+            "note": "DMM trend, under the function name: 'Range 2.5 V, AUTO'"
+        },
+        "generator_limit_applied": {
+            "full": "{shape} up to {maximum} on this model, applied {frequency}",
+            "short": "{shape} up to {maximum}, applied {frequency}",
+            "compact": "{shape} max {maximum}, appl. {frequency}",
+            "args": [
+                "shape",
+                "maximum",
+                "frequency"
+            ],
+            "note": "Generator screen, the one line under the digits: the highest frequency of this waveform on this model and the frequency the hardware produces"
+        },
+        "generator_limit_reached": {
+            "full": "{shape} up to {maximum} on this model, at the limit",
+            "short": "{shape} up to {maximum}, at the limit",
+            "compact": "{shape} max {maximum}, at limit",
+            "args": [
+                "shape",
+                "maximum"
+            ],
+            "note": "As generator_limit_applied when the set frequency is the highest this waveform allows"
+        },
+        "level_note_dac": {
+            "full": "Level is a DAC code profile ({low}-{high}), not calibrated volts",
+            "short": "DAC codes {low}-{high}, not calibrated volts",
+            "compact": "DAC {low}-{high}, uncalibrated",
+            "args": [
+                "low",
+                "high"
+            ],
+            "note": "ZT703S generator, note under the preview: the level is a profile of DAC codes, not volts"
+        },
+        "level_note_pwm": {
+            "full": "Level is the PWM logic level, not calibrated volts",
+            "short": "PWM logic level, not calibrated volts",
+            "compact": "PWM logic, uncalibrated",
+            "note": "ZT703S generator, note under the preview of a square at the logic level"
+        },
+        "level_note_module": {
+            "full": "{step} V steps. Output levels are nominal on this model.",
+            "short": "{step} V steps, nominal levels",
+            "note": "ZT706S generator, note under the preview: the amplitude step; the module's levels are not calibrated"
+        },
+        "hint_digit": {
+            "full": "digit",
+            "note": "Key hint line (generator): Left/Right move to another digit"
+        },
+        "hint_value": {
+            "full": "value",
+            "note": "Key hint line (generator): Up/Down change the digit"
+        },
+        "hint_output": {
+            "full": "output",
+            "note": "Key hint line (generator): HOLD switches the output"
+        },
+        "key_editing": {
+            "full": "Editing",
+            "note": "Generator soft key value under Frequency: the digits on the screen are being edited"
+        },
+        "generator_info_dac": {
+            "full": "ZT703S, DAC output",
+            "short": "ZT703S, DAC",
+            "note": "Status bar of the generator on the ZT703S"
+        },
+        "generator_info_module": {
+            "full": "ZT706S, generator module",
+            "short": "ZT706S, module",
+            "note": "Status bar of the generator on the ZT706S"
+        },
+        "generator_state": {
+            "full": "GEN",
+            "note": "Status bar chip of the generator"
+        },
+        "key_step": {
+            "full": "Step",
+            "note": "Soft key title while a number is edited: F1 and F2 move the digit cursor (step /10, x10)"
+        },
+        "key_value": {
+            "full": "Value",
+            "note": "Soft key title while a number is edited: F3 sets the default value"
+        },
+        "key_restore": {
+            "full": "Restore",
+            "note": "Soft key value under Cancel while a number is edited: the value as it was"
+        },
+        "settings_keys_shortcuts": {
+            "full": "Keys & shortcuts",
+            "note": "Settings home row: the key guide and the configurable shortcuts"
+        },
+        "summary_power": {
+            "full": "Backlight {light}, off {off}",
+            "args": [
+                "light",
+                "off"
+            ],
+            "note": "Settings home, summary of Power: backlight timeout and auto power off"
+        },
+        "hint_adjust_now": {
+            "full": "adjust, applies now",
+            "short": "adjust",
+            "note": "Key hint on the Settings home brightness row: Left/Right change it at once"
+        },
+        "key_files": {
+            "full": "Files",
+            "note": "Soft key title on the Settings home: opens the screenshots"
+        },
+        "settings_unsaved_mark": {
+            "full": "Unsaved",
+            "note": "Status bar in Settings: changes wait to be written at power-off"
+        },
+        "key_key": {
+            "full": "KEY",
+            "note": "Key guide column caption: the key"
+        },
+        "hint_key": {
+            "full": "key",
+            "note": "Key hint in the key guide: Up/Down move to another key"
+        },
+        "hint_change_shortcut": {
+            "full": "change the highlighted shortcut",
+            "short": "change shortcut",
+            "note": "Key hint in the key guide: MENU opens the setting of the highlighted key's shortcut"
+        },
+        "key_shortcuts": {
+            "full": "Shortcuts",
+            "note": "Soft key title in the key guide: opens the shortcut settings"
+        },
+        "key_show_for": {
+            "full": "Show for",
+            "note": "Soft key title in the key guide: shows the keys of the instrument named under it"
+        },
+        "hint_wait": {
+            "full": "Wait 1 s",
+            "note": "Key hint in the instrument switcher, in place of a key name: after one second"
+        },
+        "hint_opens_highlighted": {
+            "full": "opens highlighted",
+            "short": "opens",
+            "note": "Key hint in the instrument switcher: waiting opens the highlighted instrument"
+        },
+        "hint_frame": {
+            "full": "frame",
+            "note": "Key hint in the decoder table: Up/Down move to another decoded frame"
+        },
+        "hint_error_step": {
+            "full": "previous / next error",
+            "short": "error",
+            "note": "Key hint in the decoder table: Left/Right jump to the previous or next frame with an error"
+        },
+        "hint_frame_detail": {
+            "full": "frame detail",
+            "short": "detail",
+            "note": "Key hint in the decoder table: MENU opens the selected frame's detail"
+        },
+        "key_export": {
+            "full": "Export",
+            "note": "Soft key title in the decoder table: saves the decoded frames as CSV"
+        },
+        "decode_frames_errors": {
+            "full": "{frames} frames, {errors} errors",
+            "args": [
+                "frames",
+                "errors"
+            ],
+            "note": "Status bar of the decoder table: how many frames were decoded and how many have an error"
+        },
+        "key_instruments": {
+            "full": "Instruments",
+            "note": "Key guide: a tap of MODE opens the instrument switcher"
         }
     }
 }

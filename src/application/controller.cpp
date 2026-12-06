@@ -295,6 +295,7 @@ void ApplicationController::applyPreferences() {
     idle_.configure(prefs_.idle,Board::milliseconds());
     battery_.trim(prefs_.batteryGainPermille, prefs_.batteryOffsetMv);
     view_.tooltips(prefs_.tooltipsHidden); // Boot and Reload settings JSON (GitHub #108).
+    view_.scopeShortcuts(prefs_.scope.keys); // The F2 and F4 holds its key hints name.
     dismissDisabledAdjustment();
     view_.menuContrast(prefs_.menuContrast); // GitHub #44: the menus drawn from now on.
     // Boot and Reload settings JSON: their buildView() draws in it. A language whose fonts are missing
@@ -349,7 +350,11 @@ void ApplicationController::onKeys(const KeyEvents& events, uint32_t now) {
     const uint32_t keys = events.shortPress | events.repeat;
     navigator_.repeats(events.repeat & ~events.shortPress);
     navigator_.leftStep(prefs_.menuLeftStep);
+    navigator_.direct(panel_ != Panel::None && !state_.settingsOpen && view_.sidePanelShown()); // A Scope side panel: its rows change in place.
     if (shutdown_ != Shutdown::None || recoveryPending_) return;
+    // Any key takes the DMM's lead notice away (advice, not a dialog): the key then does what it always does.
+    if (uiReady_ && (events.press | events.shortPress | events.longPress | events.repeat)) view_.dismissLeadNotice();
+    if (switching_ && switcherKeys(events, now)) return; // The instrument switcher: MODE and F1-F4 are its own.
     meterRangeKeys(events, now); // KEY5 in the DMM: its own press, release and hold events.
     scopeAutoKeys(events, now);  // KEY5 on the Scope waveform screen: the same events, its own actions.
     if (!(events.shortPress | events.longPress | events.repeat)) return;
@@ -390,8 +395,16 @@ void ApplicationController::onKeys(const KeyEvents& events, uint32_t now) {
     if (panel_ == Panel::Sessions && !((events.shortPress | events.longPress) & Keypad::Mode) &&
         !(events.longPress & (Keypad::Menu | Keypad::HoldSave))) { sessionKeys(events, keys, now); return; }
     if ((events.shortPress | events.longPress) & Keypad::Mode) {
+        // On an instrument's own screen a tap opens the switcher on the next instrument: nothing is
+        // switched until a tile is opened. Under a menu or a panel, and held, MODE goes straight on.
+        if ((events.shortPress & Keypad::Mode) && uiReady_ && !remote_ && panel_ == Panel::None && !state_.settingsOpen) {
+            switching_ = true; switcherPick_ = uint8_t(nextMode(state_.mode)); switcherAt_ = now;
+            showSwitcher();
+            return;
+        }
         const auto target = events.shortPress & Keypad::Mode ? nextMode(state_.mode) : heldMode(state_.mode);
-        if (selectMode(target, now) == ModeChange::Refused) view_.notify(Tooltip::Critical, tr(TextId::MsgCannotSwitchMeasurementHardware),now);
+        const auto change = selectMode(target, now);
+        if (change == ModeChange::Refused) view_.notify(Tooltip::Critical, tr(TextId::MsgCannotSwitchMeasurementHardware),now);
         return;
     }
     if ((events.longPress & Keypad::Menu) && !state_.settingsOpen) {
@@ -495,6 +508,10 @@ void ApplicationController::showSettings() {
     saveShownPending_ = saves_.settingsPending();
     const char* status = preferences_.error() ? preferences_.error() : !saves_.settingsPending() ? saved
                        : saveProblem_ ? saveProblem_ : tr(TextId::MsgSavedAtPowerOff);
-    view_.settings(settingsMenu_, settingsRows(), navigator_, status);
+    // The bar says whether the settings are stored: Unsaved while changes wait for the write at
+    // power-off, in the alert colour when a write failed (Files & USB's header says why).
+    using Note = ApplicationView::BarNote;
+    const Note note = preferences_.error() || (saves_.settingsPending() && saveProblem_) ? Note::Problem : saves_.settingsPending() ? Note::Unsaved : Note::Saved;
+    view_.settings(settingsMenu_, settingsRows(), navigator_, status, note);
 }
 }

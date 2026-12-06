@@ -22,8 +22,8 @@ void FooterPanel::create(lv_obj_t *parent, int channel) {
     count_ = 0; lit_ = 0; next_ = shown_ = {};
     lv_obj_set_hidden(object_, true);
 }
-void FooterPanel::begin(uint32_t fill, uint32_t frame) {
-    next_.fill = fill; next_.frame = frame; next_.lit = 0; next_.railColor = 0;
+void FooterPanel::begin(uint32_t fill, uint32_t frame, bool square) {
+    next_.fill = fill; next_.frame = frame; next_.lit = 0; next_.railColor = 0; next_.square = square;
     count_ = 0;
 }
 void FooterPanel::add(int x, const char *text, uint32_t color, unsigned size) {
@@ -41,7 +41,7 @@ void FooterPanel::commit(bool visible) {
     next_.visible = visible; next_.count = count_;
     lit_ = visible ? next_.lit : 0;
     bool same = next_.fill == shown_.fill && next_.frame == shown_.frame && next_.lit == shown_.lit && next_.railColor == shown_.railColor &&
-                next_.count == shown_.count && next_.visible == shown_.visible;
+                next_.count == shown_.count && next_.visible == shown_.visible && next_.square == shown_.square;
     for (unsigned i = 0; same && i < count_; ++i) same = texts_[i] == drawn_[i];
     if (same) return;
     std::copy(texts_, texts_ + count_, drawn_);
@@ -70,13 +70,22 @@ void FooterPanel::draw(lv_event_t *event) {
         const lv_area_t lit = {area.x1 + Layout::Border, area.y2, area.x1 + Layout::Border + state.lit - 1, area.y2};
         lv_draw_rect(layer, &rail, &lit);
     }
+    if (state.square) {
+        lv_draw_rect_dsc_t square;
+        lv_draw_rect_dsc_init(&square);
+        square.bg_color = lv_color_hex(state.frame); square.bg_opa = LV_OPA_COVER; square.radius = 1;
+        const lv_area_t mark = {area.x1 + Layout::SquareX, area.y1 + Layout::SquareY, area.x1 + Layout::SquareX + Layout::Square - 1,
+                                area.y1 + Layout::SquareY + Layout::Square - 1};
+        lv_draw_rect(layer, &square, &mark);
+    }
     const int left = area.x1 + Layout::Inset;
     for (unsigned i = 0; i < state.count; ++i) {
         const auto &text = panel.drawn_[i];
         lv_draw_label_dsc_t label;
         lv_draw_label_dsc_init(&label);
         label.font = Elements::font(text.size); // The font ReadoutText measured it in.
-        const int line = lv_font_get_line_height(label.font), top = area.y1 - Layout::PanelY + (Layout::Height - line) / 2;
+        // The row's text line (the condensed face's); a taller face is centred on it.
+        const int line = lv_font_get_line_height(label.font), top = area.y1 - Layout::PanelY + Layout::TextY - (line - Layout::Line) / 2;
         label.color = lv_color_hex(text.color);
         label.text = text.text;
         label.text_local = 1;

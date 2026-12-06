@@ -1,5 +1,6 @@
 #include "openosc/ui/settings/properties.hpp"
 #include "openosc/acquisition/record_depths.hpp"
+#include "openosc/board/current.hpp"
 #include "openosc/platform/idle_policy.hpp"
 #include "openosc/settings/run_mode.hpp"
 #include "openosc/ui/scope/format.hpp"
@@ -19,7 +20,6 @@ constexpr unsigned BacklightCount = sizeof Backlight / sizeof *Backlight;
 constexpr unsigned DimCount = sizeof IdleSettings::DimLevels / sizeof *IdleSettings::DimLevels;
 constexpr unsigned OffCount = sizeof IdleSettings::OffChoices / sizeof *IdleSettings::OffChoices;
 constexpr TextId Batteries[] = {TextId::BatteryIcon, TextId::BatteryVolts, TextId::BatteryPercent};
-constexpr int32_t BatteryOffsetStepMv = 5;
 // Settings > Display > Scope shortcuts (ScopeKeys), in the order of their enums.
 constexpr TextId AutoKeys[] = {TextId::AutoKeyQuick, TextId::AutoKeyClassic};
 constexpr TextId ResetHolds[] = {TextId::ResetHomeView, TextId::ResetZoomPan};
@@ -207,6 +207,37 @@ void SettingsProperties::optionName(unsigned row, unsigned index, char *output, 
 void SettingsProperties::value(unsigned row, char *output, size_t capacity) const {
     if (CalibrationRows::handles(action(row))) { calibration_.value(action(row), output, capacity); return; }
     const auto text = [&](TextId id) { i18n::copy(output, capacity, id); };
+    if (summary(row) && action(row) == Action::None) { // Settings' home: what each category stands at, from the preferences themselves.
+        switch (menu_.entry(row).child) {
+        case SettingsPage::Display: // The brightness has its own row above.
+            text(prefs_.menuContrast == MenuContrast::High ? TextId::ContrastHigh : prefs_.useBuiltinTheme() ? TextId::ThemeBuiltIn : TextId::ThemeCustom);
+            break;
+        case SettingsPage::ScopeKeys: { // What AUTO and the F4 hold do, in their shortest names.
+            static constexpr TextId Brief[] = {TextId::AnalyzeCursors, TextId::ShortcutMeasurements, TextId::ShortcutAcquisition,
+                                               TextId::SettingsRecordMemory, TextId::SettingsInterleaveCh1};
+            static_assert(sizeof Brief / sizeof *Brief == unsigned(ScopeKeys::Shortcut::Count));
+            std::snprintf(output, capacity, "AUTO %s, F4 %s", tr(AutoKeys[unsigned(prefs_.scope.keys.automatic) % unsigned(ScopeKeys::Auto::Count)], i18n::Variant::Compact),
+                          tr(Brief[unsigned(prefs_.scope.keys.destination())], i18n::Variant::Compact));
+            break;
+        }
+        case SettingsPage::Power: {
+            char light[16], off[16];
+            seconds(prefs_.idle.backlightSeconds, "s", light, sizeof light);
+            seconds(prefs_.idle.powerOffMinutes, "min", off, sizeof off);
+            i18n::format<TextId::SummaryPower>(output, capacity, light, off);
+            break;
+        }
+        case SettingsPage::Files:
+            std::snprintf(output, capacity, "USB: %s", tr(prefs_.usbController == Preferences::UsbAuto ? TextId::Auto : prefs_.usbController ? TextId::Enabled : TextId::Disabled));
+            break;
+        case SettingsPage::Device: // The model, and the profile that runs (HSI: none locked, no figure).
+            if (activeRunMode_ < RunModeCount) std::snprintf(output, capacity, "%s, %lu MHz", board::Current::Name, megahertz(activeRunMode_));
+            else std::snprintf(output, capacity, "%s", board::Current::Name);
+            break;
+        default: if (capacity) *output = 0; break;
+        }
+        return;
+    }
     switch (action(row)) {
     case Action::Brightness: std::snprintf(output, capacity, "%lu%%", (unsigned long)prefs_.brightness); break;
     case Action::TooltipCritical: text(TextId::AlwaysOn); break;
@@ -325,19 +356,40 @@ void SettingsProperties::adjust(unsigned row, int direction) {
         using Gauge = power::BatteryGauge;
         const bool offset = field == Action::BatteryOffset;
         const int32_t limit = offset ? Gauge::TrimOffsetMv : Gauge::TrimGainPermille;
-        const int32_t step = offset ? BatteryOffsetStepMv : 1;
-        setNumber(row, std::clamp(number(row) + direction * step, -limit, limit));
+        setNumber(row, std::clamp(number(row) + direction, -limit, limit)); // 1 mV, 0.1 %: the value's last digit.
         return;
     }
     if (action(row) != Action::Brightness || !direction) return;
-    uint32_t value = prefs_.brightness;
-    if (direction < 0 && value >= 15) value -= 5;
-    if (direction > 0 && value <= 95) value += 5;
-    prefs_.brightness = value;
+    prefs_.brightness = uint32_t(std::clamp<int32_t>(int32_t(prefs_.brightness) + direction, 10, 100)); // 1 % a step.
 }
-// Battery gain: 0.1 % a step, 1 % on Up/Down; offset: 5 mV a step, 50 mV on Up/Down.
+// The digit an edit starts on (and, in a list, what Left/Right step the home page's slider by):
+// brightness 5 % (the units), battery gain 1 %, offset 50 mV, the reference 100 mV, the offset one code.
 int SettingsProperties::coarseStep(unsigned row) const {
-    return action(row) == Action::BatteryGain || action(row) == Action::BatteryOffset ? 10 : 1;
+    switch (action(row)) {
+    case Action::Brightness: return 5;
+    case Action::BatteryGain: case Action::BatteryOffset: case Action::InterleaveOffset: return 10;
+    case Action::GainReference: return 10;
+    default: return 1;
+    }
+}
+// Every Number here is shown down to the digit a step changes.
+bool SettingsProperties::digits(unsigned row) const { return kind(row) == PropertyKind::Number; }
+// `scale` adjust() steps in the row's unit: the same constants adjust() steps by.
+void SettingsProperties::step(unsigned row, int scale, char *output, size_t capacity) const {
+    switch (action(row)) {
+    case Action::Brightness: std::snprintf(output, capacity, "%d%%", scale); break;
+    case Action::BatteryGain: std::snprintf(output, capacity, "%d.%d %%", scale / 10, scale % 10); break;
+    case Action::BatteryOffset: std::snprintf(output, capacity, "%d mV", scale); break;
+    case Action::GainReference: plot::Format::quantity(scale / 1000.0, "V", output, capacity); break;
+    default: PropertyList::step(row, scale, output, capacity); break;
+    }
+}
+// The reference being set: the span it should give at the range chosen ("Expected span: 88 codes").
+void SettingsProperties::editNote(unsigned row, char *output, size_t capacity) const {
+    if (action(row) != Action::GainReference) { PropertyList::editNote(row, output, capacity); return; }
+    char span[48];
+    calibration_.value(Action::GainSpan, span, sizeof span);
+    std::snprintf(output, capacity, "%s: %s", tr(TextId::SettingsExpectedSpan), span);
 }
 int32_t SettingsProperties::number(unsigned row) const {
     if (CalibrationRows::handles(action(row))) return calibration_.number(action(row));

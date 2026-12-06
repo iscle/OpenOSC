@@ -1,8 +1,10 @@
 #include "openosc/ui/screens/generator_screen.hpp"
 #include "openosc/i18n/text.hpp"
 #include "openosc/generator/capabilities.hpp"
+#include "openosc/generator/frequency.hpp"
 #include "openosc/ui/scope/format.hpp"
 #include <cstdio>
+#include <cstring>
 
 namespace openosc::ui {
 namespace {
@@ -10,76 +12,114 @@ namespace {
 constexpr TextId Shapes[] = {TextId::ShapeSine, TextId::ShapeSquare, TextId::ShapeTriangle, TextId::ShapeHalfSine, TextId::CardShapePositiveSine,
                              TextId::ShapeSawtooth, TextId::CardShapeArbitrary};
 static_assert(sizeof Shapes / sizeof *Shapes == generator::ShapeCount);
+// A quantity with a space before its unit ("344 kHz"): the line under the digits is a sentence.
+void spaced(double value, const char *unit, char *output, size_t capacity) {
+    char text[24];
+    if (!plot::Format::quantity(value, unit, text, sizeof text)) { std::snprintf(output, capacity, "--"); return; }
+    size_t digits = 0;
+    while (text[digits] && (text[digits] == '-' || text[digits] == '.' || (text[digits] >= '0' && text[digits] <= '9'))) ++digits;
+    std::snprintf(output, capacity, "%.*s %s", int(digits), text, text + digits);
+}
 TextId shapeName(generator::Shape shape) { return unsigned(shape) < generator::ShapeCount ? Shapes[unsigned(shape)] : TextId::CardShapeInvalid; }
 } // namespace
+void GeneratorScreen::digits() {
+    const auto &t = host_.theme();
+    const auto *styles = t.elements[unsigned(MeasurementMode::Generator)];
+    const FrequencyDigits::Colors colors{styles[unsigned(ElementId::Reading)].color, t.accent, ParameterBar::ink(t.accent),
+                                         styles[unsigned(ElementId::Unit)].color};
+    if (shown_) host_.frequencyDigits().show(editor_, colors);
+    else host_.frequencyDigits().blank("Hz", colors);
+}
 void GeneratorScreen::activate(const ApplicationState &) {
-    host_.elements().text(ElementId::Details, tr(TextId::GeneratorSetFrequency)); // The frequency block's title, also on a rebuilt view.
+    host_.elements().text(ElementId::Details, tr(TextId::FrequencyTitle)); // The frequency block's title, also on a rebuilt view.
     if (shown_) { update(snapshot_); return; } // Restore the last known output state.
     cards(); // Initial values are "--" and Off.
-    host_.parameters().select(1);
-    host_.status(TextId::Off, StatusTone::Neutral);
-    host_.elements().text(ElementId::Reading, "--");
-    host_.elements().text(ElementId::Unit, "Hz");
+    host_.status(TextId::GeneratorState, StatusTone::Accent);
     host_.elements().text(ElementId::Measurements, "");
+    digits();
+    host_.generatorOutput("", false); // Not known yet.
 }
-// F1 Wave, F2 Frequency (Unit in FREQUENCY: Hz/kHz/MHz), F3 Params, F4 Back from the list or Cancel
-// of a field or the frequency; the open panel's card accented.
+void GeneratorScreen::frequency(const FrequencyEditor &editor) {
+    editor_ = editor;
+    given_ = true;
+    if (host_.mode() == MeasurementMode::Generator && shown_ && !host_.overlayActive()) digits();
+}
+// F1 Wave, F2 Frequency (back to the screen, where its digits are edited), F3 Params, F4 Back from
+// the list or Cancel of a field; the open panel's card accented.
 const SoftKeys &GeneratorScreen::keys(const GeneratorKeys &keys) {
     using Panel = GeneratorKeys::Panel;
     values();
     const TextId rateLabel = snapshot_.requested.arbitrary() ? TextId::CounterSampleRate : TextId::Frequency;
-    std::snprintf(unit_, sizeof unit_, "%s", keys.unit ? keys.unit : "");
     keys_ = {};
     keys_.keys[0] = {TextId::Wave, shape(), true};
-    keys_.keys[1] = keys.panel == Panel::Frequency ? SoftKey{TextId::MsgUnit, unit_, true} : SoftKey{rateLabel, frequency_, true};
+    keys_.keys[1] = SoftKey{rateLabel, frequency_, true};
     keys_.keys[2] = {TextId::CardParameters, params_, true};
-    keys_.keys[3] = keys.panel == Panel::Frequency ? SoftKey{TextId::Cancel, rateLabel, true}
-                  : keys.editing ? SoftKey{TextId::Cancel, TextId::Field, true} : SoftKey{TextId::Back, TextId::MsgMain, true};
-    keys_.selected = keys.panel == Panel::Wave ? 0 : keys.panel == Panel::Frequency ? 1 : keys.panel == Panel::Params ? 2 : SoftKeys::None;
+    keys_.keys[3] = keys.editing ? SoftKey{TextId::Cancel, TextId::Field, true} : SoftKey{TextId::Back, TextId::MsgMain, true};
+    keys_.selected = keys.panel == Panel::Wave ? 0 : keys.panel == Panel::Params ? 2 : SoftKeys::None;
     return keys_;
 }
 void GeneratorScreen::status(const generator::Snapshot &snapshot) {
     // The ZT706S module answers asynchronously: SENDING while a frame is on the wire or waits for its
-    // acknowledge, NO ACK when none came (the output state is then unknown).
+    // acknowledge, NO ACK when none came (the output state is then unknown). Else which instrument
+    // this is: the output's state is the pill by the frequency and the Output key.
     const bool error = snapshot.status == DataStatus::HardwareError, silent = snapshot.status == DataStatus::Timeout;
-    const TextId state = error ? TextId::GeneratorOutputError : silent ? TextId::GeneratorNoAck
-                       : snapshot.status == DataStatus::Busy ? TextId::GeneratorSending
-                       : snapshot.enabled ? TextId::On : TextId::Off;
-    host_.status(state, error || silent ? StatusTone::Alert : snapshot.enabled ? StatusTone::Good : StatusTone::Neutral);
+    const bool busy = snapshot.status == DataStatus::Busy;
+    const TextId state = error ? TextId::GeneratorOutputError : silent ? TextId::GeneratorNoAck : busy ? TextId::GeneratorSending : TextId::GeneratorState;
+    host_.status(state, error || silent ? StatusTone::Alert : busy ? StatusTone::Neutral : StatusTone::Accent);
+    // The state where the eye is, by the frequency: only one the instrument knows.
+    const bool known = !error && !silent && !busy;
+    host_.generatorOutput(!known ? TextRef("") : TextRef(snapshot.enabled ? TextId::GeneratorOutputOn : TextId::GeneratorOutputOff), snapshot.enabled);
+}
+KeyHints GeneratorScreen::keyHints() const {
+    KeyHints hints;
+    hints.leftRight(TextId::HintDigit).upDown(TextId::HintValue);
+    return hints.press("F2", editor_.samples() ? "S/s / kS/s / MS/s" : "Hz / kHz / MHz").press("HOLD", TextId::HintOutput);
 }
 void GeneratorScreen::update(const generator::Snapshot &snapshot) {
     auto &elements = host_.elements();
     status(snapshot);
-    // Arbitrary: the frequency its rate repeats the loaded points at (none loaded: "--").
     const auto &requested = snapshot.requested;
     const bool arbitrary = requested.arbitrary();
-    elements.text(ElementId::Details, tr(arbitrary ? TextId::GeneratorRepetitionRate : TextId::GeneratorSetFrequency));
-    const Rational hertz = !arbitrary ? requested.frequencyHz
-                         : snapshot.arbitraryPoints ? Rational{requested.arbitrarySamplesPerSecond, snapshot.arbitraryPoints} : Rational{0, 0};
-    const double set = hertz.value();
-    const unsigned divisor = set >= 1000000 ? 1000000 : set >= 1000 ? 1000 : 1;
-    const char *unit = divisor == 1000000 ? "MHz" : divisor == 1000 ? "kHz" : "Hz";
-    char value[48] = "--", applied[32] = "--", text[160];
-    const uint64_t denominator = uint64_t(hertz.denominator) * divisor;
-    if (denominator) {
-        const uint64_t fixed = uint64_t(hertz.numerator) * 100000 / denominator;
-        std::snprintf(value, sizeof value, "%lu.%05lu", static_cast<unsigned long>(fixed / 100000),
-                      static_cast<unsigned long>(fixed % 100000));
-    }
-    elements.text(ElementId::Reading, value);
-    elements.text(ElementId::Unit, unit);
+    // Arbitrary: the digits are its sample rate; the line under them says the frequency that repeats
+    // the loaded points at.
+    elements.text(ElementId::Details, tr(arbitrary ? TextId::SampleRateTitle : TextId::FrequencyTitle));
+    using Tuning = generator::Tuning;
+    // The editor given (frequency()) is at this value: its digit and unit stay. Another value (no
+    // editor was given, or not for this output): the value's own unit, its first digit marked.
+    const uint64_t value = Tuning::value(requested), maximum = Tuning::maximum(requested, snapshot.timerHz);
+    if (!given_ || value != editor_.value() || arbitrary != editor_.samples()) editor_.begin(value, maximum, Tuning::minimum(requested), arbitrary);
+    else editor_.sync(value, maximum, Tuning::minimum(requested), arbitrary);
+    given_ = true;
+    char applied[32] = "--";
     if (snapshot.applied.actualHz.valid())
-        plot::Format::quantity(snapshot.applied.actualHz.value(), "Hz", applied, sizeof applied);
-    if (arbitrary && !snapshot.arbitraryPoints) i18n::copy(text, sizeof text, TextId::MsgNoAwgWaveformLoaded);
-    else if (arbitrary) { // The rate that plays: the DAC timer's, or the module's ClockHz / divisor (nominal).
-        char rate[24] = "--";
-        if (snapshot.applied.actualHz.valid() && snapshot.applied.count)
-            plot::Format::quantity(snapshot.applied.actualHz.value() * snapshot.applied.count, "S/s", rate, sizeof rate);
-        i18n::format<TextId::GeneratorAppliedPoints>(text, sizeof text, applied, i18n::Integer(long(snapshot.arbitraryPoints)), rate);
-    } else i18n::format<TextId::GeneratorApplied>(text, sizeof text, applied);
-    elements.text(ElementId::Measurements, text);
-    // Every preset alike: Applied in the frequency block, the level line under the preview's curve.
+        spaced(snapshot.applied.actualHz.value(), "Hz", applied, sizeof applied);
+    // One plain line under the digits: what this model can do with the shape and what it does now,
+    // "at the limit" when the set frequency is that maximum. The limit comes from the driver's own
+    // rule (Capabilities). Its shorter versions for a narrow language.
+    const auto statement = [&](i18n::Variant variant, char *output, size_t capacity) {
+        if (arbitrary && !snapshot.arbitraryPoints) { i18n::copy(output, capacity, TextId::MsgNoAwgWaveformLoaded, variant); return; }
+        if (arbitrary) { // The rate that plays: the DAC timer's, or the module's ClockHz / divisor (nominal).
+            char rate[24] = "--";
+            if (snapshot.applied.actualHz.valid() && snapshot.applied.count)
+                spaced(snapshot.applied.actualHz.value() * snapshot.applied.count, "S/s", rate, sizeof rate);
+            i18n::format<TextId::GeneratorAppliedPoints>(output, capacity, variant, applied, i18n::Integer(long(snapshot.arbitraryPoints)), rate);
+            return;
+        }
+        const uint64_t maximum = generator::Capabilities::maximumMillihertz(requested.shape, requested.level, snapshot.timerHz);
+        char limit[24];
+        spaced(double(maximum) / 1000, "Hz", limit, sizeof limit);
+        const char *shape = tr(generator::ShapeTexts[unsigned(requested.shape) % generator::ShapeCount]);
+        if (generator::Frequency::millihertz(requested.frequencyHz) >= maximum) i18n::format<TextId::GeneratorLimitReached>(output, capacity, variant, shape, limit);
+        else i18n::format<TextId::GeneratorLimitApplied>(output, capacity, variant, shape, limit, applied);
+    };
+    char text[3][160];
+    statement(i18n::Variant::Full, text[0], sizeof text[0]);
+    statement(i18n::Variant::Short, text[1], sizeof text[1]);
+    statement(i18n::Variant::Compact, text[2], sizeof text[2]);
+    const char *const lines[] = {text[0], text[1], text[2]};
+    host_.statement(lines, 3);
     snapshot_ = snapshot; shown_ = true;
+    digits();
     cards();
     host_.preview().update(snapshot.requested,
         host_.theme().elements[unsigned(MeasurementMode::Generator)][unsigned(ElementId::Preview)].color,
@@ -90,19 +130,25 @@ void GeneratorScreen::values() {
     shape_ = shapeName(s.shape);
     if (shown_ && s.arbitrary()) plot::Format::quantity(double(s.arbitrarySamplesPerSecond), "S/s", frequency_, sizeof frequency_);
     else if (shown_) plot::Format::quantity(s.frequencyHz.value(), "Hz", frequency_, sizeof frequency_);
-    const unsigned duty = s.dutyPermille; // 50.5 % as set, not cut to 50 %.
+    // The level's name or the amplitude, a square's too (its duty is in the list by the preview).
     if (!shown_) i18n::copy(params_, sizeof params_, TextId::GeneratorFixed);
     else if (s.arbitrary() && snapshot_.arbitraryPoints) i18n::format<TextId::GeneratorPoints>(params_, sizeof params_, i18n::Integer(long(snapshot_.arbitraryPoints)));
-    else if (s.shape != generator::Shape::Square) generator::LevelText::name(s, params_, sizeof params_);
-    else if (duty % 10) std::snprintf(params_, sizeof params_, "%u.%u%%", duty / 10, duty % 10);
-    else std::snprintf(params_, sizeof params_, "%u%%", duty / 10);
+    else generator::LevelText::name(s, params_, sizeof params_);
 }
+// Wave, Frequency (its digits are being edited on the screen: the card in the highlight), Level or
+// Amplitude (the Params panel), Output: filled in the generator's colour while the output is on.
 void GeneratorScreen::cards() {
     values();
     auto &bar = host_.parameters();
+    const auto &s = snapshot_.requested;
     bar.item(0, TextId::Wave, shape());
-    bar.item(1, snapshot_.requested.arbitrary() ? TextId::CounterSampleRate : TextId::Frequency, frequency_);
-    bar.item(2, TextId::CardParameters, params_);
-    bar.item(3, TextId::CardOutput, snapshot_.enabled ? TextId::On : TextId::Off);
+    bar.item(1, s.arbitrary() ? TextId::CounterSampleRate : TextId::Frequency, TextId::KeyEditing);
+    bar.item(2, s.arbitrary() ? TextId::CardParameters : generator::Capabilities::Levels ? TextId::Level : TextId::Amplitude, params_);
+    // The pill's own word in its short version ("ON"): the same state in the same letters.
+    bar.item(3, TextId::CardOutput, tr(snapshot_.enabled ? TextId::GeneratorOutputOn : TextId::GeneratorOutputOff, i18n::Variant::Short));
+    bar.tint(1, ParameterBar::Tint::Accent);
+    bar.select(1);
+    const auto &t = host_.theme();
+    bar.lit(3, shown_ && snapshot_.enabled, t.elements[unsigned(MeasurementMode::Generator)][unsigned(ElementId::Parameters)].color);
 }
 } // namespace openosc::ui

@@ -83,22 +83,24 @@ struct LevelText {
         else if (Capabilities::Levels) i18n::copy(output, capacity, Levels::Texts[unsigned(s.level) % 4]);
         else std::snprintf(output, capacity, "%u.%u V", s.amplitudeMillivolts / 1000, s.amplitudeMillivolts % 1000 / 100);
     }
-    // ZT703S: the level as it is applied ("DAC 600-3600, factory label 2.5V", "PWM logic level, factory
-    // label 2.5V", "Custom DAC 123-2048"); ZT706S: the module's nominal amplitude.
-    static void describe(const Settings &s, char *output, size_t capacity) {
-        if (s.arbitrary()) { i18n::copy(output, capacity, Capabilities::ArbitraryLevelDetail); return; }
-        char volts[16];
+    // The note under the generator's preview. ZT703S: the level is a profile of DAC codes and never
+    // volts (the factory's "2.5V" and "5V" labels are not what the pin gives): "Level is a DAC code
+    // profile (600-3600), not calibrated volts", "Level is the PWM logic level, ...", "Custom DAC
+    // 123-2048". ZT706S: the amplitude's step; the module's levels are nominal. `variant`: the text's
+    // shorter versions for a narrow line.
+    static void describe(const Settings &s, char *output, size_t capacity, i18n::Variant variant = i18n::Variant::Full) {
+        if (s.arbitrary()) { i18n::copy(output, capacity, Capabilities::ArbitraryLevelDetail, variant); return; }
         if (!Capabilities::Levels) {
-            std::snprintf(volts, sizeof volts, "%u.%u", s.amplitudeMillivolts / 1000, s.amplitudeMillivolts % 1000 / 100);
-            i18n::format<i18n::TextId::LevelModuleNominal>(output, capacity, volts);
+            char step[16];
+            std::snprintf(step, sizeof step, "%u.%u", unsigned(Capabilities::AmplitudeStepMillivolts) / 1000, unsigned(Capabilities::AmplitudeStepMillivolts) % 1000 / 100);
+            i18n::format<i18n::TextId::LevelNoteModule>(output, capacity, variant, step);
             return;
         }
-        const char *caption = Levels::label(s.level);
         const auto range = Levels::codes(s);
         const i18n::Integer low{long(range.minimum)}, high{long(range.maximum)};
-        if (!caption) i18n::format<i18n::TextId::LevelCustomRange>(output, capacity, low, high);
-        else if (Levels::pwm(s)) i18n::format<i18n::TextId::LevelPwmLabel>(output, capacity, caption);
-        else i18n::format<i18n::TextId::LevelDacLabel>(output, capacity, low, high, caption);
+        if (!Levels::label(s.level)) i18n::format<i18n::TextId::LevelCustomRange>(output, capacity, variant, low, high);
+        else if (Levels::pwm(s)) i18n::copy(output, capacity, i18n::TextId::LevelNotePwm, variant);
+        else i18n::format<i18n::TextId::LevelNoteDac>(output, capacity, variant, low, high);
     }
 };
 } // namespace openosc::generator

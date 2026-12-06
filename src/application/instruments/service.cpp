@@ -71,7 +71,8 @@ void ApplicationController::serviceInstruments(uint32_t now) {
         // The confirmed range into prefs; not after a failed command (the saved choice stays).
         if (data_.dmmCommandStatus() == DataStatus::Ok && MeterRangeMemory::mirror(prefs_.meter, function, result)) changed(now);
     }
-    serviceMeterFunctionPopup(now); // GitHub #395: the F1-F4 function pop-up, once the DMM reports it.
+    serviceMeterPicker(now);        // The function picker: its countdown, the key that follows a selection.
+    serviceMeterFunctionPopup(now); // GitHub #395: the lead notice, once the DMM reports the new function.
     if (recordWatched_ && !data_.scopeRecording()) {
         const auto status = data_.scopeRecordStatus();
         if (visible) {

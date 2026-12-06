@@ -1,17 +1,19 @@
 #pragma once
+#include "openosc/ui/components/marks.hpp"
 #include "openosc/ui/components/menu_row.hpp"
 #include <cstring>
 
 namespace openosc::ui {
 class MenuContent {
 public:
-    void reset() { for (auto &row:rows_) row=MenuRow{}; for (auto &label:labels_) label=nullptr; }
+    void reset() { for (auto &row:rows_) row=MenuRow{}; for (auto &label:labels_) label=nullptr; scrollbar_.reset(); }
     void begin() {
         nextRow_=nextLabel_=0;
         for (auto &row:rows_) row.visible(false);
         for (auto *label:labels_) if (label) lv_obj_set_hidden(label,true);
+        scrollbar_.hide();
     }
-    // Texts of one draw: title, uptime, path or notice, header, page counter, "More". Past
+    // Texts of one draw: title, uptime, path or notice, header. Past
     // Labels the last one is reused rather than writing beyond the array.
     static constexpr unsigned Labels=6;
     lv_obj_t *text(lv_obj_t *parent,const char *value,int x,int y) {
@@ -32,8 +34,15 @@ public:
         row.update(parent,y,height,name,value,selected,palette);
         return row;
     }
+    // The list's scrollbar (rows [first, first + visible) of count), in the menu's colours: its
+    // frame colour for the track, its secondary text colour for the thumb. A list that fits has none.
+    void scrollbar(lv_obj_t *parent,int x,int y,int height,unsigned first,unsigned visible,unsigned count,const MenuPalette &palette) {
+        scrollbar_.show(parent,x,y,height,first,visible,count,palette.frame,palette.secondary);
+    }
+    const ScrollbarObject &scrollbar() const { return scrollbar_; } // Tests.
 private:
-    MenuRow rows_[5];
+    ScrollbarObject scrollbar_;
+    MenuRow rows_[8]; // The longest page: Settings' eight rows.
     lv_obj_t *labels_[Labels]{};
     unsigned nextRow_=0,nextLabel_=0;
 };

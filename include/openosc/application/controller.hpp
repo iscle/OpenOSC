@@ -6,6 +6,7 @@
 #include "openosc/application/generator_startup.hpp"
 #include "openosc/application/meter_restore.hpp"
 #include "openosc/application/meter_function_popup.hpp"
+#include "openosc/application/meter_picker.hpp"
 #include "openosc/application/state.hpp"
 #include "openosc/application/preferences_result.hpp"
 #include "openosc/input/gestures.hpp"
@@ -100,6 +101,7 @@ private:
     PerformanceCounter performance_;
     void onKeys(const KeyEvents &events, uint32_t now);
     void settingsKeys(uint32_t keys, uint32_t now);
+    ui::PropertyNavigator::Outcome settingsDefault(ui::SettingsProperties &rows); // F3 on a number being edited.
     void showSettings();
     void closeSettings();
     void settingsAction(ui::SettingsAction action, uint32_t now);
@@ -362,13 +364,20 @@ private:
     MeterFunctionPopup::Mode meterMode() const;
     bool meterFunctionChosen(bool accepted, MeterFunctionPopup::Mode origin, uint32_t now);
     void serviceMeterFunctionPopup(uint32_t now);
+    // The DMM's function picker (MeterPicker; meter_keys.cpp).
+    bool openMeterPicker(unsigned key, uint32_t now);
+    bool showMeterPicker();
+    void closeMeterPicker();
+    uint32_t meterPickerKeys(uint32_t keys, uint32_t now);
+    void takeMeterPicker(uint32_t now);
+    void serviceMeterPicker(uint32_t now);
+    bool meterFunctionConfirmed() const; // A confirmed F1-F4 function shows something (the pop-up or the lead notice).
     void meterRangeKeys(const KeyEvents &events, uint32_t now); // AUTO/RANGE's press, release, hold in the DMM.
     void serviceMeterRange(); // Closes the open AUTO/RANGE stroke once the DMM screen no longer has the key.
     void applyBrightness();
     void shutdownNotice(const char *text, uint32_t now);
     void generatorKeys(uint32_t keys, uint32_t now);
     void triggerKeys(uint32_t keys, uint32_t now, bool fine);
-    void frequencyKeys(uint32_t keys, uint32_t now);
     void meterPanelKeys(uint32_t keys, uint32_t now);
     void notifyJunctionWindow(uint32_t now);
     bool meterChanged(unsigned row, uint32_t now); // The DMM panel's changed row, taken at once (that row only); false: refused (said).
@@ -429,6 +438,28 @@ private:
     // GENERATOR LAYOUT, one editor from Settings / Display and from GEN Parameters (F3); Back returns
     // to where it opened. A committed order is saved and placed at once, or when GEN shows next.
     void openGeneratorLayout(bool fromSettings);
+    // Settings > Key guide (ui::KeyGuide): what every key does on one instrument, as configured now.
+    // Up/Down scroll, F1-F3 show the Scope's, the DMM's and the generator's keys, F4, MENU or Left
+    // go back to its row in Settings. It changes nothing.
+    void openKeyGuide(bool fromPanel = false); // fromPanel: a Scope side panel's Help key; Back returns to the Scope.
+    // A Scope side panel (ui::SidePanel) in Browse: what F1-F3 do there (F4 stays the navigator's),
+    // and their keys. F1 is the panel's own (Channel: the other channel; Trigger: the level to
+    // 50 %), F2 sets the selected row back to its default, F3 opens the key guide. True: taken.
+    ui::SoftKeys sidePanelSoftKeys(bool editing);
+    bool sidePanelKeys(uint32_t keys, uint32_t now);
+    void sidePanelDefault(uint32_t now);
+    char sideTarget_[24] = "";   // F1's value on the Channel panel: "Go to CH2".
+    bool keyGuideFromPanel_ = false;
+    void showKeyGuide();
+    void keyGuideKeys(uint32_t keys);
+    // The instrument switcher (ApplicationView::switcher): a tap of MODE on an instrument's screen
+    // shows it with the next instrument highlighted; nothing is switched until a tile opens.
+    void showSwitcher();
+    bool switcherKeys(const KeyEvents &events, uint32_t now);
+    void openSwitched(uint32_t now);
+    bool switching_ = false;   // The switcher shows: its keys are switcherKeys', a wait opens the highlighted tile.
+    uint8_t switcherPick_ = 0; // The highlighted tile (ui::Switcher::Tiles).
+    uint32_t switcherAt_ = 0;  // When it was shown or MODE moved last.
     void generatorLayoutKeys(uint32_t keys, uint32_t now);
     void scopeColorsKeys(uint32_t keys, uint32_t now);
     void meterLayoutKeys(uint32_t keys, uint32_t now);
@@ -476,6 +507,9 @@ private:
     ui::DecoderProperties decoderEditor_;
     uint16_t decoderRow_ = 0, decoderLine_ = 0; // The selected event; Detail's first line shown.
     bool decoderDetail_ = false;                  // MENU on a row: its Detail.
+    void decoderBar(const decoding::ResultSet *shown, const decoding::TableText::Counters &counters, char *out, size_t capacity);
+    uint32_t decoderErrorsAt_ = ~0U; // The result revision decoderErrors_ was counted for.
+    uint16_t decoderErrors_ = 0;     // Its events with an error code.
     decoding::RecordRate decoderRate_;
     void scopeEditorKeys(uint32_t keys, uint32_t now);
     void measurementKeys(uint32_t keys, uint32_t now);
@@ -484,11 +518,10 @@ private:
     // F1 WAVEFORM, F2 FREQUENCY, F3 PARAMETERS. Leaving a panel applies its field in progress first;
     // refused, the panel stays with its draft and says so. True when the keys were such a switch.
     void openGeneratorEditor(bool wave);
-    void openFrequencyEditor();
+    void syncGeneratorFrequency(); // The screen's frequency editor at the value in force.
     bool switchGeneratorPanel(uint32_t keys, uint32_t now);
     bool finishGeneratorField(uint32_t now); // False: refused, nothing applied, the panel stays.
     void generatorPanelKeys(uint32_t keys, uint32_t now);  // generatorEditorKeys' work, before the captions.
-    void frequencyPanelKeys(uint32_t keys, uint32_t now);  // frequencyKeys' work, before the captions.
     // F1-F4's captions for what is in front now (ui::SoftKeys), from the state the key handlers read:
     // after keys and on every display pass, so background updates never leave other captions.
     void refreshSoftKeys();
@@ -500,7 +533,7 @@ private:
     bool restoreAuto();
     void serviceInstruments(uint32_t now);
     void queuePlotSave(uint32_t now);
-    enum class Panel { None, Display, Trigger, Frequency, Meter, MeterAppearance, MeterHold, MeterVoltageWarning, MeterLog, Sessions, MeterLayout, ScopeLayout, ScopeColors, Analyze, Decoder, Channel, Acquisition, Measurements, Generator, GeneratorLayout, AwgFiles, Confirmation, Images, Captures, Zero, InterleaveMatch, GainMatch, Bode, Companion };
+    enum class Panel { None, Display, Trigger, Meter, MeterAppearance, MeterHold, MeterVoltageWarning, MeterLog, Sessions, MeterLayout, ScopeLayout, ScopeColors, Analyze, Decoder, Channel, Acquisition, Measurements, Generator, GeneratorLayout, AwgFiles, Confirmation, Images, Captures, Zero, InterleaveMatch, GainMatch, Bode, Companion, KeyGuide };
     Panel panel_ = Panel::None;
     // Menus over SCPI (GitHub #333, remote/menus.cpp): a host reads a menu's row by its token and sets it
     // through the panel's own list and apply path (MenuRows), and runs Analyze's and the Bode panel's
@@ -580,6 +613,15 @@ private:
     MeterRestore meterRestore_; // The DMM entry's range restore (meter_restore.hpp).
     uint32_t dmmRestarts_ = 0, dmmReselects_ = 0;
     MeterFunctionPopup meterFunctionPopup_;
+    MeterPicker meterPicker_;
+    bool meterPickerCurrentInput_ = false; // The DMM's current input when the list opened: which F4 list it is.
+    // A group key that follows a selection once the DMM shows `after` (AC V.F.C. after V AC).
+    struct MeterFollow {
+        dmm::Function after = dmm::Function::Unknown;
+        dmm::CommandGroup group = dmm::CommandGroup::Voltage;
+        uint32_t deadline = 0;
+        bool armed = false;
+    } meterFollow_;
     uint32_t meterPopupRestarts_ = 0, meterPopupReselects_ = 0; // dmmRestarts()/dmmReselects() when it was armed.
     bool powerFired_ = false; // The REL hold (Preferences::holdMs) powered off once this stroke.
     ScopeAutoKey autoKey_;    // AUTO's open stroke on the Scope waveform screen.
@@ -599,6 +641,7 @@ private:
     ui::MeterLogProperties logEditor_;
     ui::ArrangementProperties<ScopeBlock> scopeLayout_;
     ui::ArrangementProperties<GeneratorBlock> generatorLayout_;
+    struct { MeasurementMode instrument = MeasurementMode::Oscilloscope; uint8_t first = 0, selected = 0; } keyGuide_; // The key guide's page, top row and selection.
     bool generatorLayoutFromSettings_ = false; // Where Back returns: Settings / Display, or GEN Parameters.
     ui::ArrangementProperties<DigitalBlock> digitalLayout_;
     ui::ArrangementProperties<AnalogBlock> analogLayout_;

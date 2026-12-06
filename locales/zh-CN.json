@@ -17,10 +17,8 @@
         "locked": "已锁定",
         "temperature": "温度",
         "no_data": "无数据",
-        "more_below": "更多 ↓",
         "battery_charging": "充电",
-        "generator_preview": "预览",
-        "decode_detail_hint": "详情  Up/Down 滚动  MENU/F4 返回",
+        "decode_detail_hint": "滚动",
         "function_voltage_dc": "直流电压",
         "function_voltage_ac": "交流电压",
         "function_resistance": "电阻",
@@ -104,7 +102,6 @@
         "settings_left_key_in_menus": "菜单中左键",
         "settings_swap_ch1_ch2": "交换 CH1/CH2",
         "settings_adjustment_popups": "调节提示窗",
-        "settings_scope_shortcuts": "示波器快捷键",
         "settings_generator_layout": "信号源布局",
         "settings_tooltips": "提示",
         "settings_menu_contrast": "菜单对比度",
@@ -163,7 +160,6 @@
         "settings_channel": "通道",
         "settings_v_div": "V/格",
         "settings_reference_at_tip": "探头端基准",
-        "settings_reference_step": "基准步进",
         "settings_probe": "探头",
         "settings_expected_span": "预期跨度",
         "settings_gain_in_force": "当前增益",
@@ -213,8 +209,14 @@
         "interleave_auto_factory": "自动：出厂规则",
         "interleave_auto_ch1": "自动：CH1，10/25 ns",
         "interleave_on_alone": "开：仅 CH1",
-        "auto_key_quick": "快速：短按设置",
-        "auto_key_classic": "经典：长按设置",
+        "auto_key_quick": {
+            "full": "快速：短按设置",
+            "compact": "快速"
+        },
+        "auto_key_classic": {
+            "full": "经典：长按设置",
+            "compact": "经典"
+        },
         "reset_home_view": "初始视图",
         "reset_zoom_pan": "重置缩放与平移",
         "shortcut_cursor_settings": "光标设置",
@@ -709,8 +711,14 @@
         "measure_top": "顶端值（稳健）",
         "measure_bottom": "底端值（稳健）",
         "measurements_title": "测量",
-        "basis_record": "整条记录（全部点）",
-        "basis_screen": "屏幕（可见窗口，快速）",
+        "basis_record": {
+            "full": "整条记录（全部点）",
+            "short": "整条记录"
+        },
+        "basis_screen": {
+            "full": "屏幕（可见窗口，快速）",
+            "short": "屏幕（快速）"
+        },
         "from_counter": "来自计数器",
         "measure_over": "测量范围",
         "short_window": "短窗口 f/T",
@@ -847,10 +855,7 @@
         "arbitrary_dac_codes_detail": "AWG：波形的 DAC 码 0-4095",
         "arbitrary_module_codes": "8 位码",
         "arbitrary_module_codes_detail": "AWG：码 0-4095 以模块字节 0-255 发送",
-        "level_module_nominal": "幅度 {volts} V，模块标称",
         "level_custom_range": "自定义 DAC {low}-{high}",
-        "level_pwm_label": "PWM 逻辑电平，出厂标注 {label}V",
-        "level_dac_label": "DAC {low}-{high}，出厂标注 {label}V",
         "awg_not_text": "不是文本文件",
         "awg_line_too_long": "行过长",
         "awg_not_code": "不是 0-4095 的码",
@@ -1162,8 +1167,8 @@
         "role_range_mode": "自动 / 手动",
         "role_info_line": "信息行",
         "role_bar": "条形 / 趋势",
-        "role_card_lit": "卡片符号亮",
-        "role_card_signs": "卡片符号",
+        "role_card_lit": "卡片标题亮",
+        "role_card_signs": "卡片标题",
         "role_card_text": "卡片文字",
         "role_card_frame": "卡片边框",
         "screenshots_title": "截图",
@@ -1197,6 +1202,13 @@
         "card_zoom": "缩放 {factor}",
         "card_cursor": "光标",
         "card_analyze": "分析",
+        "hint_hold": "长按 {key}",
+        "hint_volts_div": "V/格",
+        "hint_time_div": "时间/格",
+        "hint_zero": "零位",
+        "hint_pan": "平移",
+        "hint_next": "下一个",
+        "hint_reset": "重置视图",
         "cursor_time_a": "时间 A",
         "cursor_time_b": "时间 B",
         "cursor_frequency_a": "频率 A",
@@ -1298,12 +1310,9 @@
         "card_shape_invalid": "无效",
         "card_parameters": "参数",
         "card_output": "输出",
-        "generator_set_frequency": "设定频率",
-        "generator_repetition_rate": "重复频率",
         "generator_output_error": "输出错误",
         "generator_no_ack": "无应答",
         "generator_sending": "发送中",
-        "generator_applied": "实际 {frequency}",
         "generator_applied_points": "实际 {frequency}，{points} 点 @ {rate}",
         "generator_fixed": "固定",
         "generator_points": "{points} 点",
@@ -1509,7 +1518,6 @@
         "match_pass_percent": "第 {pass} 遍 {percent}%",
         "sample_rate_title": "采样率",
         "frequency_title": "频率",
-        "frequency_draft": "草稿",
         "decoder_data_line": "数据",
         "cal_calibration_disk_unavailable": "校准盘不可用",
         "cal_invalid_hardware_zero": "硬件零点无效",
@@ -1535,6 +1543,166 @@
         "generator_fault_underrun": "信号源已停止：DAC 欠载",
         "generator_fault_transfer": "信号源已停止：DMA 传输错误",
         "generator_fault_limit": "信号源已关闭：频率超出当前时钟的 DAC 上限",
-        "msg_language_fonts_missing": "语言字体文件不可用；请在 Recovery 中更新固件 .OSC"
+        "meter_key_volts": "电压",
+        "meter_key_ohms": {
+            "full": "Ω 通断 电容",
+            "compact": "Ω C"
+        },
+        "meter_key_amps": "电流 10A",
+        "meter_key_millivolts": "mV 温度",
+        "meter_key_milliamps": "电流 mA",
+        "hint_range": "量程",
+        "hint_relative": "相对值",
+        "hint_auto_range": "自动量程",
+        "hint_window": "时间",
+        "meter_move_lead": "将红色测试线移到 {jack}",
+        "meter_lead_caution": "禁止将 {jack} 接到电压源。",
+        "msg_language_fonts_missing": "语言字体文件不可用；请在 Recovery 中更新固件 .OSC",
+        "generator_output_on": {
+            "full": "输出开",
+            "short": "开"
+        },
+        "generator_output_off": {
+            "full": "输出关",
+            "short": "关"
+        },
+        "hint_edit": "编辑",
+        "number_was": "原值 {value}",
+        "number_step": "步进 {value}",
+        "settings_key_guide": "按键功能",
+        "key_guide_title": "按键",
+        "key_tap": "短按",
+        "key_hold": "长按 {time}",
+        "key_next_trace": "下一通道",
+        "key_next_mode": "下一模式",
+        "key_next_line": "下一条线",
+        "key_next_function": "下一功能",
+        "key_panel": {
+            "full": "所选卡片的面板",
+            "short": "卡片面板"
+        },
+        "key_adjust_card": {
+            "full": "调整所选卡片",
+            "short": "调整卡片"
+        },
+        "key_screenshot": "截图",
+        "key_auto_setup": "自动设置",
+        "key_zoom_pan": "缩放与平移",
+        "key_next_page": {
+            "full": "下一组读数",
+            "short": "下一组"
+        },
+        "instrument_generator": "信号源",
+        "switcher_title": "仪器",
+        "hint_row": "行",
+        "hint_change": "更改",
+        "hint_full_list": {
+            "full": "完整列表",
+            "short": "列表"
+        },
+        "hint_option": "选项",
+        "hint_take": "选择",
+        "hint_keep": "保留",
+        "hint_open": "打开",
+        "hint_run": "运行",
+        "panel_live_note": {
+            "full": "实时，中间 {shown}/{total} 格",
+            "short": "实时 {shown}/{total} 格"
+        },
+        "key_go_to": "转到 {target}",
+        "key_this_row": "此行",
+        "key_default": "默认",
+        "key_help": "按键",
+        "key_keys": "功能",
+        "key_close": "关闭",
+        "meter_rate": {
+            "full": "{count} 次/秒",
+            "short": "{count}/s"
+        },
+        "picker_header": {
+            "full": "{key} 组，第 {index}/{count} 项",
+            "short": "{key}，{index}/{count}",
+            "compact": "{key} {index}/{count}"
+        },
+        "picker_beep": "蜂鸣",
+        "hint_next_function": "下一个",
+        "hint_choose": "选择",
+        "hint_take_now": "确定",
+        "hint_cancel": "取消",
+        "hint_window_span": "时间 {span}",
+        "hint_view_of": {
+            "full": "视图 {index}/{count}"
+        },
+        "hint_logging": "记录",
+        "trend_maximum": "最大 {value}",
+        "trend_minimum": "最小 {value}",
+        "trend_log_rows": "{interval}，{rows} 行",
+        "trend_log_events": "{rows} 行",
+        "trend_recording": "REC {time}",
+        "trend_range_mode": "{range}，{mode}",
+        "generator_limit_applied": {
+            "full": "{shape}：本机型最高 {maximum}，实际 {frequency}",
+            "short": "{shape}：最高 {maximum}，实际 {frequency}",
+            "compact": "{shape} 最高 {maximum}，实际 {frequency}"
+        },
+        "generator_limit_reached": {
+            "full": "{shape}：本机型最高 {maximum}，已达上限",
+            "short": "{shape}：最高 {maximum}，已达上限",
+            "compact": "{shape} 最高 {maximum}，上限"
+        },
+        "level_note_dac": {
+            "full": "电平为 DAC 码 {low}-{high}，非校准电压",
+            "short": "DAC {low}-{high}，非校准电压",
+            "compact": "DAC {low}-{high}，未校准"
+        },
+        "level_note_pwm": {
+            "full": "电平为 PWM 逻辑电平，非校准电压",
+            "short": "PWM 逻辑电平，非校准电压",
+            "compact": "PWM 逻辑电平，未校准"
+        },
+        "level_note_module": {
+            "full": "步进 {step} V，本机型输出为标称值",
+            "short": "步进 {step} V，标称值"
+        },
+        "hint_digit": "数位",
+        "hint_value": "数值",
+        "hint_output": "输出",
+        "key_editing": "编辑",
+        "generator_info_dac": {
+            "full": "ZT703S，DAC 输出",
+            "short": "ZT703S，DAC"
+        },
+        "generator_info_module": {
+            "full": "ZT706S，信号模块",
+            "short": "ZT706S，模块"
+        },
+        "generator_state": "GEN",
+        "key_step": "步进",
+        "key_value": "数值",
+        "key_restore": "恢复",
+        "settings_keys_shortcuts": "按键与快捷键",
+        "summary_power": "背光 {light},关机 {off}",
+        "hint_adjust_now": {
+            "full": "调节，直接生效",
+            "short": "调节"
+        },
+        "key_files": "文件",
+        "settings_unsaved_mark": "未保存",
+        "key_key": "按键",
+        "hint_key": "按键",
+        "hint_change_shortcut": "更改所选快捷键",
+        "key_shortcuts": "快捷键",
+        "key_show_for": "显示",
+        "hint_wait": "等待 1 秒",
+        "hint_opens_highlighted": "打开所选",
+        "hint_frame": "帧",
+        "hint_error_step": {
+            "full": "上/下一个错误",
+            "short": "错误"
+        },
+        "hint_frame_detail": "帧详情",
+        "key_export": "导出",
+        "decode_frames_errors": "{frames} 帧,{errors} 错误",
+        "key_instruments": "仪器"
     }
 }

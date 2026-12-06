@@ -25,7 +25,7 @@ public:
     // The accent of a screen card when selected: the highlight, a channel's colour (the Scope's F1-F3)
     // or the theme's text colour (neutral). Resolved from the theme at palette(); a context's keys
     // always take the highlight, so channel colours never reach a menu, popup or the generator.
-    enum class Tint : uint8_t { Highlight, Channel1, Channel2, Neutral, Math };
+    enum class Tint : uint8_t { Highlight, Channel1, Channel2, Neutral, Math, Accent }; // Accent: the theme's own highlight, whatever the bar's.
     static uint32_t readable(uint32_t color, uint32_t fill); // `color`, or the contrasting ink when too faint on `fill`.
     static uint32_t ink(uint32_t fill);                      // The dark or light ink with the higher contrast.
     static uint32_t faded(uint32_t ink, uint32_t fill);      // A secondary mark on an accent fill: ink part-way to it.
@@ -38,22 +38,30 @@ public:
     // selected card's text takes it too (an explicit colour; the frame keeps the highlight); else
     // the selected text stays in the highlight. palette() on the next mode change restores the theme's.
     void text(const lv_font_t *font, uint32_t color, bool selected);
+    // The selected screen card's title in `color` where it stays readable on the card's fill (the
+    // DMM's Card title lit, when the user set it); palette() restores the fill's own ink.
+    void selectedTitle(uint32_t color);
     // `condensed`: the value keeps the condensed 11 px face whatever its text (the Scope's F1 scales,
     // issue #90: no change of face as they change); the screen layer only, a context fits its own.
     void item(unsigned index, TextRef title, TextRef value, bool marked = false, bool condensed = false);
     void select(unsigned index);
     // A context's keys over the screen's: inert keys muted, never accented; the screen's own drawings
-    // on the cards (the DMM's function signs) hidden. release(): the screen's cards as last set.
+    // on the cards (a decoration, see decorate()) hidden. release(): the screen's cards as last set.
     // `menu`: the cards in that menu's colours while this context shows (High contrast, GitHub #44:
     // a live card on its selection fill, an inert one on its surface in its frame, the selected one
     // in its accent); null: the screen's colours. The screen's own cards never take it.
     void context(const SoftKeys &keys, const MenuPalette *menu = nullptr);
     void release();
-    // The screen's own drawing on a card shown or hidden (the DMM's signs): under a context it stays
+    // The screen's own drawing on a card shown or hidden: under a context it stays
     // hidden and appears with release(), whenever the screen asks.
     void decorate(lv_obj_t *child, bool visible);
     void tint(unsigned index, Tint tint); // The screen card's accent (kept until untinted()).
     void untinted();                      // Every screen card back to the highlight.
+    // A screen card filled in `color` whether selected or not (the generator's Output while it is
+    // on): a state, shown beside the selection; never under a context. unlit(): none.
+    void lit(unsigned index, bool on, uint32_t color = 0);
+    void unlit();
+    bool lit(unsigned index) const { return index < Count && lit_[index]; }
     void edge(bool bottom);               // The bar stands on the screen's bottom edge.
     uint32_t fill(unsigned index) const { return index < Count ? fills_[index] : background_; } // As painted.
     bool accented(unsigned index) const { return index == selected_ && index < Count && live_[index]; }
@@ -89,6 +97,7 @@ private:
                                   {TextId::Count, TextId::Count}, {TextId::Count, TextId::Count}};
     bool live_[Count]{true, true, true, true}, context_ = false;
     lv_obj_t *hidden_[Count][Decorations]{}; // What context() hid, shown again by release().
+    bool selectedTitle_ = false; uint32_t selectedTitleColor_ = 0; // selectedTitle() in force.
     bool selectedText_ = false, customFont_ = false; // The selected card's text in foreground_; text() font in force.
     int widths_[Count]{};
     int heights_[Count]{}; // Each value's box as arranged (fit() measures against it).
@@ -98,7 +107,9 @@ private:
     bool bottom_ = false;
     uint32_t fills_[Count]{};
     uint32_t background_ = 0, border_ = 0, highlight_ = 0, foreground_ = 0, muted_ = 0;
-    uint32_t channels_[2]{}, neutral_ = 0, math_ = 0;
+    uint32_t channels_[2]{}, neutral_ = 0, math_ = 0, themeAccent_ = 0;
+    bool lit_[Count]{};
+    uint32_t litColors_[Count]{};
     uint32_t accent(unsigned index) const; // The selected card's fill.
     bool menuColors_ = false; // The context shows in menu_'s colours.
     MenuPalette menu_;

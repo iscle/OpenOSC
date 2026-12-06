@@ -3,6 +3,8 @@
 #include "openosc/ui/scope/format.hpp"
 #include "openosc/ui/format/meter.hpp"
 #include "openosc/data/decimal.hpp"
+#include "openosc/ui/components/parameter_bar.hpp"
+#include "openosc/ui/components/text_fit.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -13,18 +15,20 @@
 
 namespace openosc::ui {
 namespace {
-constexpr int LabelHeight = MeterTrend::LabelHeight, LabelMargin = 2;
-constexpr uint8_t LabelOpacity = LV_OPA_70; // The max and min texts' patch: the curve still shows through it.
-constexpr int DashWidth = 3, DashGap = 3, ExtremumGap = 3; // The extrema's dashed lines, after their labels.
+constexpr int LabelHeight = 13; // A line of the condensed 11 px face.
+constexpr int DashWidth = 3, DashGap = 3; // The extrema's dashed lines.
 constexpr int MarkDash = 2, MarkGap = 2; // A HOLD's two dashed lines: their dashes, the pixels between them.
 constexpr unsigned ValueDivisions = 4; // About this many round value steps over the window's range.
 constexpr uint8_t BreakFlag = 0x80; // An overload with valid readings in the same column.
 constexpr uint8_t BreakRow = 254; // An overload with no valid readings.
-static_assert(MeterTrend::PlotHeight < BreakRow - BreakFlag);
-void duration(unsigned seconds, char *output, size_t capacity) { // "2 s", "5 min", "1 h".
-    if (seconds >= 3600 && seconds % 3600 == 0) std::snprintf(output, capacity, "%u h", seconds / 3600);
-    else if (seconds >= 60 && seconds % 60 == 0) std::snprintf(output, capacity, "%u min", seconds / 60);
-    else std::snprintf(output, capacity, "%u s", seconds);
+constexpr float TextContrast = 4.5f; // No text under it (the extrema's are in their lines' colours).
+static_assert(MeterTrend::MaximumPlot < BreakRow - BreakFlag);
+// `color` as a text on `background`: towards the ink, as little as it takes, keeping its hue.
+uint32_t legible(uint32_t color, uint32_t background, uint32_t ink) {
+    uint32_t shown = color;
+    for (unsigned step = 1; step <= 8 && ParameterBar::contrast(shown, background) < TextContrast; ++step)
+        shown = lv_color_to_u32(lv_color_mix(lv_color_hex(ink), lv_color_hex(color), uint8_t(step * 255 / 8))) & 0xffffff;
+    return shown;
 }
 }
 unsigned MeterTrend::timeDivisions(unsigned seconds) {
@@ -41,17 +45,36 @@ double MeterTrend::valueStep(double range, unsigned divisions) {
     return (fraction <= 1 ? 1 : fraction <= 2 ? 2 : fraction <= 5 ? 5 : 10) * power;
 }
 // The whole trend, one object (its labels and an lv_chart took a fifth more of LVGL's heap): the
-// plot's background, the grid, the HOLD marks, the curve, the side borders, the max and min over the
-// plot's left corners and the time axis under it. The extrema's lines dashed, Inset rows inside the
-// plot's top and bottom (through the middle of the max and min texts, from just after them), the round
-// values between them solid.
+// header, the plot's background, the grid, the HOLD marks, the curve, the frame, the extrema's dashed
+// lines over them, the value axis' labels left of the plot and the time axis row under it.
 void MeterTrend::drawPlot(lv_event_t *event) {
     auto &self = *static_cast<MeterTrend *>(lv_event_get_user_data(event));
     auto *layer = lv_event_get_layer(event);
     lv_area_t whole;
     lv_obj_get_coords(self.plot_, &whole);
-    const lv_area_t area = {whole.x1, whole.y1, whole.x2, whole.y1 + PlotHeight - 1};
+    const lv_area_t area = self.plot();
+    const int height = self.height_;
     const Texts &texts = *self.texts_;
+    lv_draw_label_dsc_t label;
+    lv_draw_label_dsc_init(&label);
+    label.text_local = 1; // Copied: the buffers change before a deferred draw.
+    const auto text = [&](const char *value, int x1, int x2, int y, lv_text_align_t align, uint32_t color, const lv_font_t *font) {
+        if (!*value || x2 < x1) return;
+        label.text = value; label.align = align; label.color = lv_color_hex(color); label.font = font;
+        const lv_area_t box = {x1, y, x2, y + font->line_height - 1};
+        lv_draw_label(layer, &label, &box);
+    };
+    const lv_font_t *small = Elements::font(11);
+    // The header: the function, its range under it; the reading keeps the right of these rows.
+    // A long function name takes the condensed face (on the 12 px face's baseline).
+    const lv_font_t *nominal = Elements::font(12);
+    const bool condensed = TextFit::width(texts.name, nominal) > HeaderWidth;
+    const lv_font_t *nameFont = condensed ? small : nominal;
+    const int drop = (nominal->line_height - nominal->base_line) - (nameFont->line_height - nameFont->base_line);
+    TextDiagnostics::drawn("MeterTrend.name", texts.name, nameFont, HeaderWidth);
+    TextDiagnostics::drawn("MeterTrend.range", texts.range, small, HeaderWidth);
+    text(texts.name, whole.x1, whole.x1 + HeaderWidth - 1, whole.y1 + NameY + drop, LV_TEXT_ALIGN_LEFT, self.inkColor_, nameFont);
+    text(texts.range, whole.x1, whole.x1 + HeaderWidth - 1, whole.y1 + RangeY, LV_TEXT_ALIGN_LEFT, self.zeroColor_, small);
     lv_draw_rect_dsc_t background;
     lv_draw_rect_dsc_init(&background);
     background.bg_color = lv_color_hex(self.backgroundColor_);
@@ -59,21 +82,10 @@ void MeterTrend::drawPlot(lv_event_t *event) {
     lv_draw_line_dsc_t line;
     lv_draw_line_dsc_init(&line);
     line.color = lv_color_hex(self.gridColor_); line.width = 1;
-    const int top = area.y1 + Inset, height = PlotHeight - 2 * Inset;
-    const auto draw = [&](int y, int32_t from) {
-        line.p1 = {lv_value_precise_t(from), lv_value_precise_t(y)};
+    const auto across = [&](int y) {
+        line.p1 = {lv_value_precise_t(area.x1), lv_value_precise_t(y)};
         line.p2 = {lv_value_precise_t(area.x2), lv_value_precise_t(y)};
         lv_draw_line(layer, &line);
-    };
-    const lv_font_t *font = Elements::font(12);
-    // Leave room for the minus sign inside the plot border while keeping the digits aligned.
-    const int sign = lv_font_get_glyph_width(font, '-', 0);
-    const auto left = [&](const char *text, int x) { return x + LabelMargin + (*text == '-' ? 0 : sign); };
-    const auto after = [&](const char *text) { // Past the max or min text: it stays legible on the line.
-        if (!*text) return area.x1;
-        lv_point_t size;
-        lv_text_get_size(&size, text, font, 0, 0, LV_COORD_MAX, LV_TEXT_FLAG_NONE);
-        return int32_t(left(text, area.x1) + size.x + ExtremumGap);
     };
     // The time lines: the divisions inside the side borders, full height.
     {
@@ -85,26 +97,30 @@ void MeterTrend::drawPlot(lv_event_t *event) {
             lv_draw_line(layer, &line);
         }
     }
+    // The value lines on the scale's round values, each with its label left of the plot (none where
+    // it would touch the one above it).
     const double range = self.gridTop_ - self.gridBottom_, step = self.gridStep_;
-    if (range > 0 && step > 0 && std::isfinite(range / step) && range / step <= 20) {
-        for (double value = std::ceil(self.gridBottom_ / step) * step; value < self.gridTop_; value += step) {
-            const double fraction = (value - self.gridBottom_) / range;
-            if (fraction < .03 || fraction > .97) continue; // On an extremum's line.
-            draw(top + int(std::lround(height * (1 - fraction))), area.x1);
+    const bool scaled = !texts.empty && range > 0 && step > 0 && std::isfinite(range / step) && range / step <= 20;
+    const auto rowOf = [&](double value) { return area.y1 + int(std::lround((1 - (value - self.gridBottom_) / range) * (height - 1))); };
+    if (scaled) {
+        const int lines = int(std::lround(range / step));
+        int last = -1000;
+        for (int i = lines; i >= 0; --i) {
+            const double value = self.gridBottom_ + i * step;
+            const int y = rowOf(value);
+            if (i > 0 && i < lines) across(y);
+            const int top = std::clamp<int>(y - LabelHeight / 2, area.y1 - 2, area.y2 - LabelHeight + 3);
+            if (top < last + LabelHeight - 2) continue;
+            char number[16];
+            const double shown = std::fabs(value) < step / 2 ? 0 : value / self.axisFactor_; // No "-0.0".
+            if (!Decimal::fixed(shown, self.axisDecimals_, number, sizeof number)) continue;
+            text(number, whole.x1, area.x1 - AxisPad, top, LV_TEXT_ALIGN_RIGHT, self.zeroColor_, small);
+            last = top;
         }
-    }
-    // The extrema's dashed lines over the time and value lines (none crosses them out).
-    line.dash_width = DashWidth; line.dash_gap = DashGap;
-    draw(top, after(texts.maximum)); draw(top + height, after(texts.minimum)); // The highest and the lowest reading.
-    line.dash_width = line.dash_gap = 0;
-    if (range > 0 && step > 0 && std::isfinite(range / step) && range / step <= 20) {
-        // Zero, when the window reaches it, over the others in the time axis labels' colour (from after a
-        // label's text when it is an extremum).
-        if (self.gridBottom_ <= 0 && self.gridTop_ >= 0) {
+        // Zero, when the window reaches it, in the labels' colour.
+        if (self.gridBottom_ < 0 && self.gridTop_ > 0) {
             line.color = lv_color_hex(self.zeroColor_);
-            const double fraction = -self.gridBottom_ / range;
-            const int32_t from = fraction <= 0 ? after(texts.minimum) : fraction >= 1 ? after(texts.maximum) : area.x1;
-            draw(top + int(std::lround(height * (1 - fraction))), from);
+            across(rowOf(0));
         }
     }
     // Over every grid line (the curve still over them):
@@ -115,7 +131,6 @@ void MeterTrend::drawPlot(lv_event_t *event) {
         for (unsigned i = 0; i < self.markCount_; ++i) {
             const int x = columnX(area, unsigned(self.marks_[i]));
             for (const int at : {x - 1, x + MarkGap}) {
-                // Within the max and min labels' rows: nothing past their patches as the mark passes under them.
                 mark.p1 = {lv_value_precise_t(at), lv_value_precise_t(area.y1 + 1)};
                 mark.p2 = {lv_value_precise_t(at), lv_value_precise_t(area.y2 - 1)};
                 lv_draw_line(layer, &mark);
@@ -123,43 +138,51 @@ void MeterTrend::drawPlot(lv_event_t *event) {
         }
     }
     self.drawCurve(layer, area);
-    // The side borders over the zero line, the HOLD marks and the curve.
-    line.color = lv_color_hex(self.gridColor_); line.dash_width = line.dash_gap = 0;
-    for (const int x : {int(area.x1), int(area.x2)}) { // The side borders.
-        line.p1 = {lv_value_precise_t(x), lv_value_precise_t(area.y1)};
-        line.p2 = {lv_value_precise_t(x), lv_value_precise_t(area.y2 + 1)};
-        lv_draw_line(layer, &line);
-    }
-    // The texts, over the plot (transparent: the curve shows through around them).
-    lv_draw_label_dsc_t label;
-    lv_draw_label_dsc_init(&label);
-    label.font = font; label.text_local = 1; // Copied: the buffers change before a deferred draw.
-    const auto text = [&](const char *value, int x1, int x2, int y, lv_text_align_t align, uint32_t color) {
-        if (!*value) return;
-        label.text = value; label.align = align; label.color = lv_color_hex(color);
-        const lv_area_t box = {x1, y, x2, y + LabelHeight - 1};
-        lv_draw_label(layer, &label, &box);
-    };
-    const auto extremum = [&](const char *value, int y) { // On a translucent patch of the plot's background.
-        if (!*value) return;
-        lv_point_t size;
-        lv_text_get_size(&size, value, font, 0, 0, LV_COORD_MAX, LV_TEXT_FLAG_NONE);
-        lv_draw_rect_dsc_t patch;
-        lv_draw_rect_dsc_init(&patch);
-        patch.bg_color = lv_color_hex(self.backgroundColor_); patch.bg_opa = LabelOpacity; patch.radius = 2;
-        const int x = left(value, area.x1);
-        const lv_area_t box = {area.x1 + 1, y, x + size.x + 1, y + LabelHeight - 1};
-        lv_draw_rect(layer, &patch, &box);
-        text(value, x, area.x2, y, LV_TEXT_ALIGN_LEFT, self.inkColor_);
-    };
-    extremum(texts.maximum, area.y1 + 1);
-    extremum(texts.minimum, area.y2 - LabelHeight);
+    // The extrema's dashed lines over the curve's ends: the highest and the lowest reading of the window.
+    line.dash_width = DashWidth; line.dash_gap = DashGap;
+    if (self.maximumRow_ != NoRow) { line.color = lv_color_hex(self.maximumColor_); across(area.y1 + self.maximumRow_); }
+    if (self.minimumRow_ != NoRow) { line.color = lv_color_hex(self.minimumColor_); across(area.y1 + self.minimumRow_); }
+    line.dash_width = line.dash_gap = 0;
+    // The frame over the lines, the HOLD marks and the curve.
+    lv_draw_rect_dsc_t frame;
+    lv_draw_rect_dsc_init(&frame);
+    frame.bg_opa = LV_OPA_TRANSP; frame.border_color = lv_color_hex(self.gridColor_); frame.border_width = 1;
+    lv_draw_rect(layer, &frame, &area);
     if (texts.empty)
-        text(tr(TextId::TrendNoSamples), area.x1, area.x2, area.y1 + (PlotHeight - LabelHeight) / 2, LV_TEXT_ALIGN_CENTER, self.zeroColor_);
-    const int axis = whole.y1 + AxisY; // The time axis: the span, the grid's steps (centred), Now.
-    text(texts.span, left(texts.span, whole.x1), whole.x2, axis, LV_TEXT_ALIGN_LEFT, self.zeroColor_);
-    text(texts.scale, whole.x1, whole.x2, axis, LV_TEXT_ALIGN_CENTER, self.zeroColor_);
-    text(tr(TextId::TrendNow), whole.x1, whole.x2, axis, LV_TEXT_ALIGN_RIGHT, self.zeroColor_);
+        text(tr(TextId::TrendNoSamples), area.x1, area.x2, area.y1 + (height - LabelHeight) / 2, LV_TEXT_ALIGN_CENTER, self.zeroColor_, small);
+    // The time axis row: the span and Now at its ends, the extrema spread evenly between them.
+    const int axis = area.y2 + 1 + AxisGap;
+    const char *now = tr(TextId::TrendNow);
+    text(texts.span, area.x1, area.x2, axis, LV_TEXT_ALIGN_LEFT, self.zeroColor_, small);
+    text(now, area.x1, area.x2, axis, LV_TEXT_ALIGN_RIGHT, self.zeroColor_, small);
+    const auto width = [&](const char *value) {
+        lv_point_t size;
+        lv_text_get_size(&size, value, small, 0, 0, LV_COORD_MAX, LV_TEXT_FLAG_NONE);
+        return int(size.x);
+    };
+    const int from = area.x1 + width(texts.span), to = area.x2 + 1 - width(now);
+    const int high = width(texts.maximum), low = width(texts.minimum);
+    const int gap = std::max(2, (to - from - high - low) / 3);
+    TextDiagnostics::drawn("MeterTrend.extrema", texts.maximum, small, (to - from - low - 6) > 0 ? to - from - low - 6 : 1);
+    text(texts.maximum, from + gap, to, axis, LV_TEXT_ALIGN_LEFT, legible(self.maximumColor_, self.panelColor_, self.inkColor_), small);
+    text(texts.minimum, from + gap + high + gap, to, axis, LV_TEXT_ALIGN_LEFT, legible(self.minimumColor_, self.panelColor_, self.inkColor_), small);
+}
+lv_area_t MeterTrend::plot() const {
+    lv_area_t whole;
+    lv_obj_get_coords(plot_, &whole);
+    return {whole.x1 + axis_, whole.y1 + PlotTop, whole.x2, whole.y1 + PlotTop + height_ - 1};
+}
+void MeterTrend::rows(int rows) {
+    const int height = plotHeight(rows);
+    lv_obj_set_size(plot_, lv_pct(100), PlotTop + height + AxisGap + AxisHeight);
+    if (height == height_) return;
+    height_ = uint8_t(height);
+    std::fill(rows_, rows_ + 2 * dmm::History::Columns, NoRow); // The next update() places them in the new plot.
+    lv_obj_invalidate(plot_);
+}
+void MeterTrend::header(const char *name, const char *range) {
+    text(texts_->name, sizeof texts_->name, name);
+    text(texts_->range, sizeof texts_->range, range);
 }
 // Column c of the window across the inside of the side borders, a column clear each side.
 int MeterTrend::columnX(const lv_area_t &area, unsigned c) {
@@ -236,11 +259,12 @@ void MeterTrend::spanText(unsigned seconds, char *output, size_t capacity) {
 }
 void MeterTrend::create(lv_obj_t *parent, const Theme &theme) {
     plot_ = lv_obj_create(parent); lv_obj_remove_style_all(plot_);
-    lv_obj_set_pos(plot_, 0, Top);
-    lv_obj_set_size(plot_, lv_pct(100), AxisY + LabelHeight);
+    lv_obj_set_pos(plot_, 0, 0);
+    lv_obj_set_size(plot_, lv_pct(100), PlotTop + height_ + AxisGap + AxisHeight);
     lv_obj_set_scrollable(plot_, false);
     backgroundColor_ = theme.background; gridColor_ = theme.grid; zeroColor_ = theme.muted;
-    curveColor_ = theme.accent; inkColor_ = theme.foreground;
+    curveColor_ = theme.accent; inkColor_ = theme.foreground; panelColor_ = theme.background;
+    maximumColor_ = minimumColor_ = theme.foreground; // palette() gives them their own.
     // Once, from the LVGL heap (AXI, not DTCM): the screen host lives as long as the UI.
     rows_ = static_cast<uint8_t *>(lv_malloc(2 * dmm::History::Columns));
     texts_ = static_cast<Texts *>(lv_malloc_zeroed(sizeof(Texts)));
@@ -255,24 +279,26 @@ void MeterTrend::create(lv_obj_t *parent, const Theme &theme) {
         self.rows_ = nullptr; self.texts_ = nullptr; self.plot_ = nullptr;
     }, LV_EVENT_DELETE, this);
 }
+// The highest reading's line and text in the alert colour, the lowest's in the accent (the ink where
+// the curve is the accent's).
 void MeterTrend::palette(const MeterLook &look) {
     const auto &palette = look.palette;
     const uint32_t background = look.color(MeterRole::Background), curve = look.color(MeterRole::Bar);
+    const uint32_t minimum = palette.accent != curve ? palette.accent : palette.ink;
     if (backgroundColor_ == background && gridColor_ == palette.line && zeroColor_ == palette.muted && curveColor_ == curve &&
-        inkColor_ == palette.ink) return;
-    backgroundColor_ = background; gridColor_ = palette.line; zeroColor_ = palette.muted; curveColor_ = curve; inkColor_ = palette.ink;
+        inkColor_ == palette.ink && maximumColor_ == palette.alert && minimumColor_ == minimum) return;
+    backgroundColor_ = panelColor_ = background; gridColor_ = palette.line; zeroColor_ = palette.muted; curveColor_ = curve; inkColor_ = palette.ink;
+    maximumColor_ = palette.alert; minimumColor_ = minimum;
     lv_obj_invalidate(plot_);
 }
-// The scale is in the value as shown (REL's offset, degF), from the window's lowest to its highest
-// reading; the curve's rows are kept (rows_) and redrawn only on a change.
+// The scale is in the value as shown (REL's offset, degF), between the round values around the
+// window's lowest and highest reading; the curve's rows are kept (rows_) and redrawn only on a change.
 void MeterTrend::update(const dmm::History *history, uint64_t nowUs, Quantity quantity, double reference, bool relative,
                         bool peerRelative, const char *temperatureUnit) {
     const unsigned seconds = dmm::History::SpanSeconds[history ? history->span() : dmm::History::DefaultSpan];
-    const unsigned timeLines = timeDivisions(seconds) + 1;
-    char text[64], step[24]; // text: the scale's two steps at their longest.
+    char text[64];
     spanText(seconds, text, sizeof text);
     this->text(texts_->span, sizeof texts_->span, text);
-    duration(seconds / (timeLines - 1), step, sizeof step);
     // The window's envelope.
     bool any = false;
     double low = 0, high = 0;
@@ -286,18 +312,57 @@ void MeterTrend::update(const dmm::History *history, uint64_t nowUs, Quantity qu
     const bool temperature = quantity == Quantity::Temperature, delta = relative || peerRelative;
     const double offset = relative ? reference : 0;
     const auto shown = [&](double si) { return temperature ? dmm::TemperatureUnits::display(si - offset, temperatureUnit, delta) : si - offset; };
-    // The scale: exactly the window's lowest and highest readings (a flat window: its value mid-plot).
-    const double bottom = any ? shown(low) : 0, top = any ? shown(high) : 1;
+    // The scale: the round values (the lines' step) at or beyond the window's lowest and highest
+    // reading; a flat window gets a step of its value's hundredth, the reading mid-plot or on a line.
+    const double lowest = any ? shown(low) : 0, highest = any ? shown(high) : 1;
+    double step = 0, bottom = 0, top = 1;
+    if (any && std::isfinite(lowest) && std::isfinite(highest)) {
+        const double span = highest - lowest, magnitude = std::max(std::fabs(lowest), std::fabs(highest));
+        step = MeterTrend::valueStep(span > 0 ? span : magnitude > 0 ? magnitude / 50 : 1e-3, ValueDivisions);
+        bottom = std::floor(lowest / step + 1e-9) * step;
+        top = std::ceil(highest / step - 1e-9) * step;
+        if (!(top > bottom)) { top = bottom + step; if (span <= 0 && lowest <= bottom) bottom -= step; }
+    }
     const double scale = top - bottom;
-    timeDivisions_ = timeLines - 1; // drawPlot's time lines (redrawn with the scale below).
-    // The value lines in round steps between the extrema (the scale keeps them exact).
-    const double valueStep = any && scale > 0 && std::isfinite(scale) ? MeterTrend::valueStep(scale, ValueDivisions) : 0;
-    grid(bottom, top, valueStep);
-    // Rows from the plot's top: the highest reading on the top dashed line, the lowest on the bottom one.
-    const auto row = [&](double si) {
-        const double normalized = scale > 0 && std::isfinite(scale) ? (shown(si) - bottom) / scale : .5;
-        return uint8_t(Inset + std::lround((1 - std::clamp(normalized, 0.0, 1.0)) * (PlotHeight - 2 * Inset)));
+    timeDivisions_ = timeDivisions(seconds); // drawPlot's time lines (redrawn with the scale below).
+    // The labels: in the prefix of the scale's larger end, with the decimals its step needs.
+    double factor = 1;
+    unsigned decimals = 0;
+    if (step > 0) {
+        const double magnitude = std::max(std::fabs(bottom), std::fabs(top));
+        if (!temperature && magnitude > 0) {
+            const int group = std::clamp(int(std::floor(std::log10(magnitude) / 3 + 1e-9)), -4, 3);
+            factor = std::pow(10.0, 3 * group);
+        }
+        const double exponent = std::floor(std::log10(step / factor) + 1e-9);
+        decimals = exponent < 0 ? unsigned(std::min(6.0, -exponent)) : 0;
+    }
+    int axis = AxisWidth;
+    if (step > 0) { // The column takes its widest label (the ends are the longest).
+        const lv_font_t *font = Elements::font(11);
+        for (const double value : {bottom, top}) {
+            char number[16];
+            if (!Decimal::fixed(value / factor, decimals, number, sizeof number)) continue;
+            lv_point_t size;
+            lv_text_get_size(&size, number, font, 0, 0, LV_COORD_MAX, LV_TEXT_FLAG_NONE);
+            axis = std::max(axis, int(size.x) + AxisPad);
+        }
+    }
+    if (axis != axis_ || factor != axisFactor_ || decimals != axisDecimals_) {
+        if (axis != axis_) std::fill(rows_, rows_ + 2 * dmm::History::Columns, NoRow); // Nothing to keep: every row is set below.
+        axis_ = int16_t(axis); axisFactor_ = factor; axisDecimals_ = uint8_t(decimals);
+        lv_obj_invalidate(plot_);
+    }
+    grid(bottom, top, step);
+    // Rows from the plot's top.
+    const int height = height_;
+    const auto rowOf = [&](double value) {
+        const double normalized = scale > 0 && std::isfinite(scale) ? (value - bottom) / scale : .5;
+        return uint8_t(std::lround((1 - std::clamp(normalized, 0.0, 1.0)) * (height - 1)));
     };
+    const auto row = [&](double si) { return rowOf(shown(si)); };
+    const uint8_t maximumRow = any ? rowOf(highest) : NoRow, minimumRow = any ? rowOf(lowest) : NoRow;
+    if (maximumRow != maximumRow_ || minimumRow != minimumRow_) { maximumRow_ = maximumRow; minimumRow_ = minimumRow; lv_obj_invalidate(plot_); }
     // The HOLD marks in the window: drawPlot draws them and breaks the curve at each.
     int16_t marks[dmm::History::MaxMarks];
     unsigned markCount = 0;
@@ -321,37 +386,31 @@ void MeterTrend::update(const dmm::History *history, uint64_t nowUs, Quantity qu
     }
     if (changed) lv_obj_invalidate(plot_);
     if (texts_->empty == any) { texts_->empty = !any; lv_obj_invalidate(plot_); }
+    if (!any) { this->text(texts_->maximum, sizeof texts_->maximum, ""); this->text(texts_->minimum, sizeof texts_->minimum, ""); return; }
     static constexpr const char *units[] = {"", "V", "A", "Ohm", "F", "Hz"};
     const char *unit = unsigned(quantity) < std::size(units) ? MeterText::unit(units[unsigned(quantity)]) : "";
     // A value as shown, its unit (with its prefix) a space after the number: "10.4 mV", "20.5 °C".
-    const auto format = [&](double value, unsigned precision, char *output, size_t capacity) {
+    const auto format = [&](double value, char *output, size_t capacity) {
         if (!temperature) {
             char text[32];
-            if (!plot::Format::quantity(value, unit, text, sizeof text, precision)) { output[0] = 0; return; }
+            if (!plot::Format::quantity(value, unit, text, sizeof text, 5)) { output[0] = 0; return; }
             size_t cut = std::strlen(text) - std::min(std::strlen(text), std::strlen(unit));
             if (cut && std::strchr("pnumkMG", text[cut - 1])) --cut; // The SI prefix goes with the unit.
             if (cut && text[cut]) std::snprintf(output, capacity, "%.*s %s", int(cut), text, text + cut);
             else std::snprintf(output, capacity, "%s", text);
             return;
         }
-        // Fixed decimals, as the reading (Decimal::number turns 275.12 into 2.7512e+2 at 5 digits): the
-        // extrema at the reading's 0.1 degree, a step at what it needs (50, 0.5, 0.05).
+        // Fixed decimals, as the reading (Decimal::number turns 275.12 into 2.7512e+2 at 5 digits).
         char digits[24]{};
-        const double magnitude = std::fabs(value);
-        const unsigned decimals = precision >= 5 ? 1 : magnitude >= 1 ? 0 : magnitude >= .1 ? 1 : 2;
-        if (!Decimal::fixed(value, decimals, digits, sizeof digits)) Decimal::number(value, digits, sizeof digits, precision);
+        if (!Decimal::fixed(value, 1, digits, sizeof digits)) Decimal::number(value, digits, sizeof digits, 5);
         std::snprintf(output, capacity, "%s %s", digits, MeterText::unit(temperatureUnit));
     };
-    if (!(valueStep > 0) || !std::isfinite(valueStep)) {
-        std::snprintf(text, sizeof text, "%s/div", step);
-    } else {
-        char value[24];
-        format(valueStep, 3, value, sizeof value);
-        std::snprintf(text, sizeof text, "%s/div   %s/div", step, value);
-    }
-    this->text(texts_->scale, sizeof texts_->scale, text);
-    if (!any) { this->text(texts_->maximum, sizeof texts_->maximum, ""); this->text(texts_->minimum, sizeof texts_->minimum, ""); return; }
-    format(top, 5, text, sizeof text); this->text(texts_->maximum, sizeof texts_->maximum, text);
-    format(bottom, 5, text, sizeof text); this->text(texts_->minimum, sizeof texts_->minimum, text);
+    char value[32];
+    format(highest, value, sizeof value);
+    i18n::format<TextId::TrendMaximum>(text, sizeof text, value);
+    this->text(texts_->maximum, sizeof texts_->maximum, text);
+    format(lowest, value, sizeof value);
+    i18n::format<TextId::TrendMinimum>(text, sizeof text, value);
+    this->text(texts_->minimum, sizeof texts_->minimum, text);
 }
 } // namespace openosc::ui

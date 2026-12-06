@@ -42,6 +42,50 @@ void ScopeScreen::context(unsigned channel, plot::Focus focus, bool panReverse, 
     cards();
     if (focus_ == plot::Focus::Zoom) zoomNote();
 }
+// One line per card, most useful first (KeyHintBar leaves out the last parts a language has no room for).
+KeyHints ScopeScreen::keyHints(const ScopeKeys &shortcuts) const {
+    KeyHints hints;
+    const auto &options = host_.waveform().options();
+    const bool xy = options.mode == plot::Mode::XY, spectrum = options.mode == plot::Mode::Spectrum;
+    const TextRef panel = mathSelected_ ? TextRef("MATH") : TextRef(TextId::Channel); // MENU: the selected trace's panel.
+    switch (focus_) {
+    case plot::Focus::Scale:
+        hints.upDown(TextId::HintVoltsDiv);
+        hints.leftRight(held_ && spectrum ? TextRef(TextId::MsgZoom) : TextRef(TextId::HintTimeDiv)); // A held FFT: its bins.
+        hints.press("MENU", panel);
+        if (!mathSelected_) hints.hold("F1", TextId::Probe);
+        break;
+    case plot::Focus::Position:
+        if (xy) hints.upDown("Y").leftRight("X"); // CH2 and CH1: the axes of the figure.
+        else hints.upDown(TextId::HintZero).leftRight(TextId::HintPan);
+        hints.press("MENU", panel);
+        hints.hold("F2", TextId::HintReset); // Home view or zoom and pan, as Settings > Scope keys has it: one short word for both.
+        break;
+    case plot::Focus::Trigger:
+        // Four parts are what a line holds in every language: MENU (the Trigger panel, as on every
+        // card) gives way to the two things F3 does here that nothing else on the screen tells.
+        hints.upDown(TextId::Level).leftRight(TextId::TriggerPretrigger);
+        hints.press("F3", TextId::Mode); // Again: Auto, Normal, Single.
+        hints.hold("F3", "50%");
+        break;
+    case plot::Focus::Cursor: {
+        // The cursor settings under their panel's short name: the line has no room for the long one.
+        static constexpr TextId destinations[] = {TextId::AnalyzeCursors, TextId::ShortcutMeasurements, TextId::ShortcutAcquisition,
+                                                  TextId::SettingsRecordMemory, TextId::SettingsInterleaveCh1};
+        static_assert(sizeof destinations / sizeof *destinations == unsigned(ScopeKeys::Shortcut::Count));
+        if (options.cursors.time) hints.leftRight(spectrum ? TextId::CursorFrequency : TextId::CursorTime);
+        if (options.cursors.voltage) hints.upDown(TextId::CursorLevel);
+        hints.press("F4", TextId::HintNext);
+        hints.hold("F4", destinations[unsigned(shortcuts.destination())]);
+        if (hints.count < 4) hints.press("MENU", TextId::AnalyzeCursors); // Only where there is room for a fourth part.
+        break;
+    }
+    case plot::Focus::Zoom:
+        hints.upDown(TextId::MsgZoom).leftRight(TextId::HintPan).press("F4", TextId::Back);
+        break;
+    }
+    return hints;
+}
 void ScopeScreen::select(unsigned channel) {
     channel_ = channel < 2 ? channel : 0;
     host_.waveform().frontChannel(mathSelected_ ? plot::MathView::TraceIndex : channel_);

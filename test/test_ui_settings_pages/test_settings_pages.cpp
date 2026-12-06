@@ -171,6 +171,80 @@ void test_every_settings_page_in_every_language() {
     if (critical || clipped) TEST_FAIL_MESSAGE(failures.c_str());
 }
 
+// A Number under its digit cursor (PropertyNavigator, PropertyList::digits): Left/Right (F2/F1) move
+// the cursor, Up/Down change that digit, F4 restores, MENU keeps; restoreDefault is still a draft.
+void test_number_edit_moves_a_digit_cursor() {
+    using Mode = ui::PropertyNavigator::Mode;
+    using Outcome = ui::PropertyNavigator::Outcome;
+    Preferences prefs;
+    prefs.brightness = 65;
+    ui::SettingsMenu settings;
+    settings.open();
+    TEST_ASSERT_EQUAL(int(ui::SettingsAction::Brightness), int(settings.entry(0).action)); // The home page's first row.
+    ui::SettingsProperties rows(settings, prefs, prefs.scope.runMode);
+    ui::PropertyNavigator navigator;
+    navigator.reset(0);
+    TEST_ASSERT_TRUE(rows.digits(0));
+    TEST_ASSERT_EQUAL(int(Outcome::None), int(navigator.keys(Keypad::Menu, rows)));
+    TEST_ASSERT_EQUAL(int(Mode::Number), int(navigator.mode()));
+    TEST_ASSERT_EQUAL_INT(1, navigator.scale()); // 5 % is no digit: the cursor starts on the units.
+    TEST_ASSERT_EQUAL_UINT(0, navigator.digit());
+    TEST_ASSERT_EQUAL(int(Outcome::Stepped), int(navigator.keys(Keypad::Up, rows)));
+    TEST_ASSERT_EQUAL_INT(66, rows.number(0));
+    TEST_ASSERT_TRUE(navigator.canCoarsen(rows));
+    navigator.keys(Keypad::Left, rows);
+    TEST_ASSERT_EQUAL_INT(10, navigator.scale());
+    TEST_ASSERT_EQUAL_UINT(1, navigator.digit());
+    navigator.keys(Keypad::Down, rows);
+    TEST_ASSERT_EQUAL_INT(56, rows.number(0));
+    navigator.keys(Keypad::F2, rows); // x10: as Left, while the range has such a digit.
+    TEST_ASSERT_LESS_OR_EQUAL_INT(100, navigator.scale());
+    while (navigator.scale() > 1) navigator.keys(Keypad::F1, rows); // /10: as Right.
+    navigator.keys(Keypad::Right, rows);
+    TEST_ASSERT_EQUAL_INT(1, navigator.scale()); // No digit after the last.
+    // F3 on the device: the default as the draft, the edit still open.
+    const ui::SettingsProperties defaults(settings, Preferences{}, prefs.scope.runMode);
+    TEST_ASSERT_EQUAL(int(Outcome::Stepped), int(navigator.restoreDefault(rows, defaults)));
+    TEST_ASSERT_EQUAL(int(Mode::Number), int(navigator.mode()));
+    TEST_ASSERT_EQUAL_INT(defaults.number(0), rows.number(0));
+    rows.setNumber(0, 40);
+    TEST_ASSERT_EQUAL(int(Outcome::Restored), int(navigator.keys(Keypad::F4, rows))); // The value as it was.
+    TEST_ASSERT_EQUAL_INT(65, rows.number(0));
+    TEST_ASSERT_EQUAL(int(Mode::Browse), int(navigator.mode()));
+    navigator.keys(Keypad::Menu, rows);
+    navigator.keys(Keypad::Up, rows);
+    TEST_ASSERT_EQUAL(int(Outcome::Changed), int(navigator.keys(Keypad::Menu, rows))); // MENU keeps.
+    TEST_ASSERT_EQUAL_INT(66, rows.preferences().brightness);
+}
+// The home page (the decided design): seven rows, each category with a summary; the key guide and
+// the scope shortcuts under Keys & shortcuts, Power beside Device.
+void test_settings_home_rows() {
+    using Page = ui::SettingsPage;
+    ui::SettingsMenu settings;
+    settings.open();
+    TEST_ASSERT_EQUAL_UINT(7, settings.count()); // The device adds the wireless module's row.
+    static constexpr Page pages[] = {Page::Count, Page::Display, Page::Count, Page::ScopeKeys, Page::Files, Page::Power, Page::Device};
+    Preferences prefs;
+    const ui::SettingsProperties rows(settings, prefs, prefs.scope.runMode);
+    for (unsigned row = 0; row < 7; ++row) {
+        TEST_ASSERT_EQUAL(int(pages[row]), int(settings.entry(row).child));
+        if (pages[row] == Page::Count) continue;
+        char summary[64];
+        TEST_ASSERT_TRUE(rows.summary(row));
+        rows.value(row, summary, sizeof summary);
+        TEST_ASSERT_NOT_EQUAL(0, summary[0]);
+    }
+    settings.open(Page::ScopeKeys, ui::SettingsAction::KeyGuide);
+    TEST_ASSERT_EQUAL(int(ui::SettingsAction::KeyGuide), int(settings.current().action));
+    TEST_ASSERT_TRUE(settings.back());
+    TEST_ASSERT_EQUAL(int(Page::Root), int(settings.page()));
+    char path[64];
+    settings.open(Page::Gain, ui::SettingsAction::GainReference);
+    settings.path(path, sizeof path, 8, true); // In the status bar: after the SETTINGS pill, without the root.
+    TEST_ASSERT_NULL(std::strstr(path, tr(TextId::PageSettings)));
+    TEST_ASSERT_NOT_NULL(std::strstr(path, " > "));
+}
+
 void test_dmm_function_memory_setting_round_trip() {
     using Page = ui::SettingsPage;
     using Action = ui::SettingsAction;
@@ -555,16 +629,20 @@ int main() {
     lv_obj_set_style_bg_color(lv_screen_active(), lv_color_hex(0x0b1120), 0);
     menu = lv_obj_create(lv_screen_active());
     lv_obj_remove_style_all(menu);
-    lv_obj_set_pos(menu, 8, 22);
-    lv_obj_set_size(menu, 304, 182);
+    // As ApplicationView::menuFrame under a title in the status bar: the whole width from the bar
+    // down to the key hint row (the menu is 22..190 with hints: ScreenLayout::menuHeight).
+    lv_obj_set_pos(menu, 0, 20);
+    lv_obj_set_size(menu, 320, 172);
     lv_obj_set_style_bg_color(menu, lv_color_hex(0x0f172a), 0);
     lv_obj_set_style_bg_opa(menu, LV_OPA_COVER, 0);
-    lv_obj_set_style_border_width(menu, 1, 0);
+    lv_obj_set_style_border_width(menu, 0, 0);
     lv_obj_set_style_border_color(menu, lv_color_hex(0x334155), 0);
     lv_obj_set_scrollable(menu, false);
     UNITY_BEGIN();
     RUN_TEST(test_short_settings_path_uses_ascii_ellipsis);
     RUN_TEST(test_every_settings_page_in_every_language);
+    RUN_TEST(test_number_edit_moves_a_digit_cursor);
+    RUN_TEST(test_settings_home_rows);
     RUN_TEST(test_dmm_function_memory_setting_round_trip);
     RUN_TEST(test_adjustment_popups_setting_round_trip);
     RUN_TEST(test_scope_keep_zoom_setting_round_trip);

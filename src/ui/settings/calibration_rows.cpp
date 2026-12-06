@@ -19,7 +19,7 @@ void codes(double value, char *output, size_t capacity) { // "-0.3 codes"
 }
 bool CalibrationRows::handles(SettingsAction action) {
     switch (action) {
-    case Action::GainChannel: case Action::GainRange: case Action::GainReference: case Action::GainReferenceStep: case Action::GainProbe:
+    case Action::GainChannel: case Action::GainRange: case Action::GainReference: case Action::GainProbe:
     case Action::GainSpan: case Action::GainInForce: case Action::GainFactory: case Action::InterleaveOffset: case Action::InterleaveInForce:
     case Action::InterleaveSaved: return true;
     default: return false;
@@ -27,29 +27,26 @@ bool CalibrationRows::handles(SettingsAction action) {
 }
 PropertyKind CalibrationRows::kind(SettingsAction action) const {
     switch (action) {
-    case Action::GainChannel: case Action::GainRange: case Action::GainReferenceStep: return PropertyKind::Choice;
+    case Action::GainChannel: case Action::GainRange: return PropertyKind::Choice;
     case Action::GainReference: case Action::InterleaveOffset: return PropertyKind::Number;
     default: return PropertyKind::Info;
     }
 }
 unsigned CalibrationRows::options(SettingsAction action) const {
-    return action == Action::GainChannel ? 2 : action == Action::GainRange ? scope::VoltageRanges::Count
-         : action == Action::GainReferenceStep ? ReferenceStepCount : 0;
+    return action == Action::GainChannel ? 2 : action == Action::GainRange ? scope::VoltageRanges::Count : 0;
 }
 unsigned CalibrationRows::option(SettingsAction action) const {
-    return action == Action::GainChannel ? draft_.channel : action == Action::GainRange ? draft_.range
-         : action == Action::GainReferenceStep ? draft_.referenceStep : 0;
+    return action == Action::GainChannel ? draft_.channel : action == Action::GainRange ? draft_.range : 0;
 }
 void CalibrationRows::optionName(SettingsAction action, unsigned index, char *output, size_t capacity) const {
     if (action == Action::GainChannel) std::snprintf(output, capacity, "CH%u", index % 2 + 1);
     else if (action == Action::GainRange) plot::Format::quantity(scope::VoltageRanges::millivolts(index) / 1000.0, "V/div", output, capacity);
-    else if (action == Action::GainReferenceStep) plot::Format::quantity(ReferenceSteps[index % ReferenceStepCount] / 1000.0, "V", output, capacity);
     else if (capacity) *output = 0;
 }
 void CalibrationRows::value(SettingsAction action, char *output, size_t capacity) const {
     char number[24];
     switch (action) {
-    case Action::GainChannel: case Action::GainRange: case Action::GainReferenceStep: optionName(action, option(action), output, capacity); break;
+    case Action::GainChannel: case Action::GainRange: optionName(action, option(action), output, capacity); break;
     case Action::GainReference: plot::Format::exactMillivolts(draft_.referenceMillivolts, output, capacity); break;
     case Action::GainProbe:
         i18n::format<TextId::GainProbeRatio>(output, capacity, i18n::Integer(long(status_.probeNumerator)),
@@ -87,8 +84,7 @@ void CalibrationRows::value(SettingsAction action, char *output, size_t capacity
 bool CalibrationRows::choose(SettingsAction action, unsigned index) {
     if (index >= options(action)) return false;
     if (action == Action::GainChannel) draft_.channel = index;
-    else if (action == Action::GainRange) draft_.range = index;
-    else draft_.referenceStep = index;
+    else draft_.range = index;
     return true;
 }
 // The limits of a Number; shown as text, not as a slider (a reference of +-400 V is set in mV).
@@ -101,10 +97,8 @@ void CalibrationRows::adjust(SettingsAction action, int direction) {
     if (!direction) return;
     int32_t minimum = 0, maximum = 0;
     if (!limits(action, minimum, maximum)) return;
-    const int32_t step = action == Action::GainReference ? ReferenceSteps[draft_.referenceStep % ReferenceStepCount] : 1;
-    int32_t value = number(action);
-    value += direction > 0 ? step : -step;
-    setNumber(action, value < minimum ? minimum : value > maximum ? maximum : value);
+    const int64_t value = int64_t(number(action)) + direction; // 1 mV, a tenth of a code: `direction` of them.
+    setNumber(action, int32_t(value < minimum ? minimum : value > maximum ? maximum : value));
 }
 int32_t CalibrationRows::number(SettingsAction action) const {
     return action == Action::GainReference ? draft_.referenceMillivolts : action == Action::InterleaveOffset ? draft_.interleaveTenths : 0;

@@ -3,7 +3,7 @@
 
 namespace openosc::i18n {
 namespace {
-// English: 27109 bytes of text.
+// English: 28662 bytes of text.
 constexpr char Text_en[] =
     "\000ACQUISITION\000{0} codes\000{0} for RUN\000Always on\000Amplitude\000"
     "Amplitude clamped to shape limit\000{0} V (max {1}) nom.\000ANALOG LAYOUT\000Analog zero\000"
@@ -13,15 +13,16 @@ constexpr char Text_en[] =
     "Element reset to base\000Font\000Reset all\000Reset element\000Scheme\000Style\000DAC codes\000"
     "AWG: the waveform's DAC codes 0-4095\000Codes 8-bit\000"
     "AWG: codes 0-4095 sent as module bytes 0-255\000gain\000interleave\000PWM\000zero\000Auto\000"
-    "Classic: hold setup\000Quick: tap setup\000Keep 0 V\000code above 4095\000fewer than 2 codes\000"
-    "fewer than 20 codes\000AWG file\000{0}, {1} pts\000file larger than 64 KiB\000AWG FILES\000"
-    "Line {0}: {1}\000line too long\000Loaded {0}: {1} points\000Loading {0}...\000"
-    "waveform memory taken\000more than 1024 codes\000more than 255 codes\000None: MENU to load\000"
-    "not a code 0-4095\000Not loaded: {0}\000not a text file\000USB data, {0} pts\000Back\000"
-    "Full record (every point)\000Screen (visible window, fast)\000CHG\000Icon\000Percent\000"
-    "Volts\000Buttons\000Dial\000Frequency\000Measurements\000Preview\000Reading\000Waveform\000"
-    "above Nyquist\000alias\000at {0}\000Averages\000Bandwidth\000{0} gain\000f0 {0} gain\000"
-    "{0} {1}\000CH1 clipped\000CH1 clip\000CH2 clipped\000CH2 clip\000FRA CSV CANCELLED: SHUTDOWN\000"
+    "Classic: hold setup\000Classic\000Quick: tap setup\000Quick\000Keep 0 V\000code above 4095\000"
+    "fewer than 2 codes\000fewer than 20 codes\000AWG file\000{0}, {1} pts\000"
+    "file larger than 64 KiB\000AWG FILES\000Line {0}: {1}\000line too long\000"
+    "Loaded {0}: {1} points\000Loading {0}...\000waveform memory taken\000more than 1024 codes\000"
+    "more than 255 codes\000None: MENU to load\000not a code 0-4095\000Not loaded: {0}\000"
+    "not a text file\000USB data, {0} pts\000Back\000Full record (every point)\000Full record\000"
+    "Screen (visible window, fast)\000Screen (fast)\000CHG\000Icon\000Percent\000Volts\000Buttons\000"
+    "Dial\000Frequency\000Measurements\000Preview\000Reading\000Waveform\000above Nyquist\000"
+    "alias\000at {0}\000Averages\000Bandwidth\000{0} gain\000f0 {0} gain\000{0} {1}\000"
+    "CH1 clipped\000CH1 clip\000CH2 clipped\000CH2 clip\000FRA CSV CANCELLED: SHUTDOWN\000"
     "Bode CSV not saved: {0}\000Bode CSV saved: {0}\000Custom high code\000Custom low code\000"
     "-3 dB high\000-3 dB low\000Done\000Drive\000Drive {0}: sine, DAC codes {1}-{2}\000GEN: {0}\000"
     "Drive from GEN: sine, {0} level\000Drive: sine, {0} level\000"
@@ -85,15 +86,15 @@ constexpr char Text_en[] =
     "{0} {1} bd applied ({2} ok, {3} bad)\000Bit time out of range at this Fs\000cancelled\000"
     "A source channel is off or not recorded\000Source AC coupled: set DC on CH1 and CH2\000"
     "Decoded CSV busy: an export runs\000DECODE CSV CANCELLED: SHUTDOWN\000decoding\000"
-    "Decoding the record...\000DETAIL  Up/Down scroll  MENU/F4 back\000{0} ev #{1}\000HOLD first\000"
+    "Decoding the record...\000scroll\000{0} ev #{1}\000{0} frames, {1} errors\000HOLD first\000"
     "measuring {0}%\000MENU: measure\000No events in this record\000no result\000"
     "Source not calibrated: no threshold\000no sure rate\000none: {0}\000"
     "No complete decode to save\012{0}\000Decoder off: no decode to save\000"
     "Decoded result unreadable: not saved\000Saving CSV: {0} {1} ev, record {2}\000"
     "Threshold outside the source's range\000Not decoded by this firmware\000Split\000Wave+Ann\000"
     "Waiting for a record\000After a pause\000Auto ({0} %, min {1} V)\000Auto ({0} % of swing)\000"
-    "Baud\000Bit order\000Bit rate\000Checksum\000Classic\000Complete\000Data bits\000Data\000"
-    "Detect baud\000Data+ CH1 - Data- CH2\000Enhanced\000FD data rate\000FD data SP\000Hysteresis\000"
+    "Baud\000Bit order\000Bit rate\000Checksum\000Complete\000Data bits\000Data\000Detect baud\000"
+    "Data+ CH1 - Data- CH2\000Enhanced\000FD data rate\000FD data SP\000Hysteresis\000"
     "Hysteresis mV\000ID {0} bytes\000Length of ID\000Low (inverted)\000Idle level\000"
     "Inverted (idle low)\000{0} line\000Live\000Live is not available yet: Complete\000"
     "Live (unavailable)\000LSB first\000Manual (mV)\000Manual start\000Min pulse\000MSB first\000"
@@ -111,10 +112,10 @@ constexpr char Text_en[] =
     "x1000 counts\000DIGITAL LAYOUT\000Disabled\000function\000group key\000key\000range\000"
     "Multimeter {0} command was not confirmed\000Factory: DAC <1kHz\000{0}, now {1}\000PWM always\000"
     "Duty\000Enabled\000IBM\000Segment\000Factory\000Field\000Frequency clamped to shape maximum\000"
-    "Draft\000{0} (max {1})\000FREQUENCY\000From the counter\000Capacitance\000Continuity\000"
+    "{0} (max {1})\000FREQUENCY\000From the counter\000Capacitance\000Capacit.\000Continuity\000"
     "AC current\000DC current\000Diode\000Diode + Beep\000AC milliamps\000DC milliamps\000"
-    "AC millivolts\000DC millivolts\000Resistance\000Thermocouple\000AC voltage\000DC voltage\000"
-    "Apply the reference to the tip\000Apply {0} to the CH{1} tip\000At ADC limit\000"
+    "AC millivolts\000DC millivolts\000Resistance\000Thermocouple\000Thermo.\000AC voltage\000"
+    "DC voltage\000Apply the reference to the tip\000Apply {0} to the CH{1} tip\000At ADC limit\000"
     "Gain calibration\000GAIN CALIBRATION\000Cell\000CONNECT CH{0} TIP TO GND\000Correction\000"
     "failed: tip level outside zero range\000failed: correction outside 0.8..1.25\000"
     "failed: reference span not 40..110 codes\000failed: input at the ADC limit\000"
@@ -125,53 +126,72 @@ constexpr char Text_en[] =
     "Reference applied\000Reference voltage\000Disconnect signal and touch tip to GND\000"
     "Retry ground\000Save or cancel the result\000{0} codes (over 110)\000{0} codes (under 40)\000"
     "Step\000CH{0} ground\000CH{0} reference\000CH{0} retry ground\000CH{0} review\000"
-    "CH{0} wait reference\000Unstable\000Applied {0}\000Applied {0}, {1} pts at {2}\000"
+    "CH{0} wait reference\000Unstable\000Applied {0}, {1} pts at {2}\000"
     "Generator off: frequency above this clock's DAC limit\000"
     "Generator stopped: DMA transfer error\000Generator stopped: DAC underrun\000Fixed\000"
-    "GENERATOR LAYOUT\000NO ACK\000GEN {0}\000GEN {0} {1}, ADC max /2\000GEN {0} {1}\000GEN on\000"
-    "OUTPUT ERROR\000{0} pts\000PREVIEW\000REPETITION RATE\000SENDING\000SET FREQUENCY\000"
-    "Hardware zero\000Keep both Scope inputs grounded\000HARDWARE ZERO\000"
-    "Zero: ground inputs. Gain: DC reference\000Volts at the probe tip, ratio once\000"
-    "HIGH ADC offset, new CH1 records\000USB data only at 200 MHz, no restart\000"
-    "USB / active output inhibit auto off\000AUTO and F2/F4 holds on the Scope screen\000Delay\000"
-    "Delayed\000{0} digits\000Min readings\000Auto HOLD skips near-zero V/A/F\000"
-    "HOLD: countdown, then one reading\000HOLD: the reading at the key\000"
-    "HOLD: waits for one stable reading\000Rearm threshold\000Hold\000Stable\000Stable band\000"
-    "Stable time\000HOLD\000Zero threshold\000IMAGE\000{0}, active\000{0}, active uncal.\000"
-    "Auto: CH1, 10/25 ns\000Auto: factory rules\000Interleave offset cancelled\000"
-    "Cannot save interleave offset\000Input at the ADC limit: ground CH1, not saved\000"
-    "Interleave offset interrupted: not saved\000No records: interleave offset not saved\000"
-    "Input not quiet ({0} codes): ground CH1\000Interleave offset {0} saved ({1} MHz)\000"
-    "On: CH1 alone\000Interleave offset out of range: not saved\000CH2 on\000GEN DAC\000Roll\000"
-    "run mode\000trial\000{0}, waits: {1}\000Invert\000MCU live\000MCU at startup\000"
-    "Set \302\260C\000Startup\000{0} --\000{0} {1} \302\260C\000Position {0}\000LAYOUT\000Custom\000"
-    "Custom DAC {0}-{1}\000DAC {0}-{1}, factory label {2}V\000Dedicated\000High\000Low\000"
-    "Amplitude {0} V, module nominal\000PWM logic level, factory label {0}V\000Locked\000{0} bad\000"
-    "Duration\000duration\000error\000manual\000mode change\000ended\000shutdown\000storage full\000"
-    "Estimate\000Event\000Event band\000Interval\000"
-    "A record each time the reading leaves its band\000A row each interval: min, max, avg\000"
-    "Recording: changes apply to the next session\000REC {0}\000{0} rec\000{0} rows, {1} KB\000"
-    "Saved sessions\000Saving session\000Saving {0}\000Start session\000Stop session\000"
-    "{0} {1}  {2}  {3}\000Too long: {0} rows max\000unfinished\000Up to {0} KB\000Manual\000"
-    "Both tips on one stable square\000Correct\000Edge delta CH1/CH2\000First pass\000Fit {0}/{1}\000"
-    "Plateaus not flat: compensate the probes\000Correction outside 0.8..1.25: check probes\000"
-    "Keep both tips on the source\000Measure\000Measure again\000"
-    "Need a square with full plateaus on screen\000No fresh capture: RUN\000Pass {0} {1}%\000"
-    "Probes CH1/CH2\000Probes differ\000Probes swapped\000Probe ratio separated\000Reference\000"
-    "Reference frequency\000Resolution\000Input at the ADC limit: raise V/div\000"
+    "ZT703S, DAC output\000ZT703S, DAC\000ZT706S, generator module\000ZT706S, module\000"
+    "GENERATOR LAYOUT\000{0} up to {1} on this model, applied {2}\000{0} up to {1}, applied {2}\000"
+    "{0} max {1}, appl. {2}\000{0} up to {1} on this model, at the limit\000"
+    "{0} up to {1}, at the limit\000{0} max {1}, at limit\000NO ACK\000GEN {0}\000"
+    "GEN {0} {1}, ADC max /2\000GEN {0} {1}\000GEN on\000OUTPUT ERROR\000OUTPUT OFF\000OFF\000"
+    "OUTPUT ON\000ON\000{0} pts\000SENDING\000GEN\000Hardware zero\000"
+    "Keep both Scope inputs grounded\000HARDWARE ZERO\000Zero: ground inputs. Gain: DC reference\000"
+    "Volts at the probe tip, ratio once\000HIGH ADC offset, new CH1 records\000"
+    "USB data only at 200 MHz, no restart\000USB / active output inhibit auto off\000"
+    "AUTO and F2/F4 holds on the Scope screen\000adjust, applies now\000adjust\000Auto range\000"
+    "cancel\000change\000change the highlighted shortcut\000change shortcut\000choose\000digit\000"
+    "Edit\000previous / next error\000error\000frame\000frame detail\000detail\000full list\000"
+    "list\000Hold {0}\000keep\000logging\000Next\000next\000open\000opens highlighted\000opens\000"
+    "option\000output\000Pan\000Range\000Zero\000Reset view\000Reset\000row\000run\000select\000"
+    "take now\000time/div\000value\000view {0} of {1}\000view {0}/{1}\000V/div\000Wait 1 s\000"
+    "Window\000window {0}\000Zero line\000Delay\000Delayed\000{0} digits\000Min readings\000"
+    "Auto HOLD skips near-zero V/A/F\000HOLD: countdown, then one reading\000"
+    "HOLD: the reading at the key\000HOLD: waits for one stable reading\000Rearm threshold\000"
+    "Hold\000Stable\000Stable band\000Stable time\000HOLD\000Zero threshold\000IMAGE\000Generator\000"
+    "{0}, active\000{0}, active uncal.\000Auto: CH1, 10/25 ns\000Auto: factory rules\000"
+    "Interleave offset cancelled\000Cannot save interleave offset\000"
+    "Input at the ADC limit: ground CH1, not saved\000Interleave offset interrupted: not saved\000"
+    "No records: interleave offset not saved\000Input not quiet ({0} codes): ground CH1\000"
+    "Interleave offset {0} saved ({1} MHz)\000On: CH1 alone\000"
+    "Interleave offset out of range: not saved\000CH2 on\000GEN DAC\000Roll\000run mode\000trial\000"
+    "{0}, waits: {1}\000Invert\000MCU live\000MCU at startup\000Set \302\260C\000Startup\000"
+    "{0} --\000{0} {1} \302\260C\000Adjust the selected card\000Adjust card\000Auto Setup\000"
+    "Close\000Editing\000Export\000Files\000Go to {0}\000KEYS\000Help\000HOLD {0}\000Instruments\000"
+    "KEY\000Keys\000next function\000next line\000next mode\000Next readout page\000Next readouts\000"
+    "next trace\000Panel of the selected card\000Card's panel\000Restore\000Screenshot\000"
+    "Shortcuts\000Show for\000TAP\000This row\000Row\000Value\000Zoom & Pan\000Position {0}\000"
+    "LAYOUT\000Custom\000Custom DAC {0}-{1}\000Dedicated\000High\000Low\000"
+    "Level is a DAC code profile ({0}-{1}), not calibrated volts\000"
+    "DAC codes {0}-{1}, not calibrated volts\000DAC {0}-{1}, uncalibrated\000"
+    "{0} V steps. Output levels are nominal on this model.\000{0} V steps, nominal levels\000"
+    "Level is the PWM logic level, not calibrated volts\000PWM logic level, not calibrated volts\000"
+    "PWM logic, uncalibrated\000Locked\000{0} bad\000Duration\000duration\000manual\000"
+    "mode change\000ended\000shutdown\000storage full\000Estimate\000Event\000Event band\000"
+    "Interval\000A record each time the reading leaves its band\000"
+    "A row each interval: min, max, avg\000Recording: changes apply to the next session\000"
+    "REC {0}\000{0} rec\000{0} rows, {1} KB\000Saved sessions\000Saving session\000Saving {0}\000"
+    "Start session\000Stop session\000{0} {1}  {2}  {3}\000Too long: {0} rows max\000unfinished\000"
+    "Up to {0} KB\000Manual\000Both tips on one stable square\000Correct\000Edge delta CH1/CH2\000"
+    "First pass\000Fit {0}/{1}\000Plateaus not flat: compensate the probes\000"
+    "Correction outside 0.8..1.25: check probes\000Keep both tips on the source\000Measure\000"
+    "Measure again\000Need a square with full plateaus on screen\000No fresh capture: RUN\000"
+    "Pass {0} {1}%\000Probes CH1/CH2\000Probes differ\000Probes swapped\000Probe ratio separated\000"
+    "Reference\000Reference frequency\000Resolution\000Input at the ADC limit: raise V/div\000"
     "Save, or swap probes to cancel them\000Settings changed: measure again\000Sine error / limit\000"
     "Under 60 codes: lower V/div\000Span CH1/CH2\000Swap probes\000Swap needs equal probe ratios\000"
     "Swap the probes, both on the source\000CH{0} to CH{1}\000AC RMS\000Amplitude (Top - Bottom)\000"
-    "Bottom (robust low)\000Hardware frequency / FCNT\000Maximum\000Mean\000Minimum\000"
-    "Measure over\000Peak to peak\000Period\000Pulses (rising edges)\000RMS\000Top (robust high)\000"
-    "MEASUREMENT\000MEASUREMENTS\000Measuring...\000Analog\000Bar graph\000Bar scale unit\000"
-    "Base colors\000Base digits\000CSV logging\000INVALID\000Junction source\000LIVE\000"
-    "Manual junction\000Measurement\000NO VALUE\000OVERLOAD\000Primary\000Range {0}\000Range\000"
-    "Range unavailable\000Relative\000REL ref: controller\000REL ref {0}\000Reset statistics\000"
-    "Serial 115200\000Session log\000STALE\000Statistics\000Temp units\000Thermocouple type\000"
-    "Trend\000Waiting\000Trigger level and pretrigger 50%\000"
+    "Bottom (robust low)\000Hardware frequency / FCNT\000FCNT frequency\000Maximum\000Mean\000"
+    "Minimum\000Measure over\000Peak to peak\000Period\000Pulses (rising edges)\000RMS\000"
+    "Top (robust high)\000MEASUREMENT\000MEASUREMENTS\000Measuring...\000Analog\000Bar graph\000"
+    "Bar scale unit\000Base colors\000Base digits\000CSV logging\000INVALID\000Junction source\000"
+    "Amps 10A\000Amps mA\000mV Temp\000\316\251 Cont Cap\000\316\251 C\000"
+    "Never connect the {0} jack across a voltage source.\000LIVE\000Manual junction\000"
+    "Measurement\000Move the red lead to {0}\000NO VALUE\000OVERLOAD\000Primary\000Range {0}\000"
+    "Range unavailable\000{0} readings/s\000{0}/s\000Relative\000REL ref: controller\000"
+    "REL ref {0}\000Reset statistics\000Serial 115200\000Session log\000STALE\000Statistics\000"
+    "Temp units\000Thermocouple type\000Trend\000Waiting\000Trigger level and pretrigger 50%\000"
     "50% needs a completed channel capture\000Pretrigger 50%; level needs a capture\000"
-    "{0} min (old)\000Mode\000More \342\206\223\000360 MHz not started: boot guard unavailable\000"
+    "{0} min (old)\000Mode\000360 MHz not started: boot guard unavailable\000"
     "A file is open over USB\000All\000All four profile slots are used\000"
     "Any DC on an input is taken as offset\000Apply the requested sine to CH1\000Auto cancelled\000"
     "Auto: cannot apply acquisition\000Auto needs factory calibration\000Auto: no signal\000"
@@ -316,42 +336,44 @@ constexpr char Text_en[] =
     "Zero calibration unavailable / busy\000Zero JSON unread: Reload zero JSON first\000"
     "Zero selection unavailable / busy\000Zoom & Pan needs a Y-T record\000"
     "Zoom & Pan: not in Roll\000Zoom and pan reset\000Next {0}\000No completed capture\000NO DATA\000"
-    "No data\000No screenshots\000Not available\000Not measured\000Off\000On\000failed\000"
-    "save failed; previous kept\000saved\000timed out\000OFF\000ON\000ABOUT\000APPEARANCE\000"
+    "No data\000No screenshots\000Not available\000Not measured\000step {0}\000was {0}\000Off\000"
+    "On\000failed\000save failed; previous kept\000saved\000timed out\000ABOUT\000APPEARANCE\000"
     "DEVICE\000DISPLAY\000FILES & USB\000GAIN\000INTERLEAVE OFFSET\000PERFORMANCE\000POWER\000"
     "SCOPE CALIBRATION\000SCOPE SHORTCUTS\000SETTINGS\000STORAGE\000TOOLTIPS\000Dark\000Move view\000"
-    "Move waveform\000PARAMETERS\000FFT SOURCE UNAVAILABLE\000FFT UNAVAILABLE\000MATH N/A\000"
-    "XY NEEDS CH1 + CH2\000Mode {0}; Scope {1}; GEN {2}; DMM {3}\000Preset\000Hybrid\000"
-    "Reference 1kHz\000Pretrigger at 100%\000Pretrigger at 0%\000Pretrigger {0} for RUN\000"
-    "Pretrigger {0}\000Probe\000AUTO\000MANUAL\000UNKNOWN\000Large\000Normal\000Ready\000"
-    "END OF RECORD\000END\000OUTSIDE RECORD\000OUTSIDE\000START OF RECORD\000START\000refused\000"
-    "Remote\000Home view\000Reset zoom & pan\000Restore last\000Restore last ({0})\000FAIL\000N/A\000"
-    "OK\000pending\000AVG value\000Background\000Bar / trend\000Card frame\000Card sign lit\000"
-    "Card signs\000Card text\000CH1\000CH2\000Dial arc\000Dial ticks\000Function sign\000"
-    "Info line\000Math\000MAX value\000MIN value\000Needle\000Panels\000Range / REL\000"
-    "AUTO / MANUAL\000Readouts\000Scale numbers\000Secondary\000Secondary text\000Selection\000"
-    "Stat names\000Tag text\000Text\000Rolling\000{0} MHz applied (exceeds spec)\000{0}: {1} MHz\000"
-    "HSI (saved {0})\000CPU {0} MHz  ADC {1}\000{0} MHz (saved {1})\000SAMPLE RATE\000Scale {0}\000"
-    "Scale / div\000Current\000Daylight\000SCOPE LAYOUT\000Image saved as {0}\000"
-    "Saving screenshot: {0}%\000Screenshots cleared: {0}/{1}\000Deleting images: {0}/{1}\000"
-    "SCREENSHOTS\000Empty\000Session log failed: {0}\000Session full, saved {0}\000SESSION LOG\000"
-    "Not a session\000Reading {0}%\000Recording {0}\000Session saved: {0}\000storage error\000"
-    "{0} unfinished\000DMM SESSIONS\000About\000Action unavailable\000Adjustment pop-ups\000"
-    "Advisory warnings\000Appearance\000AUTO key\000AUTO vertical offset\000Auto power off\000"
-    "Backlight timeout\000Battery\000Battery gain\000Battery offset\000Brightness\000"
-    "Clear screenshots\000Clear waveforms\000Clock indicator\000Completions\000Critical alerts\000"
-    "Device\000DMM: remember function\000Expected span\000F2 hold\000F4 hold\000Factory gain\000"
-    "Files & USB\000Gain in force\000Generator at startup\000Generator layout\0001 kHz reference\000"
+    "Move waveform\000Live, centre {0} of {1} div\000Live, {0} of {1} div\000PARAMETERS\000beep\000"
+    "{0} group, {1} of {2}\000{0}, {1} of {2}\000{0} {1}/{2}\000FFT SOURCE UNAVAILABLE\000"
+    "FFT UNAVAILABLE\000MATH N/A\000XY NEEDS CH1 + CH2\000Mode {0}; Scope {1}; GEN {2}; DMM {3}\000"
+    "Preset\000Hybrid\000Reference 1kHz\000Pretrigger at 100%\000Pretrigger at 0%\000"
+    "Pretrigger {0} for RUN\000Pretrigger {0}\000Probe\000AUTO\000MANUAL\000UNKNOWN\000Large\000"
+    "Normal\000Ready\000END OF RECORD\000END\000OUTSIDE RECORD\000OUTSIDE\000START OF RECORD\000"
+    "START\000refused\000Remote\000Home view\000Reset zoom & pan\000Restore last\000"
+    "Restore last ({0})\000FAIL\000N/A\000OK\000pending\000AVG value\000Background\000Bar / trend\000"
+    "Card frame\000Card title lit\000Card titles\000Card text\000CH1\000CH2\000Dial arc\000"
+    "Dial ticks\000Function sign\000Info line\000Math\000MAX value\000MIN value\000Needle\000"
+    "Panels\000Range / REL\000AUTO / MANUAL\000Readouts\000Scale numbers\000Secondary\000"
+    "Secondary text\000Selection\000Stat names\000Tag text\000Text\000Rolling\000"
+    "{0} MHz applied (exceeds spec)\000{0}: {1} MHz\000HSI (saved {0})\000CPU {0} MHz  ADC {1}\000"
+    "{0} MHz (saved {1})\000SAMPLE RATE\000Scale {0}\000Scale / div\000Current\000Daylight\000"
+    "SCOPE LAYOUT\000Image saved as {0}\000Saving screenshot: {0}%\000"
+    "Screenshots cleared: {0}/{1}\000Deleting images: {0}/{1}\000SCREENSHOTS\000Empty\000"
+    "Session log failed: {0}\000Session full, saved {0}\000SESSION LOG\000Not a session\000"
+    "Reading {0}%\000Recording {0}\000Session saved: {0}\000storage error\000{0} unfinished\000"
+    "DMM SESSIONS\000About\000Action unavailable\000Adjustment pop-ups\000Advisory warnings\000"
+    "Appearance\000AUTO key\000AUTO vertical offset\000Auto power off\000Backlight timeout\000"
+    "Battery\000Battery gain\000Battery offset\000Brightness\000Clear screenshots\000"
+    "Clear waveforms\000Clock indicator\000Completions\000Critical alerts\000Device\000"
+    "DMM: remember function\000Expected span\000F2 hold\000F4 hold\000Factory gain\000Files & USB\000"
+    "Gain in force\000Generator at startup\000Generator layout\0001 kHz reference\000"
     "Hardware zero (PWM)\000Idle backlight\000In force\000Interleave CH1\000"
-    "Interleave gain & timing\000Interleave offset\000Invert scale keys\000Keep zoom\000Language\000"
-    "Left key in menus\000Match to other channel\000Menu contrast\000Offset\000Pan direction\000"
-    "Settings\000Performance\000Power-off hold\000Progress\000Reading digits size\000"
-    "Record memory\000Recovery / USB files\000Reference at tip\000Reference step\000"
+    "Interleave gain & timing\000Interleave offset\000Invert scale keys\000Keep zoom\000Key guide\000"
+    "Keys & shortcuts\000Language\000Left key in menus\000Match to other channel\000Menu contrast\000"
+    "Offset\000Pan direction\000Settings\000Performance\000Power-off hold\000Progress\000"
+    "Reading digits size\000Record memory\000Recovery / USB files\000Reference at tip\000"
     "Reload calibration JSON\000Reload settings JSON\000Reload theme JSON\000Reset to factory\000"
     "Restart device\000Restore settings\000Run mode\000Save\000Saved\000Saved: {0}\000"
-    "Scope calibration\000Scope shortcuts\000Screenshots\000Software zero\000Start measurement\000"
-    "Storage\000Swap CH1/CH2\000Tooltips\000Top bar counter\000Usage tips\000USB controller\000"
-    "USB Remote\000Use built-in theme\000Use factory gain\000Use factory zero\000V/div\000"
+    "Scope calibration\000Screenshots\000Software zero\000Start measurement\000Storage\000"
+    "Swap CH1/CH2\000Tooltips\000Top bar counter\000Unsaved\000Usage tips\000USB controller\000"
+    "USB Remote\000Use built-in theme\000Use factory gain\000Use factory zero\000"
     "Wake on measurement\000Waveforms\000Wireless Module\000Arbitrary\000Half sine\000"
     "Positive sine\000Sawtooth\000Sine\000Square\000Triangle\000Short window f/T\000Acquisition\000"
     "Cursor settings\000Keep both Scope inputs disconnected\000SOFTWARE ZERO\000Square out\000AVG\000"
@@ -359,10 +381,11 @@ constexpr char Text_en[] =
     "CAPTURE OVERFLOW\000CAPTURE TIMEOUT\000CAPTURE CONFIG ERROR\000ROLL / GAP\000"
     "WAITING FOR DATA\000FAT: Mounted\000Free: {0} KiB\000Cannot read free space ({0})\000"
     "Storage full\000Cannot prepare folders ({0})\000FAT mount failed ({0})\000"
-    "External NOR: {0} MiB\000External NOR unavailable\000Bold\000Thin\000Temperature\000"
-    "Theme: Built-in\000Theme: Custom JSON\000Time / div\000{0} total points\000Trace brightness\000"
-    "{0} .. {1} / AUTO SCALE\000{0}  avg {1}\000{0}  avg {1}  OL\000min {0}  max {1}\000no data\000"
-    "No valid samples yet\000no value\000Now\0001 sample / session history\000"
+    "External NOR: {0} MiB\000External NOR unavailable\000Bold\000Thin\000Backlight {0}, off {1}\000"
+    "INSTRUMENTS\000Temperature\000Theme: Built-in\000Theme: Custom JSON\000Time / div\000"
+    "{0} total points\000Trace brightness\000{0} .. {1} / AUTO SCALE\000{0}  avg {1}\000"
+    "{0}  avg {1}  OL\000{0} rows\000{0}, {1} rows\000max {0}\000min {0}\000min {0}  max {1}\000"
+    "no data\000No valid samples yet\000no value\000Now\0001 sample / session history\000{0}, {1}\000"
     "REL reference: controller\000REL reference {0}\000{0} samples / session history\000Any\000"
     "{0} (max)\000{0} (min)\000Between\000Center trigger\000{0} cnt\000Edge\000Fall\000Falling\000"
     "High level\000Less than\000Low level\000Lower limit\000More than\000Negative\000Noise reject\000"
@@ -391,195 +414,207 @@ constexpr uint16_t Offsets_en[TextCount * VariantCount] = {
     200, 200, 200, 213, 213, 213, 223, 223, 223, 244, 244, 244, 265, 265, 265, 278, 278, 278, 291, 291, 291, 299, 299, 299,
     311, 311, 311, 338, 338, 338, 346, 346, 346, 354, 354, 354, 376, 376, 376, 381, 381, 381, 391, 391, 391, 405, 405, 405,
     412, 412, 412, 418, 418, 418, 428, 428, 428, 465, 465, 465, 477, 477, 477, 522, 522, 522, 527, 527, 527, 538, 538, 538,
-    542, 542, 542, 547, 547, 547, 552, 552, 552, 572, 572, 572, 589, 589, 589, 598, 598, 598, 614, 614, 614, 633, 633, 633,
-    653, 653, 653, 662, 662, 662, 675, 675, 675, 699, 699, 699, 709, 709, 709, 723, 723, 723, 737, 737, 737, 760, 760, 760,
-    775, 775, 775, 797, 797, 797, 818, 818, 818, 838, 838, 838, 857, 857, 857, 875, 875, 875, 891, 891, 891, 907, 907, 907,
-    925, 925, 925, 930, 930, 930, 956, 956, 956, 986, 986, 986, 990, 990, 990, 995, 995, 995, 1003, 1003, 1003, 1009, 1009, 1009,
-    1017, 1017, 1017, 1022, 1022, 1022, 1032, 1032, 1032, 1045, 1045, 1045, 1053, 1053, 1053, 1061, 1061, 1061, 1070, 1070, 1084, 1090, 1090, 1090,
-    1097, 1097, 1097, 1106, 1106, 1106, 1116, 1116, 1116, 1125, 1125, 1125, 1137, 1137, 1137, 1145, 1145, 1157, 1166, 1166, 1178, 1187, 1187, 1187,
-    1215, 1215, 1215, 1239, 1239, 1239, 1259, 1259, 1259, 1276, 1276, 1276, 1292, 1292, 1292, 1303, 1303, 1303, 1313, 1313, 1313, 1318, 1318, 1318,
-    1324, 1324, 1324, 1359, 1359, 1359, 1368, 1368, 1368, 1400, 1400, 1400, 1423, 1423, 1423, 1466, 1466, 1466, 1485, 1485, 1485, 1508, 1508, 1508,
-    1513, 1513, 1528, 1536, 1536, 1536, 1551, 1551, 1551, 1560, 1560, 1560, 1565, 1565, 1565, 1577, 1577, 1577, 1585, 1585, 1585, 1595, 1595, 1613,
-    1623, 1623, 1623, 1641, 1641, 1641, 1649, 1649, 1649, 1675, 1675, 1686, 1693, 1693, 1693, 1711, 1711, 1728, 1735, 1735, 1735, 1754, 1754, 1754,
-    1762, 1762, 1762, 1768, 1768, 1768, 1780, 1780, 1780, 1786, 1786, 1786, 1795, 1795, 1795, 1800, 1800, 1800, 1805, 1805, 1805, 1811, 1811, 1811,
-    1824, 1824, 1824, 1829, 1829, 1829, 1853, 1853, 1853, 1891, 1891, 1891, 1905, 1905, 1905, 1913, 1913, 1913, 1954, 1954, 1954, 1998, 1998, 1998,
-    2035, 2035, 2035, 2045, 2045, 2045, 2081, 2081, 2081, 2091, 2091, 2091, 2100, 2100, 2100, 2107, 2107, 2107, 2117, 2117, 2117, 2123, 2123, 2123,
-    2123, 2123, 2123, 2128, 2128, 2128, 2142, 2142, 2142, 2150, 2150, 2150, 2160, 2160, 2173, 2180, 2180, 2180, 2224, 2224, 2224, 2277, 2277, 2277,
-    2337, 2337, 2337, 2366, 2366, 2366, 2400, 2400, 2400, 2443, 2443, 2443, 2483, 2483, 2483, 2517, 2517, 2517, 2539, 2539, 2539, 2570, 2570, 2570,
-    2598, 2598, 2598, 2626, 2626, 2626, 2648, 2648, 2648, 2679, 2679, 2679, 2707, 2707, 2707, 2735, 2735, 2735, 2768, 2768, 2768, 2810, 2810, 2810,
-    2849, 2849, 2849, 2873, 2873, 2873, 2895, 2895, 2895, 2921, 2921, 2921, 2945, 2945, 2945, 2978, 2978, 2978, 3016, 3016, 3016, 1137, 1137, 1137,
-    3028, 3028, 3028, 3035, 3035, 3035, 3044, 3044, 3044, 3052, 3052, 3052, 3059, 3059, 3059, 3066, 3066, 3066, 3073, 3073, 3073, 3082, 3082, 3082,
-    3092, 3092, 3092, 3096, 3096, 3096, 3104, 3104, 3104, 3113, 3113, 3113, 3121, 3121, 3121, 3130, 3130, 3130, 3157, 3157, 3157, 3184, 3184, 3184,
-    3192, 3192, 3192, 3202, 3202, 3202, 3221, 3221, 3221, 3233, 3233, 3233, 3251, 3251, 3251, 3265, 3265, 3265, 3279, 3279, 3279, 3287, 3287, 3287,
-    3309, 3309, 3309, 3315, 3315, 3315, 3321, 3321, 3321, 3327, 3327, 3327, 3327, 3327, 3327, 3332, 3332, 3332, 3338, 3338, 3338, 3342, 3342, 3342,
-    3347, 3347, 3347, 3356, 3356, 3356, 3332, 3332, 3332, 3361, 3361, 3361, 3366, 3366, 3366, 3373, 3373, 3373, 3338, 3338, 3338, 3379, 3379, 3379,
-    3386, 3386, 3386, 3390, 3390, 3390, 3397, 3397, 3397, 3403, 3403, 3403, 3410, 3410, 3410, 3417, 3417, 3417, 3430, 3430, 3430, 3444, 3444, 3444,
-    3457, 3457, 3457, 3469, 3469, 3469, 3486, 3486, 3486, 3494, 3494, 3494, 3503, 3503, 3503, 3516, 3516, 3516, 3526, 3526, 3526, 3536, 3536, 3536,
-    3544, 3544, 3544, 3555, 3555, 3555, 3567, 3567, 3567, 3584, 3584, 3584, 3604, 3604, 3604, 3612, 3612, 3612, 3624, 3624, 3624, 3630, 3630, 3630,
-    3639, 3639, 3639, 3647, 3647, 3647, 3652, 3652, 3652, 3658, 3658, 3658, 3666, 3666, 3666, 3671, 3671, 3671, 3676, 3676, 3676, 3690, 3690, 3690,
-    3695, 3695, 3695, 3711, 3711, 3711, 3720, 3720, 3720, 3728, 3728, 3728, 3737, 3737, 3737, 3741, 3741, 3741, 3751, 3751, 3751, 3766, 3766, 3766,
-    3775, 3775, 3775, 3786, 3786, 3786, 3790, 3790, 3790, 3810, 3810, 3810, 3821, 3821, 3821, 3832, 3832, 3832, 3843, 3843, 3843, 3856, 3856, 3856,
-    3866, 3866, 3866, 3877, 3877, 3877, 3891, 3891, 3891, 3906, 3906, 3906, 3923, 3923, 3923, 3939, 3939, 3939, 3953, 3953, 3953, 3959, 3959, 3959,
-    3974, 3974, 3974, 3982, 3982, 3982, 4000, 4000, 4000, 4024, 4024, 4024, 4052, 4052, 4052, 4069, 4069, 4069, 4087, 4087, 4087, 4105, 4105, 4105,
-    4114, 4114, 4114, 4122, 4122, 4122, 4136, 4136, 4136, 4151, 4151, 4151, 4165, 4165, 4165, 4179, 4179, 4179, 4194, 4194, 4194, 4208, 4208, 4208,
-    4213, 4213, 4213, 4232, 4232, 4232, 4253, 4253, 4253, 4262, 4262, 4262, 4266, 4266, 4266, 4279, 4279, 4279, 4293, 4293, 4293, 4307, 4307, 4307,
-    4317, 4317, 4317, 4328, 4328, 4328, 4332, 4332, 4332, 4343, 4343, 4343, 4361, 4361, 4361, 4366, 4366, 4366, 4371, 4371, 4371, 4376, 4376, 4376,
-    4381, 4381, 4381, 4397, 4397, 4397, 4402, 4402, 4402, 4408, 4408, 4408, 4413, 4413, 4413, 4421, 4421, 4421, 4429, 4429, 4429, 4438, 4438, 4438,
-    4452, 4452, 4452, 4465, 4465, 4465, 4479, 4479, 4479, 4486, 4486, 4486, 4500, 4500, 4500, 4517, 4517, 4517, 4527, 4527, 4527, 4547, 4547, 4547,
-    1795, 1795, 1795, 4567, 4567, 4567, 4577, 4577, 4577, 4589, 4589, 4589, 4596, 4596, 4596, 4606, 4606, 4606, 4624, 4624, 4624, 4632, 4632, 4632,
-    4640, 4640, 4640, 4645, 4645, 4645, 4652, 4652, 4652, 4664, 4664, 4664, 4677, 4677, 4677, 4689, 4689, 4689, 4695, 4695, 4695, 4707, 4707, 4707,
-    4715, 4715, 4715, 4720, 4720, 4720, 4734, 4734, 4734, 4750, 4750, 4750, 4755, 4755, 4755, 4759, 4759, 4759, 4769, 4769, 4769, 4781, 4781, 4781,
-    4790, 4790, 4790, 4820, 4820, 4820, 4847, 4847, 4847, 4878, 4878, 4878, 4904, 4904, 4904, 4932, 4932, 4932, 4955, 4955, 4955, 4971, 4971, 4971,
-    4992, 4992, 4992, 5013, 5013, 5013, 5040, 5040, 5040, 5063, 5063, 5063, 5087, 5087, 5087, 5118, 5118, 5118, 5136, 5136, 5136, 5154, 5154, 5154,
-    5178, 5178, 5178, 5199, 5199, 5199, 5221, 5221, 5221, 5240, 5240, 5240, 5260, 5260, 5260, 5281, 5281, 5281, 5309, 5309, 5309, 5331, 5331, 5331,
-    1022, 1022, 1022, 5353, 5353, 5353, 5360, 5360, 5360, 5367, 5367, 5367, 5383, 5383, 5383, 5389, 5389, 5389, 5397, 5397, 5397, 5405, 5405, 5405,
-    5410, 5410, 5410, 5417, 5417, 5417, 5424, 5424, 5424, 5435, 5435, 5435, 5446, 5446, 5446, 5463, 5463, 5463, 5471, 5471, 5471, 5479, 5479, 5479,
-    5516, 5516, 5516, 5549, 5549, 5549, 5559, 5559, 5559, 5599, 5599, 5599, 5640, 5640, 5640, 5673, 5673, 5673, 5704, 5704, 5704, 5713, 5713, 5713,
-    5736, 5736, 5736, 5773, 5773, 5773, 5785, 5785, 5785, 5796, 5796, 5796, 5811, 5811, 5811, 5825, 5825, 5825, 5850, 5850, 5850, 5860, 5860, 5860,
-    5896, 5896, 5896, 5909, 5909, 5909, 5919, 5919, 5919, 5950, 5950, 5950, 5981, 5981, 5981, 6018, 6018, 6018, 6053, 6053, 6053, 6090, 6090, 6090,
-    6119, 6119, 6119, 6125, 6125, 6125, 6134, 6134, 6134, 6155, 6155, 6155, 6169, 6169, 6169, 6193, 6193, 6193, 6215, 6215, 6215, 6220, 6220, 6220,
-    6230, 6230, 6230, 6239, 6239, 6239, 6248, 6248, 6248, 6256, 6256, 6256, 6265, 6265, 6265, 6275, 6275, 6275, 6280, 6280, 6280, 6292, 6292, 6292,
-    6314, 6314, 6314, 6323, 6323, 6323, 6336, 6336, 6336, 6347, 6347, 6347, 6358, 6358, 6358, 6372, 6372, 6372, 6385, 6385, 6385, 6398, 6398, 6398,
-    6413, 6413, 6413, 6424, 6424, 6424, 6444, 6444, 6444, 6453, 6453, 6453, 6458, 6458, 6458, 6494, 6494, 6494, 6513, 6513, 6513, 6523, 6523, 6523,
-    6535, 6535, 6535, 6548, 6548, 6548, 6558, 6558, 6558, 6568, 6568, 6568, 6587, 6587, 6587, 6640, 6640, 6640, 6683, 6683, 6683, 6715, 6715, 6715,
-    6762, 6762, 6762, 6808, 6808, 6808, 6860, 6860, 6860, 6906, 6906, 6906, 6940, 6940, 6940, 6947, 6947, 6947, 6952, 6952, 6952, 4408, 4408, 4408,
-    6957, 6957, 6957, 6961, 6961, 6961, 6967, 6967, 6967, 6973, 6973, 6973, 6983, 6983, 6983, 7006, 7006, 7006, 7017, 7017, 7017, 7030, 7030, 7030,
-    7042, 7042, 7042, 7065, 7065, 7065, 7075, 7075, 7075, 7096, 7096, 7096, 7105, 7105, 7105, 7117, 7117, 7117, 7127, 7127, 7127, 7135, 7135, 7135,
-    7147, 7147, 7147, 7155, 7155, 7155, 7162, 7162, 7162, 7181, 7181, 7181, 7194, 7194, 7194, 7204, 7204, 7204, 7215, 7215, 7215, 7234, 7234, 7234,
-    7248, 7248, 7248, 7260, 7260, 7260, 7268, 7268, 7268, 162, 162, 162, 7282, 7282, 7282, 7299, 7299, 7299, 7304, 7304, 7304, 7317, 7317, 7317,
-    7332, 7332, 7332, 7341, 7341, 7341, 7350, 7350, 7350, 7360, 7360, 7360, 7364, 7364, 7364, 7370, 7370, 7370, 7411, 7411, 7411, 7430, 7430, 7430,
-    538, 538, 538, 7443, 7443, 7443, 7454, 7454, 7454, 7459, 7459, 7459, 7467, 7467, 7467, 7299, 7299, 7299, 7471, 7471, 7471, 7479, 7479, 7479,
-    7487, 7487, 7487, 1022, 1022, 1022, 7493, 7493, 7493, 7528, 7528, 7528, 7534, 7534, 7534, 7548, 7548, 7548, 7558, 7558, 7558, 7575, 7575, 7575,
-    7587, 7587, 7587, 7598, 7598, 7598, 7609, 7609, 7609, 7620, 7620, 7620, 7626, 7626, 7626, 7639, 7639, 7639, 7652, 7652, 7652, 7665, 7665, 7665,
-    7679, 7679, 7679, 7693, 7693, 7693, 7704, 7704, 7704, 7717, 7717, 7717, 7728, 7728, 7728, 7739, 7739, 7739, 7770, 7770, 7770, 7797, 7797, 7797,
-    7810, 7810, 7810, 7827, 7827, 7827, 7844, 7844, 7844, 7849, 7849, 7849, 7874, 7874, 7874, 7885, 7885, 7885, 7922, 7922, 7922, 7959, 7959, 7959,
-    8000, 8000, 8000, 8031, 8031, 8031, 8067, 8067, 8067, 8095, 8095, 8095, 8120, 8120, 8120, 8127, 8127, 8127, 8133, 8133, 8133, 8159, 8159, 8159,
-    8189, 8189, 8189, 8208, 8208, 8208, 8222, 8222, 8222, 8239, 8239, 8239, 8244, 8244, 8244, 8258, 8258, 8258, 8277, 8277, 8277, 8286, 8286, 8286,
-    8308, 8308, 8308, 8326, 8326, 8326, 8344, 8344, 8344, 8383, 8383, 8383, 8396, 8396, 8396, 8422, 8422, 8422, 8443, 8443, 8443, 8464, 8464, 8464,
-    8469, 8469, 8469, 8482, 8482, 8482, 8498, 8498, 8498, 8517, 8517, 8517, 8530, 8530, 8530, 8551, 8551, 8551, 8560, 8560, 8560, 8572, 8572, 8572,
-    8600, 8600, 8600, 8654, 8654, 8654, 8692, 8692, 8692, 8724, 8724, 8724, 8730, 8730, 8730, 8747, 8747, 8747, 8754, 8754, 8754, 8762, 8762, 8762,
-    8786, 8786, 8786, 8798, 8798, 8798, 8805, 8805, 8805, 8818, 8818, 8818, 8826, 8826, 8826, 8834, 8834, 8834, 8850, 8850, 8850, 8858, 8858, 8858,
-    8872, 8872, 8872, 8886, 8886, 8886, 8918, 8918, 8918, 8932, 8932, 8932, 8972, 8972, 8972, 9007, 9007, 9007, 9040, 9040, 9040, 9077, 9077, 9077,
-    9114, 9114, 9114, 9155, 9155, 9155, 9161, 9161, 9161, 9169, 9169, 9169, 9180, 9180, 9180, 9193, 9193, 9193, 9225, 9225, 9225, 9259, 9259, 9259,
-    9288, 9288, 9288, 9323, 9323, 9323, 9339, 9339, 9339, 9344, 9344, 9344, 9351, 9351, 9351, 9363, 9363, 9363, 9375, 9375, 9375, 9380, 9380, 9380,
-    9395, 9395, 9395, 9401, 9401, 9401, 9413, 9413, 9413, 9432, 9432, 9432, 9452, 9452, 9452, 9472, 9472, 9472, 9500, 9500, 9500, 9530, 9530, 9530,
-    9576, 9576, 9576, 9617, 9617, 9617, 9657, 9657, 9657, 9697, 9697, 9697, 9735, 9735, 9735, 9749, 9749, 9749, 9791, 9791, 9791, 9798, 9798, 9798,
-    9806, 9806, 9806, 9811, 9811, 9811, 9820, 9820, 9820, 9826, 9826, 9826, 9842, 9842, 9842, 6453, 6453, 6453, 9849, 9849, 9849, 9858, 9858, 9858,
-    9873, 9873, 9873, 9881, 9881, 9881, 9889, 9889, 9889, 9896, 9896, 9896, 9908, 9908, 9908, 9921, 9921, 9921, 8464, 8464, 8464, 5383, 5383, 5383,
-    9928, 9928, 9928, 9935, 9935, 9935, 9954, 9954, 9954, 9986, 9986, 9986, 9996, 9996, 9996, 10001, 10001, 10001, 10005, 10005, 10005, 10037, 10037, 10037,
-    10073, 10073, 10073, 10080, 10080, 10080, 10088, 10088, 10088, 10097, 10097, 10097, 10106, 10106, 10106, 10112, 10112, 10112, 10119, 10119, 10119, 10131, 10131, 10131,
-    10137, 10137, 10137, 10146, 10146, 10146, 10159, 10159, 10159, 10168, 10168, 10168, 10174, 10174, 10174, 10185, 10185, 10185, 10185, 10185, 10185, 10194, 10194, 10194,
-    10241, 10241, 10241, 10276, 10276, 10276, 10321, 10321, 10321, 10329, 10329, 10329, 10337, 10337, 10337, 10354, 10354, 10354, 10369, 10369, 10369, 10384, 10384, 10384,
-    10395, 10395, 10395, 10409, 10409, 10409, 10422, 10422, 10422, 10440, 10440, 10440, 10463, 10463, 10463, 10474, 10474, 10474, 10487, 10487, 10487, 10494, 10494, 10494,
-    10525, 10525, 10525, 10533, 10533, 10533, 10552, 10552, 10552, 10563, 10563, 10563, 10575, 10575, 10575, 10616, 10616, 10616, 10659, 10659, 10659, 10688, 10688, 10688,
-    10696, 10696, 10696, 10710, 10710, 10710, 10753, 10753, 10753, 10775, 10775, 10775, 10789, 10789, 10789, 10804, 10804, 10804, 10818, 10818, 10818, 10833, 10833, 10833,
-    10855, 10855, 10855, 10865, 10865, 10865, 10885, 10885, 10885, 10896, 10896, 10896, 10932, 10932, 10932, 10968, 10968, 10968, 11000, 11000, 11000, 11019, 11019, 11019,
-    11047, 11047, 11047, 11060, 11060, 11060, 11072, 11072, 11072, 11102, 11102, 11102, 11138, 11138, 11138, 11153, 11153, 11153, 11160, 11160, 11160, 11185, 11185, 11185,
-    11205, 11205, 11205, 7454, 7454, 7454, 1022, 1022, 1022, 11231, 11231, 11231, 11239, 11239, 11239, 11244, 11244, 11244, 11252, 11252, 11252, 11265, 11265, 11265,
-    11278, 11278, 11278, 11285, 11285, 11285, 11307, 11307, 11307, 11311, 11311, 11311, 11329, 11329, 11329, 11341, 11341, 11341, 11354, 11354, 11354, 11367, 11367, 11367,
-    11374, 11374, 11374, 11384, 11384, 11384, 11399, 11399, 11399, 11411, 11411, 11411, 11423, 11423, 11423, 11435, 11435, 11435, 11443, 11443, 11443, 11459, 11459, 11459,
-    11464, 11464, 11464, 11480, 11480, 11480, 11492, 11492, 11492, 11501, 11501, 11501, 11510, 11510, 11510, 11518, 11518, 11518, 11528, 11528, 11528, 11534, 11534, 11534,
-    11552, 11552, 11552, 11561, 11561, 11561, 11581, 11581, 11581, 11593, 11593, 11593, 11610, 11610, 11610, 11624, 11624, 11624, 11636, 11636, 11636, 11642, 11642, 11642,
-    11653, 11653, 11653, 11664, 11664, 11664, 11682, 11682, 11682, 11688, 11688, 11688, 11696, 11696, 11696, 11729, 11729, 11729, 11767, 11767, 11767, 11805, 11805, 11805,
-    11819, 11819, 11819, 11824, 11824, 11824, 11833, 11833, 11833, 11877, 11877, 11877, 11901, 11901, 11901, 11905, 11905, 11905, 11937, 11937, 11937, 11975, 11975, 11975,
-    12007, 12007, 12007, 12022, 12022, 12022, 12053, 12053, 12053, 12084, 12084, 12084, 12100, 12100, 12100, 12134, 12134, 12134, 12148, 12148, 12148, 12168, 12168, 12168,
-    12195, 12195, 12195, 12222, 12222, 12222, 12266, 12266, 12266, 12306, 12306, 12306, 12344, 12344, 12344, 12387, 12387, 12387, 12392, 12392, 12392, 12419, 12419, 12419,
-    12438, 12438, 12438, 12465, 12465, 12465, 12493, 12493, 12493, 12504, 12504, 12504, 12531, 12531, 12531, 12580, 12580, 12580, 12613, 12613, 12613, 12641, 12641, 12641,
-    12674, 12674, 12674, 12720, 12720, 12720, 12754, 12754, 12754, 12787, 12787, 12787, 12818, 12818, 12818, 12865, 12865, 12865, 12885, 12885, 12885, 12931, 12931, 12931,
-    12962, 12962, 12962, 12992, 12992, 12992, 13046, 13046, 13046, 13092, 13092, 13092, 13117, 13117, 13117, 13153, 13153, 13153, 13194, 13194, 13194, 13232, 13232, 13232,
-    13274, 13274, 13274, 13307, 13307, 13307, 2337, 2337, 2337, 13341, 13341, 13341, 13360, 13360, 13360, 13386, 13386, 13386, 13422, 13422, 13422, 13448, 13448, 13448,
-    13477, 13477, 13477, 13506, 13506, 13506, 13525, 13525, 13525, 13558, 13558, 13558, 13585, 13585, 13585, 13615, 13615, 13615, 13651, 13651, 13651, 13673, 13673, 13673,
-    13694, 13694, 13694, 13723, 13723, 13723, 13740, 13740, 13740, 13758, 13758, 13758, 13778, 13778, 13778, 13803, 13803, 13803, 13836, 13836, 13836, 13866, 13866, 13866,
-    13891, 13891, 13891, 13917, 13917, 13917, 13948, 13948, 13948, 13971, 13971, 13971, 13999, 13999, 13999, 14046, 14046, 14046, 14079, 14079, 14079, 14104, 14104, 14104,
-    14132, 14132, 14132, 14158, 14158, 14158, 14196, 14196, 14196, 14221, 14221, 14221, 14246, 14246, 14246, 14273, 14273, 14273, 14295, 14295, 14295, 14330, 14330, 14330,
-    14343, 14343, 14343, 14382, 14382, 14382, 14407, 14407, 14407, 14439, 14439, 14439, 14462, 14462, 14462, 14485, 14485, 14485, 14512, 14512, 14512, 14544, 14544, 14544,
-    14577, 14577, 14577, 14607, 14607, 14607, 14626, 14626, 14626, 14643, 14643, 14643, 14680, 14680, 14680, 14723, 14723, 14723, 14762, 14762, 14762, 14779, 14779, 14779,
-    14813, 14813, 14813, 14858, 14858, 14858, 14888, 14888, 14888, 14908, 14908, 14908, 14943, 14943, 14943, 14968, 14968, 14968, 14982, 14982, 14982, 15018, 15018, 15018,
-    15054, 15054, 15054, 15092, 15092, 15092, 15111, 15111, 15111, 15142, 15142, 15142, 15149, 15149, 15149, 15172, 15172, 15172, 15193, 15193, 15193, 15215, 15215, 15215,
-    15239, 15239, 15239, 15264, 15264, 15264, 15283, 15283, 15283, 15304, 15304, 15304, 15326, 15326, 15326, 15366, 15366, 15366, 15392, 15392, 15392, 15439, 15439, 15439,
-    15471, 15471, 15471, 15499, 15499, 15499, 15517, 15517, 15517, 15542, 15542, 15542, 15582, 15582, 15582, 15617, 15617, 15617, 15647, 15647, 15647, 15681, 15681, 15681,
-    15692, 15692, 15692, 15731, 15731, 15731, 15774, 15774, 15774, 15802, 15802, 15802, 15807, 15807, 15807, 15843, 15843, 15843, 15872, 15872, 15872, 15904, 15904, 15904,
-    15976, 15976, 15976, 16013, 16013, 16013, 16061, 16061, 16061, 16093, 16093, 16093, 16130, 16130, 16130, 16154, 16154, 16154, 16171, 16171, 16171, 16202, 16202, 16202,
-    16229, 16229, 16229, 16273, 16273, 16273, 16308, 16308, 16308, 16332, 16332, 16332, 16361, 16361, 16361, 16388, 16388, 16388, 16407, 16407, 16407, 16411, 16411, 16411,
-    4397, 4397, 4397, 16443, 16443, 16443, 16479, 16479, 16479, 16510, 16510, 16510, 16547, 16547, 16547, 16588, 16588, 16588, 16609, 16609, 16609, 16645, 16645, 16645,
-    16696, 16696, 16696, 16738, 16738, 16738, 16785, 16785, 16785, 16823, 16823, 16823, 16840, 16840, 16840, 16887, 16887, 16887, 16913, 16913, 16913, 16925, 16925, 16925,
-    16951, 16951, 16951, 16990, 16990, 16990, 17037, 17037, 17037, 17069, 17069, 17069, 17099, 17099, 17099, 17119, 17119, 17119, 17139, 17139, 17139, 17166, 17166, 17166,
-    17185, 17185, 17185, 17195, 17195, 17195, 17213, 17213, 17213, 17242, 17242, 17242, 17260, 17260, 17260, 17299, 17299, 17299, 17302, 17302, 17302, 17330, 17330, 17330,
-    17346, 17346, 17346, 17379, 17379, 17379, 17416, 17416, 17416, 17431, 17431, 17431, 17455, 17455, 17455, 17480, 17480, 17480, 17504, 17504, 17504, 17527, 17527, 17527,
-    17532, 17532, 17532, 17596, 17596, 17596, 17601, 17601, 17601, 17606, 17606, 17606, 17623, 17623, 17623, 17650, 17650, 17650, 17687, 17687, 17687, 17692, 17692, 17692,
-    17705, 17705, 17705, 17731, 17731, 17731, 17744, 17744, 17744, 17769, 17769, 17769, 17800, 17800, 17800, 17836, 17836, 17836, 17849, 17849, 17849, 17882, 17882, 17882,
-    17923, 17923, 17923, 17964, 17964, 17964, 17989, 17989, 17989, 18012, 18012, 18012, 18025, 18025, 18025, 18041, 18041, 18041, 18054, 18054, 18054, 18071, 18071, 18071,
-    18096, 18096, 18096, 18114, 18114, 18114, 18149, 18149, 18149, 18186, 18186, 18186, 18215, 18215, 18215, 18233, 18233, 18233, 18251, 18251, 18251, 18262, 18262, 18262,
-    18297, 18297, 18297, 18318, 18318, 18318, 18331, 18331, 18331, 18350, 18350, 18350, 18362, 18362, 18362, 18404, 18404, 18404, 18441, 18441, 18441, 18490, 18490, 18490,
-    18529, 18529, 18529, 18565, 18565, 18565, 18604, 18604, 18604, 18644, 18644, 18644, 18692, 18692, 18692, 18736, 18736, 18736, 3647, 3647, 3647, 18762, 18762, 18762,
-    18795, 18795, 18795, 18799, 18799, 18799, 18819, 18819, 18819, 18843, 18843, 18843, 18875, 18875, 18875, 18896, 18896, 18896, 18929, 18929, 18929, 18938, 18938, 18938,
-    18957, 18957, 18957, 19009, 19009, 19009, 19047, 19047, 19047, 19081, 19081, 19081, 19119, 19119, 19119, 19153, 19153, 19153, 19191, 19191, 19191, 19225, 19225, 19225,
-    19257, 19257, 19257, 19289, 19289, 19289, 19319, 19319, 19319, 19378, 19378, 19378, 19434, 19434, 19434, 19493, 19493, 19493, 19554, 19554, 19554, 19574, 19574, 19574,
-    19592, 19592, 19592, 19596, 19596, 19596, 19620, 19620, 19620, 19637, 19637, 19637, 19675, 19675, 19675, 19719, 19719, 19719, 19761, 19761, 19761, 19774, 19774, 19774,
-    19793, 19793, 19793, 19830, 19830, 19830, 19857, 19857, 19857, 19890, 19890, 19890, 19917, 19917, 19917, 19935, 19935, 19935, 19954, 19954, 19954, 19965, 19965, 19965,
-    19977, 19977, 19977, 20006, 20006, 20006, 20027, 20027, 20027, 20054, 20054, 20054, 20084, 20084, 20084, 20126, 20126, 20126, 20164, 20164, 20164, 20187, 20187, 20187,
-    20231, 20231, 20231, 20257, 20257, 20257, 20283, 20283, 20283, 20307, 20307, 20307, 20324, 20324, 20324, 20356, 20356, 20356, 20375, 20375, 20375, 20408, 20408, 20408,
-    20429, 20429, 20429, 20454, 20454, 20454, 20479, 20479, 20479, 20513, 20513, 20513, 20544, 20544, 20544, 20581, 20581, 20581, 20614, 20614, 20614, 20651, 20651, 20651,
-    20657, 20657, 20657, 20695, 20695, 20695, 2123, 2123, 2123, 20725, 20725, 20725, 20746, 20746, 20746, 20765, 20765, 20765, 20791, 20791, 20791, 20828, 20828, 20828,
-    20865, 20865, 20865, 20887, 20887, 20887, 20926, 20926, 20926, 20961, 20961, 20961, 20993, 20993, 20993, 21015, 21015, 21015, 21021, 21021, 21021, 21027, 21027, 21027,
-    21065, 21065, 21065, 21078, 21078, 21078, 21115, 21115, 21115, 21155, 21155, 21155, 21189, 21189, 21189, 21231, 21231, 21231, 21282, 21282, 21282, 21303, 21303, 21303,
-    21325, 21325, 21325, 21342, 21342, 21342, 21385, 21385, 21385, 21425, 21425, 21425, 21457, 21457, 21457, 21462, 21462, 21462, 21489, 21489, 21489, 21516, 21516, 21516,
-    21545, 21545, 21545, 21573, 21573, 21573, 21597, 21597, 21597, 21633, 21633, 21633, 21661, 21661, 21661, 21681, 21681, 21681, 21704, 21704, 21704, 21723, 21723, 21723,
-    21753, 21753, 21753, 21768, 21768, 21768, 21794, 21794, 21794, 21832, 21832, 21832, 21850, 21850, 21850, 21868, 21868, 21868, 4715, 4715, 4715, 21885, 21885, 21885,
-    21921, 21921, 21921, 1061, 1061, 1061, 21942, 21942, 21942, 21959, 21959, 21959, 21974, 21974, 21974, 21989, 21989, 21989, 22005, 22005, 22005, 22044, 22044, 22044,
-    22075, 22075, 22075, 22111, 22111, 22111, 22152, 22152, 22152, 4750, 4750, 4750, 22186, 22186, 22186, 22216, 22216, 22216, 22240, 22240, 22240, 22259, 22259, 22259,
-    22268, 22268, 22268, 22289, 22289, 22289, 22297, 22297, 22297, 22305, 22305, 22305, 4408, 4408, 4408, 22320, 22320, 22320, 22334, 22334, 22334, 22347, 22347, 22347,
-    22351, 22351, 22351, 5549, 5549, 5549, 22354, 22354, 22354, 22361, 22361, 22361, 22388, 22388, 22388, 22394, 22394, 22394, 22404, 22404, 22404, 22408, 22408, 22408,
-    22411, 22411, 22411, 22417, 22417, 22417, 22428, 22428, 22428, 22435, 22435, 22435, 22443, 22443, 22443, 22455, 22455, 22455, 22460, 22460, 22460, 22478, 22478, 22478,
-    22490, 22490, 22490, 22496, 22496, 22496, 22514, 22514, 22514, 22530, 22530, 22530, 22539, 22539, 22539, 22547, 22547, 22547, 3315, 3315, 3315, 22556, 22556, 22556,
-    3373, 3373, 3373, 22561, 22561, 22561, 22571, 22571, 22571, 22585, 22585, 22585, 22596, 22619, 22619, 22635, 22635, 22635, 22644, 22644, 22644, 22663, 22663, 22663,
-    22701, 22701, 22701, 22708, 22708, 22708, 22715, 22715, 22715, 22730, 22730, 22730, 22749, 22749, 22749, 22766, 22766, 22766, 22789, 22789, 22789, 22804, 22804, 22804,
-    22810, 22810, 22810, 22815, 22815, 22815, 22822, 22822, 22822, 22830, 22830, 22830, 22836, 22836, 22836, 22843, 22843, 22843, 22849, 22863, 22863, 22867, 22882, 22882,
-    22890, 22906, 22906, 22912, 22912, 22912, 22920, 22920, 22920, 22927, 22927, 22927, 22937, 22937, 22937, 22954, 22954, 22954, 22967, 22967, 22967, 22986, 22986, 22986,
-    22991, 22991, 22991, 22995, 22995, 22995, 22998, 22998, 22998, 23006, 23006, 23006, 23016, 23016, 23016, 23027, 23027, 23027, 23039, 23039, 23039, 23050, 23050, 23050,
-    23064, 23064, 23064, 23075, 23075, 23075, 23085, 23085, 23085, 23089, 23089, 23089, 23093, 23093, 23093, 23102, 23102, 23102, 23113, 23113, 23113, 23127, 23127, 23127,
-    23137, 23137, 23137, 23142, 23142, 23142, 23152, 23152, 23152, 23162, 23162, 23162, 23169, 23169, 23169, 23176, 23176, 23176, 23188, 23188, 23188, 23202, 23202, 23202,
-    23211, 23211, 23211, 23225, 23225, 23225, 23235, 23235, 23235, 23250, 23250, 23250, 23260, 23260, 23260, 23271, 23271, 23271, 23280, 23280, 23280, 21457, 21457, 21457,
-    23285, 23285, 23285, 23293, 23293, 23293, 23324, 23324, 23324, 23337, 23337, 23337, 23353, 23353, 23353, 23374, 23374, 23374, 23394, 23394, 23394, 23406, 23406, 23406,
-    23416, 23416, 23416, 23428, 23428, 23428, 23436, 23436, 23436, 23445, 23445, 23445, 23458, 23458, 23458, 23477, 23477, 23477, 23501, 23501, 23501, 23530, 23530, 23530,
-    23555, 23555, 23555, 23567, 23567, 23567, 23573, 23573, 23573, 23597, 23597, 23597, 23621, 23621, 23621, 1137, 1137, 1137, 23633, 23633, 23633, 23647, 23647, 23647,
-    23660, 23660, 23660, 23674, 23674, 23674, 23693, 23693, 23693, 10146, 10146, 10146, 23707, 23707, 23707, 23722, 23722, 23722, 23735, 23735, 23735, 23741, 23741, 23741,
-    23760, 23760, 23760, 23779, 23779, 23779, 23797, 23797, 23797, 23808, 23808, 23808, 23817, 23817, 23817, 23838, 23838, 23838, 23853, 23853, 23853, 23871, 23871, 23871,
-    23879, 23879, 23879, 23892, 23892, 23892, 23907, 23907, 23907, 3184, 3184, 3184, 23918, 23918, 23918, 23936, 23936, 23936, 23952, 23952, 23952, 23968, 23968, 23968,
-    23980, 23980, 23980, 23996, 23996, 23996, 185, 185, 185, 24003, 24003, 24003, 24026, 24026, 24026, 24040, 24040, 24040, 24048, 24048, 24048, 24056, 24056, 24056,
-    24069, 24069, 24069, 1560, 1560, 1560, 24081, 24081, 24081, 24095, 24095, 24095, 24116, 24116, 24116, 24133, 24133, 24133, 24149, 24149, 24149, 24169, 24169, 24169,
-    24184, 24184, 24184, 24193, 24193, 24193, 24208, 24208, 24208, 24233, 24233, 24233, 24251, 24251, 24251, 24269, 24269, 24269, 24279, 24279, 24279, 24288, 24288, 24288,
-    24306, 24306, 24306, 24329, 24329, 24329, 24343, 24343, 24343, 24350, 24350, 24350, 24364, 24364, 24364, 24373, 24373, 24373, 3652, 3652, 3652, 24385, 24385, 24385,
-    22804, 22804, 22804, 24400, 24400, 24400, 24409, 24409, 24409, 24429, 24429, 24429, 24443, 24443, 24443, 24464, 24464, 24464, 24481, 24481, 24481, 24496, 24496, 24496,
-    24520, 24520, 24520, 24541, 24541, 24541, 24559, 24559, 24559, 24576, 24576, 24576, 24591, 24591, 24591, 24608, 24608, 24608, 24617, 24617, 24617, 24622, 24622, 24622,
-    24628, 24628, 24628, 24639, 24639, 24639, 24657, 24657, 24657, 24673, 24673, 24673, 24685, 24685, 24685, 24699, 24699, 24699, 24717, 24717, 24717, 24725, 24725, 24725,
-    24738, 24738, 24738, 24747, 24747, 24747, 24763, 24763, 24763, 24774, 24774, 24774, 24789, 24789, 24789, 24800, 24800, 24800, 24819, 24819, 24819, 24836, 24836, 24836,
-    24853, 24853, 24853, 24859, 24859, 24859, 24879, 24879, 24879, 24889, 24889, 24889, 24905, 24905, 24905, 24915, 24915, 24915, 24925, 24925, 24925, 24939, 24939, 24939,
-    24948, 24948, 24948, 24953, 24953, 24953, 24960, 24960, 24960, 24969, 24969, 24969, 24986, 24986, 24986, 24998, 24998, 24998, 1032, 1032, 1032, 25014, 25014, 25014,
-    25050, 25050, 25050, 25064, 25064, 25064, 25075, 25075, 25075, 25079, 25079, 25079, 25083, 25083, 25083, 25087, 25087, 25087, 25098, 25098, 25098, 25110, 25110, 25110,
-    25128, 25128, 25128, 25142, 25142, 25142, 25159, 25159, 25159, 25175, 25175, 25175, 25196, 25196, 25196, 25207, 25207, 25207, 25224, 25224, 25224, 25237, 25237, 25237,
-    25251, 25251, 25251, 25280, 25280, 25280, 25293, 25293, 25293, 25322, 25322, 25322, 25345, 25345, 25345, 25367, 25367, 25367, 25392, 25392, 25392, 25397, 25397, 25397,
-    25402, 25402, 25402, 25414, 25414, 25414, 25430, 25430, 25430, 25449, 25449, 25449, 25460, 25460, 25460, 25477, 25477, 25477, 25494, 25494, 25494, 25518, 25518, 25518,
-    25531, 25531, 25531, 25548, 25548, 25548, 25565, 25565, 25565, 25573, 25573, 25573, 25594, 25594, 25594, 25603, 25603, 25603, 25607, 25607, 25607, 25634, 25634, 25634,
-    25660, 25660, 25660, 25678, 25678, 25678, 25708, 25708, 25708, 25712, 25712, 25712, 25722, 25722, 25722, 25732, 25732, 25732, 25740, 25740, 25740, 25755, 25755, 25755,
-    25763, 25763, 25763, 25768, 25768, 25768, 25773, 25773, 25773, 25781, 25781, 25781, 25792, 25792, 25792, 25802, 25802, 25802, 25812, 25812, 25812, 25824, 25824, 25824,
-    25834, 25834, 25834, 25843, 25843, 25843, 22836, 22836, 22836, 25856, 25856, 25856, 25864, 25864, 25864, 25873, 25873, 25873, 25882, 25882, 25882, 25893, 25893, 25893,
-    25905, 25905, 25905, 25915, 25915, 25915, 25920, 25920, 25920, 25927, 25927, 25927, 25932, 25932, 25932, 25939, 25939, 25939, 25945, 25945, 25945, 5405, 5405, 5405,
-    25952, 25952, 25952, 25960, 25960, 25960, 25975, 25975, 25975, 25980, 25980, 25980, 25992, 25992, 25992, 25998, 25998, 25998, 26008, 26008, 26008, 26017, 26017, 26017,
-    26025, 26025, 26025, 26033, 26033, 26033, 26041, 26041, 26041, 26046, 26046, 26046, 26051, 26051, 26051, 26061, 26061, 26061, 26070, 26070, 26070, 26078, 26078, 26078,
-    26109, 26109, 26116, 26120, 26120, 26120, 26140, 26140, 26140, 26163, 26163, 26163, 26179, 26179, 26179, 26195, 26195, 26195, 26208, 26208, 26208, 26222, 26222, 26222,
-    26235, 26235, 26235, 26271, 26271, 26271, 26287, 26287, 26287, 26303, 26303, 26303, 26308, 26308, 26308, 26312, 26312, 26312, 26318, 26318, 26318, 26323, 26323, 26323,
-    26386, 26386, 26386, 26449, 26449, 26449, 26489, 26489, 26489, 26551, 26551, 26551, 26603, 26603, 26603, 26647, 26647, 26647, 26683, 26683, 26683, 26692, 26692, 26692,
-    26720, 26720, 26720, 26762, 26762, 26762, 26789, 26789, 26789, 26817, 26817, 26817, 26827, 26827, 26827, 26852, 26852, 26852, 26861, 26861, 26861, 26901, 26901, 26901,
-    26945, 26945, 26945, 26957, 26957, 26957, 27002, 27002, 27002, 27012, 27012, 27012, 27023, 27023, 27023, 27032, 27032, 27032, 27041, 27041, 27041, 27047, 27047, 27047,
-    27051, 27051, 27051, 27065, 27065, 27065, 27079, 27079, 27079,
+    542, 542, 542, 547, 547, 547, 552, 552, 572, 580, 580, 597, 603, 603, 603, 612, 612, 612, 628, 628, 628, 647, 647, 647,
+    667, 667, 667, 676, 676, 676, 689, 689, 689, 713, 713, 713, 723, 723, 723, 737, 737, 737, 751, 751, 751, 774, 774, 774,
+    789, 789, 789, 811, 811, 811, 832, 832, 832, 852, 852, 852, 871, 871, 871, 889, 889, 889, 905, 905, 905, 921, 921, 921,
+    939, 939, 939, 944, 970, 970, 982, 1012, 1012, 1026, 1026, 1026, 1030, 1030, 1030, 1035, 1035, 1035, 1043, 1043, 1043, 1049, 1049, 1049,
+    1057, 1057, 1057, 1062, 1062, 1062, 1072, 1072, 1072, 1085, 1085, 1085, 1093, 1093, 1093, 1101, 1101, 1101, 1110, 1110, 1124, 1130, 1130, 1130,
+    1137, 1137, 1137, 1146, 1146, 1146, 1156, 1156, 1156, 1165, 1165, 1165, 1177, 1177, 1177, 1185, 1185, 1197, 1206, 1206, 1218, 1227, 1227, 1227,
+    1255, 1255, 1255, 1279, 1279, 1279, 1299, 1299, 1299, 1316, 1316, 1316, 1332, 1332, 1332, 1343, 1343, 1343, 1353, 1353, 1353, 1358, 1358, 1358,
+    1364, 1364, 1364, 1399, 1399, 1399, 1408, 1408, 1408, 1440, 1440, 1440, 1463, 1463, 1463, 1506, 1506, 1506, 1525, 1525, 1525, 1548, 1548, 1548,
+    1553, 1553, 1568, 1576, 1576, 1576, 1591, 1591, 1591, 1600, 1600, 1600, 1605, 1605, 1605, 1617, 1617, 1617, 1625, 1625, 1625, 1635, 1635, 1653,
+    1663, 1663, 1663, 1681, 1681, 1681, 1689, 1689, 1689, 1715, 1715, 1726, 1733, 1733, 1733, 1751, 1751, 1768, 1775, 1775, 1775, 1794, 1794, 1794,
+    1802, 1802, 1802, 1808, 1808, 1808, 1820, 1820, 1820, 1826, 1826, 1826, 1835, 1835, 1835, 1840, 1840, 1840, 1845, 1845, 1845, 1851, 1851, 1851,
+    1864, 1864, 1864, 1869, 1869, 1869, 1893, 1893, 1893, 1931, 1931, 1931, 1945, 1945, 1945, 1953, 1953, 1953, 1994, 1994, 1994, 2038, 2038, 2038,
+    2075, 2075, 2075, 2085, 2085, 2085, 2121, 2121, 2121, 2131, 2131, 2131, 2140, 2140, 2140, 2147, 2147, 2147, 2157, 2157, 2157, 2163, 2163, 2163,
+    2163, 2163, 2163, 2168, 2168, 2168, 2182, 2182, 2182, 2190, 2190, 2190, 2200, 2200, 2213, 2220, 2220, 2220, 2264, 2264, 2264, 2317, 2317, 2317,
+    2377, 2377, 2377, 2406, 2406, 2406, 2440, 2440, 2440, 2483, 2483, 2483, 2523, 2523, 2523, 2557, 2557, 2557, 2579, 2579, 2579, 2610, 2610, 2610,
+    2638, 2638, 2638, 2666, 2666, 2666, 2688, 2688, 2688, 2719, 2719, 2719, 2747, 2747, 2747, 2775, 2775, 2775, 2808, 2808, 2808, 2850, 2850, 2850,
+    2889, 2889, 2889, 2913, 2913, 2913, 2935, 2935, 2935, 2961, 2961, 2961, 2985, 2985, 2985, 3018, 3018, 3018, 3056, 3056, 3056, 1177, 1177, 1177,
+    3068, 3068, 3068, 3075, 3075, 3075, 3084, 3084, 3084, 3092, 3092, 3092, 3099, 3099, 3099, 3106, 3106, 3106, 3113, 3113, 3113, 3122, 3122, 3122,
+    3132, 3132, 3132, 3136, 3136, 3136, 3144, 3144, 3144, 3153, 3153, 3153, 3161, 3161, 3161, 3170, 3170, 3170, 3197, 3197, 3197, 3224, 3224, 3224,
+    3232, 3232, 3232, 3242, 3242, 3242, 3261, 3261, 3261, 3273, 3273, 3273, 3291, 3291, 3291, 3305, 3305, 3305, 3319, 3319, 3319, 3327, 3327, 3327,
+    3349, 3349, 3349, 3355, 3355, 3355, 3361, 3361, 3361, 3367, 3367, 3367, 3367, 3367, 3367, 3372, 3372, 3372, 3378, 3378, 3378, 3382, 3382, 3382,
+    3387, 3387, 3387, 3396, 3396, 3396, 3372, 3372, 3372, 3401, 3401, 3401, 3406, 3406, 3406, 3413, 3413, 3413, 3378, 3378, 3378, 3419, 3419, 3419,
+    3426, 3426, 3426, 3430, 3430, 3430, 3437, 3437, 3437, 3443, 3443, 3443, 3450, 3450, 3450, 3457, 3457, 3457, 3470, 3470, 3470, 3484, 3484, 3484,
+    3497, 3497, 3497, 3509, 3509, 3509, 3526, 3526, 3526, 3534, 3534, 3534, 3543, 3543, 3543, 3556, 3556, 3556, 3566, 3566, 3566, 3576, 3576, 3576,
+    3584, 3584, 3584, 3595, 3595, 3595, 3607, 3607, 3607, 3624, 3624, 3624, 3644, 3644, 3644, 3652, 3652, 3652, 3664, 3664, 3664, 3670, 3670, 3670,
+    3679, 3679, 3679, 3687, 3687, 3687, 3692, 3692, 3692, 3698, 3698, 3698, 3706, 3706, 3706, 3711, 3711, 3711, 3716, 3716, 3716, 3730, 3730, 3730,
+    3735, 3735, 3735, 3751, 3751, 3751, 3760, 3760, 3760, 3768, 3768, 3768, 3777, 3777, 3777, 3781, 3781, 3781, 3791, 3791, 3791, 3806, 3806, 3806,
+    3815, 3815, 3815, 3826, 3826, 3826, 3830, 3830, 3830, 3850, 3850, 3850, 3861, 3861, 3861, 3872, 3872, 3872, 3883, 3883, 3883, 3896, 3896, 3896,
+    3906, 3906, 3906, 3917, 3917, 3917, 3931, 3931, 3931, 3946, 3946, 3946, 3963, 3963, 3963, 3979, 3979, 3979, 3993, 3993, 3993, 3999, 3999, 3999,
+    4014, 4014, 4014, 4022, 4022, 4022, 4040, 4040, 4040, 4064, 4064, 4064, 4092, 4092, 4092, 4109, 4109, 4109, 4127, 4127, 4127, 4145, 4145, 4145,
+    4154, 4154, 4154, 4162, 4162, 4162, 4176, 4176, 4176, 4191, 4191, 4191, 4205, 4205, 4205, 4219, 4219, 4219, 4234, 4234, 4234, 4248, 4248, 4248,
+    4253, 4253, 4253, 4272, 4272, 4272, 4293, 4293, 4293, 4302, 4302, 4302, 4306, 4306, 4306, 4319, 4319, 4319, 4333, 4333, 4333, 4347, 4347, 4347,
+    4357, 4357, 4357, 4368, 4368, 4368, 4372, 4372, 4372, 4383, 4383, 4383, 4401, 4401, 4401, 4406, 4406, 4406, 4411, 4411, 4411, 4416, 4416, 4416,
+    4421, 4421, 4421, 4437, 4437, 4437, 4442, 4442, 4442, 4448, 4448, 4448, 4453, 4453, 4453, 4461, 4461, 4461, 4469, 4469, 4469, 4478, 4478, 4478,
+    4492, 4492, 4492, 4505, 4505, 4505, 4519, 4519, 4519, 4526, 4526, 4526, 4540, 4540, 4540, 4557, 4557, 4557, 4567, 4567, 4567, 4587, 4587, 4587,
+    1835, 1835, 1835, 4607, 4607, 4607, 4617, 4617, 4617, 4629, 4629, 4629, 4636, 4636, 4636, 4646, 4646, 4646, 4664, 4664, 4664, 4672, 4672, 4672,
+    4680, 4680, 4680, 4685, 4685, 4685, 4692, 4692, 4692, 4704, 4704, 4704, 4717, 4717, 4717, 4729, 4729, 4729, 4735, 4735, 4735, 4747, 4747, 4747,
+    4755, 4755, 4755, 4760, 4760, 4760, 4774, 4774, 4774, 4790, 4790, 4790, 4795, 4795, 4795, 4799, 4799, 4799, 4809, 4809, 4809, 4821, 4821, 4821,
+    4830, 4830, 4830, 4860, 4860, 4860, 4887, 4887, 4887, 4918, 4918, 4918, 4944, 4944, 4944, 4972, 4972, 4972, 4995, 4995, 4995, 5011, 5011, 5011,
+    5032, 5032, 5032, 5053, 5053, 5053, 5080, 5080, 5080, 5103, 5103, 5103, 5127, 5127, 5127, 5158, 5158, 5158, 5176, 5176, 5176, 5194, 5194, 5194,
+    5218, 5218, 5218, 5239, 5239, 5239, 5261, 5261, 5261, 5280, 5280, 5280, 5300, 5300, 5300, 5321, 5321, 5321, 5349, 5349, 5349, 5371, 5371, 5371,
+    1062, 1062, 1062, 5393, 5393, 5393, 5400, 5400, 5400, 5407, 5407, 5407, 5423, 5423, 5423, 5429, 5429, 5429, 5437, 5437, 5437, 5445, 5445, 5445,
+    5450, 5450, 5450, 5457, 5457, 5457, 5464, 5464, 5464, 5475, 5475, 5475, 5486, 5486, 5486, 5503, 5503, 5503, 5511, 5511, 5511, 5519, 5519, 5519,
+    5556, 5556, 5556, 5589, 5589, 5589, 5599, 5599, 5599, 5639, 5639, 5639, 5680, 5680, 5680, 5713, 5713, 5713, 5744, 5744, 5744, 5753, 5753, 5753,
+    5776, 5776, 5776, 5783, 5783, 5783, 5795, 5795, 5795, 5818, 5818, 5818, 5829, 5829, 5829, 5844, 5844, 5844, 5858, 5858, 5858, 5883, 5883, 5883,
+    5893, 5893, 5893, 5929, 5929, 5929, 5942, 5942, 5942, 5952, 5952, 5952, 5983, 5983, 5983, 6014, 6014, 6014, 6051, 6051, 6051, 6086, 6086, 6086,
+    6123, 6123, 6123, 6152, 6152, 6152, 6158, 6158, 6158, 6167, 6167, 6167, 6188, 6188, 6188, 6202, 6202, 6202, 6226, 6226, 6226, 6248, 6248, 6248,
+    6253, 6253, 6253, 6263, 6263, 6263, 6272, 6272, 6272, 572, 572, 572, 6281, 6281, 6281, 6290, 6290, 6290, 6300, 6300, 6300, 6305, 6305, 6305,
+    6317, 6317, 6317, 6339, 6339, 6339, 6348, 6348, 6348, 6361, 6361, 6361, 6372, 6372, 6372, 6383, 6383, 6383, 6397, 6397, 6397, 6410, 6410, 6410,
+    6423, 6423, 6423, 6438, 6438, 6438, 6449, 6449, 6449, 6469, 6469, 6469, 6478, 6478, 6478, 6483, 6483, 6483, 6519, 6519, 6519, 6538, 6538, 6538,
+    6548, 6548, 6548, 6560, 6560, 6560, 6573, 6573, 6573, 6583, 6583, 6583, 6593, 6593, 6593, 6612, 6612, 6612, 6665, 6665, 6665, 6708, 6708, 6708,
+    6740, 6740, 6740, 6787, 6787, 6787, 6833, 6833, 6833, 6885, 6885, 6885, 6931, 6931, 6931, 6965, 6965, 6965, 6972, 6972, 6972, 6977, 6977, 6977,
+    4448, 4448, 4448, 6982, 6982, 6982, 6986, 6986, 6986, 6992, 6992, 6992, 6998, 6998, 6998, 7008, 7008, 7008, 7031, 7031, 7031, 7042, 7042, 7042,
+    7055, 7055, 7055, 7067, 7067, 7067, 7090, 7090, 7090, 7100, 7100, 7100, 7121, 7121, 7121, 7130, 7130, 7130, 7142, 7142, 7142, 7152, 7152, 7152,
+    7160, 7160, 7160, 7172, 7172, 7172, 7180, 7180, 7180, 7187, 7187, 7187, 7206, 7206, 7206, 7219, 7219, 7219, 7229, 7229, 7229, 7240, 7240, 7240,
+    7259, 7259, 7259, 7273, 7273, 7273, 7285, 7285, 7285, 7293, 7293, 7293, 162, 162, 162, 7307, 7307, 7307, 7324, 7324, 7324, 7329, 7329, 7329,
+    7342, 7342, 7342, 7357, 7357, 7357, 7366, 7366, 7366, 7375, 7375, 7375, 7385, 7385, 7385, 7389, 7389, 7389, 7395, 7395, 7395, 7436, 7436, 7436,
+    7455, 7455, 7455, 538, 538, 538, 7468, 7468, 7468, 7479, 7479, 7479, 7484, 7484, 7484, 7492, 7492, 7492, 7324, 7324, 7324, 7496, 7496, 7496,
+    7504, 7504, 7504, 7512, 7512, 7512, 1062, 1062, 1062, 7518, 7518, 7518, 7553, 7553, 7553, 7567, 7567, 7567, 7577, 7577, 7577, 7594, 7606, 7606,
+    7615, 7615, 7615, 7626, 7626, 7626, 7637, 7637, 7637, 7648, 7648, 7648, 7654, 7654, 7654, 7667, 7667, 7667, 7680, 7680, 7680, 7693, 7693, 7693,
+    7707, 7707, 7707, 7721, 7721, 7721, 7732, 7745, 7745, 7753, 7753, 7753, 7764, 7764, 7764, 7775, 7775, 7775, 7806, 7806, 7806, 7833, 7833, 7833,
+    7846, 7846, 7846, 7863, 7863, 7863, 7880, 7880, 7880, 7885, 7885, 7885, 7910, 7910, 7910, 7921, 7921, 7921, 7958, 7958, 7958, 7995, 7995, 7995,
+    8036, 8036, 8036, 8067, 8067, 8067, 8103, 8103, 8103, 8131, 8131, 8131, 8156, 8156, 8156, 8163, 8163, 8163, 8169, 8169, 8169, 8195, 8195, 8195,
+    8225, 8225, 8225, 8244, 8244, 8244, 8258, 8258, 8258, 8275, 8275, 8275, 8280, 8280, 8280, 8294, 8294, 8294, 8313, 8313, 8313, 8322, 8322, 8322,
+    8344, 8344, 8344, 8362, 8362, 8362, 8380, 8380, 8380, 8419, 8419, 8419, 8432, 8432, 8432, 8458, 8458, 8458, 8479, 8479, 8479, 8500, 8500, 8500,
+    8505, 8505, 8505, 8518, 8518, 8518, 8534, 8534, 8534, 8553, 8553, 8553, 8566, 8566, 8566, 8587, 8587, 8587, 8596, 8596, 8596, 8624, 8624, 8624,
+    8678, 8678, 8678, 8716, 8716, 8716, 8748, 8748, 8748, 8754, 8773, 8773, 8785, 8810, 8810, 8825, 8825, 8825, 8842, 8883, 8910, 8933, 8975, 9003,
+    9025, 9025, 9025, 9032, 9032, 9032, 9040, 9040, 9040, 9064, 9064, 9064, 9076, 9076, 9076, 9083, 9083, 9083, 9096, 9107, 9107, 9111, 9121, 9121,
+    9124, 9124, 9124, 9132, 9132, 9132, 9140, 9140, 9140, 9144, 9144, 9144, 9158, 9158, 9158, 9190, 9190, 9190, 9204, 9204, 9204, 9244, 9244, 9244,
+    9279, 9279, 9279, 9312, 9312, 9312, 9349, 9349, 9349, 9386, 9386, 9386, 9427, 9447, 9447, 9454, 547, 547, 9465, 9465, 9465, 9472, 9472, 9472,
+    9479, 9511, 9511, 9527, 9527, 9527, 9534, 9534, 9534, 9540, 9540, 9540, 9545, 9567, 9567, 9573, 9573, 9573, 9579, 9592, 9592, 9599, 9609, 9609,
+    9614, 9614, 9614, 9623, 9623, 9623, 7385, 7385, 7385, 9628, 9628, 9628, 9636, 9636, 9636, 9641, 9641, 9641, 9646, 9646, 9646, 9651, 9669, 9669,
+    9675, 9675, 9675, 9682, 9682, 9682, 9689, 9689, 9689, 9693, 9693, 9693, 9699, 9699, 9699, 9704, 9715, 9715, 9721, 9721, 9721, 9725, 9725, 9725,
+    9729, 9729, 9729, 9736, 9736, 9736, 9745, 9745, 9745, 9754, 9754, 9754, 9760, 9776, 9776, 9789, 9789, 9789, 9795, 9795, 9795, 9804, 9804, 9804,
+    9811, 9811, 9811, 9822, 9822, 9822, 9832, 9832, 9832, 9838, 9838, 9838, 9846, 9846, 9846, 9857, 9857, 9857, 9870, 9870, 9870, 9902, 9902, 9902,
+    9936, 9936, 9936, 9965, 9965, 9965, 10000, 10000, 10000, 10016, 10016, 10016, 10021, 10021, 10021, 10028, 10028, 10028, 10040, 10040, 10040, 10052, 10052, 10052,
+    10057, 10057, 10057, 10072, 10072, 10072, 10078, 10078, 10078, 10088, 10088, 10088, 10100, 10100, 10100, 10119, 10119, 10119, 10139, 10139, 10139, 10159, 10159, 10159,
+    10187, 10187, 10187, 10217, 10217, 10217, 10263, 10263, 10263, 10304, 10304, 10304, 10344, 10344, 10344, 10384, 10384, 10384, 10422, 10422, 10422, 10436, 10436, 10436,
+    10478, 10478, 10478, 10485, 10485, 10485, 10493, 10493, 10493, 10498, 10498, 10498, 10507, 10507, 10507, 10513, 10513, 10513, 10529, 10529, 10529, 6478, 6478, 6478,
+    10536, 10536, 10536, 10545, 10545, 10545, 10560, 10560, 10560, 10568, 10568, 10568, 10576, 10576, 10576, 10583, 10583, 10583, 10595, 10620, 10620, 10632, 10632, 10632,
+    10643, 10643, 10643, 338, 338, 338, 10649, 10649, 10649, 10657, 10657, 10657, 10664, 10664, 10664, 10670, 10670, 10670, 10680, 10680, 10680, 10685, 10685, 10685,
+    10690, 10690, 10690, 10699, 10699, 10699, 10711, 10711, 10711, 10715, 10715, 10715, 10720, 10720, 10720, 10734, 10734, 10734, 10744, 10744, 10744, 10754, 10772, 10772,
+    10786, 10786, 10786, 10797, 10824, 10824, 10837, 10837, 10837, 10845, 10845, 10845, 10856, 10856, 10856, 10866, 10866, 10866, 8500, 8500, 8500, 10875, 10875, 10875,
+    10879, 10888, 10888, 10892, 10892, 10892, 10898, 10898, 10898, 10909, 10909, 10909, 10922, 10922, 10922, 8500, 8500, 8500, 5423, 5423, 5423, 10929, 10929, 10929,
+    10936, 10936, 10936, 10955, 10955, 10955, 10965, 10965, 10965, 10970, 10970, 10970, 10974, 11034, 11074, 11100, 11154, 11154, 11182, 11233, 11271, 11295, 11295, 11295,
+    11302, 11302, 11302, 11310, 11310, 11310, 11319, 11319, 11319, 9567, 9567, 9567, 11328, 11328, 11328, 11335, 11335, 11335, 11347, 11347, 11347, 11353, 11353, 11353,
+    11362, 11362, 11362, 11375, 11375, 11375, 11384, 11384, 11384, 11390, 11390, 11390, 11401, 11401, 11401, 11401, 11401, 11401, 11410, 11410, 11410, 11457, 11457, 11457,
+    11492, 11492, 11492, 11537, 11537, 11537, 11545, 11545, 11545, 11553, 11553, 11553, 11570, 11570, 11570, 11585, 11585, 11585, 11600, 11600, 11600, 11611, 11611, 11611,
+    11625, 11625, 11625, 11638, 11638, 11638, 11656, 11656, 11656, 11679, 11679, 11679, 11690, 11690, 11690, 11703, 11703, 11703, 11710, 11710, 11710, 11741, 11741, 11741,
+    11749, 11749, 11749, 11768, 11768, 11768, 11779, 11779, 11779, 11791, 11791, 11791, 11832, 11832, 11832, 11875, 11875, 11875, 11904, 11904, 11904, 11912, 11912, 11912,
+    11926, 11926, 11926, 11969, 11969, 11969, 11991, 11991, 11991, 12005, 12005, 12005, 12020, 12020, 12020, 12034, 12034, 12034, 12049, 12049, 12049, 12071, 12071, 12071,
+    12081, 12081, 12081, 12101, 12101, 12101, 12112, 12112, 12112, 12148, 12148, 12148, 12184, 12184, 12184, 12216, 12216, 12216, 12235, 12235, 12235, 12263, 12263, 12263,
+    12276, 12276, 12276, 12288, 12288, 12288, 12318, 12318, 12318, 12354, 12354, 12354, 12369, 12369, 12369, 12376, 45, 45, 12401, 12401, 12401, 12421, 12447, 12447,
+    7479, 7479, 7479, 1062, 1062, 1062, 12462, 12462, 12462, 12470, 12470, 12470, 12475, 12475, 12475, 12483, 12483, 12483, 12496, 12496, 12496, 12509, 12509, 12509,
+    12516, 12516, 12516, 12538, 12538, 12538, 12542, 12542, 12542, 12560, 12560, 12560, 12572, 12572, 12572, 12585, 12585, 12585, 12598, 12598, 12598, 12605, 12605, 12605,
+    12615, 12615, 12615, 12630, 12630, 12630, 12642, 12642, 12642, 12654, 12654, 12654, 12666, 12666, 12666, 12674, 12674, 12674, 12690, 12690, 12690, 12699, 12699, 12699,
+    12707, 12707, 12707, 12715, 12715, 12727, 1043, 1043, 1043, 12732, 12732, 12732, 12784, 12784, 12784, 12789, 12789, 12789, 12805, 12805, 12805, 12817, 12817, 12817,
+    12842, 12842, 12842, 12851, 12851, 12851, 12860, 12860, 12860, 12868, 12868, 12868, 9693, 9693, 9693, 12878, 12878, 12878, 12896, 12911, 12911, 12917, 12917, 12917,
+    12926, 12926, 12926, 12946, 12946, 12946, 12958, 12958, 12958, 12975, 12975, 12975, 12989, 12989, 12989, 13001, 13001, 13001, 13007, 13007, 13007, 13018, 13018, 13018,
+    13029, 13029, 13029, 13047, 13047, 13047, 13053, 13053, 13053, 13061, 13061, 13061, 13094, 13094, 13094, 13132, 13132, 13132, 13170, 13170, 13170, 13184, 13184, 13184,
+    13189, 13189, 13189, 13233, 13233, 13233, 13257, 13257, 13257, 13261, 13261, 13261, 13293, 13293, 13293, 13331, 13331, 13331, 13363, 13363, 13363, 13378, 13378, 13378,
+    13409, 13409, 13409, 13440, 13440, 13440, 13456, 13456, 13456, 13490, 13490, 13490, 13504, 13504, 13504, 13524, 13524, 13524, 13551, 13551, 13551, 13578, 13578, 13578,
+    13622, 13622, 13622, 13662, 13662, 13662, 13700, 13700, 13700, 13743, 13743, 13743, 13748, 13748, 13748, 13775, 13775, 13775, 13794, 13794, 13794, 13821, 13821, 13821,
+    13849, 13849, 13849, 13860, 13860, 13860, 13887, 13887, 13887, 13936, 13936, 13936, 13969, 13969, 13969, 13997, 13997, 13997, 14030, 14030, 14030, 14076, 14076, 14076,
+    14110, 14110, 14110, 14143, 14143, 14143, 14174, 14174, 14174, 14221, 14221, 14221, 14241, 14241, 14241, 14287, 14287, 14287, 14318, 14318, 14318, 14348, 14348, 14348,
+    14402, 14402, 14402, 14448, 14448, 14448, 14473, 14473, 14473, 14509, 14509, 14509, 14550, 14550, 14550, 14588, 14588, 14588, 14630, 14630, 14630, 14663, 14663, 14663,
+    2377, 2377, 2377, 14697, 14697, 14697, 14716, 14716, 14716, 14742, 14742, 14742, 14778, 14778, 14778, 14804, 14804, 14804, 14833, 14833, 14833, 14862, 14862, 14862,
+    14881, 14881, 14881, 14914, 14914, 14914, 14941, 14941, 14941, 14971, 14971, 14971, 15007, 15007, 15007, 15029, 15029, 15029, 15050, 15050, 15050, 15079, 15079, 15079,
+    15096, 15096, 15096, 15114, 15114, 15114, 15134, 15134, 15134, 15159, 15159, 15159, 15192, 15192, 15192, 15222, 15222, 15222, 15247, 15247, 15247, 15273, 15273, 15273,
+    15304, 15304, 15304, 15327, 15327, 15327, 15355, 15355, 15355, 15402, 15402, 15402, 15435, 15435, 15435, 15460, 15460, 15460, 15488, 15488, 15488, 15514, 15514, 15514,
+    15552, 15552, 15552, 15577, 15577, 15577, 15602, 15602, 15602, 15629, 15629, 15629, 15651, 15651, 15651, 15686, 15686, 15686, 15699, 15699, 15699, 15738, 15738, 15738,
+    15763, 15763, 15763, 15795, 15795, 15795, 15818, 15818, 15818, 15841, 15841, 15841, 15868, 15868, 15868, 15900, 15900, 15900, 15933, 15933, 15933, 15963, 15963, 15963,
+    15982, 15982, 15982, 15999, 15999, 15999, 16036, 16036, 16036, 16079, 16079, 16079, 16118, 16118, 16118, 16135, 16135, 16135, 16169, 16169, 16169, 16214, 16214, 16214,
+    16244, 16244, 16244, 16264, 16264, 16264, 16299, 16299, 16299, 16324, 16324, 16324, 16338, 16338, 16338, 16374, 16374, 16374, 16410, 16410, 16410, 16448, 16448, 16448,
+    16467, 16467, 16467, 16498, 16498, 16498, 16505, 16505, 16505, 16528, 16528, 16528, 16549, 16549, 16549, 16571, 16571, 16571, 16595, 16595, 16595, 16620, 16620, 16620,
+    16639, 16639, 16639, 16660, 16660, 16660, 16682, 16682, 16682, 16722, 16722, 16722, 16748, 16748, 16748, 16795, 16795, 16795, 16827, 16827, 16827, 16855, 16855, 16855,
+    16873, 16873, 16873, 16898, 16898, 16898, 16938, 16938, 16938, 16973, 16973, 16973, 17003, 17003, 17003, 17037, 17037, 17037, 17048, 17048, 17048, 17087, 17087, 17087,
+    17130, 17130, 17130, 17158, 17158, 17158, 17163, 17163, 17163, 17199, 17199, 17199, 17228, 17228, 17228, 17260, 17260, 17260, 17332, 17332, 17332, 17369, 17369, 17369,
+    17417, 17417, 17417, 17449, 17449, 17449, 17486, 17486, 17486, 17510, 17510, 17510, 17527, 17527, 17527, 17558, 17558, 17558, 17585, 17585, 17585, 17629, 17629, 17629,
+    17664, 17664, 17664, 17688, 17688, 17688, 17717, 17717, 17717, 17744, 17744, 17744, 17763, 17763, 17763, 17767, 17767, 17767, 4437, 4437, 4437, 17799, 17799, 17799,
+    17835, 17835, 17835, 17866, 17866, 17866, 17903, 17903, 17903, 17944, 17944, 17944, 17965, 17965, 17965, 18001, 18001, 18001, 18052, 18052, 18052, 18094, 18094, 18094,
+    18141, 18141, 18141, 18179, 18179, 18179, 18196, 18196, 18196, 18243, 18243, 18243, 18269, 18269, 18269, 18281, 18281, 18281, 18307, 18307, 18307, 18346, 18346, 18346,
+    18393, 18393, 18393, 18425, 18425, 18425, 18455, 18455, 18455, 18475, 18475, 18475, 18495, 18495, 18495, 18522, 18522, 18522, 18541, 18541, 18541, 18551, 18551, 18551,
+    18569, 18569, 18569, 18598, 18598, 18598, 18616, 18616, 18616, 18655, 18655, 18655, 18658, 18658, 18658, 18686, 18686, 18686, 18702, 18702, 18702, 18735, 18735, 18735,
+    18772, 18772, 18772, 18787, 18787, 18787, 18811, 18811, 18811, 18836, 18836, 18836, 18860, 18860, 18860, 18883, 18883, 18883, 18888, 18888, 18888, 18952, 18952, 18952,
+    18957, 18957, 18957, 18962, 18962, 18962, 18979, 18979, 18979, 19006, 19006, 19006, 19043, 19043, 19043, 19048, 19048, 19048, 19061, 19061, 19061, 19087, 19087, 19087,
+    19100, 19100, 19100, 19125, 19125, 19125, 19156, 19156, 19156, 19192, 19192, 19192, 19205, 19205, 19205, 19238, 19238, 19238, 19279, 19279, 19279, 19320, 19320, 19320,
+    19345, 19345, 19345, 19368, 19368, 19368, 19381, 19381, 19381, 19397, 19397, 19397, 19410, 19410, 19410, 19427, 19427, 19427, 19452, 19452, 19452, 19470, 19470, 19470,
+    19505, 19505, 19505, 19542, 19542, 19542, 19571, 19571, 19571, 19589, 19589, 19589, 19607, 19607, 19607, 19618, 19618, 19618, 19653, 19653, 19653, 19674, 19674, 19674,
+    19687, 19687, 19687, 19706, 19706, 19706, 19718, 19718, 19718, 19760, 19760, 19760, 19797, 19797, 19797, 19846, 19846, 19846, 19885, 19885, 19885, 19921, 19921, 19921,
+    19960, 19960, 19960, 20000, 20000, 20000, 20048, 20048, 20048, 20092, 20092, 20092, 3687, 3687, 3687, 20118, 20118, 20118, 20151, 20151, 20151, 20155, 20155, 20155,
+    20175, 20175, 20175, 20199, 20199, 20199, 20231, 20231, 20231, 20252, 20252, 20252, 20285, 20285, 20285, 20294, 20294, 20294, 20313, 20313, 20313, 20365, 20365, 20365,
+    20403, 20403, 20403, 20437, 20437, 20437, 20475, 20475, 20475, 20509, 20509, 20509, 20547, 20547, 20547, 20581, 20581, 20581, 20613, 20613, 20613, 20645, 20645, 20645,
+    20675, 20675, 20675, 20734, 20734, 20734, 20790, 20790, 20790, 20849, 20849, 20849, 20910, 20910, 20910, 20930, 20930, 20930, 20948, 20948, 20948, 20952, 20952, 20952,
+    20976, 20976, 20976, 20993, 20993, 20993, 21031, 21031, 21031, 21075, 21075, 21075, 21117, 21117, 21117, 21130, 21130, 21130, 21149, 21149, 21149, 21186, 21186, 21186,
+    21213, 21213, 21213, 21246, 21246, 21246, 21273, 21273, 21273, 21291, 21291, 21291, 21310, 21310, 21310, 21321, 21321, 21321, 21333, 21333, 21333, 21362, 21362, 21362,
+    21383, 21383, 21383, 21410, 21410, 21410, 21440, 21440, 21440, 21482, 21482, 21482, 21520, 21520, 21520, 21543, 21543, 21543, 21587, 21587, 21587, 21613, 21613, 21613,
+    21639, 21639, 21639, 21663, 21663, 21663, 21680, 21680, 21680, 21712, 21712, 21712, 21731, 21731, 21731, 21764, 21764, 21764, 21785, 21785, 21785, 21810, 21810, 21810,
+    21835, 21835, 21835, 21869, 21869, 21869, 21900, 21900, 21900, 21937, 21937, 21937, 21970, 21970, 21970, 22007, 22007, 22007, 22013, 22013, 22013, 22051, 22051, 22051,
+    2163, 2163, 2163, 22081, 22081, 22081, 22102, 22102, 22102, 22121, 22121, 22121, 22147, 22147, 22147, 22184, 22184, 22184, 22221, 22221, 22221, 22243, 22243, 22243,
+    22282, 22282, 22282, 22317, 22317, 22317, 22349, 22349, 22349, 22371, 22371, 22371, 22377, 22377, 22377, 22383, 22383, 22383, 22421, 22421, 22421, 22434, 22434, 22434,
+    22471, 22471, 22471, 22511, 22511, 22511, 22545, 22545, 22545, 22587, 22587, 22587, 22638, 22638, 22638, 22659, 22659, 22659, 22681, 22681, 22681, 22698, 22698, 22698,
+    22741, 22741, 22741, 22781, 22781, 22781, 22813, 22813, 22813, 22818, 22818, 22818, 22845, 22845, 22845, 22872, 22872, 22872, 22901, 22901, 22901, 22929, 22929, 22929,
+    22953, 22953, 22953, 22989, 22989, 22989, 23017, 23017, 23017, 23037, 23037, 23037, 23060, 23060, 23060, 23079, 23079, 23079, 23109, 23109, 23109, 23124, 23124, 23124,
+    23150, 23150, 23150, 23188, 23188, 23188, 23206, 23206, 23206, 23224, 23224, 23224, 4755, 4755, 4755, 23241, 23241, 23241, 23277, 23277, 23277, 1101, 1101, 1101,
+    23298, 23298, 23298, 23315, 23315, 23315, 23330, 23330, 23330, 23345, 23345, 23345, 23361, 23361, 23361, 23400, 23400, 23400, 23431, 23431, 23431, 23467, 23467, 23467,
+    23508, 23508, 23508, 4790, 4790, 4790, 23542, 23542, 23542, 23572, 23572, 23572, 23596, 23596, 23596, 23615, 23615, 23615, 23624, 23624, 23624, 23645, 23645, 23645,
+    23653, 23653, 23653, 23661, 23661, 23661, 4448, 4448, 4448, 23676, 23676, 23676, 23690, 23690, 23690, 23703, 23703, 23703, 23712, 23712, 23712, 23720, 23720, 23720,
+    23724, 23724, 23724, 5589, 5589, 5589, 23727, 23727, 23727, 23734, 23734, 23734, 23761, 23761, 23761, 23767, 23767, 23767, 9107, 9107, 9107, 9121, 9121, 9121,
+    23777, 23777, 23777, 23783, 23783, 23783, 23794, 23794, 23794, 23801, 23801, 23801, 23809, 23809, 23809, 23821, 23821, 23821, 23826, 23826, 23826, 23844, 23844, 23844,
+    23856, 23856, 23856, 23862, 23862, 23862, 23880, 23880, 23880, 23896, 23896, 23896, 23905, 23905, 23905, 23913, 23913, 23913, 3355, 3355, 3355, 23922, 23922, 23922,
+    3413, 3413, 3413, 23927, 23927, 23927, 23937, 23937, 23937, 23951, 23979, 23979, 24000, 24000, 24000, 24011, 24011, 24011, 24016, 24038, 24054, 24066, 24089, 24089,
+    24105, 24105, 24105, 24114, 24114, 24114, 24133, 24133, 24133, 24171, 24171, 24171, 24178, 24178, 24178, 24185, 24185, 24185, 24200, 24200, 24200, 24219, 24219, 24219,
+    24236, 24236, 24236, 24259, 24259, 24259, 24274, 24274, 24274, 24280, 24280, 24280, 24285, 24285, 24285, 24292, 24292, 24292, 24300, 24300, 24300, 24306, 24306, 24306,
+    24313, 24313, 24313, 24319, 24333, 24333, 24337, 24352, 24352, 24360, 24376, 24376, 24382, 24382, 24382, 24390, 24390, 24390, 24397, 24397, 24397, 24407, 24407, 24407,
+    24424, 24424, 24424, 24437, 24437, 24437, 24456, 24456, 24456, 24461, 24461, 24461, 24465, 24465, 24465, 24468, 24468, 24468, 24476, 24476, 24476, 24486, 24486, 24486,
+    24497, 24497, 24497, 24509, 24509, 24509, 24520, 24520, 24520, 24535, 24535, 24535, 24547, 24547, 24547, 24557, 24557, 24557, 24561, 24561, 24561, 24565, 24565, 24565,
+    24574, 24574, 24574, 24585, 24585, 24585, 24599, 24599, 24599, 24609, 24609, 24609, 24614, 24614, 24614, 24624, 24624, 24624, 24634, 24634, 24634, 24641, 24641, 24641,
+    24648, 24648, 24648, 24660, 24660, 24660, 24674, 24674, 24674, 24683, 24683, 24683, 24697, 24697, 24697, 24707, 24707, 24707, 24722, 24722, 24722, 24732, 24732, 24732,
+    24743, 24743, 24743, 24752, 24752, 24752, 22813, 22813, 22813, 24757, 24757, 24757, 24765, 24765, 24765, 24796, 24796, 24796, 24809, 24809, 24809, 24825, 24825, 24825,
+    24846, 24846, 24846, 24866, 24866, 24866, 24878, 24878, 24878, 24888, 24888, 24888, 24900, 24900, 24900, 24908, 24908, 24908, 24917, 24917, 24917, 24930, 24930, 24930,
+    24949, 24949, 24949, 24973, 24973, 24973, 25002, 25002, 25002, 25027, 25027, 25027, 25039, 25039, 25039, 25045, 25045, 25045, 25069, 25069, 25069, 25093, 25093, 25093,
+    1177, 1177, 1177, 25105, 25105, 25105, 25119, 25119, 25119, 25132, 25132, 25132, 25146, 25146, 25146, 25165, 25165, 25165, 11362, 11362, 11362, 25179, 25179, 25179,
+    25194, 25194, 25194, 25207, 25207, 25207, 25213, 25213, 25213, 25232, 25232, 25232, 25251, 25251, 25251, 25269, 25269, 25269, 25280, 25280, 25280, 25289, 25289, 25289,
+    25310, 25310, 25310, 25325, 25325, 25325, 25343, 25343, 25343, 25351, 25351, 25351, 25364, 25364, 25364, 25379, 25379, 25379, 3224, 3224, 3224, 25390, 25390, 25390,
+    25408, 25408, 25408, 25424, 25424, 25424, 25440, 25440, 25440, 25452, 25452, 25452, 25468, 25468, 25468, 185, 185, 185, 25475, 25475, 25475, 25498, 25498, 25498,
+    25512, 25512, 25512, 25520, 25520, 25520, 25528, 25528, 25528, 25541, 25541, 25541, 1600, 1600, 1600, 25553, 25553, 25553, 25567, 25567, 25567, 25588, 25588, 25588,
+    25605, 25605, 25605, 25621, 25621, 25621, 25641, 25641, 25641, 25656, 25656, 25656, 25665, 25665, 25665, 25680, 25680, 25680, 25705, 25705, 25705, 25723, 25723, 25723,
+    25741, 25741, 25741, 25751, 25751, 25751, 25761, 25761, 25761, 25778, 25778, 25778, 25787, 25787, 25787, 25805, 25805, 25805, 25828, 25828, 25828, 25842, 25842, 25842,
+    25849, 25849, 25849, 25863, 25863, 25863, 25872, 25872, 25872, 3692, 3692, 3692, 25884, 25884, 25884, 24274, 24274, 24274, 25899, 25899, 25899, 25908, 25908, 25908,
+    25928, 25928, 25928, 25942, 25942, 25942, 25963, 25963, 25963, 25980, 25980, 25980, 26004, 26004, 26004, 26025, 26025, 26025, 26043, 26043, 26043, 26060, 26060, 26060,
+    26075, 26075, 26075, 26092, 26092, 26092, 26101, 26101, 26101, 26106, 26106, 26106, 26112, 26112, 26112, 26123, 26123, 26123, 26141, 26141, 26141, 26153, 26153, 26153,
+    26167, 26167, 26167, 26185, 26185, 26185, 26193, 26193, 26193, 26206, 26206, 26206, 26215, 26215, 26215, 26231, 26231, 26231, 26239, 26239, 26239, 26250, 26250, 26250,
+    26265, 26265, 26265, 26276, 26276, 26276, 26295, 26295, 26295, 26312, 26312, 26312, 9789, 9789, 9789, 26329, 26329, 26329, 26349, 26349, 26349, 26359, 26359, 26359,
+    26375, 26375, 26375, 26385, 26385, 26385, 26395, 26395, 26395, 26409, 26409, 26409, 26418, 26418, 26418, 26423, 26423, 26423, 26430, 26430, 26430, 26439, 26439, 26439,
+    26456, 26456, 26456, 26468, 26468, 26468, 1072, 1072, 1072, 26484, 26484, 26484, 26520, 26520, 26520, 26534, 26534, 26534, 26545, 26545, 26545, 26549, 26549, 26549,
+    26553, 26553, 26553, 26557, 26557, 26557, 26568, 26568, 26568, 26580, 26580, 26580, 26598, 26598, 26598, 26612, 26612, 26612, 26629, 26629, 26629, 26645, 26645, 26645,
+    26666, 26666, 26666, 26677, 26677, 26677, 26694, 26694, 26694, 26707, 26707, 26707, 26721, 26721, 26721, 26750, 26750, 26750, 26763, 26763, 26763, 26792, 26792, 26792,
+    26815, 26815, 26815, 26837, 26837, 26837, 26862, 26862, 26862, 26867, 26867, 26867, 26872, 26872, 26872, 26895, 26895, 26895, 26907, 26907, 26907, 26919, 26919, 26919,
+    26935, 26935, 26935, 26954, 26954, 26954, 26965, 26965, 26965, 26982, 25379, 25379, 26999, 26999, 26999, 27023, 27023, 27023, 27036, 27036, 27036, 27053, 27053, 27053,
+    27062, 27062, 27062, 27076, 27076, 27076, 27084, 27084, 27084, 27092, 27092, 27092, 27109, 27109, 27109, 27117, 27117, 27117, 27138, 27138, 27138, 27147, 27147, 27147,
+    27151, 27151, 27151, 27178, 27178, 27178, 11537, 11537, 11537, 27187, 27187, 27187, 27213, 27213, 27213, 27231, 27231, 27231, 27261, 27261, 27261, 27265, 27265, 27265,
+    27275, 27275, 27275, 27285, 27285, 27285, 27293, 27293, 27293, 27308, 27308, 27308, 27316, 27316, 27316, 27321, 27321, 27321, 27326, 27326, 27326, 27334, 27334, 27334,
+    27345, 27345, 27345, 27355, 27355, 27355, 27365, 27365, 27365, 27377, 27377, 27377, 27387, 27387, 27387, 27396, 27396, 27396, 24306, 24306, 24306, 27409, 27409, 27409,
+    27417, 27417, 27417, 27426, 27426, 27426, 27435, 27435, 27435, 27446, 27446, 27446, 27458, 27458, 27458, 27468, 27468, 27468, 27473, 27473, 27473, 27480, 27480, 27480,
+    27485, 27485, 27485, 27492, 27492, 27492, 27498, 27498, 27498, 5445, 5445, 5445, 27505, 27505, 27505, 27513, 27513, 27513, 27528, 27528, 27528, 27533, 27533, 27533,
+    27545, 27545, 27545, 27551, 27551, 27551, 27561, 27561, 27561, 27570, 27570, 27570, 27578, 27578, 27578, 27586, 27586, 27586, 27594, 27594, 27594, 27599, 27599, 27599,
+    27604, 27604, 27604, 27614, 27614, 27614, 27623, 27623, 27623, 27631, 27631, 27631, 27662, 27662, 27669, 27673, 27673, 27673, 27693, 27693, 27693, 27716, 27716, 27716,
+    27732, 27732, 27732, 27748, 27748, 27748, 27761, 27761, 27761, 27775, 27775, 27775, 27788, 27788, 27788, 27824, 27824, 27824, 27840, 27840, 27840, 27856, 27856, 27856,
+    27861, 27861, 27861, 27865, 27865, 27865, 27871, 27871, 27871, 27876, 27876, 27876, 27939, 27939, 27939, 28002, 28002, 28002, 28042, 28042, 28042, 28104, 28104, 28104,
+    28156, 28156, 28156, 28200, 28200, 28200, 28236, 28236, 28236, 28245, 28245, 28245, 28273, 28273, 28273, 28315, 28315, 28315, 28342, 28342, 28342, 28370, 28370, 28370,
+    28380, 28380, 28380, 28405, 28405, 28405, 28414, 28414, 28414, 28454, 28454, 28454, 28498, 28498, 28498, 28510, 28510, 28510, 28555, 28555, 28555, 28565, 28565, 28565,
+    28576, 28576, 28576, 28585, 28585, 28585, 28594, 28594, 28594, 28600, 28600, 28600, 28604, 28604, 28604, 28618, 28618, 28618, 28632, 28632, 28632,
 };
-// German: 35138 bytes of text.
+// German: 36963 bytes of text.
 constexpr char Text_de[] =
     "\000ERFASSUNG\000{0} Codes\000{0} f\303\274r RUN\000Immer ein\000Amplitude\000"
     "Amplitude auf Grenzwert der Signalform begrenzt\000{0} V (max. {1}) nominal\000ANALOG-LAYOUT\000"
-    "Analog-Nullpunkt\000Bode (FRA)\000Kan\303\244le zentrieren\000Farben\000Cursor\000Decoder\000"
-    "Anzeige\000Anordnung\000Einzel erneut scharfschalten\000Verschiebung zur\303\274cksetzen\000"
+    "Analog-Nullpunkt\000Nullpunkt\000Bode (FRA)\000Kan\303\244le zentrieren\000Farben\000Cursor\000"
+    "Decoder\000Anzeige\000Anordnung\000Einzel erneut scharfschalten\000"
+    "Verschiebung zur\303\274cksetzen\000Pos. zur\303\274cksetzen\000"
     "Signalverlauf-CSV.gz speichern\000Signalverlauf-RAW.gz speichern\000FFT-Spektrum\000"
     "FFT-Einstellungen\000ANALYSE\000Trigger 50 %\000"
     "Alle Elemente auf Standard zur\303\274ckgesetzt\000Standard\000Element\000"
@@ -587,23 +622,23 @@ constexpr char Text_de[] =
     "Element zur\303\274cksetzen\000Farbschema\000Stil\000DAC-Codes\000"
     "AWG: DAC-Codes der Signalform 0\342\200\2234095\0008-Bit-Codes\000"
     "AWG: Codes 0\342\200\2234095 als Modulbytes 0\342\200\223255 gesendet\000Verst\303\244rkung\000"
-    "Interleave\000PWM\000Nullpunkt\000Auto\000Klassisch: Setup halten\000"
-    "Schnell: Setup kurz dr\303\274cken\0000 V beibehalten\000Code \303\274ber 4095\000"
+    "Interleave\000PWM\000Auto\000Klassisch: Setup halten\000Klassisch\000"
+    "Schnell: Setup kurz dr\303\274cken\000Schnell\0000 V beibehalten\000Code \303\274ber 4095\000"
     "weniger als 2 Codes\000weniger als 20 Codes\000AWG-Datei\000{0}, {1} Punkte\000"
     "Datei gr\303\266\303\237er als 64 KiB\000AWG-DATEIEN\000Zeile {0}: {1}\000Zeile zu lang\000"
     "{0} geladen: {1} Punkte\000{0} wird geladen \342\200\246\000Signalformspeicher belegt\000"
     "mehr als 1024 Codes\000mehr als 255 Codes\000Keine: MENU zum Laden\000"
     "kein Code 0\342\200\2234095\000Nicht geladen: {0}\000keine Textdatei\000"
     "USB-Daten, {0} Punkte\000Zur\303\274ck\000Gesamte Aufzeichnung (jeder Punkt)\000"
-    "Bildschirm (sichtbarer Bereich, schnell)\000LAD\000Symbol\000Prozent\000Volt\000Tasten\000"
-    "Skala\000Frequenz\000Messungen\000Vorschau\000Messwert\000Signalverlauf\000"
-    "\303\274ber Nyquist\000Alias\000bei {0}\000Mittelungen\000Bandbreite\000{0}-Verst.\000"
-    "f0 {0}-Verst\303\244rkung\000{0} {1}\000CH1 \303\274bersteuert\000CH1 \303\274bers.\000"
-    "CH2 \303\274bersteuert\000CH2 \303\274bers.\000FRA-CSV ABGEBROCHEN: HERUNTERFAHREN\000"
-    "Bode-CSV nicht gespeichert: {0}\000Bode-CSV gespeichert: {0}\000Eigener oberer Code\000"
-    "Eigener unterer Code\000-3 dB oben\000-3 dB unten\000Fertig\000Ansteuerung\000"
-    "Ansteuerung {0}: Sinus, DAC-Codes {1}\342\200\223{2}\000GEN: {0}\000"
-    "Ansteuerung \303\274ber GEN: Sinus, Pegel {0}\000Ansteuerung: Sinus, Pegel {0}\000"
+    "Ganze Aufzeichnung\000Bildschirm (sichtbarer Bereich, schnell)\000Bildschirm (schnell)\000"
+    "LAD\000Symbol\000Prozent\000Volt\000Tasten\000Skala\000Frequenz\000Messungen\000Vorschau\000"
+    "Messwert\000Signalverlauf\000\303\274ber Nyquist\000Alias\000bei {0}\000Mittelungen\000"
+    "Bandbreite\000{0}-Verst.\000f0 {0}-Verst\303\244rkung\000{0} {1}\000CH1 \303\274bersteuert\000"
+    "CH1 \303\274bers.\000CH2 \303\274bersteuert\000CH2 \303\274bers.\000"
+    "FRA-CSV ABGEBROCHEN: HERUNTERFAHREN\000Bode-CSV nicht gespeichert: {0}\000"
+    "Bode-CSV gespeichert: {0}\000Eigener oberer Code\000Eigener unterer Code\000-3 dB oben\000"
+    "-3 dB unten\000Fertig\000Ansteuerung\000Ansteuerung {0}: Sinus, DAC-Codes {1}\342\200\223{2}\000"
+    "GEN: {0}\000Ansteuerung \303\274ber GEN: Sinus, Pegel {0}\000Ansteuerung: Sinus, Pegel {0}\000"
     "Ansteuerung \303\274ber GEN: Sinus, {0} (Modul-Nennwert)\000{0}: {1}/{2} g\303\274ltig\000"
     "{0} {1}/{2}, {3} g\303\274ltig\000Fehler\000zu wenige Perioden\000zu wenig Per.\000"
     "weniger Mittelungen\000Vom Generator\000Verst\303\244rkungsreserve\000Verst.-Reserve\000"
@@ -689,20 +724,20 @@ constexpr char Text_de[] =
     "Quellkanal ist ausgeschaltet oder nicht aufgezeichnet\000"
     "Quelle AC-gekoppelt: CH1 und CH2 auf DC stellen\000"
     "Dekodierte CSV-Datei belegt: Export l\303\244uft\000DEKODIER-CSV ABGEBROCHEN: HERUNTERFAHREN\000"
-    "Dekodierung l\303\244uft\000Aufzeichnung wird dekodiert \342\200\246\000"
-    "DETAIL  Auf/Ab bl\303\244ttern  MENU/F4 zur\303\274ck\000{0} Ereignisse #{1}\000Zuerst HOLD\000"
-    "Messung {0} %\000MENU: messen\000Keine Ereignisse in dieser Aufzeichnung\000Kein Ergebnis\000"
+    "Dekodierung l\303\244uft\000Aufzeichnung wird dekodiert \342\200\246\000bl\303\244ttern\000"
+    "{0} Ereignisse #{1}\000{0} Frames, {1} Fehler\000Zuerst HOLD\000Messung {0} %\000"
+    "MENU: messen\000Keine Ereignisse in dieser Aufzeichnung\000Kein Ergebnis\000"
     "Quelle nicht kalibriert: keine Schwelle\000Keine sichere Baudrate\000Keine: {0}\000"
     "Keine vollst\303\244ndige Dekodierung zum Speichern\012{0}\000"
     "Decoder aus: nichts zu speichern\000Dekodiertes Ergebnis nicht lesbar: nicht gespeichert\000"
     "CSV wird gespeichert: {0} {1} Ereignisse, Aufzeichnung {2}\000"
     "Schwelle au\303\237erhalb des Quellbereichs\000Von dieser Firmware nicht dekodiert\000"
-    "Geteilte Ansicht\000Kurve + Mark.\000Warte auf Aufzeichnung\000Nach einer Pause\000"
+    "Geteilte Ansicht\000Geteilt\000Kurve + Mark.\000Warte auf Aufzeichnung\000Nach einer Pause\000"
     "Auto ({0} %, min. {1} V)\000Auto ({0} % des Hubs)\000Baudrate\000Bitreihenfolge\000Bitrate\000"
-    "Pr\303\274fsumme\000Klassisch\000Vollst\303\244ndig\000Datenbits\000Daten\000"
-    "Baudrate erkennen\000Data+ CH1 - Data- CH2\000Erweitert\000FD-Datenrate\000FD-Abtastpunkt\000"
-    "Hysterese\000Hysterese mV\000ID {0} Bytes\000ID-L\303\244nge\000Niedrig (invertiert)\000"
-    "Ruhepegel\000Invertiert (Ruhepegel niedrig)\000{0}-Leitung\000Live\000"
+    "Pr\303\274fsumme\000Vollst\303\244ndig\000Datenbits\000Daten\000Baudrate erkennen\000"
+    "Data+ CH1 - Data- CH2\000Erweitert\000FD-Datenrate\000FD-Abtastpunkt\000Hysterese\000"
+    "Hysterese mV\000ID {0} Bytes\000ID-L\303\244nge\000Niedrig (invertiert)\000Ruhepegel\000"
+    "Invertiert (Ruhepegel niedrig)\000{0}-Leitung\000Live\000"
     "Live ist noch nicht verf\303\274gbar: Vollst\303\244ndig\000Live (nicht verf\303\274gbar)\000"
     "LSB zuerst\000Manuell (mV)\000Manueller Start\000Mindestimpuls\000MSB zuerst\000"
     "Normal (Ruhepegel hoch)\000"
@@ -723,13 +758,13 @@ constexpr char Text_de[] =
     "x1000 Counts\000DIGITAL-LAYOUT\000Deaktiviert\000Funktion\000Gruppentaste\000Taste\000"
     "Bereich\000Befehl {0} an Multimeter wurde nicht best\303\244tigt\000Werk: DAC <1 kHz\000"
     "{0}, jetzt {1}\000PWM immer\000Tastgrad\000Aktiviert\000IBM\000Mono\000Segment\000"
-    "Werkseinstellung\000Feld\000Frequenz auf Maximum der Signalform begrenzt\000Eingabe\000"
-    "{0} (max. {1})\000FREQUENZ\000Vom Z\303\244hler\000Kapazit\303\244t\000Durchgang\000"
-    "Wechselstrom\000Gleichstrom\000Diode\000Diode + Durchgangston\000Milliampere AC\000"
-    "Milliampere DC\000Millivolt AC\000Millivolt DC\000Widerstand\000Thermoelement\000"
-    "Wechselspannung\000Gleichspannung\000Referenz an die Spitze anlegen\000"
-    "{0} an die CH{1}-Spitze anlegen\000Am ADC-Grenzwert\000Verst\303\244rkungskalibrierung\000"
-    "VERST\303\204RKUNGSKALIBRIERUNG\000Zelle\000CH{0}-SPITZE MIT GND VERBINDEN\000Korrektur\000"
+    "Werkseinstellung\000Feld\000Frequenz auf Maximum der Signalform begrenzt\000{0} (max. {1})\000"
+    "FREQUENZ\000Vom Z\303\244hler\000Kapazit\303\244t\000Durchgang\000Wechselstrom\000"
+    "Gleichstrom\000Diode\000Diode + Durchgangston\000Milliampere AC\000Milliampere DC\000"
+    "Millivolt AC\000Millivolt DC\000Widerstand\000Thermoelement\000Thermoel.\000Wechselspannung\000"
+    "Gleichspannung\000Referenz an die Spitze anlegen\000{0} an die CH{1}-Spitze anlegen\000"
+    "Am ADC-Grenzwert\000Verst\303\244rkungskalibrierung\000VERST\303\204RKUNGSKALIBRIERUNG\000"
+    "Zelle\000CH{0}-SPITZE MIT GND VERBINDEN\000Korrektur\000"
     "fehlgeschlagen: Pegel an der Spitze au\303\237erhalb des Nullbereichs\000"
     "fehlgeschlagen: Korrektur au\303\237erhalb 0,8..1,25\000"
     "fehlgeschlagen: Referenzbereich nicht 40..110 Codes\000"
@@ -742,23 +777,34 @@ constexpr char Text_de[] =
     "Masse erneut pr\303\274fen\000Ergebnis speichern oder abbrechen\000"
     "{0} Codes (\303\274ber 110)\000{0} Codes (unter 40)\000Schritt\000CH{0} Masse\000"
     "CH{0} Referenz\000CH{0} Masse erneut\000CH{0} pr\303\274fen\000CH{0} auf Referenz warten\000"
-    "Instabil\000\303\234bernommen {0}\000\303\234bernommen {0}, {1} Pkt. bei {2}\000"
+    "Instabil\000\303\234bernommen {0}, {1} Pkt. bei {2}\000"
     "Generator aus: Frequenz \303\274ber dem DAC-Grenzwert dieses Takts\000"
     "Generator gestoppt: DMA-\303\234bertragungsfehler\000Generator gestoppt: DAC-Unterlauf\000"
-    "Fest\000GENERATOR-LAYOUT\000KEINE BEST\303\204TIGUNG\000GEN {0}\000GEN {0} {1}, ADC max. /2\000"
-    "GEN {0} {1}\000GEN ein\000AUSGANGSFEHLER\000{0} Pkt.\000VORSCHAU\000WIEDERHOLRATE\000SENDET\000"
-    "FREQUENZ EINSTELLEN\000Hardware-Nullpunkt\000Beide Oszi-Eing\303\244nge auf Masse lassen\000"
-    "HARDWARE-NULLPUNKT\000Nullpunkt: Eing\303\244nge an Masse. Gain: DC-Referenz\000"
+    "Fest\000ZT703S, DAC-Ausgang\000ZT703S, DAC\000ZT706S, Generatormodul\000ZT706S, Modul\000"
+    "GENERATOR-LAYOUT\000{0} bis {1} bei diesem Modell, \303\274bernommen {2}\000"
+    "{0} bis {1}, \303\274bernommen {2}\000{0} max. {1}, \303\274bern. {2}\000"
+    "{0} bis {1} bei diesem Modell, am Limit\000{0} bis {1}, am Limit\000{0} bis {1}, Limit\000"
+    "KEINE BEST\303\204TIGUNG\000GEN {0}\000GEN {0} {1}, ADC max. /2\000GEN {0} {1}\000GEN ein\000"
+    "AUSGANGSFEHLER\000AUSGANG AUS\000AUS\000AUSGANG EIN\000EIN\000{0} Pkt.\000SENDET\000GEN\000"
+    "Hardware-Nullpunkt\000Beide Oszi-Eing\303\244nge auf Masse lassen\000HARDWARE-NULLPUNKT\000"
+    "Nullpunkt: Eing\303\244nge an Masse. Gain: DC-Referenz\000"
     "Spannung an der Tastkopfspitze, Verh\303\244ltnis einmalig\000"
     "HIGH-ADC-Offset, neue CH1-Aufzeichnungen\000USB-Daten nur bei 200 MHz, kein Neustart\000"
     "USB oder aktiver Ausgang sperrt Auto-Aus\000AUTO und F2/F4 halten auf dem Scope-Bildschirm\000"
-    "Verz\303\266gerung\000Verz\303\266gert\000{0} Stellen\000Min. Messwerte\000"
-    "Auto-HOLD \303\274berspringt Werte nahe null bei V/A/F\000HOLD: Countdown, dann ein Messwert\000"
-    "HOLD: Messwert beim Tastendruck\000HOLD: wartet auf einen stabilen Messwert\000"
-    "R\303\274cksetzschwelle\000Halten\000Stabil\000Stabilit\303\244tsband\000Stabilisierungszeit\000"
-    "HOLD\000Nullschwelle\000BILD\000{0}, aktiv\000{0}, aktiv, unkal.\000Auto: CH1, 10/25 ns\000"
-    "Auto: wie ab Werk\000Interleave-Offset abgebrochen\000"
-    "Interleave-Offset kann nicht gespeichert werden\000"
+    "\303\244ndern, gilt sofort\000\303\244ndern\000Auto-Bereich\000abbrechen\000Abbr.\000"
+    "markiertes K\303\274rzel \303\244ndern\000K\303\274rzel \303\244ndern\000w\303\244hlen\000"
+    "Ziffer\000Eingabe\000voriger / n\303\244chster Fehler\000Frame\000Frame-Details\000Details\000"
+    "ganze Liste\000Liste\000{0} halten\000behalten\000Aufzeichnung\000Log\000N\303\244chster\000"
+    "weiter\000\303\266ffnen\000\303\266ffnet Markiertes\000\303\266ffnet\000Option\000"
+    "Verschieben\000Null\000Ansicht zur\303\274cksetzen\000Reset\000Zeile\000ausf\303\274hren\000"
+    "sofort\000Zeit/div\000Wert\000Ansicht {0} von {1}\000Ansicht {0}/{1}\000V/div\0001 s warten\000"
+    "Fenster\000Fenster {0}\000Nulllinie\000Verz\303\266gerung\000Verz\303\266gert\000{0} Stellen\000"
+    "Min. Messwerte\000Auto-HOLD \303\274berspringt Werte nahe null bei V/A/F\000"
+    "HOLD: Countdown, dann ein Messwert\000HOLD: Messwert beim Tastendruck\000"
+    "HOLD: wartet auf einen stabilen Messwert\000R\303\274cksetzschwelle\000Halten\000Stabil\000"
+    "Stabilit\303\244tsband\000Stabilisierungszeit\000HOLD\000Nullschwelle\000BILD\000Generator\000"
+    "{0}, aktiv\000{0}, aktiv, unkal.\000Auto: CH1, 10/25 ns\000Auto: wie ab Werk\000"
+    "Interleave-Offset abgebrochen\000Interleave-Offset kann nicht gespeichert werden\000"
     "Eingang am ADC-Grenzwert: CH1 erden, nicht gespeichert\000"
     "Interleave-Offset unterbrochen: nicht gespeichert\000"
     "Keine Aufzeichnungen: Interleave-Offset nicht gespeichert\000"
@@ -766,9 +812,19 @@ constexpr char Text_de[] =
     "Ein: nur CH1\000Interleave-Offset au\303\237erhalb des Bereichs: nicht gespeichert\000"
     "CH2 ein\000GEN-DAC\000Roll\000Betriebsmodus\000Testlauf\000{0}, wartet: {1}\000Invertieren\000"
     "Aktuell\000MCU aktuell\000MCU beim Start\000\302\260C einstellen\000{0} --\000"
-    "{0} {1} \302\260C\000Position {0}\000ANORDNUNG\000Benutzerdefiniert\000"
-    "Eigener DAC-Bereich {0}\342\200\223{1}\000DAC {0}\342\200\223{1}, Werksangabe {2}V\000Hoch\000"
-    "Niedrig\000Amplitude {0} V, Modul-Nennwert\000PWM-Logikpegel, Werksangabe {0}V\000Gesperrt\000"
+    "{0} {1} \302\260C\000Gew\303\244hlte Karte einstellen\000Karte einstellen\000Auto-Setup\000"
+    "Schlie\303\237en\000Zu\000Bearbeiten\000Bearb.\000Export\000Dateien\000Zu {0}\000TASTEN\000"
+    "Hilfe\000HALTEN {0}\000Instrumente\000TASTE\000n\303\244chste Funktion\000"
+    "n\303\244chste Linie\000n\303\244chster Modus\000N\303\244chste Messwertseite\000"
+    "N\303\244chste Werte\000n\303\244chste Spur\000Men\303\274 der gew\303\244hlten Karte\000"
+    "Kartenmen\303\274\000Alter Wert\000Screenshot\000K\303\274rzel\000Zeigen f\303\274r\000"
+    "TIPPEN\000Diese Zeile\000Zoom und Verschiebung\000Zoom/Verschieben\000Position {0}\000"
+    "ANORDNUNG\000Benutzerdefiniert\000Eigener DAC-Bereich {0}\342\200\223{1}\000Hoch\000Niedrig\000"
+    "Pegel ist ein DAC-Profil ({0}-{1}), keine kalibrierten Volt\000"
+    "DAC {0}-{1}, keine kalibrierten Volt\000DAC {0}-{1}, unkalibriert\000"
+    "{0}-V-Schritte. Ausgangspegel sind bei diesem Modell Nennwerte.\000{0}-V-Schritte, Nennpegel\000"
+    "Pegel ist der PWM-Logikpegel, keine kalibrierten Volt\000"
+    "PWM-Logikpegel, keine kalibrierten Volt\000PWM-Logikpegel, unkalibriert\000Gesperrt\000"
     "{0} fehlerhaft\000Dauer\000manuell\000Moduswechsel\000beendet\000Speicher voll\000"
     "Sch\303\244tzung\000Ereignis\000Ereignisbereich\000Intervall\000"
     "Ein Eintrag, sobald der Messwert den Bereich verl\303\244sst\000"
@@ -791,20 +847,24 @@ constexpr char Text_de[] =
     "Unter 60 Codes: V/div verringern\000Bereich CH1/CH2\000Tastk\303\266pfe tauschen\000"
     "Tauschen erfordert gleiche Tastkopfverh\303\244ltnisse\000"
     "Tastk\303\266pfe tauschen, beide an der Quelle\000CH{0} an CH{1}\000AC-Effektivwert\000"
-    "Amplitude (Oben - Unten)\000Unten (robuster Low-Pegel)\000Hardwarefrequenz / FCNT\000Maximum\000"
-    "Mittelwert\000Minimum\000Messfenster\000Fenster\000Spitze-Spitze\000Periode\000"
-    "Impulse (steigende Flanken)\000Effektivwert\000Oben (robuster High-Pegel)\000MESSUNG\000"
-    "MESSUNGEN\000Messung l\303\244uft \342\200\246\000Analog\000Balkenanzeige\000"
-    "Einheit der Balkenskala\000Grundfarben\000Grundziffern\000CSV-Aufzeichnung\000"
-    "UNG\303\234LTIG\000Quelle der Vergleichsstelle\000Vergleichsstelle\000AKTUELL\000"
-    "Manuelle Vergleichsstelle\000Messung\000KEIN MESSWERT\000\303\234BERLAST\000Prim\303\244r\000"
-    "Messbereich {0}\000Messbereich\000Messbereich nicht verf\303\274gbar\000Relativ\000"
+    "Amplitude (Oben - Unten)\000Unten (robuster Low-Pegel)\000Unten (robust)\000"
+    "Hardwarefrequenz / FCNT\000FCNT-Frequenz\000Maximum\000Mittelwert\000Minimum\000Messfenster\000"
+    "Spitze-Spitze\000Periode\000Impulse (steigende Flanken)\000Impulse\000Effektivwert\000"
+    "Oben (robuster High-Pegel)\000Oben (robust)\000MESSUNG\000MESSUNGEN\000"
+    "Messung l\303\244uft \342\200\246\000Analog\000Balkenanzeige\000Einheit der Balkenskala\000"
+    "Grundfarben\000Grundziffern\000CSV-Aufzeichnung\000UNG\303\234LTIG\000"
+    "Quelle der Vergleichsstelle\000Vergleichsstelle\000Strom 10A\000Strom mA\000mV Temp.\000"
+    "\316\251 Durchg. Kap.\000\316\251 Dg. Kap.\000\316\251 C\000"
+    "Buchse {0} nie an eine Spannungsquelle anschlie\303\237en.\000AKTUELL\000"
+    "Manuelle Vergleichsstelle\000Messung\000Rote Messleitung in {0} stecken\000KEIN MESSWERT\000"
+    "\303\234BERLAST\000Prim\303\244r\000Messbereich {0}\000Messbereich\000"
+    "Messbereich nicht verf\303\274gbar\000{0} Messungen/s\000{0}/s\000Relativ\000"
     "REL-Ref.: DMM-Chip\000REL-Ref. {0}\000Statistik zur\303\274cksetzen\000Seriell 115200\000"
     "Sitzungsprotokoll\000VERALTET\000Statistik\000Temperatureinheit\000Thermoelementtyp\000Trend\000"
     "Warten\000Triggerpegel und Pretrigger 50 %\000"
     "50 % ben\303\266tigt eine abgeschlossene Kanalerfassung\000"
     "Pretrigger 50 %; Pegel ben\303\266tigt eine Erfassung\000{0} min (alt)\000Modus\000"
-    "Mehr \342\206\223\000360 MHz nicht gestartet: Startschutz nicht verf\303\274gbar\000"
+    "360 MHz nicht gestartet: Startschutz nicht verf\303\274gbar\000"
     "Eine Datei ist \303\274ber USB ge\303\266ffnet\000Alle\000"
     "Alle vier Profilpl\303\244tze sind belegt\000"
     "Jede Gleichspannung an einem Eingang wird als Offset gewertet\000"
@@ -933,8 +993,8 @@ constexpr char Text_de[] =
     "Interleave-Kalibrierung abgebrochen\000Interleave-JSON nicht gespeichert; unver\303\244ndert\000"
     "Interleave aus\000Interleave-Offset gespeichert\000Interleave ein: nur CH1\000"
     "UNG\303\234LTIGE ANZEIGEOPTIONEN\000Ung\303\274ltiges oder besch\303\244digtes PNG\000"
-    "Springen\000Sprachfonts nicht gefunden; Firmware-.OSC in Recovery installieren\000Liste\000"
-    "Laden\000Bild wird geladen \342\200\246\000Lesen des LOGS-Ordners fehlgeschlagen\000"
+    "Springen\000Sprachfonts nicht gefunden; Firmware-.OSC in Recovery installieren\000Laden\000"
+    "Bild wird geladen \342\200\246\000Lesen des LOGS-Ordners fehlgeschlagen\000"
     "Akku schwach: Abschaltung in 20 Sekunden\000Hauptansicht\000Maximaler Zoom\000"
     "Interleave-Offset messen\000Signal messen\000Messbefehl wird verarbeitet\000"
     "Interleave-Offset wird gemessen \342\200\246\000"
@@ -1041,36 +1101,39 @@ constexpr char Text_de[] =
     "Zoom und Verschiebung ben\303\266tigen eine Y-T-Aufzeichnung\000"
     "Zoom und Verschiebung: nicht im Roll-Modus\000Zoom und Verschiebung zur\303\274ckgesetzt\000"
     "Danach {0}\000Keine abgeschlossene Erfassung\000KEINE DATEN\000Keine Daten\000"
-    "Keine Screenshots\000Nicht verf\303\274gbar\000Nicht gemessen\000Aus\000Ein\000abgebrochen\000"
-    "fehlgeschlagen\000Speichern fehlgeschlagen; vorheriger Wert bleibt erhalten\000gespeichert\000"
-    "Zeit\303\274berschreitung\000AUS\000EIN\000INFO\000DARSTELLUNG\000GER\303\204T\000ANZEIGE\000"
-    "DATEIEN & USB\000VERST\303\204RKUNG\000INTERLEAVE-OFFSET\000LEISTUNG\000STROMVERSORGUNG\000"
+    "Keine Screenshots\000Nicht verf\303\274gbar\000Nicht gemessen\000Schritt {0}\000vorher {0}\000"
+    "Aus\000Ein\000abgebrochen\000fehlgeschlagen\000"
+    "Speichern fehlgeschlagen; vorheriger Wert bleibt erhalten\000gespeichert\000"
+    "Zeit\303\274berschreitung\000INFO\000DARSTELLUNG\000GER\303\204T\000ANZEIGE\000DATEIEN & USB\000"
+    "VERST\303\204RKUNG\000INTERLEAVE-OFFSET\000LEISTUNG\000STROMVERSORGUNG\000"
     "OSZILLOSKOP-KALIBRIERUNG\000OSZI-KALIBRIERUNG\000OSZILLOSKOP-KURZBEFEHLE\000OSZI-KURZBEFEHLE\000"
     "EINSTELLUNGEN\000SPEICHER\000MELDUNGEN\000Dunkel\000Ansicht verschieben\000"
-    "Signal verschieben\000PARAMETER\000FFT-QUELLE NICHT VERF\303\234GBAR\000"
-    "FFT NICHT VERF\303\234GBAR\000MATH NICHT VERF\303\234GBAR\000XY BEN\303\226TIGT CH1 + CH2\000"
+    "Signal verschieben\000Live, Mitte {0} von {1} Div\000Live, {0} von {1} Div\000PARAMETER\000"
+    "Piep\000{0}-Gruppe, {1} von {2}\000{0}, {1} von {2}\000{0} {1}/{2}\000"
+    "FFT-QUELLE NICHT VERF\303\234GBAR\000FFT NICHT VERF\303\234GBAR\000"
+    "MATH NICHT VERF\303\234GBAR\000XY BEN\303\226TIGT CH1 + CH2\000"
     "Modus {0}; Scope {1}; GEN {2}; DMM {3}\000Voreinstellung\000Hybrid\000Referenz 1 kHz\000"
     "Pretrigger bei 100 %\000Pretrigger bei 0 %\000Pretrigger {0} f\303\274r RUN\000"
     "Pretrigger {0}\000Tastkopf\000AUTO\000MANUELL\000UNBEKANNT\000Gro\303\237\000Normal\000"
     "Bereit\000AUFZEICHNUNGSENDE\000ENDE\000AUSSERHALB DER AUFZEICHNUNG\000AUSSERHALB\000"
     "AUFZEICHNUNGSANFANG\000ANFANG\000abgelehnt\000Fernsteuerung\000Fernstrg.\000Standardansicht\000"
-    "Zoom und Verschiebung zur\303\274cksetzen\000Letzten Zustand wiederherstellen\000"
-    "Letzten Zustand wiederherstellen ({0})\000FEHLER\000entf\303\244llt\000OK\000ausstehend\000"
-    "Hintergrund\000Balken / Trend\000Kartenrahmen\000Aktives Kartensymbol\000Kartensymbole\000"
-    "Kartentext\000CH1\000CH2\000Skalenbogen\000Skalenstriche\000Funktionszeichen\000Infozeile\000"
-    "Math\000MAX-Wert\000MIN-Wert\000Zeiger\000Bedienfelder\000Bereich / REL\000AUTO / MANUELL\000"
-    "Messwertanzeigen\000Skalenzahlen\000Sekund\303\244r\000Sekund\303\244rtext\000Auswahl\000"
-    "Statistiknamen\000Beschriftungstext\000Text\000Roll-Modus\000"
-    "{0} MHz angewendet (au\303\237erhalb der Spezifikation)\000{0}: {1} MHz\000"
-    "HSI (gespeichert {0})\000CPU {0} MHz  ADC {1}\000{0} MHz (gespeichert {1})\000ABTASTRATE\000"
-    "Skala {0}\000Skala / Div\000Tageslicht\000SCOPE-LAYOUT\000Bild gespeichert als {0}\000"
-    "Screenshot wird gespeichert: {0} %\000Screenshots gel\303\266scht: {0}/{1}\000"
-    "Bilder werden gel\303\266scht: {0}/{1}\000SCREENSHOTS\000Leer\000"
-    "Sitzungsprotokoll fehlgeschlagen: {0}\000Sitzung voll, gespeichert: {0}\000SITZUNGSPROTOKOLL\000"
-    "Keine Sitzung\000Messwert {0} %\000Aufzeichnung {0}\000Sitzung gespeichert: {0}\000"
-    "Speicherfehler\000{0} nicht abgeschlossen\000DMM-SITZUNGEN\000Info\000"
-    "Aktion nicht verf\303\274gbar\000Einblendungen beim Einstellen\000Einblendungen\000"
-    "Warnhinweise\000Darstellung\000AUTO-Taste\000AUTO-Vertikaloffset\000"
+    "Zoom und Verschiebung zur\303\274cksetzen\000Zoom/Pos. zur\303\274cks.\000"
+    "Letzten Zustand wiederherstellen\000Letzten Zustand wiederherstellen ({0})\000FEHLER\000"
+    "entf\303\244llt\000OK\000ausstehend\000Hintergrund\000Balken / Trend\000Kartenrahmen\000"
+    "Aktiver Kartentitel\000Kartentitel\000Kartentext\000CH1\000CH2\000Skalenbogen\000"
+    "Skalenstriche\000Funktionszeichen\000Infozeile\000Math\000MAX-Wert\000MIN-Wert\000Zeiger\000"
+    "Bedienfelder\000Bereich / REL\000AUTO / MANUELL\000Messwertanzeigen\000Skalenzahlen\000"
+    "Sekund\303\244r\000Sekund\303\244rtext\000Auswahl\000Statistiknamen\000Beschriftungstext\000"
+    "Text\000Roll-Modus\000{0} MHz angewendet (au\303\237erhalb der Spezifikation)\000"
+    "{0}: {1} MHz\000HSI (gespeichert {0})\000CPU {0} MHz  ADC {1}\000{0} MHz (gespeichert {1})\000"
+    "ABTASTRATE\000Skala {0}\000Skala / Div\000Tageslicht\000SCOPE-LAYOUT\000"
+    "Bild gespeichert als {0}\000Screenshot wird gespeichert: {0} %\000"
+    "Screenshots gel\303\266scht: {0}/{1}\000Bilder werden gel\303\266scht: {0}/{1}\000"
+    "SCREENSHOTS\000Leer\000Sitzungsprotokoll fehlgeschlagen: {0}\000"
+    "Sitzung voll, gespeichert: {0}\000SITZUNGSPROTOKOLL\000Keine Sitzung\000Messwert {0} %\000"
+    "Aufzeichnung {0}\000Sitzung gespeichert: {0}\000Speicherfehler\000{0} nicht abgeschlossen\000"
+    "DMM-SITZUNGEN\000Info\000Aktion nicht verf\303\274gbar\000Einblendungen beim Einstellen\000"
+    "Einblendungen\000Warnhinweise\000Darstellung\000AUTO-Taste\000AUTO-Vertikaloffset\000"
     "Automatisches Ausschalten\000Zeitlimit Hintergrundbeleuchtung\000Akku\000"
     "Akku-Verst\303\244rkung\000Akku-Offset\000Helligkeit\000Screenshots l\303\266schen\000"
     "Signalverl\303\244ufe l\303\266schen\000Uhranzeige\000Abschlussmeldungen\000"
@@ -1079,32 +1142,34 @@ constexpr char Text_de[] =
     "Aktive Verst\303\244rkung\000Generator beim Start\000Generator-Layout\0001-kHz-Referenz\000"
     "Hardware-Nullpunkt (PWM)\000Hintergrundbeleuchtung im Leerlauf\000Aktiv\000CH1-Interleave\000"
     "Interleave-Verst\303\244rkung und Timing\000Interleave-Offset\000Skalentasten umkehren\000"
-    "Zoom beibehalten\000Sprache\000Linke Taste in Men\303\274s\000An anderen Kanal anpassen\000"
-    "Men\303\274kontrast\000Offset\000Verschieberichtung\000Einstellungen\000Leistung\000"
-    "Haltedauer Ausschalten\000Fortschritt\000Gr\303\266\303\237e der Messwertziffern\000"
-    "Speichertiefe\000Recovery- / USB-Dateien\000Referenz an der Tastkopfspitze\000"
-    "Referenzschritt\000Kalibrierungs-JSON neu laden\000Einstellungs-JSON neu laden\000"
-    "Design-JSON neu laden\000Auf Werkseinstellungen zur\303\274cksetzen\000"
-    "Ger\303\244t neu starten\000Einstellungen wiederherstellen\000Speichern\000Gespeichert\000"
-    "Gespeichert: {0}\000Oszilloskop-Kalibrierung\000Oszilloskop-Kurzbefehle\000Screenshots\000"
-    "Software-Nullpunkt\000Messung starten\000Speicher\000CH1/CH2 tauschen\000Meldungen\000"
-    "Z\303\244hler in Kopfzeile\000Bedienhinweise\000USB-Controller\000USB-Fernsteuerung\000"
-    "Integriertes Design verwenden\000Werkseitige Verst\303\244rkung verwenden\000"
-    "Werksnullpunkt verwenden\000V/div\000Bei Messung aufwecken\000Signalverl\303\244ufe\000"
-    "Drahtlosmodul\000Arbitr\303\244r\000Halbsinus\000Positiver Sinus\000S\303\244gezahn\000Sinus\000"
-    "Rechteck\000Dreieck\000Kurzes Fenster f/T\000Erfassung\000Cursor-Einstellungen\000"
+    "Zoom beibehalten\000Tasten\303\274bersicht\000Tasten & K\303\274rzel\000Sprache\000"
+    "Linke Taste in Men\303\274s\000An anderen Kanal anpassen\000Men\303\274kontrast\000Offset\000"
+    "Verschieberichtung\000Einstellungen\000Leistung\000Haltedauer Ausschalten\000Fortschritt\000"
+    "Gr\303\266\303\237e der Messwertziffern\000Speichertiefe\000Recovery- / USB-Dateien\000"
+    "Referenz an der Tastkopfspitze\000Kalibrierungs-JSON neu laden\000"
+    "Einstellungs-JSON neu laden\000Design-JSON neu laden\000"
+    "Auf Werkseinstellungen zur\303\274cksetzen\000Ger\303\244t neu starten\000"
+    "Einstellungen wiederherstellen\000Speichern\000Gespeichert\000Gespeichert: {0}\000"
+    "Oszilloskop-Kalibrierung\000Screenshots\000Software-Nullpunkt\000Messung starten\000Speicher\000"
+    "CH1/CH2 tauschen\000Meldungen\000Z\303\244hler in Kopfzeile\000Ungespeichert\000"
+    "Bedienhinweise\000USB-Controller\000USB-Fernsteuerung\000Integriertes Design verwenden\000"
+    "Werkseitige Verst\303\244rkung verwenden\000Werksnullpunkt verwenden\000"
+    "Bei Messung aufwecken\000Signalverl\303\244ufe\000Drahtlosmodul\000Arbitr\303\244r\000"
+    "Halbsinus\000Positiver Sinus\000S\303\244gezahn\000Sinus\000Rechteck\000Dreieck\000"
+    "Kurzes Fenster f/T\000Erfassung\000Cursor-Einstellungen\000"
     "Beide Scope-Eing\303\244nge getrennt lassen\000SOFTWARE-NULLPUNKT\000Rechteckausgang\000"
-    "MITTEL\000MAX\000MIN\000AUTO-SETUP\000KALIBRIERUNG\000KALIBRIERUNGSFEHLER\000"
+    "Rechteckausg.\000MITTEL\000MAX\000MIN\000AUTO-SETUP\000KALIBRIERUNG\000KALIBRIERUNGSFEHLER\000"
     "ERFASSUNGSFEHLER\000ERFASSUNGS\303\234BERLAUF\000ZEIT\303\234BERSCHREITUNG BEI ERFASSUNG\000"
     "FEHLERHAFTE ERFASSUNGSKONFIGURATION\000ROLL / L\303\234CKE\000WARTEN AUF DATEN\000"
     "FAT: Eingebunden\000Frei: {0} KiB\000Freier Speicherplatz kann nicht gelesen werden ({0})\000"
     "Ordner k\303\266nnen nicht vorbereitet werden ({0})\000FAT-Einbindung fehlgeschlagen ({0})\000"
     "Externer NOR-Speicher: {0} MiB\000Externer NOR-Speicher nicht verf\303\274gbar\000Fett\000"
-    "D\303\274nn\000Temperatur\000Design: integriert\000Design: eigenes JSON\000Zeit / Div\000"
-    "{0} Punkte insgesamt\000Kurvenhelligkeit\000{0} .. {1} / AUTO-SKALIERUNG\000{0}  Mittel {1}\000"
-    "{0}  Mittel {1}  OL\000min {0}  max {1}\000keine Daten\000"
+    "D\303\274nn\000Licht {0}, aus {1}\000INSTRUMENTE\000Temperatur\000Design: integriert\000"
+    "Design: eigenes JSON\000Zeit / Div\000{0} Punkte insgesamt\000Kurvenhelligkeit\000"
+    "{0} .. {1} / AUTO-SKALIERUNG\000{0}  Mittel {1}\000{0}  Mittel {1}  OL\000{0} Zeilen\000"
+    "{0}, {1} Zeilen\000max {0}\000min {0}\000min {0}  max {1}\000keine Daten\000"
     "Noch keine g\303\274ltigen Messwerte\000kein Messwert\000Jetzt\000"
-    "1 Messwert / Sitzungsverlauf\000REL-Referenz: DMM-Chip\000REL-Referenz {0}\000"
+    "1 Messwert / Sitzungsverlauf\000{0}, {1}\000REL-Referenz: DMM-Chip\000REL-Referenz {0}\000"
     "{0} Messwerte / Sitzungsverlauf\000Beliebig\000{0} (max.)\000{0} (min.)\000Zwischen\000"
     "Trigger zentrieren\000{0} Counts\000Flanke\000Abfall\000Fallend\000Oberer Pegel\000"
     "Kleiner als\000Unterer Pegel\000Untere Grenze\000Gr\303\266\303\237er als\000Negativ\000"
@@ -1112,7 +1177,7 @@ constexpr char Text_de[] =
     "Pretrigger\000Impulsbreite\000{0} (Rohwert)\000Anstieg\000Steigend\000Runt-Impuls\000Einzel\000"
     "Quelle\000TRIGGER\000Anstiegs-/Abfallzeit\000Typ\000Obere Grenze\000Video\000"
     "Beliebiges Halbbild\000Beliebige Zeile\000Synchronisation auf\000Halbbild 1\000Halbbild 2\000"
-    "Zeile\000NTSC\000PAL/SECAM\000Unbekannt\000Ungespeicherte \303\204nderungen verworfen. {0}\000"
+    "NTSC\000PAL/SECAM\000Unbekannt\000Ungespeicherte \303\204nderungen verworfen. {0}\000"
     "Laufzeit {0}\000{0}\000Auto (nur {0} MHz)\000Aktiviert (nur {0} MHz)\000{0}, aus bei {1}\000"
     "{0}, aus bei HSI\000AC-Schwelle\000Farbe des Messwerts\000DC-Schwelle\000"
     "Gefahrensymbol ab der Schwelle\000Spannungswarnung\000SPANNUNGSWARNUNG\000Beide\000DMM\000"
@@ -1136,194 +1201,205 @@ constexpr char Text_de[] =
     "fr\303\274her/sp\303\244ter\000sp\303\244ter/fr\303\274her\000ZOOM {0}  Auf/Ab Zoom  L/R {1}\000";
 constexpr uint16_t Offsets_de[TextCount * VariantCount] = {
     1, 1, 1, 11, 11, 11, 21, 21, 21, 34, 34, 34, 44, 44, 44, 54, 54, 54, 102, 102, 102, 127, 127, 127,
-    141, 141, 141, 158, 158, 158, 169, 169, 169, 188, 188, 188, 195, 195, 195, 202, 202, 202, 210, 210, 210, 218, 218, 218,
-    228, 228, 228, 257, 257, 257, 284, 284, 284, 315, 315, 315, 346, 346, 346, 359, 359, 359, 377, 377, 377, 385, 385, 385,
-    398, 398, 398, 440, 440, 440, 449, 449, 449, 457, 457, 457, 493, 493, 493, 504, 504, 504, 524, 524, 524, 546, 546, 546,
-    557, 557, 557, 562, 562, 562, 572, 572, 572, 611, 611, 611, 623, 623, 623, 675, 675, 675, 688, 688, 688, 699, 699, 699,
-    703, 703, 703, 713, 713, 713, 718, 718, 718, 742, 742, 742, 771, 771, 771, 787, 787, 787, 803, 803, 803, 823, 823, 823,
-    844, 844, 844, 854, 854, 854, 870, 870, 870, 896, 896, 896, 908, 908, 908, 923, 923, 923, 937, 937, 937, 961, 961, 961,
-    982, 982, 982, 1008, 1008, 1008, 1028, 1028, 1028, 1047, 1047, 1047, 1069, 1069, 1069, 1088, 1088, 1088, 1107, 1107, 1107, 1123, 1123, 1123,
-    1145, 1145, 1145, 1153, 1153, 1153, 1188, 1188, 1188, 1229, 1229, 1229, 1233, 1233, 1233, 1240, 1240, 1240, 1248, 1248, 1248, 1253, 1253, 1253,
-    1260, 1260, 1260, 1266, 1266, 1266, 1275, 1275, 1275, 1285, 1285, 1285, 1294, 1294, 1294, 1303, 1303, 1303, 1317, 1317, 1331, 1337, 1337, 1337,
-    1345, 1345, 1345, 1357, 1357, 1357, 1368, 1368, 1368, 1379, 1379, 1379, 1399, 1399, 1399, 1407, 1407, 1424, 1436, 1436, 1453, 1465, 1465, 1465,
-    1501, 1501, 1501, 1533, 1533, 1533, 1559, 1559, 1559, 1579, 1579, 1579, 1600, 1600, 1600, 1611, 1611, 1611, 1623, 1623, 1623, 1630, 1630, 1630,
-    1642, 1642, 1642, 1686, 1686, 1686, 1695, 1695, 1695, 1735, 1735, 1735, 1765, 1765, 1765, 1816, 1816, 1816, 1837, 1837, 1837, 1862, 1862, 1862,
-    1869, 1869, 1888, 1902, 1902, 1902, 1922, 1922, 1922, 675, 675, 675, 1936, 1957, 1957, 1972, 1972, 1972, 1982, 1982, 1982, 1992, 1992, 2021,
-    2031, 2031, 2031, 2051, 2051, 2051, 2066, 2066, 2066, 2093, 2093, 2109, 2120, 2120, 2120, 2143, 2143, 2162, 2173, 2173, 2173, 2203, 2203, 2203,
-    2212, 2212, 2212, 2218, 2218, 2218, 2212, 2212, 2212, 2231, 2231, 2231, 2245, 2245, 2245, 2245, 2245, 2245, 2252, 2252, 2252, 2258, 2258, 2258,
-    2272, 2272, 2272, 2281, 2281, 2281, 2307, 2307, 2307, 2352, 2352, 2352, 2370, 2370, 2370, 2381, 2381, 2381, 2436, 2436, 2436, 2483, 2483, 2483,
-    2527, 2527, 2527, 2545, 2545, 2545, 2598, 2598, 2598, 2616, 2616, 2616, 2630, 2630, 2630, 2643, 2643, 2643, 2661, 2661, 2661, 2667, 2667, 2667,
-    2667, 2667, 2667, 2673, 2673, 2673, 1972, 1972, 1972, 1982, 1982, 1982, 2691, 2691, 2708, 2715, 2715, 2715, 2765, 2765, 2765, 2835, 2835, 2835,
-    2904, 2904, 2904, 2943, 2943, 2943, 2993, 2993, 2993, 3057, 3057, 3057, 3113, 3113, 3113, 3168, 3168, 3168, 3204, 3204, 3204, 3254, 3254, 3254,
-    3296, 3296, 3296, 3343, 3343, 3343, 3383, 3383, 3383, 3437, 3437, 3437, 3483, 3483, 3483, 3534, 3534, 3534, 3599, 3599, 3599, 3670, 3670, 3670,
-    3733, 3733, 3733, 3767, 3767, 3767, 3798, 3798, 3798, 3828, 3828, 3828, 3858, 3858, 3858, 3920, 3920, 3920, 3962, 3962, 3962, 3975, 3975, 3975,
-    3984, 3984, 3984, 3994, 3994, 3994, 4002, 4002, 4002, 195, 195, 195, 4014, 4014, 4014, 4022, 4022, 4022, 4032, 4032, 4032, 4041, 4041, 4041,
-    4056, 4056, 4056, 4060, 4060, 4060, 4070, 4070, 4070, 4081, 4081, 4081, 4089, 4089, 4089, 4098, 4098, 4098, 4130, 4130, 4130, 4162, 4162, 4162,
-    4168, 4168, 4168, 4178, 4178, 4178, 4198, 4198, 4198, 4212, 4212, 4212, 4230, 4230, 4230, 4246, 4246, 4246, 4262, 4262, 4262, 4268, 4268, 4268,
-    4293, 4293, 4293, 4299, 4299, 4299, 4309, 4309, 4309, 4317, 4317, 4317, 4317, 4317, 4317, 4322, 4322, 4322, 4328, 4328, 4328, 4332, 4332, 4332,
-    4337, 4337, 4337, 4345, 4345, 4345, 4322, 4322, 4322, 4350, 4350, 4350, 4361, 4361, 4361, 4368, 4368, 4368, 4328, 4328, 4328, 4375, 4375, 4375,
-    4382, 4382, 4382, 4393, 4393, 4393, 4401, 4401, 4401, 4407, 4407, 4407, 4412, 4412, 4412, 4419, 4419, 4419, 4432, 4432, 4432, 4452, 4452, 4452,
-    4465, 4465, 4465, 4487, 4487, 4487, 4504, 4504, 4504, 4512, 4512, 4512, 4521, 4521, 4521, 4534, 4534, 4534, 4542, 4542, 4542, 4554, 4554, 4554,
-    4564, 4564, 4564, 4579, 4579, 4579, 4604, 4604, 4604, 4620, 4620, 4620, 4642, 4642, 4642, 4651, 4651, 4651, 4663, 4663, 4663, 4667, 4667, 4667,
-    4681, 4681, 4681, 4697, 4697, 4697, 4703, 4703, 4703, 4719, 4719, 4719, 4729, 4729, 4729, 4736, 4736, 4736, 4740, 4740, 4740, 4754, 4754, 4754,
-    4762, 4762, 4762, 4790, 4790, 4790, 4798, 4798, 4798, 4810, 4810, 4810, 4823, 4823, 4823, 4827, 4827, 4827, 4851, 4851, 4851, 4870, 4870, 4870,
-    4891, 4891, 4891, 4909, 4909, 4909, 4913, 4913, 4913, 4934, 4934, 4934, 4945, 4945, 4945, 4955, 4955, 4955, 4965, 4965, 4965, 4980, 4980, 4980,
-    4992, 4992, 4992, 5005, 5005, 5005, 5022, 5022, 5022, 5040, 5040, 5040, 5066, 5066, 5066, 5086, 5086, 5086, 5101, 5101, 5101, 5108, 5108, 5108,
-    5125, 5125, 5125, 5135, 5135, 5135, 5153, 5153, 5153, 5177, 5177, 5177, 5207, 5207, 5207, 5221, 5221, 5221, 5237, 5237, 5237, 5258, 5258, 5258,
-    5273, 5273, 5273, 5281, 5281, 5281, 5299, 5299, 5299, 5314, 5314, 5314, 5328, 5328, 5328, 5346, 5346, 5346, 5361, 5361, 5361, 5375, 5375, 5375,
-    5380, 5380, 5380, 5408, 5408, 5408, 5431, 5431, 5431, 5442, 5442, 5442, 5446, 5446, 5446, 5462, 5462, 5462, 5483, 5483, 5483, 5511, 5511, 5511,
-    5526, 5526, 5526, 5537, 5537, 5537, 5541, 5541, 5541, 5553, 5553, 5553, 5569, 5569, 5569, 5577, 5577, 5577, 5586, 5586, 5586, 5593, 5593, 5593,
-    5600, 5600, 5600, 5617, 5617, 5617, 5622, 5622, 5622, 5634, 5634, 5634, 5646, 5646, 5646, 5660, 5660, 5660, 5668, 5668, 5668, 5678, 5678, 5678,
-    5692, 5692, 5692, 5710, 5710, 5710, 5723, 5723, 5723, 5730, 5730, 5730, 5744, 5744, 5744, 5767, 5767, 5767, 5779, 5779, 5779, 5798, 5798, 5798,
-    2245, 2245, 2245, 5819, 5819, 5819, 5838, 5838, 5838, 5851, 5851, 5851, 5858, 5858, 5858, 5871, 5871, 5871, 5897, 5897, 5897, 5909, 5909, 5909,
-    5919, 5919, 5919, 5924, 5924, 5924, 5931, 5931, 5931, 5952, 5952, 5952, 5964, 5964, 5964, 5990, 5990, 5990, 5996, 5996, 5996, 6015, 6015, 6015,
-    6024, 6024, 6024, 6032, 6032, 6032, 6047, 6047, 6047, 6064, 6064, 6064, 6069, 6069, 6069, 5767, 5767, 5767, 6073, 6073, 6073, 6084, 6084, 6084,
-    6093, 6093, 6093, 6138, 6138, 6138, 6179, 6179, 6179, 6222, 6222, 6222, 6263, 6263, 6263, 6301, 6301, 6301, 6338, 6338, 6338, 6358, 6358, 6358,
-    6383, 6383, 6383, 6411, 6411, 6411, 6450, 6450, 6450, 6496, 6496, 6496, 6524, 6524, 6524, 6564, 6564, 6564, 6584, 6584, 6584, 6607, 6607, 6607,
-    6641, 6641, 6641, 6672, 6672, 6672, 6694, 6694, 6694, 6720, 6720, 6720, 6761, 6761, 6761, 6784, 6784, 6784, 6820, 6820, 6820, 6853, 6853, 6853,
-    1266, 1266, 1266, 6879, 6879, 6879, 6890, 6890, 6890, 6901, 6901, 6901, 6918, 6918, 6918, 6924, 6924, 6924, 6932, 6932, 6932, 6940, 6940, 6940,
-    6945, 6945, 6945, 6952, 6952, 6952, 6959, 6959, 6959, 6972, 6972, 6972, 6984, 6984, 6984, 7003, 7003, 7003, 7015, 7015, 7015, 7027, 7027, 7027,
-    7077, 7077, 7077, 7131, 7131, 7131, 7143, 7143, 7143, 7197, 7197, 7197, 7245, 7245, 7245, 7288, 7288, 7288, 7329, 7329, 7329, 7348, 7348, 7348,
-    7380, 7380, 7380, 7422, 7422, 7422, 7442, 7442, 7442, 7454, 7454, 7454, 7468, 7468, 7468, 7481, 7481, 7481, 7521, 7521, 7521, 7535, 7535, 7535,
-    7575, 7575, 7575, 7598, 7598, 7598, 7609, 7609, 7609, 7659, 7659, 7659, 7692, 7692, 7692, 7745, 7745, 7745, 7804, 7804, 7804, 7842, 7842, 7842,
-    7878, 7878, 7878, 7895, 7895, 7895, 7909, 7909, 7909, 7932, 7932, 7932, 7949, 7949, 7949, 7974, 7974, 7974, 7996, 7996, 7996, 8005, 8005, 8005,
-    8020, 8020, 8020, 8028, 8028, 8028, 8039, 8039, 8039, 8049, 8049, 8049, 8062, 8062, 8062, 8072, 8072, 8072, 8078, 8078, 8078, 8096, 8096, 8096,
-    8118, 8118, 8118, 8128, 8128, 8128, 8141, 8141, 8141, 8156, 8156, 8156, 8166, 8166, 8166, 8179, 8179, 8179, 8192, 8192, 8192, 8202, 8202, 8202,
-    8223, 8223, 8223, 8233, 8233, 8233, 8264, 8264, 8264, 8276, 8276, 8276, 8281, 8281, 8281, 8326, 8326, 8326, 8350, 8350, 8350, 8361, 8361, 8361,
-    8374, 8374, 8374, 8390, 8390, 8390, 8404, 8404, 8404, 8415, 8415, 8415, 8439, 8439, 8439, 8500, 8500, 8500, 8545, 8545, 8545, 8584, 8584, 8584,
-    8636, 8636, 8636, 8688, 8688, 8688, 8741, 8741, 8741, 8791, 8791, 8791, 8842, 8842, 8842, 8851, 8851, 8851, 8858, 8858, 8858, 8863, 8863, 8863,
-    8869, 8869, 8869, 8878, 8878, 8878, 8884, 8884, 8884, 8890, 8890, 8890, 8900, 8900, 8900, 8926, 8926, 8926, 8938, 8938, 8938, 8950, 8950, 8950,
-    8963, 8963, 8963, 8987, 8987, 8987, 8997, 8997, 8997, 9018, 9018, 9018, 9028, 9028, 9028, 9039, 9039, 9039, 9049, 9049, 9049, 9062, 9062, 9062,
-    9079, 9079, 9079, 9087, 9087, 9087, 9101, 9101, 9101, 9122, 9122, 9122, 9134, 9134, 9134, 9145, 9145, 9145, 9156, 9156, 9156, 9175, 9175, 9175,
-    9197, 9197, 9197, 9216, 9216, 9216, 9223, 9223, 9223, 188, 188, 188, 9235, 9235, 9235, 9247, 9247, 9247, 9257, 9257, 9257, 9270, 9270, 9270,
-    9285, 9285, 9285, 9297, 9297, 9297, 9306, 9306, 9306, 9319, 9319, 9319, 9325, 9325, 9325, 9333, 9333, 9333, 9381, 9381, 9381, 9398, 9398, 9398,
-    699, 699, 699, 9413, 9413, 9413, 9423, 9423, 9423, 9432, 9432, 9432, 9442, 9442, 9442, 9446, 9446, 9446, 9451, 9451, 9451, 9459, 9459, 9459,
-    9476, 9476, 9476, 1266, 1266, 1266, 9481, 9481, 9481, 9526, 9526, 9526, 9534, 9534, 9534, 9549, 9549, 9549, 9558, 9558, 9558, 9570, 9570, 9570,
-    9581, 9581, 9581, 9591, 9591, 9591, 9604, 9604, 9604, 9616, 9616, 9616, 9622, 9622, 9622, 9644, 9644, 9644, 9659, 9659, 9659, 9674, 9674, 9674,
-    9687, 9687, 9687, 9700, 9700, 9700, 9711, 9711, 9711, 9725, 9725, 9725, 9741, 9741, 9741, 9756, 9756, 9756, 9787, 9787, 9787, 9819, 9819, 9819,
-    9836, 9836, 9836, 9862, 9862, 9862, 9888, 9888, 9888, 9894, 9894, 9894, 9925, 9925, 9925, 9935, 9935, 9935, 9999, 9999, 9999, 10046, 10046, 10046,
-    10098, 10098, 10098, 10139, 10139, 10139, 10188, 10188, 10188, 10227, 10227, 10227, 10264, 10264, 10264, 10270, 10270, 10270, 10278, 10278, 10278, 10318, 10318, 10318,
-    10350, 10350, 10350, 10379, 10379, 10379, 10398, 10398, 10398, 10422, 10422, 10422, 10428, 10428, 10428, 10444, 10444, 10444, 10472, 10472, 10472, 10482, 10482, 10482,
-    10506, 10506, 10506, 10524, 10524, 10524, 10541, 10541, 10541, 10581, 10581, 10581, 10602, 10602, 10602, 10636, 10636, 10636, 10658, 10658, 10658, 10679, 10679, 10679,
-    10687, 10687, 10687, 10699, 10699, 10699, 10714, 10714, 10714, 10733, 10733, 10733, 10747, 10747, 10747, 10773, 10773, 10773, 10782, 10782, 10782, 10798, 10798, 10798,
-    10832, 10832, 10832, 10893, 10893, 10893, 10937, 10937, 10937, 10971, 10971, 10971, 10976, 10976, 10976, 10993, 10993, 10993, 11012, 11012, 11012, 11020, 11020, 11020,
-    11045, 11045, 11045, 11057, 11057, 11057, 11065, 11065, 11065, 11080, 11080, 11080, 11089, 11089, 11089, 11098, 11098, 11098, 11112, 11112, 11112, 11119, 11119, 11119,
-    11139, 11139, 11139, 11158, 11158, 11158, 11196, 11196, 11196, 11215, 11215, 11215, 11264, 11264, 11264, 11317, 11317, 11317, 11358, 11358, 11358, 11399, 11399, 11399,
-    11440, 11440, 11440, 11487, 11487, 11487, 11500, 11500, 11500, 11511, 11511, 11511, 11523, 11523, 11523, 11538, 11538, 11538, 11587, 11587, 11587, 11622, 11622, 11622,
-    11654, 11654, 11654, 11695, 11695, 11695, 11713, 11713, 11713, 11720, 11720, 11720, 11727, 11727, 11727, 11744, 11744, 11744, 11764, 11764, 11764, 11769, 11769, 11769,
-    11782, 11782, 11782, 11787, 11787, 11787, 11798, 11798, 11798, 11817, 11817, 11817, 11837, 11837, 11837, 11855, 11855, 11855, 11885, 11885, 11885, 11933, 11933, 11933,
-    11988, 11988, 11988, 12038, 12038, 12038, 12096, 12096, 12096, 12138, 12138, 12138, 12182, 12182, 12182, 12195, 12195, 12195, 12256, 12256, 12256, 12264, 12264, 12264,
-    12272, 12272, 12272, 12277, 12277, 12277, 12291, 12291, 12291, 12300, 12300, 12300, 12317, 12317, 12317, 12329, 12329, 12329, 12337, 12337, 12337, 12349, 12349, 12349,
-    12364, 12364, 12364, 2661, 2661, 2661, 12379, 12379, 12379, 12386, 12386, 12386, 12398, 12398, 12398, 12411, 12411, 12411, 10679, 10679, 10679, 6918, 6918, 6918,
-    12421, 12421, 12421, 12439, 12439, 12439, 12469, 12469, 12469, 440, 440, 440, 12501, 12501, 12501, 12506, 12506, 12506, 12514, 12514, 12514, 12546, 12546, 12546,
-    12579, 12579, 12579, 12588, 12588, 12588, 12603, 12603, 12603, 12603, 12603, 12603, 1862, 1862, 1862, 12609, 12609, 12609, 12617, 12617, 12617, 12630, 12630, 12630,
-    4980, 4980, 4980, 12638, 12638, 12638, 12652, 12652, 12652, 12663, 12663, 12663, 12672, 12672, 12672, 12688, 12688, 12688, 12688, 12688, 12688, 12698, 12698, 12698,
-    12753, 12753, 12753, 12796, 12796, 12796, 12854, 12854, 12854, 12862, 12862, 12862, 12876, 12876, 12876, 12895, 12895, 12895, 12918, 12918, 12918, 12943, 12943, 12943,
-    12957, 12957, 12957, 12973, 12973, 12973, 12989, 12989, 12989, 13007, 13007, 13007, 13032, 13032, 13032, 13052, 13052, 13052, 13066, 13066, 13066, 13074, 13074, 13074,
-    13125, 13125, 13125, 13137, 13137, 13137, 13162, 13162, 13162, 13179, 13179, 13179, 13197, 13197, 13197, 13243, 13243, 13243, 13294, 13294, 13294, 13337, 13337, 13337,
-    13344, 13344, 13344, 13358, 13358, 13358, 13414, 13414, 13414, 13440, 13440, 13440, 13460, 13460, 13460, 13479, 13479, 13479, 13509, 13509, 13509, 13530, 13530, 13530,
-    13563, 13563, 13563, 13572, 13572, 13572, 13589, 13589, 13589, 13600, 13600, 13600, 13641, 13641, 13641, 13690, 13690, 13690, 13729, 13729, 13729, 13749, 13749, 13749,
-    13782, 13782, 13782, 13798, 13798, 13798, 13818, 13818, 13818, 13867, 13867, 13867, 13908, 13908, 13908, 13923, 13923, 13923, 13939, 13939, 13939, 13964, 13964, 13964,
-    13991, 13991, 13991, 9423, 9423, 9423, 1266, 1266, 1266, 14015, 14015, 14015, 14023, 14023, 14023, 14034, 14034, 14034, 14042, 14054, 14054, 14062, 14062, 14062,
-    14076, 14076, 14076, 14084, 14084, 14084, 14112, 14112, 14112, 14125, 14125, 14125, 14152, 14152, 14152, 14160, 14160, 14160, 14170, 14170, 14170, 14189, 14189, 14189,
-    14196, 14196, 14196, 14210, 14210, 14210, 14234, 14234, 14234, 14246, 14246, 14246, 14259, 14259, 14259, 14276, 14276, 14276, 14286, 14314, 14314, 14331, 14331, 14331,
-    14339, 14339, 14339, 14365, 14365, 14365, 14373, 14373, 14373, 14387, 14387, 14387, 14397, 14397, 14397, 14405, 14405, 14405, 14421, 14421, 14421, 14433, 14433, 14433,
-    14462, 14462, 14462, 14470, 14470, 14470, 14489, 14489, 14489, 14502, 14502, 14502, 14526, 14526, 14526, 14541, 14541, 14541, 14559, 14559, 14559, 14568, 14568, 14568,
-    14578, 14578, 14578, 14596, 14596, 14596, 14613, 14613, 14613, 14619, 14619, 14619, 14626, 14626, 14626, 14659, 14659, 14659, 14709, 14709, 14709, 14757, 14757, 14757,
-    14771, 14771, 14771, 14777, 14777, 14777, 14786, 14786, 14786, 14840, 14840, 14840, 14875, 14875, 14875, 14880, 14880, 14880, 14916, 14916, 14916, 14978, 14978, 14978,
-    15017, 15017, 15017, 15040, 15040, 15040, 15091, 15091, 15091, 15130, 15130, 15130, 15154, 15154, 15154, 15212, 15212, 15212, 15227, 15227, 15227, 15252, 15252, 15252,
-    15295, 15295, 15295, 15333, 15333, 15333, 15405, 15405, 15405, 15469, 15469, 15469, 15533, 15533, 15533, 15599, 15599, 15599, 15604, 15604, 15604, 15642, 15642, 15642,
-    15669, 15669, 15669, 15714, 15714, 15714, 15756, 15756, 15756, 15767, 15767, 15767, 15800, 15800, 15800, 15862, 15862, 15862, 15908, 15908, 15908, 15941, 15941, 15941,
-    15978, 15978, 15978, 16038, 16038, 16038, 16081, 16081, 16081, 16126, 16126, 16126, 16169, 16169, 16169, 16226, 16226, 16226, 16257, 16257, 16257, 16312, 16312, 16312,
-    16348, 16348, 16348, 16383, 16383, 16383, 16438, 16438, 16438, 16486, 16486, 16486, 16519, 16519, 16519, 16561, 16561, 16561, 16616, 16616, 16616, 16667, 16667, 16667,
-    16729, 16729, 16729, 16776, 16776, 16776, 2904, 2904, 2904, 16813, 16813, 16813, 16841, 16841, 16841, 16870, 16870, 16870, 16913, 16913, 16913, 16957, 16957, 16957,
-    17002, 17002, 17002, 17045, 17045, 17045, 17080, 17080, 17080, 17128, 17128, 17128, 17168, 17168, 17168, 17212, 17212, 17212, 17257, 17257, 17257, 17293, 17293, 17293,
-    17329, 17329, 17329, 17374, 17374, 17374, 17408, 17408, 17408, 17441, 17441, 17441, 17477, 17477, 17477, 17519, 17519, 17519, 17575, 17575, 17575, 17622, 17622, 17622,
-    17661, 17661, 17661, 17705, 17705, 17705, 17743, 17743, 17743, 17781, 17781, 17781, 17827, 17827, 17827, 17893, 17893, 17893, 17943, 17943, 17943, 17986, 17986, 17986,
-    18042, 18042, 18042, 18090, 18090, 18090, 18151, 18151, 18151, 18196, 18196, 18196, 18232, 18232, 18232, 18276, 18276, 18276, 18313, 18313, 18313, 18357, 18357, 18357,
-    18372, 18372, 18372, 18423, 18423, 18423, 18456, 18456, 18456, 18491, 18491, 18491, 18512, 18512, 18512, 18533, 18533, 18533, 18560, 18560, 18560, 18593, 18593, 18593,
-    18628, 18628, 18628, 18671, 18671, 18671, 18693, 18693, 18693, 18719, 18719, 18719, 18770, 18770, 18770, 18834, 18834, 18834, 18885, 18885, 18885, 18910, 18910, 18910,
-    18953, 18953, 18953, 19013, 19013, 19013, 19047, 19047, 19047, 19068, 19068, 19068, 19119, 19119, 19119, 19164, 19164, 19164, 19178, 19178, 19178, 19220, 19220, 19220,
-    19264, 19264, 19264, 19311, 19311, 19311, 19343, 19343, 19343, 19383, 19383, 19383, 19392, 19392, 19392, 19418, 19418, 19418, 19448, 19448, 19448, 19476, 19476, 19476,
-    19506, 19506, 19506, 19543, 19543, 19543, 19565, 19565, 19565, 19589, 19589, 19589, 19620, 19620, 19620, 19669, 19669, 19669, 19703, 19703, 19703, 19763, 19763, 19763,
-    19815, 19815, 19815, 19850, 19850, 19850, 19884, 19884, 19884, 19909, 19909, 19909, 19949, 19949, 19949, 19983, 19983, 19983, 20019, 20019, 20019, 20054, 20054, 20054,
-    20074, 20074, 20074, 20123, 20123, 20123, 20173, 20173, 20173, 20206, 20206, 20206, 20214, 20214, 20214, 20261, 20261, 20261, 20292, 20292, 20292, 20327, 20327, 20327,
-    20413, 20413, 20413, 20461, 20461, 20461, 20531, 20531, 20531, 20567, 20567, 20567, 870, 870, 870, 20612, 20612, 20612, 20646, 20646, 20646, 20685, 20685, 20685,
-    20723, 20723, 20723, 20780, 20780, 20780, 20822, 20822, 20822, 20853, 20853, 20853, 20890, 20890, 20890, 20943, 20943, 20943, 20976, 20976, 20976, 20985, 20985, 20985,
-    5617, 5617, 5617, 21032, 21032, 21032, 21084, 21084, 21084, 21126, 21126, 21126, 21180, 21180, 21180, 21240, 21240, 21240, 21274, 21274, 21274, 21327, 21327, 21327,
-    21394, 21394, 21394, 21455, 21455, 21455, 21506, 21506, 21506, 21551, 21551, 21551, 21576, 21576, 21576, 21632, 21632, 21632, 21658, 21658, 21658, 21679, 21679, 21679,
-    21714, 21714, 21714, 21767, 21767, 21767, 21825, 21825, 21825, 21861, 21861, 21861, 21892, 21892, 21892, 21925, 21925, 21925, 21969, 21969, 21969, 22009, 22009, 22009,
-    22032, 22032, 22032, 22041, 22041, 22041, 22074, 22074, 22074, 22110, 22110, 22110, 22143, 22143, 22143, 22183, 22183, 22183, 22190, 22190, 22190, 22224, 22224, 22224,
-    22247, 22247, 22247, 22283, 22283, 22283, 22331, 22331, 22331, 22346, 22346, 22346, 22376, 22376, 22376, 22400, 22400, 22400, 22427, 22427, 22427, 22462, 22462, 22462,
-    22471, 22471, 22471, 22538, 22538, 22538, 22544, 22544, 22544, 22550, 22550, 22550, 22572, 22572, 22572, 22610, 22610, 22610, 22651, 22651, 22651, 22664, 22664, 22664,
-    22679, 22679, 22679, 22704, 22704, 22704, 22718, 22718, 22718, 22746, 22746, 22746, 22782, 22782, 22782, 22831, 22831, 22831, 22846, 22846, 22846, 22894, 22894, 22894,
-    22943, 22943, 22943, 22989, 22989, 22989, 23018, 23018, 23018, 23047, 23047, 23047, 23065, 23065, 23065, 23085, 23085, 23085, 23107, 23107, 23107, 23131, 23131, 23131,
-    23171, 23171, 23171, 23193, 23193, 23193, 23234, 23234, 23234, 23279, 23279, 23279, 23317, 23317, 23317, 23352, 23352, 23352, 23382, 23382, 23382, 23403, 23403, 23403,
-    23457, 23457, 23457, 23488, 23488, 23488, 23510, 23510, 23510, 23530, 23530, 23530, 23547, 23547, 23547, 23601, 23601, 23601, 23649, 23649, 23649, 23715, 23715, 23715,
-    23767, 23767, 23767, 23808, 23808, 23808, 23852, 23852, 23852, 23902, 23902, 23902, 23969, 23969, 23969, 24027, 24027, 24027, 24060, 24060, 24060, 24068, 24068, 24068,
-    24112, 24112, 24112, 24119, 24119, 24119, 24148, 24148, 24148, 24180, 24180, 24180, 24229, 24229, 24229, 24251, 24251, 24251, 24297, 24297, 24297, 24307, 24307, 24307,
-    24339, 24339, 24339, 24418, 24418, 24418, 24468, 24468, 24468, 24520, 24520, 24520, 24570, 24570, 24570, 24621, 24621, 24621, 24667, 24667, 24667, 24716, 24716, 24716,
-    24752, 24752, 24752, 24803, 24803, 24803, 24847, 24847, 24847, 24915, 24915, 24915, 24987, 24987, 24987, 25067, 25067, 25067, 25151, 25151, 25151, 25184, 25184, 25184,
-    2661, 2661, 2661, 25216, 25216, 25216, 25244, 25244, 25244, 25269, 25269, 25269, 25317, 25317, 25317, 25372, 25372, 25372, 25422, 25422, 25422, 25439, 25439, 25439,
-    25468, 25468, 25468, 25525, 25525, 25525, 25574, 25574, 25574, 25612, 25612, 25612, 25657, 25657, 25657, 25686, 25686, 25686, 25721, 25721, 25721, 25735, 25735, 25735,
-    25752, 25752, 25752, 25781, 25781, 25781, 25804, 25804, 25804, 25840, 25840, 25840, 25878, 25878, 25878, 25934, 25934, 25934, 25992, 25992, 25992, 26035, 26035, 26035,
-    26081, 26081, 26081, 26114, 26114, 26114, 26147, 26147, 26147, 26172, 26172, 26172, 26192, 26192, 26192, 26230, 26230, 26230, 26254, 26254, 26254, 26295, 26295, 26295,
-    26327, 26327, 26327, 26369, 26369, 26369, 26416, 26416, 26416, 26474, 26474, 26474, 26512, 26512, 26512, 26569, 26569, 26569, 26628, 26628, 26628, 26680, 26680, 26680,
-    26686, 26686, 26686, 26742, 26742, 26742, 2667, 2667, 2667, 26783, 26783, 26783, 26809, 26809, 26809, 26830, 26830, 26830, 26866, 26866, 26866, 26937, 26937, 26937,
-    26991, 26991, 26991, 27017, 27017, 27017, 27078, 27078, 27078, 27141, 27141, 27141, 27172, 27172, 27172, 27210, 27210, 27210, 27220, 27220, 27220, 27228, 27228, 27228,
-    27269, 27269, 27269, 27284, 27284, 27284, 27330, 27330, 27330, 27398, 27398, 27398, 27444, 27444, 27444, 27504, 27504, 27504, 27561, 27561, 27561, 27589, 27589, 27589,
-    27618, 27618, 27618, 27636, 27636, 27636, 27684, 27684, 27684, 27731, 27731, 27731, 27770, 27770, 27770, 27778, 27778, 27778, 27822, 27822, 27822, 27866, 27866, 27866,
-    27903, 27903, 27903, 27945, 27945, 27945, 27976, 27976, 27976, 28025, 28025, 28025, 28058, 28058, 28058, 28086, 28086, 28086, 28111, 28111, 28111, 28130, 28130, 28130,
-    28183, 28183, 28183, 28205, 28205, 28205, 28236, 28236, 28236, 28280, 28280, 28280, 28309, 28309, 28309, 28335, 28335, 28335, 6024, 6024, 6024, 28354, 28354, 28354,
-    28391, 28391, 28391, 28417, 28417, 28417, 28428, 28428, 28428, 28452, 28452, 28452, 28467, 28467, 28467, 28481, 28481, 28481, 28495, 28495, 28495, 28544, 28544, 28544,
-    28578, 28578, 28578, 28626, 28626, 28626, 28672, 28672, 28672, 6064, 6064, 6064, 28715, 28715, 28715, 28770, 28770, 28770, 28813, 28813, 28813, 28850, 28850, 28850,
-    28861, 28861, 28861, 28892, 28892, 28892, 28904, 28904, 28904, 28916, 28916, 28916, 8863, 8863, 8863, 28934, 28934, 28934, 28951, 28951, 28951, 28966, 28966, 28966,
-    28970, 28970, 28970, 28974, 28974, 28974, 28986, 28986, 28986, 29001, 29001, 29001, 29059, 29059, 29059, 29071, 29071, 29071, 29091, 29091, 29091, 29095, 29095, 29095,
-    29099, 29099, 29099, 29104, 29104, 29104, 29116, 29116, 29116, 29123, 29123, 29123, 29131, 29131, 29131, 29145, 29145, 29145, 29158, 29158, 29158, 29176, 29176, 29176,
-    29185, 29185, 29185, 29201, 29226, 29226, 29244, 29268, 29268, 29285, 29285, 29285, 29299, 29299, 29299, 29308, 29308, 29308, 4299, 4299, 4299, 29318, 29318, 29318,
-    4368, 4368, 4368, 29325, 29325, 29325, 29345, 29345, 29345, 29364, 29364, 29364, 29374, 29402, 29402, 29423, 29423, 29423, 29445, 29445, 29445, 29468, 29468, 29468,
-    29507, 29507, 29507, 29522, 29522, 29522, 29529, 29529, 29529, 29544, 29544, 29544, 29565, 29565, 29565, 29584, 29584, 29584, 29608, 29608, 29608, 29623, 29623, 29623,
-    29632, 29632, 29632, 29637, 29637, 29637, 29645, 29645, 29645, 29655, 29655, 29655, 29661, 29661, 29661, 29668, 29668, 29668, 29675, 29693, 29693, 29698, 29726, 29726,
-    29737, 29757, 29757, 29764, 29764, 29764, 29774, 29788, 29788, 29798, 29798, 29798, 29814, 29814, 29814, 29850, 29850, 29850, 29883, 29883, 29883, 29922, 29922, 29922,
-    29929, 29929, 29929, 29939, 29939, 29939, 29942, 29942, 29942, 14023, 14023, 14023, 29953, 29953, 29953, 29965, 29965, 29965, 29980, 29980, 29980, 29993, 29993, 29993,
-    30014, 30014, 30014, 30028, 30028, 30028, 30039, 30039, 30039, 30043, 30043, 30043, 30047, 30047, 30047, 30059, 30059, 30059, 30073, 30073, 30073, 30090, 30090, 30090,
-    30100, 30100, 30100, 30105, 30105, 30105, 30114, 30114, 30114, 30123, 30123, 30123, 30130, 30130, 30130, 30143, 30143, 30143, 30157, 30157, 30157, 30172, 30172, 30172,
-    30189, 30189, 30189, 30202, 30202, 30202, 30212, 30212, 30212, 30226, 30226, 30226, 30234, 30234, 30234, 30249, 30249, 30249, 30267, 30267, 30267, 27770, 27770, 27770,
-    30272, 30272, 30272, 30283, 30283, 30283, 30333, 30333, 30333, 30346, 30346, 30346, 30368, 30368, 30368, 30389, 30389, 30389, 30415, 30415, 30415, 30426, 30426, 30426,
-    30436, 30436, 30436, 12329, 12329, 12329, 30448, 30448, 30448, 30459, 30459, 30459, 30472, 30472, 30472, 30497, 30497, 30497, 30532, 30532, 30532, 30563, 30563, 30563,
-    30596, 30596, 30596, 30608, 30608, 30608, 30613, 30613, 30613, 30651, 30651, 30651, 30682, 30682, 30682, 1399, 1399, 1399, 30700, 30700, 30700, 30714, 30714, 30714,
-    30729, 30729, 30729, 30746, 30746, 30746, 30771, 30771, 30771, 12638, 12638, 12638, 30786, 30786, 30786, 30810, 30810, 30810, 30824, 30824, 30824, 30829, 30829, 30829,
-    30853, 30883, 30883, 30897, 30897, 30897, 30910, 30910, 30910, 30922, 30922, 30922, 30933, 30933, 30933, 30953, 30953, 30953, 30979, 30979, 30979, 31012, 31012, 31012,
-    31017, 31017, 31017, 31035, 31035, 31035, 31047, 31047, 31047, 4162, 4162, 4162, 31058, 31058, 31058, 31079, 31079, 31079, 31104, 31104, 31104, 31115, 31115, 31115,
-    31134, 31134, 31134, 31154, 31154, 31154, 210, 210, 210, 31161, 31161, 31161, 31182, 31182, 31182, 31201, 31201, 31201, 31211, 31211, 31211, 31221, 31221, 31221,
-    31246, 31246, 31246, 675, 675, 675, 31260, 31260, 31260, 31280, 31280, 31280, 31301, 31301, 31301, 31318, 31318, 31318, 31333, 31333, 31333, 31358, 31358, 31358,
-    31393, 31393, 31393, 31399, 31399, 31399, 31414, 31414, 31414, 31449, 31449, 31449, 31467, 31467, 31467, 31489, 31489, 31489, 31506, 31506, 31506, 31514, 31514, 31514,
-    31536, 31536, 31536, 31562, 31562, 31562, 31576, 31576, 31576, 31583, 31583, 31583, 31602, 31602, 31602, 31616, 31616, 31616, 4703, 4703, 4703, 31625, 31625, 31625,
-    29623, 29623, 29623, 31648, 31648, 31648, 31660, 31660, 31660, 31688, 31688, 31688, 31702, 31702, 31702, 31726, 31726, 31726, 31757, 31757, 31757, 31773, 31773, 31773,
-    31802, 31802, 31802, 31830, 31830, 31830, 31852, 31852, 31852, 31889, 31889, 31889, 31908, 31908, 31908, 12277, 12277, 12277, 31939, 31939, 31939, 31949, 31949, 31949,
-    31961, 31961, 31961, 31978, 31978, 31978, 32003, 32003, 32003, 32027, 32027, 32027, 32039, 32039, 32039, 32058, 32058, 32058, 32074, 32074, 32074, 32083, 32083, 32083,
-    32100, 32100, 32100, 32110, 32110, 32110, 32131, 32131, 32131, 32146, 32146, 32146, 32161, 32161, 32161, 32179, 32179, 32179, 32209, 32209, 32209, 32244, 32244, 32244,
-    32269, 32269, 32269, 32275, 32275, 32275, 32297, 32297, 32297, 32313, 32313, 32313, 32327, 32327, 32327, 32337, 32337, 32337, 32347, 32347, 32347, 32363, 32363, 32363,
-    32373, 32373, 32373, 32379, 32379, 32379, 32388, 32388, 32388, 32396, 32396, 32396, 32415, 32415, 32415, 32425, 32425, 32425, 1275, 1275, 1275, 32446, 32446, 32446,
-    32484, 32484, 32484, 32503, 32503, 32503, 32519, 32519, 32519, 32526, 32526, 32526, 32530, 32530, 32530, 32534, 32534, 32534, 32545, 32545, 32545, 32558, 32558, 32558,
-    32578, 32578, 32578, 32595, 32595, 32595, 32615, 32615, 32615, 32649, 32649, 32649, 32685, 32685, 32685, 32699, 32699, 32699, 32716, 32716, 32716, 32733, 32733, 32733,
-    32747, 32747, 32747, 12638, 12638, 12638, 32800, 32800, 32800, 32846, 32846, 32846, 32882, 32882, 32882, 32913, 32913, 32913, 32952, 32952, 32952, 32957, 32957, 32957,
-    32963, 32963, 32963, 32974, 32974, 32974, 32993, 32993, 32993, 33014, 33014, 33014, 33025, 33025, 33025, 33046, 33046, 33046, 33063, 33063, 33063, 33092, 33092, 33092,
-    33108, 33108, 33108, 33128, 33128, 33128, 33145, 33145, 33145, 33157, 33157, 33157, 33188, 33188, 33188, 33202, 33202, 33202, 33208, 33208, 33208, 33237, 33237, 33237,
-    33260, 33260, 33260, 33277, 33277, 33277, 33309, 33309, 33309, 33318, 33318, 33318, 33329, 33329, 33329, 33340, 33340, 33340, 33349, 33349, 33349, 33368, 33368, 33368,
-    33379, 33379, 33379, 33386, 33386, 33386, 33393, 33393, 33393, 33401, 33401, 33401, 33414, 33414, 33414, 33426, 33426, 33426, 33440, 33440, 33440, 33454, 33454, 33454,
-    33467, 33467, 33467, 33475, 33475, 33475, 29661, 29661, 29661, 33495, 33495, 33495, 33506, 33506, 33506, 33517, 33517, 33517, 33525, 33525, 33525, 33536, 33536, 33536,
-    33549, 33549, 33549, 33563, 33563, 33563, 33571, 33571, 33571, 33580, 33580, 33580, 33592, 33592, 33592, 33379, 33379, 33379, 33599, 33599, 33599, 6940, 6940, 6940,
-    33606, 33606, 33606, 33614, 33614, 33614, 33635, 33635, 33635, 33639, 33639, 33639, 33652, 33652, 33652, 33658, 33658, 33658, 33678, 33678, 33678, 33694, 33694, 33694,
-    33714, 33714, 33714, 33725, 33725, 33725, 33736, 33736, 33736, 33742, 33742, 33742, 33747, 33747, 33747, 440, 440, 440, 33757, 33757, 33757, 33767, 33767, 33767,
-    33809, 33809, 33822, 33826, 33826, 33826, 33845, 33845, 33845, 33869, 33869, 33869, 33886, 33886, 33886, 33903, 33903, 33903, 33915, 33915, 33915, 33935, 33935, 33935,
-    33947, 33947, 33947, 33978, 33978, 33978, 33995, 33995, 33995, 34012, 34012, 34012, 34018, 34018, 34018, 34022, 34022, 34022, 28417, 28417, 28417, 34034, 34034, 34034,
-    34114, 34114, 34114, 34197, 34197, 34197, 34256, 34256, 34256, 34343, 34343, 34343, 34418, 34418, 34418, 34497, 34497, 34497, 34557, 34557, 34557, 34568, 34568, 34568,
-    34613, 34613, 34613, 34669, 34669, 34669, 34704, 34704, 34704, 34746, 34746, 34746, 34762, 34762, 34762, 34801, 34801, 34801, 34817, 34817, 34817, 34868, 34868, 34868,
-    34923, 34923, 34923, 34938, 34938, 34938, 35014, 35014, 35014, 35037, 35037, 35037, 35052, 35052, 35052, 2630, 2630, 2630, 35062, 35062, 35062, 35069, 35069, 35069,
-    35075, 35075, 35075, 35091, 35091, 35091, 35107, 35107, 35107,
+    141, 158, 158, 168, 168, 168, 179, 179, 179, 198, 198, 198, 205, 205, 205, 212, 212, 212, 220, 220, 220, 228, 228, 228,
+    238, 238, 238, 267, 294, 294, 313, 313, 313, 344, 344, 344, 375, 375, 375, 388, 388, 388, 406, 406, 406, 414, 414, 414,
+    427, 427, 427, 469, 469, 469, 478, 478, 478, 486, 486, 486, 522, 522, 522, 533, 533, 533, 553, 553, 553, 575, 575, 575,
+    586, 586, 586, 591, 591, 591, 601, 601, 601, 640, 640, 640, 652, 652, 652, 704, 704, 704, 717, 717, 717, 728, 728, 728,
+    158, 158, 158, 732, 732, 732, 737, 737, 761, 771, 771, 800, 808, 808, 808, 824, 824, 824, 840, 840, 840, 860, 860, 860,
+    881, 881, 881, 891, 891, 891, 907, 907, 907, 933, 933, 933, 945, 945, 945, 960, 960, 960, 974, 974, 974, 998, 998, 998,
+    1019, 1019, 1019, 1045, 1045, 1045, 1065, 1065, 1065, 1084, 1084, 1084, 1106, 1106, 1106, 1125, 1125, 1125, 1144, 1144, 1144, 1160, 1160, 1160,
+    1182, 1182, 1182, 1190, 1225, 1225, 1244, 1285, 1285, 1306, 1306, 1306, 1310, 1310, 1310, 1317, 1317, 1317, 1325, 1325, 1325, 1330, 1330, 1330,
+    1337, 1337, 1337, 1343, 1343, 1343, 1352, 1352, 1352, 1362, 1362, 1362, 1371, 1371, 1371, 1380, 1380, 1380, 1394, 1394, 1408, 1414, 1414, 1414,
+    1422, 1422, 1422, 1434, 1434, 1434, 1445, 1445, 1445, 1456, 1456, 1456, 1476, 1476, 1476, 1484, 1484, 1501, 1513, 1513, 1530, 1542, 1542, 1542,
+    1578, 1578, 1578, 1610, 1610, 1610, 1636, 1636, 1636, 1656, 1656, 1656, 1677, 1677, 1677, 1688, 1688, 1688, 1700, 1700, 1700, 1707, 1707, 1707,
+    1719, 1719, 1719, 1763, 1763, 1763, 1772, 1772, 1772, 1812, 1812, 1812, 1842, 1842, 1842, 1893, 1893, 1893, 1914, 1914, 1914, 1939, 1939, 1939,
+    1946, 1946, 1965, 1979, 1979, 1979, 1999, 1999, 1999, 704, 704, 704, 2013, 2034, 2034, 2049, 2049, 2049, 2059, 2059, 2059, 2069, 2069, 2098,
+    2108, 2108, 2108, 2128, 2128, 2128, 2143, 2143, 2143, 2170, 2170, 2186, 2197, 2197, 2197, 2220, 2220, 2239, 2250, 2250, 2250, 2280, 2280, 2280,
+    2289, 2289, 2289, 2295, 2295, 2295, 2289, 2289, 2289, 2308, 2308, 2308, 2322, 2322, 2322, 2322, 2322, 2322, 2329, 2329, 2329, 2335, 2335, 2335,
+    2349, 2349, 2349, 2358, 2358, 2358, 2384, 2384, 2384, 2429, 2429, 2429, 2447, 2447, 2447, 2458, 2458, 2458, 2513, 2513, 2513, 2560, 2560, 2560,
+    2604, 2604, 2604, 2622, 2622, 2622, 2675, 2675, 2675, 2693, 2693, 2693, 2707, 2707, 2707, 2720, 2720, 2720, 2738, 2738, 2738, 2744, 2744, 2744,
+    2744, 2744, 2744, 2750, 2750, 2750, 2049, 2049, 2049, 2059, 2059, 2059, 2768, 2768, 2785, 2792, 2792, 2792, 2842, 2842, 2842, 2912, 2912, 2912,
+    2981, 2981, 2981, 3020, 3020, 3020, 3070, 3070, 3070, 3134, 3134, 3134, 3190, 3190, 3190, 3245, 3245, 3245, 3281, 3281, 3281, 3331, 3331, 3331,
+    3373, 3373, 3373, 3420, 3420, 3420, 3460, 3460, 3460, 3514, 3514, 3514, 3560, 3560, 3560, 3611, 3611, 3611, 3676, 3676, 3676, 3747, 3747, 3747,
+    3810, 3810, 3810, 3844, 3844, 3844, 3875, 3875, 3875, 3905, 3905, 3905, 3935, 3935, 3935, 3997, 3997, 3997, 4039, 4039, 4039, 4052, 4052, 4052,
+    4061, 4061, 4061, 4071, 4071, 4071, 4079, 4079, 4079, 205, 205, 205, 4091, 4091, 4091, 4099, 4099, 4099, 4109, 4109, 4109, 4118, 4118, 4118,
+    4133, 4133, 4133, 4137, 4137, 4137, 4147, 4147, 4147, 4158, 4158, 4158, 4166, 4166, 4166, 4175, 4175, 4175, 4207, 4207, 4207, 4239, 4239, 4239,
+    4245, 4245, 4245, 4255, 4255, 4255, 4275, 4275, 4275, 4289, 4289, 4289, 4307, 4307, 4307, 4323, 4323, 4323, 4339, 4339, 4339, 4345, 4345, 4345,
+    4370, 4370, 4370, 4376, 4376, 4376, 4386, 4386, 4386, 4394, 4394, 4394, 4394, 4394, 4394, 4399, 4399, 4399, 4405, 4405, 4405, 4409, 4409, 4409,
+    4414, 4414, 4414, 4422, 4422, 4422, 4399, 4399, 4399, 4427, 4427, 4427, 4438, 4438, 4438, 4445, 4445, 4445, 4405, 4405, 4405, 4452, 4452, 4452,
+    4459, 4459, 4459, 4470, 4470, 4470, 4478, 4478, 4478, 4484, 4484, 4484, 4489, 4489, 4489, 4496, 4496, 4496, 4509, 4509, 4509, 4529, 4529, 4529,
+    4542, 4542, 4542, 4564, 4564, 4564, 4581, 4581, 4581, 4589, 4589, 4589, 4598, 4598, 4598, 4611, 4611, 4611, 4619, 4619, 4619, 4631, 4631, 4631,
+    4641, 4641, 4641, 4656, 4656, 4656, 4681, 4681, 4681, 4697, 4697, 4697, 4719, 4719, 4719, 4728, 4728, 4728, 4740, 4740, 4740, 4744, 4744, 4744,
+    4758, 4758, 4758, 4774, 4774, 4774, 4780, 4780, 4780, 4796, 4796, 4796, 4806, 4806, 4806, 4813, 4813, 4813, 4817, 4817, 4817, 4831, 4831, 4831,
+    4839, 4839, 4839, 4867, 4867, 4867, 4875, 4875, 4875, 4887, 4887, 4887, 4900, 4900, 4900, 4904, 4904, 4904, 4928, 4928, 4928, 4947, 4947, 4947,
+    4968, 4968, 4968, 4986, 4986, 4986, 4990, 4990, 4990, 5011, 5011, 5011, 5022, 5022, 5022, 5032, 5032, 5032, 5042, 5042, 5042, 5057, 5057, 5057,
+    5069, 5069, 5069, 5082, 5082, 5082, 5099, 5099, 5099, 5117, 5117, 5117, 5143, 5143, 5143, 5163, 5163, 5163, 5178, 5178, 5178, 5185, 5185, 5185,
+    5202, 5202, 5202, 5212, 5212, 5212, 5230, 5230, 5230, 5254, 5254, 5254, 5284, 5284, 5284, 5298, 5298, 5298, 5314, 5314, 5314, 5335, 5335, 5335,
+    5350, 5350, 5350, 5358, 5358, 5358, 5376, 5376, 5376, 5391, 5391, 5391, 5405, 5405, 5405, 5423, 5423, 5423, 5438, 5438, 5438, 5452, 5452, 5452,
+    5457, 5457, 5457, 5485, 5485, 5485, 5508, 5508, 5508, 5519, 5519, 5519, 5523, 5523, 5523, 5539, 5539, 5539, 5560, 5560, 5560, 5588, 5588, 5588,
+    5603, 5603, 5603, 5614, 5614, 5614, 5618, 5618, 5618, 5630, 5630, 5630, 5646, 5646, 5646, 5654, 5654, 5654, 5663, 5663, 5663, 5670, 5670, 5670,
+    5677, 5677, 5677, 5694, 5694, 5694, 5699, 5699, 5699, 5711, 5711, 5711, 5723, 5723, 5723, 5737, 5737, 5737, 5745, 5745, 5745, 5755, 5755, 5755,
+    5769, 5769, 5769, 5787, 5787, 5787, 5800, 5800, 5800, 5807, 5807, 5807, 5821, 5821, 5821, 5844, 5844, 5844, 5856, 5856, 5856, 5875, 5875, 5875,
+    2322, 2322, 2322, 5896, 5896, 5896, 5915, 5915, 5915, 5928, 5928, 5928, 5935, 5935, 5935, 5948, 5948, 5948, 5974, 5974, 5974, 5986, 5986, 5986,
+    5996, 5996, 5996, 6001, 6001, 6001, 6008, 6008, 6008, 6029, 6029, 6029, 6041, 6041, 6041, 6067, 6067, 6067, 6073, 6073, 6073, 6092, 6092, 6092,
+    6101, 6101, 6101, 6109, 6109, 6109, 6124, 6124, 6124, 6141, 6141, 6141, 6146, 6146, 6146, 5844, 5844, 5844, 6150, 6150, 6150, 6161, 6161, 6161,
+    6170, 6170, 6170, 6215, 6215, 6215, 6256, 6256, 6256, 6299, 6299, 6299, 6340, 6340, 6340, 6378, 6378, 6378, 6415, 6415, 6415, 6435, 6435, 6435,
+    6460, 6460, 6460, 6488, 6488, 6488, 6527, 6527, 6527, 6573, 6573, 6573, 6601, 6601, 6601, 6641, 6641, 6641, 6661, 6661, 6661, 6684, 6684, 6684,
+    6718, 6718, 6718, 6749, 6749, 6749, 6771, 6771, 6771, 6797, 6797, 6797, 6838, 6838, 6838, 6861, 6861, 6861, 6897, 6897, 6897, 6930, 6930, 6930,
+    1343, 1343, 1343, 6956, 6956, 6956, 6967, 6967, 6967, 6978, 6978, 6978, 6995, 6995, 6995, 7001, 7001, 7001, 7009, 7009, 7009, 7017, 7017, 7017,
+    7022, 7022, 7022, 7029, 7029, 7029, 7036, 7036, 7036, 7049, 7049, 7049, 7061, 7061, 7061, 7080, 7080, 7080, 7092, 7092, 7092, 7104, 7104, 7104,
+    7154, 7154, 7154, 7208, 7208, 7208, 7220, 7220, 7220, 7274, 7274, 7274, 7322, 7322, 7322, 7365, 7365, 7365, 7406, 7406, 7406, 7425, 7425, 7425,
+    7457, 7457, 7457, 7467, 7467, 7467, 7487, 7487, 7487, 7510, 7510, 7510, 7522, 7522, 7522, 7536, 7536, 7536, 7549, 7549, 7549, 7589, 7589, 7589,
+    7603, 7603, 7603, 7643, 7643, 7643, 7666, 7666, 7666, 7677, 7677, 7677, 7727, 7727, 7727, 7760, 7760, 7760, 7813, 7813, 7813, 7872, 7872, 7872,
+    7910, 7910, 7910, 7946, 7963, 7963, 7971, 7971, 7971, 7985, 7985, 7985, 8008, 8008, 8008, 8025, 8025, 8025, 8050, 8050, 8050, 8072, 8072, 8072,
+    8081, 8081, 8081, 8096, 8096, 8096, 8104, 8104, 8104, 761, 761, 761, 8115, 8115, 8115, 8128, 8128, 8128, 8138, 8138, 8138, 8144, 8144, 8144,
+    8162, 8162, 8162, 8184, 8184, 8184, 8194, 8194, 8194, 8207, 8207, 8207, 8222, 8222, 8222, 8232, 8232, 8232, 8245, 8245, 8245, 8258, 8258, 8258,
+    8268, 8268, 8268, 8289, 8289, 8289, 8299, 8299, 8299, 8330, 8330, 8330, 8342, 8342, 8342, 8347, 8347, 8347, 8392, 8392, 8392, 8416, 8416, 8416,
+    8427, 8427, 8427, 8440, 8440, 8440, 8456, 8456, 8456, 8470, 8470, 8470, 8481, 8481, 8481, 8505, 8505, 8505, 8566, 8566, 8566, 8611, 8611, 8611,
+    8650, 8650, 8650, 8702, 8702, 8702, 8754, 8754, 8754, 8807, 8807, 8807, 8857, 8857, 8857, 8908, 8908, 8908, 8917, 8917, 8917, 8924, 8924, 8924,
+    8929, 8929, 8929, 8935, 8935, 8935, 8944, 8944, 8944, 8950, 8950, 8950, 8956, 8956, 8956, 8966, 8966, 8966, 8992, 8992, 8992, 9004, 9004, 9004,
+    9016, 9016, 9016, 9029, 9029, 9029, 9053, 9053, 9053, 9063, 9063, 9063, 9084, 9084, 9084, 9094, 9094, 9094, 9105, 9105, 9105, 9115, 9115, 9115,
+    9128, 9128, 9128, 9145, 9145, 9145, 9153, 9153, 9153, 9167, 9167, 9167, 9188, 9188, 9188, 9200, 9200, 9200, 9211, 9211, 9211, 9222, 9222, 9222,
+    9241, 9241, 9241, 9263, 9263, 9263, 9282, 9282, 9282, 9289, 9289, 9289, 198, 198, 198, 9301, 9301, 9301, 9313, 9313, 9313, 9323, 9323, 9323,
+    9336, 9336, 9336, 9351, 9351, 9351, 9363, 9363, 9363, 9372, 9372, 9372, 9385, 9385, 9385, 9391, 9391, 9391, 9399, 9399, 9399, 9447, 9447, 9447,
+    9464, 9464, 9464, 728, 728, 728, 9479, 9479, 9479, 9489, 9489, 9489, 9498, 9498, 9498, 9508, 9508, 9508, 9512, 9512, 9512, 9517, 9517, 9517,
+    9525, 9525, 9525, 9542, 9542, 9542, 1343, 1343, 1343, 9547, 9547, 9547, 9592, 9592, 9592, 9607, 9607, 9607, 9616, 9616, 9616, 9628, 9628, 9628,
+    9639, 9639, 9639, 9649, 9649, 9649, 9662, 9662, 9662, 9674, 9674, 9674, 9680, 9680, 9680, 9702, 9702, 9702, 9717, 9717, 9717, 9732, 9732, 9732,
+    9745, 9745, 9745, 9758, 9758, 9758, 9769, 9783, 9783, 9793, 9793, 9793, 9809, 9809, 9809, 9824, 9824, 9824, 9855, 9855, 9855, 9887, 9887, 9887,
+    9904, 9904, 9904, 9930, 9930, 9930, 9956, 9956, 9956, 9962, 9962, 9962, 9993, 9993, 9993, 10003, 10003, 10003, 10067, 10067, 10067, 10114, 10114, 10114,
+    10166, 10166, 10166, 10207, 10207, 10207, 10256, 10256, 10256, 10295, 10295, 10295, 10332, 10332, 10332, 10338, 10338, 10338, 10346, 10346, 10346, 10386, 10386, 10386,
+    10418, 10418, 10418, 10447, 10447, 10447, 10466, 10466, 10466, 10490, 10490, 10490, 10496, 10496, 10496, 10512, 10512, 10512, 10540, 10540, 10540, 10550, 10550, 10550,
+    10574, 10574, 10574, 10592, 10592, 10592, 10609, 10609, 10609, 10649, 10649, 10649, 10670, 10670, 10670, 10704, 10704, 10704, 10726, 10726, 10726, 10747, 10747, 10747,
+    10755, 10755, 10755, 10767, 10767, 10767, 10782, 10782, 10782, 10801, 10801, 10801, 10815, 10815, 10815, 10841, 10841, 10841, 10850, 10850, 10850, 10884, 10884, 10884,
+    10945, 10945, 10945, 10989, 10989, 10989, 11023, 11023, 11023, 11028, 11048, 11048, 11060, 11083, 11083, 11097, 11097, 11097, 11114, 11161, 11190, 11216, 11256, 11278,
+    11297, 11297, 11297, 11316, 11316, 11316, 11324, 11324, 11324, 11349, 11349, 11349, 11361, 11361, 11361, 11369, 11369, 11369, 11384, 11396, 11396, 11400, 11412, 11412,
+    11416, 11416, 11416, 11425, 11425, 11425, 11432, 11432, 11432, 11436, 11436, 11436, 11455, 11455, 11455, 11493, 11493, 11493, 11512, 11512, 11512, 11561, 11561, 11561,
+    11614, 11614, 11614, 11655, 11655, 11655, 11696, 11696, 11696, 11737, 11737, 11737, 11784, 11805, 11805, 11813, 732, 732, 11826, 11836, 11836, 11805, 11805, 11805,
+    11842, 11869, 11869, 11885, 11885, 11885, 11893, 11893, 11893, 11900, 11900, 11900, 11908, 1939, 1939, 11935, 11935, 11935, 11941, 11955, 11955, 11963, 11975, 11975,
+    11981, 11981, 11981, 11992, 11992, 11992, 9385, 9385, 9385, 12001, 12014, 12014, 12018, 12018, 12018, 12028, 12028, 12028, 12035, 12035, 12035, 12043, 12062, 12062,
+    12070, 12070, 12070, 4091, 4091, 4091, 12077, 12077, 12077, 9391, 9391, 9391, 12089, 12089, 12089, 12094, 12116, 12116, 12122, 12122, 12122, 12128, 12128, 12128,
+    11885, 11885, 11885, 12139, 12139, 12139, 12146, 12146, 12146, 12155, 12155, 12155, 12160, 12180, 12180, 12196, 12196, 12196, 12202, 12202, 12202, 12213, 12213, 12213,
+    12221, 12221, 12221, 12233, 12233, 12233, 12243, 12243, 12243, 12256, 12256, 12256, 12267, 12267, 12267, 12279, 12279, 12279, 12294, 12294, 12294, 12343, 12343, 12343,
+    12378, 12378, 12378, 12410, 12410, 12410, 12451, 12451, 12451, 12469, 12469, 12469, 12476, 12476, 12476, 12483, 12483, 12483, 12500, 12500, 12500, 12520, 12520, 12520,
+    12525, 12525, 12525, 12538, 12538, 12538, 12543, 12543, 12543, 12553, 12553, 12553, 12564, 12564, 12564, 12583, 12583, 12583, 12603, 12603, 12603, 12621, 12621, 12621,
+    12651, 12651, 12651, 12699, 12699, 12699, 12754, 12754, 12754, 12804, 12804, 12804, 12862, 12862, 12862, 12904, 12904, 12904, 12948, 12948, 12948, 12961, 12961, 12961,
+    13022, 13022, 13022, 13030, 13030, 13030, 13038, 13038, 13038, 13043, 13043, 13043, 13057, 13057, 13057, 13066, 13066, 13066, 13083, 13083, 13083, 13095, 13095, 13095,
+    13103, 13103, 13103, 13115, 13115, 13115, 13130, 13130, 13130, 2738, 2738, 2738, 13145, 13145, 13145, 13152, 13152, 13152, 13164, 13191, 13191, 13208, 13208, 13208,
+    13219, 13230, 13230, 469, 469, 469, 13233, 13244, 13244, 13251, 13251, 13251, 13258, 13258, 13258, 13266, 13266, 13266, 13273, 13273, 13273, 13280, 13280, 13280,
+    13286, 13286, 13286, 13297, 13297, 13297, 13309, 13309, 13309, 1330, 1330, 1330, 13315, 13315, 13315, 13333, 13333, 13333, 13348, 13348, 13348, 13364, 13387, 13387,
+    13402, 13402, 13402, 13416, 13443, 13443, 13455, 13455, 13455, 13466, 13466, 13466, 13477, 13477, 13477, 13485, 13485, 13485, 10747, 10747, 10747, 13497, 13497, 13497,
+    13504, 12122, 12122, 12155, 12155, 12155, 13516, 13538, 13538, 13555, 13555, 13555, 13568, 13568, 13568, 10747, 10747, 10747, 6995, 6995, 6995, 13578, 13578, 13578,
+    13596, 13596, 13596, 469, 469, 469, 13626, 13626, 13626, 13631, 13631, 13631, 13639, 13699, 13736, 13762, 13826, 13826, 13852, 13906, 13946, 13975, 13975, 13975,
+    13984, 13984, 13984, 13999, 13999, 13999, 13999, 13999, 13999, 1939, 1939, 1939, 14005, 14005, 14005, 14013, 14013, 14013, 14026, 14026, 14026, 5057, 5057, 5057,
+    14034, 14034, 14034, 14048, 14048, 14048, 14059, 14059, 14059, 14068, 14068, 14068, 14084, 14084, 14084, 14084, 14084, 14084, 14094, 14094, 14094, 14149, 14149, 14149,
+    14192, 14192, 14192, 14250, 14250, 14250, 14258, 14258, 14258, 14272, 14272, 14272, 14291, 14291, 14291, 14314, 14314, 14314, 14339, 14339, 14339, 14353, 14353, 14353,
+    14369, 14369, 14369, 14385, 14385, 14385, 14403, 14403, 14403, 14428, 14428, 14428, 14448, 14448, 14448, 14462, 14462, 14462, 14470, 14470, 14470, 14521, 14521, 14521,
+    14533, 14533, 14533, 14558, 14558, 14558, 14575, 14575, 14575, 14593, 14593, 14593, 14639, 14639, 14639, 14690, 14690, 14690, 14733, 14733, 14733, 14740, 14740, 14740,
+    14754, 14754, 14754, 14810, 14810, 14810, 14836, 14836, 14836, 14856, 14856, 14856, 14875, 14875, 14875, 14905, 14905, 14905, 14926, 14926, 14926, 14959, 14959, 14959,
+    14968, 14968, 14968, 14985, 14985, 14985, 14996, 14996, 14996, 15037, 15037, 15037, 15086, 15086, 15086, 15125, 15125, 15125, 15145, 15145, 15145, 15178, 15178, 15178,
+    15194, 15194, 15194, 15214, 15214, 15214, 15263, 15263, 15263, 15304, 15304, 15304, 15319, 15319, 15319, 15335, 44, 44, 15360, 15387, 15387, 15402, 15426, 15426,
+    9489, 9489, 9489, 1343, 1343, 1343, 15440, 15440, 15440, 15448, 15448, 15448, 15459, 15459, 15459, 15467, 12213, 12213, 15479, 15479, 15479, 15493, 15493, 15493,
+    15501, 15529, 15529, 15537, 15537, 15537, 15550, 15577, 15577, 15591, 15591, 15591, 15599, 15599, 15599, 15609, 15609, 15609, 15628, 15628, 15628, 15635, 15635, 15635,
+    15649, 15649, 15649, 15673, 15673, 15673, 15685, 15685, 15685, 15698, 15698, 15698, 15715, 15715, 15715, 15725, 15753, 15753, 15770, 15770, 15770, 15780, 15780, 15780,
+    15789, 15789, 15789, 15798, 15814, 15826, 1325, 1325, 1325, 15831, 15831, 15831, 15884, 15884, 15884, 15892, 15892, 15892, 15918, 15918, 15918, 15926, 15926, 15926,
+    15958, 15958, 15958, 15972, 15972, 15972, 15982, 15982, 15982, 15990, 15990, 15990, 16006, 16006, 16006, 16018, 16018, 16018, 16047, 16063, 16063, 16069, 16069, 16069,
+    16077, 16077, 16077, 16096, 16096, 16096, 16109, 16109, 16109, 16133, 16133, 16133, 16148, 16148, 16148, 16166, 16166, 16166, 16175, 16175, 16175, 16185, 16185, 16185,
+    16203, 16203, 16203, 16220, 16220, 16220, 16226, 16226, 16226, 16233, 16233, 16233, 16266, 16266, 16266, 16316, 16316, 16316, 16364, 16364, 16364, 16378, 16378, 16378,
+    16384, 16384, 16384, 16438, 16438, 16438, 16473, 16473, 16473, 16478, 16478, 16478, 16514, 16514, 16514, 16576, 16576, 16576, 16615, 16615, 16615, 16638, 16638, 16638,
+    16689, 16689, 16689, 16728, 16728, 16728, 16752, 16752, 16752, 16810, 16810, 16810, 16825, 16825, 16825, 16850, 16850, 16850, 16893, 16893, 16893, 16931, 16931, 16931,
+    17003, 17003, 17003, 17067, 17067, 17067, 17131, 17131, 17131, 17197, 17197, 17197, 17202, 17202, 17202, 17240, 17240, 17240, 17267, 17267, 17267, 17312, 17312, 17312,
+    17354, 17354, 17354, 17365, 17365, 17365, 17398, 17398, 17398, 17460, 17460, 17460, 17506, 17506, 17506, 17539, 17539, 17539, 17576, 17576, 17576, 17636, 17636, 17636,
+    17679, 17679, 17679, 17724, 17724, 17724, 17767, 17767, 17767, 17824, 17824, 17824, 17855, 17855, 17855, 17910, 17910, 17910, 17946, 17946, 17946, 17981, 17981, 17981,
+    18036, 18036, 18036, 18084, 18084, 18084, 18117, 18117, 18117, 18159, 18159, 18159, 18214, 18214, 18214, 18265, 18265, 18265, 18327, 18327, 18327, 18374, 18374, 18374,
+    2981, 2981, 2981, 18411, 18411, 18411, 18439, 18439, 18439, 18468, 18468, 18468, 18511, 18511, 18511, 18555, 18555, 18555, 18600, 18600, 18600, 18643, 18643, 18643,
+    18678, 18678, 18678, 18726, 18726, 18726, 18766, 18766, 18766, 18810, 18810, 18810, 18855, 18855, 18855, 18891, 18891, 18891, 18927, 18927, 18927, 18972, 18972, 18972,
+    19006, 19006, 19006, 19039, 19039, 19039, 19075, 19075, 19075, 19117, 19117, 19117, 19173, 19173, 19173, 19220, 19220, 19220, 19259, 19259, 19259, 19303, 19303, 19303,
+    19341, 19341, 19341, 19379, 19379, 19379, 19425, 19425, 19425, 19491, 19491, 19491, 19541, 19541, 19541, 19584, 19584, 19584, 19640, 19640, 19640, 19688, 19688, 19688,
+    19749, 19749, 19749, 19794, 19794, 19794, 19830, 19830, 19830, 19874, 19874, 19874, 19911, 19911, 19911, 19955, 19955, 19955, 19970, 19970, 19970, 20021, 20021, 20021,
+    20054, 20054, 20054, 20089, 20089, 20089, 20110, 20110, 20110, 20131, 20131, 20131, 20158, 20158, 20158, 20191, 20191, 20191, 20226, 20226, 20226, 20269, 20269, 20269,
+    20291, 20291, 20291, 20317, 20317, 20317, 20368, 20368, 20368, 20432, 20432, 20432, 20483, 20483, 20483, 20508, 20508, 20508, 20551, 20551, 20551, 20611, 20611, 20611,
+    20645, 20645, 20645, 20666, 20666, 20666, 20717, 20717, 20717, 20762, 20762, 20762, 20776, 20776, 20776, 20818, 20818, 20818, 20862, 20862, 20862, 20909, 20909, 20909,
+    20941, 20941, 20941, 20981, 20981, 20981, 20990, 20990, 20990, 21016, 21016, 21016, 21046, 21046, 21046, 21074, 21074, 21074, 21104, 21104, 21104, 21141, 21141, 21141,
+    21163, 21163, 21163, 21187, 21187, 21187, 21218, 21218, 21218, 21267, 21267, 21267, 21301, 21301, 21301, 21361, 21361, 21361, 21413, 21413, 21413, 21448, 21448, 21448,
+    21482, 21482, 21482, 21507, 21507, 21507, 21547, 21547, 21547, 21581, 21581, 21581, 21617, 21617, 21617, 21652, 21652, 21652, 21672, 21672, 21672, 21721, 21721, 21721,
+    21771, 21771, 21771, 21804, 21804, 21804, 21812, 21812, 21812, 21859, 21859, 21859, 21890, 21890, 21890, 21925, 21925, 21925, 22011, 22011, 22011, 22059, 22059, 22059,
+    22129, 22129, 22129, 22165, 22165, 22165, 907, 907, 907, 22210, 22210, 22210, 22244, 22244, 22244, 22283, 22283, 22283, 22321, 22321, 22321, 22378, 22378, 22378,
+    22420, 22420, 22420, 22451, 22451, 22451, 22488, 22488, 22488, 22541, 22541, 22541, 22574, 22574, 22574, 22583, 22583, 22583, 5694, 5694, 5694, 22630, 22630, 22630,
+    22682, 22682, 22682, 22724, 22724, 22724, 22778, 22778, 22778, 22838, 22838, 22838, 22872, 22872, 22872, 22925, 22925, 22925, 22992, 22992, 22992, 23053, 23053, 23053,
+    23104, 23104, 23104, 23149, 23149, 23149, 23174, 23174, 23174, 23230, 23230, 23230, 23256, 23256, 23256, 23277, 23277, 23277, 23312, 23312, 23312, 23365, 23365, 23365,
+    23423, 23423, 23423, 23459, 23459, 23459, 23490, 23490, 23490, 23523, 23523, 23523, 23567, 23567, 23567, 23607, 23607, 23607, 23630, 23630, 23630, 23639, 23639, 23639,
+    23672, 23672, 23672, 23708, 23708, 23708, 23741, 23741, 23741, 23781, 23781, 23781, 23788, 23788, 23788, 23822, 23822, 23822, 23845, 23845, 23845, 23881, 23881, 23881,
+    23929, 23929, 23929, 23944, 23944, 23944, 23974, 23974, 23974, 23998, 23998, 23998, 24025, 24025, 24025, 24060, 24060, 24060, 24069, 24069, 24069, 11975, 11975, 11975,
+    24136, 24136, 24136, 24142, 24142, 24142, 24164, 24164, 24164, 24202, 24202, 24202, 24243, 24243, 24243, 24256, 24256, 24256, 24271, 24271, 24271, 24296, 24296, 24296,
+    24310, 24310, 24310, 24338, 24338, 24338, 24374, 24374, 24374, 24423, 24423, 24423, 24438, 24438, 24438, 24486, 24486, 24486, 24535, 24535, 24535, 24581, 24581, 24581,
+    24610, 24610, 24610, 24639, 24639, 24639, 24657, 24657, 24657, 24677, 24677, 24677, 24699, 24699, 24699, 24723, 24723, 24723, 24763, 24763, 24763, 24785, 24785, 24785,
+    24826, 24826, 24826, 24871, 24871, 24871, 24909, 24909, 24909, 24944, 24944, 24944, 24974, 24974, 24974, 24995, 24995, 24995, 25049, 25049, 25049, 25080, 25080, 25080,
+    25102, 25102, 25102, 25122, 25122, 25122, 25139, 25139, 25139, 25193, 25193, 25193, 25241, 25241, 25241, 25307, 25307, 25307, 25359, 25359, 25359, 25400, 25400, 25400,
+    25444, 25444, 25444, 25494, 25494, 25494, 25561, 25561, 25561, 25619, 25619, 25619, 25652, 25652, 25652, 25660, 25660, 25660, 25704, 25704, 25704, 25711, 25711, 25711,
+    25740, 25740, 25740, 25772, 25772, 25772, 25821, 25821, 25821, 25843, 25843, 25843, 25889, 25889, 25889, 25899, 25899, 25899, 25931, 25931, 25931, 26010, 26010, 26010,
+    26060, 26060, 26060, 26112, 26112, 26112, 26162, 26162, 26162, 26213, 26213, 26213, 26259, 26259, 26259, 26308, 26308, 26308, 26344, 26344, 26344, 26395, 26395, 26395,
+    26439, 26439, 26439, 26507, 26507, 26507, 26579, 26579, 26579, 26659, 26659, 26659, 26743, 26743, 26743, 26776, 26776, 26776, 2738, 2738, 2738, 26808, 26808, 26808,
+    26836, 26836, 26836, 26861, 26861, 26861, 26909, 26909, 26909, 26964, 26964, 26964, 27014, 27014, 27014, 27031, 27031, 27031, 27060, 27060, 27060, 27117, 27117, 27117,
+    27166, 27166, 27166, 27204, 27204, 27204, 27249, 27249, 27249, 27278, 27278, 27278, 27313, 27313, 27313, 27327, 27327, 27327, 27344, 27344, 27344, 27373, 27373, 27373,
+    27396, 27396, 27396, 27432, 27432, 27432, 27470, 27470, 27470, 27526, 27526, 27526, 27584, 27584, 27584, 27627, 27627, 27627, 27673, 27673, 27673, 27706, 27706, 27706,
+    27739, 27739, 27739, 27764, 27764, 27764, 27784, 27784, 27784, 27822, 27822, 27822, 27846, 27846, 27846, 27887, 27887, 27887, 27919, 27919, 27919, 27961, 27961, 27961,
+    28008, 28008, 28008, 28066, 28066, 28066, 28104, 28104, 28104, 28161, 28161, 28161, 28220, 28220, 28220, 28272, 28272, 28272, 28278, 28278, 28278, 28334, 28334, 28334,
+    2744, 2744, 2744, 28375, 28375, 28375, 28401, 28401, 28401, 28422, 28422, 28422, 28458, 28458, 28458, 28529, 28529, 28529, 28583, 28583, 28583, 28609, 28609, 28609,
+    28670, 28670, 28670, 28733, 28733, 28733, 28764, 28764, 28764, 28802, 28802, 28802, 28812, 28812, 28812, 28820, 28820, 28820, 28861, 28861, 28861, 28876, 28876, 28876,
+    28922, 28922, 28922, 28990, 28990, 28990, 29036, 29036, 29036, 29096, 29096, 29096, 29153, 29153, 29153, 29181, 29181, 29181, 29210, 29210, 29210, 29228, 29228, 29228,
+    29276, 29276, 29276, 29323, 29323, 29323, 29362, 29362, 29362, 29370, 29370, 29370, 29414, 29414, 29414, 29458, 29458, 29458, 29495, 29495, 29495, 29537, 29537, 29537,
+    29568, 29568, 29568, 29617, 29617, 29617, 29650, 29650, 29650, 29678, 29678, 29678, 29703, 29703, 29703, 29722, 29722, 29722, 29775, 29775, 29775, 29797, 29797, 29797,
+    29828, 29828, 29828, 29872, 29872, 29872, 29901, 29901, 29901, 29927, 29927, 29927, 6101, 6101, 6101, 29946, 29946, 29946, 29983, 29983, 29983, 30009, 30009, 30009,
+    30020, 30020, 30020, 30044, 30044, 30044, 30059, 30059, 30059, 30073, 30073, 30073, 30087, 30087, 30087, 30136, 30136, 30136, 30170, 30170, 30170, 30218, 30218, 30218,
+    30264, 30264, 30264, 6141, 6141, 6141, 30307, 30307, 30307, 30362, 30362, 30362, 30405, 30405, 30405, 30442, 30442, 30442, 30453, 30453, 30453, 30484, 30484, 30484,
+    30496, 30496, 30496, 30508, 30508, 30508, 8929, 8929, 8929, 30526, 30526, 30526, 30543, 30543, 30543, 30558, 30558, 30558, 30570, 30570, 30570, 30581, 30581, 30581,
+    30585, 30585, 30585, 30589, 30589, 30589, 30601, 30601, 30601, 30616, 30616, 30616, 30674, 30674, 30674, 30686, 30686, 30686, 11396, 11396, 11396, 11412, 11412, 11412,
+    30706, 30706, 30706, 30711, 30711, 30711, 30723, 30723, 30723, 30730, 30730, 30730, 30738, 30738, 30738, 30752, 30752, 30752, 30765, 30765, 30765, 30783, 30783, 30783,
+    30792, 30792, 30792, 30808, 30833, 30833, 30851, 30875, 30875, 30892, 30892, 30892, 30906, 30906, 30906, 30915, 30915, 30915, 4376, 4376, 4376, 30925, 30925, 30925,
+    4445, 4445, 4445, 30932, 30932, 30932, 30952, 30952, 30952, 30971, 30999, 30999, 31021, 31021, 31021, 31031, 31031, 31031, 31036, 31060, 31077, 31089, 31117, 31117,
+    31138, 31138, 31138, 31160, 31160, 31160, 31183, 31183, 31183, 31222, 31222, 31222, 31237, 31237, 31237, 31244, 31244, 31244, 31259, 31259, 31259, 31280, 31280, 31280,
+    31299, 31299, 31299, 31323, 31323, 31323, 31338, 31338, 31338, 31347, 31347, 31347, 31352, 31352, 31352, 31360, 31360, 31360, 31370, 31370, 31370, 31376, 31376, 31376,
+    31383, 31383, 31383, 31390, 31408, 31408, 31413, 31441, 31441, 31452, 31472, 31472, 31479, 31479, 31479, 31489, 31503, 31503, 31513, 31513, 31513, 31529, 31565, 31565,
+    31585, 31585, 31585, 31618, 31618, 31618, 31657, 31657, 31657, 31664, 31664, 31664, 31674, 31674, 31674, 31677, 31677, 31677, 15448, 15448, 15448, 31688, 31688, 31688,
+    31700, 31700, 31700, 31715, 31715, 31715, 31728, 31728, 31728, 31748, 31748, 31748, 31760, 31760, 31760, 31771, 31771, 31771, 31775, 31775, 31775, 31779, 31779, 31779,
+    31791, 31791, 31791, 31805, 31805, 31805, 31822, 31822, 31822, 31832, 31832, 31832, 31837, 31837, 31837, 31846, 31846, 31846, 31855, 31855, 31855, 31862, 31862, 31862,
+    31875, 31875, 31875, 31889, 31889, 31889, 31904, 31904, 31904, 31921, 31921, 31921, 31934, 31934, 31934, 31944, 31944, 31944, 31958, 31958, 31958, 31966, 31966, 31966,
+    31981, 31981, 31981, 31999, 31999, 31999, 29362, 29362, 29362, 32004, 32004, 32004, 32015, 32015, 32015, 32065, 32065, 32065, 32078, 32078, 32078, 32100, 32100, 32100,
+    32121, 32121, 32121, 32147, 32147, 32147, 32158, 32158, 32158, 32168, 32168, 32168, 13095, 13095, 13095, 32180, 32180, 32180, 32191, 32191, 32191, 32204, 32204, 32204,
+    32229, 32229, 32229, 32264, 32264, 32264, 32295, 32295, 32295, 32328, 32328, 32328, 32340, 32340, 32340, 32345, 32345, 32345, 32383, 32383, 32383, 32414, 32414, 32414,
+    1476, 1476, 1476, 32432, 32432, 32432, 32446, 32446, 32446, 32461, 32461, 32461, 32478, 32478, 32478, 32503, 32503, 32503, 14034, 14034, 14034, 32518, 32518, 32518,
+    32542, 32542, 32542, 32556, 32556, 32556, 32561, 32561, 32561, 32585, 32615, 32615, 32629, 32629, 32629, 32642, 32642, 32642, 32654, 32654, 32654, 32665, 32665, 32665,
+    32685, 32685, 32685, 32711, 32711, 32711, 32744, 32744, 32744, 32749, 32749, 32749, 32767, 32767, 32767, 32779, 32779, 32779, 4239, 4239, 4239, 32790, 32790, 32790,
+    32811, 32811, 32811, 32836, 32836, 32836, 32847, 32847, 32847, 32866, 32866, 32866, 32886, 32886, 32886, 220, 220, 220, 32893, 32893, 32893, 32914, 32914, 32914,
+    32933, 32933, 32933, 32943, 32943, 32943, 32953, 32953, 32953, 32978, 32978, 32978, 704, 704, 704, 32992, 32992, 32992, 33012, 33012, 33012, 33033, 33033, 33033,
+    33050, 33050, 33050, 33065, 33065, 33065, 33090, 33090, 33090, 33125, 33125, 33125, 33131, 33131, 33131, 33146, 33146, 33146, 33181, 33181, 33181, 33199, 33199, 33199,
+    33221, 33221, 33221, 33238, 33238, 33238, 33255, 33255, 33255, 33272, 33272, 33272, 33280, 33280, 33280, 33302, 33302, 33302, 33328, 33328, 33328, 33342, 33342, 33342,
+    33349, 33349, 33349, 33368, 33368, 33368, 33382, 33382, 33382, 4780, 4780, 4780, 33391, 33391, 33391, 31338, 31338, 31338, 33414, 33414, 33414, 33426, 33426, 33426,
+    33454, 33454, 33454, 33468, 33468, 33468, 33492, 33492, 33492, 33523, 33523, 33523, 33552, 33552, 33552, 33580, 33580, 33580, 33602, 33602, 33602, 33639, 33639, 33639,
+    33658, 33658, 33658, 13043, 13043, 13043, 33689, 33689, 33689, 33699, 33699, 33699, 33711, 33711, 33711, 33728, 33728, 33728, 33753, 33753, 33753, 33765, 33765, 33765,
+    33784, 33784, 33784, 33800, 33800, 33800, 33809, 33809, 33809, 33826, 33826, 33826, 33836, 33836, 33836, 33857, 33857, 33857, 33871, 33871, 33871, 33886, 33886, 33886,
+    33901, 33901, 33901, 33919, 33919, 33919, 33949, 33949, 33949, 33984, 33984, 33984, 12196, 12196, 12196, 34009, 34009, 34009, 34031, 34031, 34031, 34047, 34047, 34047,
+    34061, 34061, 34061, 34071, 34071, 34071, 34081, 34081, 34081, 34097, 34097, 34097, 34107, 34107, 34107, 34113, 34113, 34113, 34122, 34122, 34122, 34130, 34130, 34130,
+    34149, 34149, 34149, 34159, 34159, 34159, 1352, 1352, 1352, 34180, 34180, 34180, 34218, 34218, 34218, 34237, 34253, 34253, 34267, 34267, 34267, 34274, 34274, 34274,
+    34278, 34278, 34278, 34282, 34282, 34282, 34293, 34293, 34293, 34306, 34306, 34306, 34326, 34326, 34326, 34343, 34343, 34343, 34363, 34363, 34363, 34397, 34397, 34397,
+    34433, 34433, 34433, 34447, 34447, 34447, 34464, 34464, 34464, 34481, 34481, 34481, 34495, 34495, 34495, 14034, 14034, 14034, 34548, 34548, 34548, 34594, 34594, 34594,
+    34630, 34630, 34630, 34661, 34661, 34661, 34700, 34700, 34700, 34705, 34705, 34705, 34711, 34711, 34711, 34730, 34730, 34730, 34742, 34742, 34742, 34753, 34753, 34753,
+    34772, 34772, 34772, 34793, 34793, 34793, 34804, 34804, 34804, 34825, 32779, 32779, 34842, 34842, 34842, 34871, 34871, 34871, 34887, 34887, 34887, 34907, 34907, 34907,
+    34918, 34918, 34918, 34934, 34934, 34934, 34942, 34942, 34942, 34950, 34950, 34950, 34967, 34967, 34967, 34979, 34979, 34979, 35010, 35010, 35010, 35024, 35024, 35024,
+    35030, 35030, 35030, 35059, 35059, 35059, 14250, 14250, 14250, 35068, 35068, 35068, 35091, 35091, 35091, 35108, 35108, 35108, 35140, 35140, 35140, 35149, 35149, 35149,
+    35160, 35160, 35160, 35171, 35171, 35171, 35180, 35180, 35180, 35199, 35199, 35199, 35210, 35210, 35210, 35217, 35217, 35217, 35224, 35224, 35224, 35232, 35232, 35232,
+    35245, 35245, 35245, 35257, 35257, 35257, 35271, 35271, 35271, 35285, 35285, 35285, 35298, 35298, 35298, 35306, 35306, 35306, 31376, 31376, 31376, 35326, 35326, 35326,
+    35337, 35337, 35337, 35348, 35348, 35348, 35356, 35356, 35356, 35367, 35367, 35367, 35380, 35380, 35380, 35394, 35394, 35394, 35402, 35402, 35402, 35411, 35411, 35411,
+    35423, 35423, 35423, 35210, 35210, 35210, 35430, 35430, 35430, 7017, 7017, 7017, 35437, 35437, 35437, 35445, 35445, 35445, 35466, 35466, 35466, 35470, 35470, 35470,
+    35483, 35483, 35483, 35489, 35489, 35489, 35509, 35509, 35509, 35525, 35525, 35525, 35545, 35545, 35545, 35556, 35556, 35556, 12122, 12122, 12122, 35567, 35567, 35567,
+    35572, 35572, 35572, 469, 469, 469, 35582, 35582, 35582, 35592, 35592, 35592, 35634, 35634, 35647, 35651, 35651, 35651, 35670, 35670, 35670, 35694, 35694, 35694,
+    35711, 35711, 35711, 35728, 35728, 35728, 35740, 35740, 35740, 35760, 35760, 35760, 35772, 35772, 35772, 35803, 35803, 35803, 35820, 35820, 35820, 35837, 35837, 35837,
+    35843, 35843, 35843, 35847, 35847, 35847, 30009, 30009, 30009, 35859, 35859, 35859, 35939, 35939, 35939, 36022, 36022, 36022, 36081, 36081, 36081, 36168, 36168, 36168,
+    36243, 36243, 36243, 36322, 36322, 36322, 36382, 36382, 36382, 36393, 36393, 36393, 36438, 36438, 36438, 36494, 36494, 36494, 36529, 36529, 36529, 36571, 36571, 36571,
+    36587, 36587, 36587, 36626, 36626, 36626, 36642, 36642, 36642, 36693, 36693, 36693, 36748, 36748, 36748, 36763, 36763, 36763, 36839, 36839, 36839, 36862, 36862, 36862,
+    36877, 36877, 36877, 2707, 2707, 2707, 36887, 36887, 36887, 36894, 36894, 36894, 36900, 36900, 36900, 36916, 36916, 36916, 36932, 36932, 36932,
 };
-// Simplified Chinese: 26611 bytes of text.
+// Simplified Chinese: 27928 bytes of text.
 constexpr char Text_zh_CN[] =
     "\000\351\207\207\351\233\206\000{0} \347\240\201\000RUN \346\227\266{0}\000"
     "\345\247\213\347\273\210\345\274\200\345\220\257\000\345\271\205\345\272\246\000"
@@ -1353,8 +1429,10 @@ constexpr char Text_zh_CN[] =
     "\345\242\236\347\233\212\000\344\272\244\351\224\231\000PWM\000\351\233\266\347\202\271\000"
     "\350\207\252\345\212\250\000"
     "\347\273\217\345\205\270\357\274\232\351\225\277\346\214\211\350\256\276\347\275\256\000"
+    "\347\273\217\345\205\270\000"
     "\345\277\253\351\200\237\357\274\232\347\237\255\346\214\211\350\256\276\347\275\256\000"
-    "\344\277\235\346\214\201 0 V\000\347\240\201\345\244\247\344\272\216 4095\000"
+    "\345\277\253\351\200\237\000\344\277\235\346\214\201 0 V\000"
+    "\347\240\201\345\244\247\344\272\216 4095\000"
     "\345\260\221\344\272\216 2 \344\270\252\347\240\201\000"
     "\345\260\221\344\272\216 20 \344\270\252\347\240\201\000AWG \346\226\207\344\273\266\000"
     "{0}\357\274\214{1} \347\202\271\000\346\226\207\344\273\266\345\244\247\344\272\216 64 KiB\000"
@@ -1370,7 +1448,9 @@ constexpr char Text_zh_CN[] =
     "\344\270\215\346\230\257\346\226\207\346\234\254\346\226\207\344\273\266\000"
     "USB \346\225\260\346\215\256\357\274\214{0} \347\202\271\000\350\277\224\345\233\236\000"
     "\346\225\264\346\235\241\350\256\260\345\275\225\357\274\210\345\205\250\351\203\250\347\202\271\357\274\211\000"
+    "\346\225\264\346\235\241\350\256\260\345\275\225\000"
     "\345\261\217\345\271\225\357\274\210\345\217\257\350\247\201\347\252\227\345\217\243\357\274\214\345\277\253\351\200\237\357\274\211\000"
+    "\345\261\217\345\271\225\357\274\210\345\277\253\351\200\237\357\274\211\000"
     "\345\205\205\347\224\265\000\345\233\276\346\240\207\000\347\231\276\345\210\206\346\257\224\000"
     "\347\224\265\345\216\213\000\346\214\211\351\224\256\000\350\241\250\347\233\230\000"
     "\351\242\221\347\216\207\000\346\265\213\351\207\217\000\351\242\204\350\247\210\000"
@@ -1568,8 +1648,8 @@ constexpr char Text_zh_CN[] =
     "\350\247\243\347\240\201 CSV \345\267\262\345\217\226\346\266\210\357\274\232\345\205\263\346\234\272\000"
     "\350\247\243\347\240\201\344\270\255\000"
     "\346\255\243\345\234\250\350\247\243\347\240\201\350\256\260\345\275\225...\000"
-    "\350\257\246\346\203\205  Up/Down \346\273\232\345\212\250  MENU/F4 \350\277\224\345\233\236\000"
-    "{0} \344\272\213\344\273\266 #{1}\000\350\257\267\345\205\210 HOLD\000"
+    "\346\273\232\345\212\250\000{0} \344\272\213\344\273\266 #{1}\000"
+    "{0} \345\270\247,{1} \351\224\231\350\257\257\000\350\257\267\345\205\210 HOLD\000"
     "\346\265\213\351\207\217\344\270\255 {0}%\000MENU\357\274\232\346\265\213\351\207\217\000"
     "\346\255\244\350\256\260\345\275\225\344\270\255\346\227\240\344\272\213\344\273\266\000"
     "\346\227\240\347\273\223\346\236\234\000"
@@ -1587,10 +1667,10 @@ constexpr char Text_zh_CN[] =
     "\350\207\252\345\212\250\357\274\210\346\221\206\345\271\205\347\232\204 {0} %\357\274\211\000"
     "\346\263\242\347\211\271\347\216\207\000\344\275\215\345\272\217\000"
     "\344\275\215\351\200\237\347\216\207\000\346\240\241\351\252\214\345\222\214\000"
-    "\347\273\217\345\205\270\345\236\213\000\346\225\264\346\235\241\350\256\260\345\275\225\000"
-    "\346\225\260\346\215\256\344\275\215\000\346\225\260\346\215\256\000"
-    "\346\243\200\346\265\213\346\263\242\347\211\271\347\216\207\000Data+ CH1 - Data- CH2\000"
-    "\345\242\236\345\274\272\345\236\213\000FD \346\225\260\346\215\256\351\200\237\347\216\207\000"
+    "\347\273\217\345\205\270\345\236\213\000\346\225\260\346\215\256\344\275\215\000"
+    "\346\225\260\346\215\256\000\346\243\200\346\265\213\346\263\242\347\211\271\347\216\207\000"
+    "Data+ CH1 - Data- CH2\000\345\242\236\345\274\272\345\236\213\000"
+    "FD \346\225\260\346\215\256\351\200\237\347\216\207\000"
     "FD \346\225\260\346\215\256\351\207\207\346\240\267\347\202\271\000\350\277\237\346\273\236\000"
     "\350\277\237\346\273\236 mV\000ID {0} \345\255\227\350\212\202\346\225\260\000"
     "\346\214\211 ID \351\225\277\345\272\246\000"
@@ -1637,7 +1717,7 @@ constexpr char Text_zh_CN[] =
     "\345\220\257\347\224\250\000IBM\000Mono\000\346\225\260\347\240\201\347\256\241\000"
     "\345\207\272\345\216\202\000\345\255\227\346\256\265\000"
     "\351\242\221\347\216\207\345\267\262\351\231\220\345\210\266\344\270\272\346\263\242\345\275\242\344\270\212\351\231\220\000"
-    "\350\215\211\347\250\277\000{0}\357\274\210\346\234\200\345\244\247 {1}\357\274\211\000"
+    "{0}\357\274\210\346\234\200\345\244\247 {1}\357\274\211\000"
     "\346\235\245\350\207\252\350\256\241\346\225\260\345\231\250\000\347\224\265\345\256\271\000"
     "\351\200\232\346\226\255\000\344\272\244\346\265\201\347\224\265\346\265\201\000"
     "\347\233\264\346\265\201\347\224\265\346\265\201\000\344\272\214\346\236\201\347\256\241\000"
@@ -1679,19 +1759,28 @@ constexpr char Text_zh_CN[] =
     "\346\255\245\351\252\244\000CH{0} \346\216\245\345\234\260\000CH{0} \345\237\272\345\207\206\000"
     "CH{0} \351\207\215\346\226\260\346\216\245\345\234\260\000CH{0} \345\244\215\346\240\270\000"
     "CH{0} \347\255\211\345\276\205\345\237\272\345\207\206\000"
-    "\344\270\215\347\250\263\345\256\232\000\345\256\236\351\231\205 {0}\000"
+    "\344\270\215\347\250\263\345\256\232\000"
     "\345\256\236\351\231\205 {0}\357\274\214{1} \347\202\271 @ {2}\000"
     "\344\277\241\345\217\267\346\272\220\345\267\262\345\205\263\351\227\255\357\274\232\351\242\221\347\216\207\350\266\205\345\207\272\345\275\223\345\211\215\346\227\266\351\222\237\347\232\204 DAC \344\270\212\351\231\220\000"
     "\344\277\241\345\217\267\346\272\220\345\267\262\345\201\234\346\255\242\357\274\232DMA \344\274\240\350\276\223\351\224\231\350\257\257\000"
     "\344\277\241\345\217\267\346\272\220\345\267\262\345\201\234\346\255\242\357\274\232DAC \346\254\240\350\275\275\000"
-    "\345\233\272\345\256\232\000\344\277\241\345\217\267\346\272\220\345\270\203\345\261\200\000"
+    "\345\233\272\345\256\232\000ZT703S\357\274\214DAC \350\276\223\345\207\272\000"
+    "ZT703S\357\274\214DAC\000ZT706S\357\274\214\344\277\241\345\217\267\346\250\241\345\235\227\000"
+    "ZT706S\357\274\214\346\250\241\345\235\227\000"
+    "\344\277\241\345\217\267\346\272\220\345\270\203\345\261\200\000"
+    "{0}\357\274\232\346\234\254\346\234\272\345\236\213\346\234\200\351\253\230 {1}\357\274\214\345\256\236\351\231\205 {2}\000"
+    "{0}\357\274\232\346\234\200\351\253\230 {1}\357\274\214\345\256\236\351\231\205 {2}\000"
+    "{0} \346\234\200\351\253\230 {1}\357\274\214\345\256\236\351\231\205 {2}\000"
+    "{0}\357\274\232\346\234\254\346\234\272\345\236\213\346\234\200\351\253\230 {1}\357\274\214\345\267\262\350\276\276\344\270\212\351\231\220\000"
+    "{0}\357\274\232\346\234\200\351\253\230 {1}\357\274\214\345\267\262\350\276\276\344\270\212\351\231\220\000"
+    "{0} \346\234\200\351\253\230 {1}\357\274\214\344\270\212\351\231\220\000"
     "\344\277\241\345\217\267\346\272\220 {0}\000"
     "\344\277\241\345\217\267\346\272\220 {0} {1}\357\274\214ADC \346\234\200\351\253\230 /2\000"
     "\344\277\241\345\217\267\346\272\220 {0} {1}\000"
     "\344\277\241\345\217\267\346\272\220\345\274\200\000"
-    "\350\276\223\345\207\272\351\224\231\350\257\257\000{0} \347\202\271\000"
-    "\351\207\215\345\244\215\351\242\221\347\216\207\000\345\217\221\351\200\201\344\270\255\000"
-    "\350\256\276\345\256\232\351\242\221\347\216\207\000"
+    "\350\276\223\345\207\272\351\224\231\350\257\257\000\350\276\223\345\207\272\345\205\263\000"
+    "\345\205\263\000\350\276\223\345\207\272\345\274\200\000\345\274\200\000{0} \347\202\271\000"
+    "\345\217\221\351\200\201\344\270\255\000GEN\000"
     "\347\241\254\344\273\266\351\233\266\347\202\271\000"
     "\344\270\244\344\270\252\347\244\272\346\263\242\345\231\250\350\276\223\345\205\245\345\235\207\344\277\235\346\214\201\346\216\245\345\234\260\000"
     "\351\233\266\347\202\271\357\274\232\350\276\223\345\205\245\346\216\245\345\234\260\343\200\202\345\242\236\347\233\212\357\274\232\347\233\264\346\265\201\345\237\272\345\207\206\000"
@@ -1700,8 +1789,25 @@ constexpr char Text_zh_CN[] =
     "USB \346\225\260\346\215\256\344\273\205\345\234\250 200 MHz\357\274\214\346\227\240\351\234\200\351\207\215\345\220\257\000"
     "USB \346\210\226\350\276\223\345\207\272\345\274\200\345\220\257\346\227\266\344\270\215\350\207\252\345\212\250\345\205\263\346\234\272\000"
     "\347\244\272\346\263\242\345\231\250\347\224\273\351\235\242\347\232\204 AUTO \344\270\216\351\225\277\346\214\211 F2/F4\000"
-    "\345\273\266\346\227\266\000\345\273\266\346\227\266\344\277\235\346\214\201\000"
-    "{0} \344\270\252\345\255\227\000\346\234\200\345\260\221\350\257\273\346\225\260\000"
+    "\350\260\203\350\212\202\357\274\214\347\233\264\346\216\245\347\224\237\346\225\210\000"
+    "\350\260\203\350\212\202\000\350\207\252\345\212\250\351\207\217\347\250\213\000"
+    "\346\233\264\346\224\271\000"
+    "\346\233\264\346\224\271\346\211\200\351\200\211\345\277\253\346\215\267\351\224\256\000"
+    "\351\200\211\346\213\251\000\346\225\260\344\275\215\000\347\274\226\350\276\221\000"
+    "\344\270\212/\344\270\213\344\270\200\344\270\252\351\224\231\350\257\257\000"
+    "\351\224\231\350\257\257\000\345\270\247\000\345\270\247\350\257\246\346\203\205\000"
+    "\345\256\214\346\225\264\345\210\227\350\241\250\000\345\210\227\350\241\250\000"
+    "\351\225\277\346\214\211 {0}\000\344\277\235\347\225\231\000\350\256\260\345\275\225\000"
+    "\344\270\213\344\270\200\344\270\252\000\346\211\223\345\274\200\000"
+    "\346\211\223\345\274\200\346\211\200\351\200\211\000\351\200\211\351\241\271\000"
+    "\345\271\263\347\247\273\000\347\233\270\345\257\271\345\200\274\000"
+    "\351\207\215\347\275\256\350\247\206\345\233\276\000\350\241\214\000\350\277\220\350\241\214\000"
+    "\347\241\256\345\256\232\000\346\227\266\351\227\264/\346\240\274\000"
+    "\346\225\260\345\200\274\000\350\247\206\345\233\276 {0}/{1}\000V/\346\240\274\000"
+    "\347\255\211\345\276\205 1 \347\247\222\000\346\227\266\351\227\264 {0}\000"
+    "\351\233\266\344\275\215\000\345\273\266\346\227\266\000"
+    "\345\273\266\346\227\266\344\277\235\346\214\201\000{0} \344\270\252\345\255\227\000"
+    "\346\234\200\345\260\221\350\257\273\346\225\260\000"
     "\350\207\252\345\212\250 HOLD \350\267\263\350\277\207\346\216\245\350\277\221\351\233\266\347\232\204 V/A/F\000"
     "HOLD\357\274\232\345\200\222\350\256\241\346\227\266\345\220\216\345\217\226\344\270\200\346\254\241\350\257\273\346\225\260\000"
     "HOLD\357\274\232\346\214\211\351\224\256\346\227\266\347\232\204\350\257\273\346\225\260\000"
@@ -1710,7 +1816,7 @@ constexpr char Text_zh_CN[] =
     "\344\277\235\346\214\201\000\347\250\263\345\256\232\000"
     "\347\250\263\345\256\232\345\214\272\351\227\264\000"
     "\351\233\266\347\202\271\351\230\210\345\200\274\000\345\233\276\345\203\217\000"
-    "{0}\357\274\214\345\267\262\347\224\237\346\225\210\000"
+    "\344\277\241\345\217\267\346\272\220\000{0}\357\274\214\345\267\262\347\224\237\346\225\210\000"
     "{0}\357\274\214\345\267\262\347\224\237\346\225\210\357\274\214\346\234\252\346\240\241\345\207\206\000"
     "\350\207\252\345\212\250\357\274\232CH1\357\274\21410/25 ns\000"
     "\350\207\252\345\212\250\357\274\232\345\207\272\345\216\202\350\247\204\345\210\231\000"
@@ -1724,23 +1830,41 @@ constexpr char Text_zh_CN[] =
     "\345\274\200\357\274\232\344\273\205 CH1\000"
     "\344\272\244\351\224\231\345\201\217\347\247\273\350\266\205\345\207\272\350\214\203\345\233\264\357\274\232\346\234\252\344\277\235\345\255\230\000"
     "CH2 \345\267\262\345\274\200\000\344\277\241\345\217\267\346\272\220 DAC\000"
-    "\346\273\232\345\212\250\000\350\277\220\350\241\214\351\242\221\347\216\207\000"
-    "\350\257\225\351\207\207\000{0}\357\274\214\347\255\211\345\276\205\357\274\232{1}\000"
-    "\345\217\215\347\233\270\000\345\256\236\346\227\266 MCU\000"
-    "\345\274\200\346\234\272\346\227\266 MCU\000\350\256\276\347\275\256 \302\260C\000"
-    "\345\274\200\346\234\272\000{0} --\000{0} {1} \302\260C\000\344\275\215\347\275\256 {0}\000"
-    "\346\255\245\350\277\233\000\350\207\252\345\256\232\344\271\211\000"
-    "\350\207\252\345\256\232\344\271\211 DAC {0}-{1}\000"
-    "DAC {0}-{1}\357\274\214\345\207\272\345\216\202\346\240\207\346\263\250 {2}V\000"
+    "\350\277\220\350\241\214\351\242\221\347\216\207\000\350\257\225\351\207\207\000"
+    "{0}\357\274\214\347\255\211\345\276\205\357\274\232{1}\000\345\217\215\347\233\270\000"
+    "\345\256\236\346\227\266 MCU\000\345\274\200\346\234\272\346\227\266 MCU\000"
+    "\350\256\276\347\275\256 \302\260C\000\345\274\200\346\234\272\000{0} --\000"
+    "{0} {1} \302\260C\000"
+    "\350\260\203\346\225\264\346\211\200\351\200\211\345\215\241\347\211\207\000"
+    "\350\260\203\346\225\264\345\215\241\347\211\207\000"
+    "\350\207\252\345\212\250\350\256\276\347\275\256\000\345\205\263\351\227\255\000"
+    "\345\257\274\345\207\272\000\346\226\207\344\273\266\000\350\275\254\345\210\260 {0}\000"
+    "\344\273\252\345\231\250\000\344\270\213\344\270\200\345\212\237\350\203\275\000"
+    "\344\270\213\344\270\200\346\235\241\347\272\277\000"
+    "\344\270\213\344\270\200\346\250\241\345\274\217\000"
+    "\344\270\213\344\270\200\347\273\204\350\257\273\346\225\260\000"
+    "\344\270\213\344\270\200\347\273\204\000\344\270\213\344\270\200\351\200\232\351\201\223\000"
+    "\346\211\200\351\200\211\345\215\241\347\211\207\347\232\204\351\235\242\346\235\277\000"
+    "\345\215\241\347\211\207\351\235\242\346\235\277\000\346\201\242\345\244\215\000"
+    "\346\210\252\345\233\276\000\345\277\253\346\215\267\351\224\256\000\346\255\245\350\277\233\000"
+    "\347\237\255\346\214\211\000\346\255\244\350\241\214\000"
+    "\347\274\251\346\224\276\344\270\216\345\271\263\347\247\273\000\344\275\215\347\275\256 {0}\000"
+    "\350\207\252\345\256\232\344\271\211\000\350\207\252\345\256\232\344\271\211 DAC {0}-{1}\000"
     "\344\270\223\347\224\250\000\351\253\230\000\344\275\216\000"
-    "\345\271\205\345\272\246 {0} V\357\274\214\346\250\241\345\235\227\346\240\207\347\247\260\000"
-    "PWM \351\200\273\350\276\221\347\224\265\345\271\263\357\274\214\345\207\272\345\216\202\346\240\207\346\263\250 {0}V\000"
+    "\347\224\265\345\271\263\344\270\272 DAC \347\240\201 {0}-{1}\357\274\214\351\235\236\346\240\241\345\207\206\347\224\265\345\216\213\000"
+    "DAC {0}-{1}\357\274\214\351\235\236\346\240\241\345\207\206\347\224\265\345\216\213\000"
+    "DAC {0}-{1}\357\274\214\346\234\252\346\240\241\345\207\206\000"
+    "\346\255\245\350\277\233 {0} V\357\274\214\346\234\254\346\234\272\345\236\213\350\276\223\345\207\272\344\270\272\346\240\207\347\247\260\345\200\274\000"
+    "\346\255\245\350\277\233 {0} V\357\274\214\346\240\207\347\247\260\345\200\274\000"
+    "\347\224\265\345\271\263\344\270\272 PWM \351\200\273\350\276\221\347\224\265\345\271\263\357\274\214\351\235\236\346\240\241\345\207\206\347\224\265\345\216\213\000"
+    "PWM \351\200\273\350\276\221\347\224\265\345\271\263\357\274\214\351\235\236\346\240\241\345\207\206\347\224\265\345\216\213\000"
+    "PWM \351\200\273\350\276\221\347\224\265\345\271\263\357\274\214\346\234\252\346\240\241\345\207\206\000"
     "\345\267\262\351\224\201\345\256\232\000{0} \346\235\241\346\227\240\346\225\210\000"
-    "\346\227\266\351\225\277\000\345\210\260\346\227\266\000\351\224\231\350\257\257\000"
-    "\346\211\213\345\212\250\000\345\210\207\346\215\242\346\250\241\345\274\217\000"
-    "\345\267\262\347\273\223\346\235\237\000\345\255\230\345\202\250\345\267\262\346\273\241\000"
-    "\344\274\260\350\256\241\000\344\272\213\344\273\266\000"
-    "\344\272\213\344\273\266\345\214\272\351\227\264\000\351\227\264\351\232\224\000"
+    "\346\227\266\351\225\277\000\345\210\260\346\227\266\000\346\211\213\345\212\250\000"
+    "\345\210\207\346\215\242\346\250\241\345\274\217\000\345\267\262\347\273\223\346\235\237\000"
+    "\345\255\230\345\202\250\345\267\262\346\273\241\000\344\274\260\350\256\241\000"
+    "\344\272\213\344\273\266\000\344\272\213\344\273\266\345\214\272\351\227\264\000"
+    "\351\227\264\351\232\224\000"
     "\350\257\273\346\225\260\350\266\205\345\207\272\345\214\272\351\227\264\346\227\266\350\256\260\345\275\225\344\270\200\346\254\241\000"
     "\346\257\217\344\270\252\351\227\264\351\232\224\344\270\200\350\241\214\357\274\232\346\234\200\345\260\217\343\200\201\346\234\200\345\244\247\343\200\201\345\271\263\345\235\207\000"
     "\346\255\243\345\234\250\350\256\260\345\275\225\357\274\232\346\233\264\346\224\271\347\224\250\344\272\216\344\270\213\344\270\200\344\274\232\350\257\235\000"
@@ -1791,11 +1915,15 @@ constexpr char Text_zh_CN[] =
     "\346\235\241\345\275\242\345\210\273\345\272\246\345\215\225\344\275\215\000"
     "\345\237\272\347\241\200\351\205\215\350\211\262\000"
     "\345\237\272\347\241\200\346\225\260\345\255\227\000CSV \350\256\260\345\275\225\000"
-    "\345\206\267\347\253\257\346\235\245\346\272\220\000"
-    "\346\211\213\345\212\250\345\206\267\347\253\257\000\346\227\240\346\225\260\345\200\274\000"
-    "\350\277\207\350\275\275\000\344\270\273\350\257\273\346\225\260\000"
-    "\351\207\217\347\250\213 {0}\000\351\207\217\347\250\213\346\234\252\347\237\245\000"
-    "\347\233\270\345\257\271\345\200\274\000"
+    "\345\206\267\347\253\257\346\235\245\346\272\220\000\347\224\265\346\265\201 10A\000"
+    "\347\224\265\346\265\201 mA\000mV \346\270\251\345\272\246\000"
+    "\316\251 \351\200\232\346\226\255 \347\224\265\345\256\271\000\316\251 C\000"
+    "\347\246\201\346\255\242\345\260\206 {0} \346\216\245\345\210\260\347\224\265\345\216\213\346\272\220\343\200\202\000"
+    "\346\211\213\345\212\250\345\206\267\347\253\257\000"
+    "\345\260\206\347\272\242\350\211\262\346\265\213\350\257\225\347\272\277\347\247\273\345\210\260 {0}\000"
+    "\346\227\240\346\225\260\345\200\274\000\350\277\207\350\275\275\000"
+    "\344\270\273\350\257\273\346\225\260\000\351\207\217\347\250\213 {0}\000"
+    "\351\207\217\347\250\213\346\234\252\347\237\245\000{0} \346\254\241/\347\247\222\000{0}/s\000"
     "REL \345\237\272\345\207\206\357\274\232\346\216\247\345\210\266\345\231\250\000"
     "REL \345\237\272\345\207\206 {0}\000\351\207\215\347\275\256\347\273\237\350\256\241\000"
     "\344\270\262\345\217\243 115200\000\344\274\232\350\257\235\350\256\260\345\275\225\000"
@@ -1807,7 +1935,7 @@ constexpr char Text_zh_CN[] =
     "50% \351\234\200\350\246\201\351\200\232\351\201\223\345\256\214\346\210\220\351\207\207\351\233\206\000"
     "\351\242\204\350\247\246\345\217\221 50%\357\274\233\347\224\265\345\271\263\351\234\200\350\246\201\351\207\207\351\233\206\000"
     "{0} \345\210\206\351\222\237\357\274\210\346\227\247\345\200\274\357\274\211\000"
-    "\346\250\241\345\274\217\000\346\233\264\345\244\232 \342\206\223\000"
+    "\346\250\241\345\274\217\000"
     "\346\234\252\345\220\257\345\212\250 360 MHz\357\274\232\345\220\257\345\212\250\344\277\235\346\212\244\344\270\215\345\217\257\347\224\250\000"
     "\346\234\211\346\226\207\344\273\266\346\255\243\347\273\217 USB \346\211\223\345\274\200\000"
     "\345\205\250\351\203\250\000"
@@ -2003,7 +2131,7 @@ constexpr char Text_zh_CN[] =
     "PNG \346\227\240\346\225\210\346\210\226\345\267\262\346\215\237\345\235\217\000"
     "\350\267\263\350\275\254\000"
     "\350\257\255\350\250\200\345\255\227\344\275\223\346\226\207\344\273\266\344\270\215\345\217\257\347\224\250\357\274\233\350\257\267\345\234\250 Recovery \344\270\255\346\233\264\346\226\260\345\233\272\344\273\266 .OSC\000"
-    "\345\210\227\350\241\250\000\350\275\275\345\205\245\000"
+    "\350\275\275\345\205\245\000"
     "\346\255\243\345\234\250\350\275\275\345\205\245\345\233\276\345\203\217...\000"
     "LOGS \347\233\256\345\275\225\350\257\273\345\217\226\345\244\261\350\264\245\000"
     "\347\224\265\351\207\217\344\275\216\357\274\23220 \347\247\222\345\220\216\345\205\263\346\234\272\000"
@@ -2047,7 +2175,6 @@ constexpr char Text_zh_CN[] =
     "\346\234\252\350\275\275\345\205\245\357\274\232\346\263\242\345\275\242\345\255\230\345\202\250\346\210\226\351\207\207\346\240\267\347\216\207\344\270\215\345\217\257\347\224\250\000"
     "\345\201\217\347\247\273\345\257\271\346\226\260\350\256\260\345\275\225\347\224\237\346\225\210\357\274\210\346\234\252\344\277\235\345\255\230\357\274\211\000"
     "\345\201\217\347\247\273\350\266\205\345\207\272 \302\26116 \347\240\201\000"
-    "\346\211\223\345\274\200\000"
     "CAPTURES \344\270\255\347\232\204\345\205\266\344\273\226\346\226\207\344\273\266\344\277\235\347\225\231\000"
     "\347\274\251\345\260\217\000PNG \347\274\226\347\240\201\345\244\261\350\264\245\000"
     "\351\242\204\350\247\246\345\217\221\357\274\232\346\273\232\345\212\250\346\250\241\345\274\217\344\270\213\344\270\215\345\217\257\347\224\250\000"
@@ -2072,7 +2199,6 @@ constexpr char Text_zh_CN[] =
     "\346\213\222\347\273\235\351\207\215\345\220\257\357\274\232\345\255\230\345\202\250\346\234\252\345\256\214\346\210\220\357\274\233\350\257\267\345\205\263\346\234\272\346\210\226\350\277\233\345\205\245 Recovery\000"
     "\346\201\242\345\244\215\345\271\266\351\207\215\345\220\257\000"
     "\346\201\242\345\244\215\351\273\230\350\256\244\350\256\276\347\275\256\357\274\237\000"
-    "\350\277\220\350\241\214\000"
     "\350\277\220\350\241\214\351\242\221\347\216\207\345\267\262\347\224\237\346\225\210\000"
     "\350\277\220\350\241\214\351\242\221\347\216\207\345\267\262\345\272\224\347\224\250\000"
     "\350\277\220\350\241\214\351\242\221\347\216\207\345\267\262\345\272\224\347\224\250\357\274\233\350\257\267\351\207\215\346\226\260\345\274\200\345\247\213\351\207\207\351\233\206\000"
@@ -2169,8 +2295,8 @@ constexpr char Text_zh_CN[] =
     "\347\274\251\346\224\276\344\270\216\345\271\263\347\247\273\345\267\262\351\207\215\347\275\256\000"
     "\344\270\213\344\270\200 {0}\000\346\227\240\345\256\214\346\225\264\351\207\207\351\233\206\000"
     "\346\227\240\346\225\260\346\215\256\000\346\227\240\346\210\252\345\233\276\000"
-    "\344\270\215\345\217\257\347\224\250\000\346\234\252\346\265\213\351\207\217\000\345\205\263\000"
-    "\345\274\200\000"
+    "\344\270\215\345\217\257\347\224\250\000\346\234\252\346\265\213\351\207\217\000"
+    "\346\255\245\350\277\233 {0}\000\345\216\237\345\200\274 {0}\000"
     "\344\277\235\345\255\230\345\244\261\350\264\245\357\274\233\344\277\235\347\225\231\345\216\237\345\200\274\000"
     "\345\267\262\344\277\235\345\255\230\000\350\266\205\346\227\266\000\345\205\263\344\272\216\000"
     "\345\244\226\350\247\202\000\350\256\276\345\244\207\000"
@@ -2180,7 +2306,10 @@ constexpr char Text_zh_CN[] =
     "\345\255\230\345\202\250\000\346\217\220\347\244\272\000\346\267\261\350\211\262\000"
     "\347\247\273\345\212\250\350\247\206\345\233\276\000"
     "\347\247\273\345\212\250\346\263\242\345\275\242\000"
-    "FFT \344\277\241\346\272\220\344\270\215\345\217\257\347\224\250\000"
+    "\345\256\236\346\227\266\357\274\214\344\270\255\351\227\264 {0}/{1} \346\240\274\000"
+    "\345\256\236\346\227\266 {0}/{1} \346\240\274\000\350\234\202\351\270\243\000"
+    "{0} \347\273\204\357\274\214\347\254\254 {1}/{2} \351\241\271\000{0}\357\274\214{1}/{2}\000"
+    "{0} {1}/{2}\000FFT \344\277\241\346\272\220\344\270\215\345\217\257\347\224\250\000"
     "FFT \344\270\215\345\217\257\347\224\250\000MATH \344\270\215\345\217\257\347\224\250\000"
     "XY \351\234\200\350\246\201 CH1 + CH2\000"
     "\346\250\241\345\274\217 {0}\357\274\233\347\244\272\346\263\242\345\231\250 {1}\357\274\233\344\277\241\345\217\267\346\272\220 {2}\357\274\233\344\270\207\347\224\250\350\241\250 {3}\000"
@@ -2201,8 +2330,8 @@ constexpr char Text_zh_CN[] =
     "\344\270\215\351\200\202\347\224\250\000\346\255\243\345\270\270\000\345\276\205\345\256\232\000"
     "\350\203\214\346\231\257\000\346\235\241\345\275\242 / \350\266\213\345\212\277\000"
     "\345\215\241\347\211\207\350\276\271\346\241\206\000"
-    "\345\215\241\347\211\207\347\254\246\345\217\267\344\272\256\000"
-    "\345\215\241\347\211\207\347\254\246\345\217\267\000"
+    "\345\215\241\347\211\207\346\240\207\351\242\230\344\272\256\000"
+    "\345\215\241\347\211\207\346\240\207\351\242\230\000"
     "\345\215\241\347\211\207\346\226\207\345\255\227\000CH1\000CH2\000"
     "\350\241\250\347\233\230\345\274\247\347\272\277\000"
     "\350\241\250\347\233\230\345\210\273\345\272\246\000"
@@ -2224,7 +2353,7 @@ constexpr char Text_zh_CN[] =
     "\346\255\243\345\234\250\344\277\235\345\255\230\346\210\252\345\233\276\357\274\232{0}%\000"
     "\346\210\252\345\233\276\345\267\262\346\270\205\351\231\244\357\274\232{0}/{1}\000"
     "\346\255\243\345\234\250\345\210\240\351\231\244\345\233\276\345\203\217\357\274\232{0}/{1}\000"
-    "\346\210\252\345\233\276\000\347\251\272\000"
+    "\347\251\272\000"
     "\344\274\232\350\257\235\350\256\260\345\275\225\345\244\261\350\264\245\357\274\232{0}\000"
     "\344\274\232\350\257\235\345\267\262\346\273\241\357\274\214\345\267\262\344\277\235\345\255\230 {0}\000"
     "\351\235\236\344\274\232\350\257\235\346\226\207\344\273\266\000"
@@ -2255,7 +2384,10 @@ constexpr char Text_zh_CN[] =
     "CH1 \344\272\244\351\224\231\351\207\207\346\240\267\000"
     "\344\272\244\351\224\231\345\242\236\347\233\212\344\270\216\346\227\266\345\272\217\000"
     "\345\217\215\350\275\254\345\210\273\345\272\246\351\224\256\000"
-    "\344\277\235\347\225\231\347\274\251\346\224\276\000\350\257\255\350\250\200 / Language\000"
+    "\344\277\235\347\225\231\347\274\251\346\224\276\000"
+    "\346\214\211\351\224\256\345\212\237\350\203\275\000"
+    "\346\214\211\351\224\256\344\270\216\345\277\253\346\215\267\351\224\256\000"
+    "\350\257\255\350\250\200 / Language\000"
     "\350\217\234\345\215\225\344\270\255\345\267\246\351\224\256\000"
     "\345\214\271\351\205\215\345\217\246\344\270\200\351\200\232\351\201\223\000"
     "\350\217\234\345\215\225\345\257\271\346\257\224\345\272\246\000\345\201\217\347\247\273\000"
@@ -2264,7 +2396,6 @@ constexpr char Text_zh_CN[] =
     "\350\257\273\346\225\260\345\255\227\345\217\267\000"
     "\345\255\230\345\202\250\346\267\261\345\272\246\000Recovery / USB \346\226\207\344\273\266\000"
     "\346\216\242\345\244\264\347\253\257\345\237\272\345\207\206\000"
-    "\345\237\272\345\207\206\346\255\245\350\277\233\000"
     "\351\207\215\346\226\260\350\275\275\345\205\245\346\240\241\345\207\206 JSON\000"
     "\351\207\215\346\226\260\350\275\275\345\205\245\350\256\276\347\275\256 JSON\000"
     "\351\207\215\346\226\260\350\275\275\345\205\245\344\270\273\351\242\230 JSON\000"
@@ -2276,11 +2407,11 @@ constexpr char Text_zh_CN[] =
     "\350\275\257\344\273\266\351\233\266\347\202\271\000"
     "\345\274\200\345\247\213\346\265\213\351\207\217\000\344\272\244\346\215\242 CH1/CH2\000"
     "\347\212\266\346\200\201\346\240\217\350\256\241\346\225\260\000"
-    "\346\223\215\344\275\234\346\217\220\347\244\272\000USB \346\216\247\345\210\266\345\231\250\000"
-    "USB \350\277\234\347\250\213\000"
+    "\346\234\252\344\277\235\345\255\230\000\346\223\215\344\275\234\346\217\220\347\244\272\000"
+    "USB \346\216\247\345\210\266\345\231\250\000USB \350\277\234\347\250\213\000"
     "\344\275\277\347\224\250\345\206\205\347\275\256\344\270\273\351\242\230\000"
     "\344\275\277\347\224\250\345\207\272\345\216\202\345\242\236\347\233\212\000"
-    "\344\275\277\347\224\250\345\207\272\345\216\202\351\233\266\347\202\271\000V/\346\240\274\000"
+    "\344\275\277\347\224\250\345\207\272\345\216\202\351\233\266\347\202\271\000"
     "\346\265\213\351\207\217\345\224\244\351\206\222\000\344\273\273\346\204\217\346\263\242\000"
     "\345\215\212\346\263\242\346\255\243\345\274\246\000"
     "\346\255\243\345\215\212\345\221\250\346\255\243\345\274\246\000"
@@ -2289,8 +2420,8 @@ constexpr char Text_zh_CN[] =
     "\345\205\211\346\240\207\350\256\276\347\275\256\000"
     "\344\270\244\344\270\252\347\244\272\346\263\242\345\231\250\350\276\223\345\205\245\345\235\207\344\277\235\346\214\201\346\226\255\345\274\200\000"
     "\346\226\271\346\263\242\350\276\223\345\207\272\000\346\234\200\345\244\247\000"
-    "\346\234\200\345\260\217\000\350\207\252\345\212\250\350\256\276\347\275\256\000"
-    "\346\240\241\345\207\206\344\270\255\000\346\240\241\345\207\206\351\224\231\350\257\257\000"
+    "\346\234\200\345\260\217\000\346\240\241\345\207\206\344\270\255\000"
+    "\346\240\241\345\207\206\351\224\231\350\257\257\000"
     "\351\207\207\351\233\206\351\224\231\350\257\257\000"
     "\351\207\207\351\233\206\346\272\242\345\207\272\000"
     "\351\207\207\351\233\206\350\266\205\346\227\266\000"
@@ -2304,17 +2435,19 @@ constexpr char Text_zh_CN[] =
     "FAT \346\214\202\350\275\275\345\244\261\350\264\245\357\274\210{0}\357\274\211\000"
     "\345\244\226\351\203\250 NOR\357\274\232{0} MiB\000"
     "\345\244\226\351\203\250 NOR \344\270\215\345\217\257\347\224\250\000\347\262\227\000"
-    "\347\273\206\000\346\270\251\345\272\246\000"
-    "\344\270\273\351\242\230\357\274\232\345\206\205\347\275\256\000"
+    "\347\273\206\000\350\203\214\345\205\211 {0},\345\205\263\346\234\272 {1}\000"
+    "\346\270\251\345\272\246\000\344\270\273\351\242\230\357\274\232\345\206\205\347\275\256\000"
     "\344\270\273\351\242\230\357\274\232\350\207\252\345\256\232\344\271\211 JSON\000"
     "\346\227\266\351\227\264 / \346\240\274\000\345\205\261 {0} \347\202\271\000"
     "\346\263\242\345\275\242\344\272\256\345\272\246\000"
     "{0} .. {1} / \350\207\252\345\212\250\347\274\251\346\224\276\000"
     "{0}  \345\271\263\345\235\207 {1}\000{0}  \345\271\263\345\235\207 {1}  OL\000"
-    "\346\234\200\345\260\217 {0}  \346\234\200\345\244\247 {1}\000"
+    "{0} \350\241\214\000{0}\357\274\214{1} \350\241\214\000\346\234\200\345\244\247 {0}\000"
+    "\346\234\200\345\260\217 {0}\000\346\234\200\345\260\217 {0}  \346\234\200\345\244\247 {1}\000"
     "\345\260\232\346\227\240\346\234\211\346\225\210\351\207\207\346\240\267\000"
     "\347\216\260\345\234\250\000"
     "1 \344\270\252\351\207\207\346\240\267 / \344\274\232\350\257\235\345\216\206\345\217\262\000"
+    "{0}\357\274\214{1}\000"
     "{0} \344\270\252\351\207\207\346\240\267 / \344\274\232\350\257\235\345\216\206\345\217\262\000"
     "\344\273\273\346\204\217\000{0}\357\274\210\346\234\200\345\244\247\357\274\211\000"
     "{0}\357\274\210\346\234\200\345\260\217\357\274\211\000\344\271\213\351\227\264\000"
@@ -2330,8 +2463,7 @@ constexpr char Text_zh_CN[] =
     "\344\270\212\345\215\207/\344\270\213\351\231\215\346\227\266\351\227\264\000"
     "\347\261\273\345\236\213\000\344\270\212\351\231\220\000\350\247\206\351\242\221\000"
     "\345\245\207/\345\201\266\000\344\273\273\346\204\217\350\241\214\000"
-    "\345\220\214\346\255\245\344\272\216\000\350\241\214\000NTSC\000PAL/SECAM\000"
-    "\345\210\266\345\274\217\000"
+    "\345\220\214\346\255\245\344\272\216\000NTSC\000PAL/SECAM\000\345\210\266\345\274\217\000"
     "\345\267\262\346\224\276\345\274\203\346\234\252\344\277\235\345\255\230\347\232\204\346\233\264\346\224\271\343\200\202{0}\000"
     "\350\277\220\350\241\214 {0}\000{0}\000"
     "\350\207\252\345\212\250\357\274\210\344\273\205 {0} MHz\357\274\211\000"
@@ -2372,190 +2504,201 @@ constexpr uint16_t Offsets_zh_CN[TextCount * VariantCount] = {
     205, 205, 205, 224, 224, 224, 237, 237, 237, 257, 257, 257, 277, 277, 277, 288, 288, 288, 299, 299, 299, 306, 306, 306,
     317, 317, 317, 348, 348, 348, 355, 355, 355, 362, 362, 362, 387, 387, 387, 394, 394, 394, 407, 407, 407, 420, 420, 420,
     433, 433, 433, 440, 440, 440, 448, 448, 448, 479, 479, 479, 488, 488, 488, 534, 534, 534, 541, 541, 541, 548, 548, 548,
-    552, 552, 552, 559, 559, 559, 566, 566, 566, 588, 588, 588, 610, 610, 610, 621, 621, 621, 636, 636, 636, 652, 652, 652,
-    669, 669, 669, 680, 680, 680, 694, 694, 694, 669, 669, 669, 714, 714, 714, 732, 732, 732, 742, 742, 742, 766, 766, 766,
-    786, 786, 786, 808, 808, 808, 827, 827, 827, 845, 845, 845, 867, 867, 867, 888, 888, 888, 904, 904, 904, 923, 923, 923,
-    944, 944, 944, 951, 951, 951, 979, 979, 979, 1013, 1013, 1013, 1020, 1020, 1020, 1027, 1027, 1027, 1037, 1037, 1037, 1044, 1044, 1044,
-    1051, 1051, 1051, 1058, 1058, 1058, 1065, 1065, 1065, 1072, 1072, 1072, 1079, 1079, 1079, 1086, 1086, 1086, 1093, 1093, 1112, 1119, 1119, 1119,
-    1127, 1127, 1127, 1140, 1140, 1140, 1147, 1147, 1147, 1157, 1157, 1157, 1170, 1170, 1170, 1178, 1178, 1178, 1189, 1189, 1189, 1200, 1200, 1200,
-    1230, 1230, 1230, 1260, 1260, 1260, 1290, 1290, 1290, 1306, 1306, 1306, 1322, 1322, 1322, 1335, 1335, 1335, 1348, 1348, 1348, 1355, 1355, 1355,
-    1362, 1362, 1362, 1400, 1400, 1400, 1416, 1416, 1416, 1456, 1456, 1456, 1484, 1484, 1484, 1536, 1536, 1536, 1557, 1557, 1557, 1582, 1582, 1582,
-    1589, 1589, 1602, 1612, 1612, 1612, 1631, 1631, 1631, 534, 534, 534, 1647, 1647, 1647, 1660, 1660, 1660, 1670, 1670, 1670, 1681, 1681, 1697,
-    1707, 1707, 1707, 1725, 1725, 1725, 1733, 1733, 1733, 1755, 1755, 1755, 1765, 1765, 1765, 1790, 1790, 1805, 1815, 1815, 1815, 1840, 1840, 1840,
-    1856, 1856, 1856, 1863, 1863, 1863, 1856, 1856, 1856, 1876, 1876, 1876, 1889, 1889, 1889, 1896, 1896, 1896, 1900, 1900, 1900, 1907, 1907, 1907,
-    1920, 1920, 1920, 1927, 1927, 1927, 1951, 1951, 1951, 1990, 1990, 1990, 2009, 2009, 2009, 2016, 2016, 2016, 2062, 2062, 2062, 2098, 2098, 2098,
-    2131, 2131, 2131, 2145, 2145, 2145, 2192, 2192, 2192, 2205, 2205, 2205, 2216, 2216, 2216, 2229, 2229, 2229, 2242, 2242, 2242, 2249, 2249, 2249,
-    2256, 2256, 2256, 2263, 2263, 2263, 1660, 1660, 1660, 1670, 1670, 1670, 2278, 2278, 2278, 2288, 2288, 2288, 2329, 2329, 2329, 2382, 2382, 2382,
-    2441, 2441, 2441, 2460, 2460, 2460, 2493, 2493, 2493, 2532, 2532, 2532, 2565, 2565, 2565, 2598, 2598, 2598, 2622, 2622, 2622, 2652, 2652, 2652,
-    2676, 2676, 2676, 2709, 2709, 2709, 2733, 2733, 2733, 2763, 2763, 2763, 2787, 2787, 2787, 2820, 2820, 2820, 2857, 2857, 2857, 2900, 2900, 2900,
-    2937, 2937, 2937, 2956, 2956, 2956, 2975, 2975, 2975, 2994, 2994, 2994, 3013, 3013, 3013, 3050, 3050, 3050, 3089, 3089, 3089, 3096, 3096, 3096,
-    3106, 3106, 3106, 3113, 3113, 3113, 299, 299, 299, 174, 174, 174, 3123, 3123, 3123, 3130, 3130, 3130, 3137, 3137, 3137, 3144, 3144, 3144,
-    3158, 3158, 3158, 3162, 3162, 3162, 3169, 3169, 3169, 3179, 3179, 3179, 3186, 3186, 3186, 3197, 3197, 3197, 3232, 3232, 3232, 3267, 3267, 3267,
-    3274, 3274, 3274, 3287, 3287, 3287, 3307, 3307, 3307, 3321, 3321, 3321, 3338, 3338, 3338, 3356, 3356, 3356, 3267, 3267, 3267, 3374, 3374, 3374,
-    167, 167, 167, 3395, 3395, 3395, 3402, 3402, 3402, 3406, 3406, 3406, 3406, 3406, 3406, 3410, 3410, 3410, 3414, 3414, 3414, 3418, 3418, 3418,
-    3422, 3422, 3422, 3429, 3429, 3429, 3410, 3410, 3410, 3433, 3433, 3433, 3440, 3440, 3440, 3444, 3444, 3444, 3414, 3414, 3414, 3451, 3451, 3451,
-    3455, 3455, 3455, 3462, 3462, 3462, 3466, 3466, 3466, 3470, 3470, 3470, 167, 167, 167, 3474, 3474, 3474, 3481, 3481, 3481, 3494, 3494, 3494,
-    3506, 3506, 3506, 3519, 3519, 3519, 3541, 3541, 3541, 3549, 3549, 3549, 3560, 3560, 3560, 3576, 3576, 3576, 3583, 3583, 3583, 3597, 3597, 3597,
-    3604, 3604, 3604, 3614, 3614, 3614, 3627, 3627, 3627, 3640, 3640, 3640, 3660, 3660, 3660, 3667, 3667, 3667, 3679, 3679, 3679, 3686, 3686, 3686,
-    3696, 3696, 3696, 3703, 3703, 3703, 3710, 3710, 3710, 3717, 3717, 3717, 3724, 3724, 3724, 3731, 3731, 3731, 3738, 3738, 3738, 3752, 3752, 3752,
-    3756, 3756, 3756, 3772, 3772, 3772, 3782, 3782, 3782, 3792, 3792, 3792, 3802, 3802, 3802, 3806, 3806, 3806, 3819, 3819, 3819, 3838, 3838, 3838,
-    3848, 3848, 3848, 3862, 3862, 3862, 3866, 3866, 3866, 3879, 3879, 3879, 3892, 3892, 3892, 3903, 3903, 3903, 3916, 3916, 3916, 3927, 3927, 3927,
-    3934, 3934, 3934, 3944, 3944, 3944, 3960, 3960, 3960, 3979, 3979, 3979, 3995, 3995, 3995, 4011, 4011, 4011, 4024, 4024, 4024, 4031, 4031, 4031,
-    4053, 4053, 4053, 4060, 4060, 4060, 4079, 4079, 4079, 4105, 4105, 4105, 4133, 4133, 4133, 4146, 4146, 4146, 4156, 4156, 4156, 4169, 4169, 4169,
-    4182, 4182, 4182, 4192, 4192, 4192, 4208, 4208, 4208, 4224, 4224, 4224, 4240, 4240, 4240, 4256, 4256, 4256, 4272, 4272, 4272, 4288, 4288, 4288,
-    4293, 4293, 4293, 4312, 4312, 4312, 4331, 4331, 4331, 4338, 4338, 4338, 4342, 4342, 4342, 4353, 4353, 4353, 4367, 4367, 4367, 4381, 4381, 4381,
-    4392, 4392, 4392, 4403, 4403, 4403, 4407, 4407, 4407, 4421, 4421, 4421, 4434, 4434, 4434, 4441, 4441, 4441, 4448, 4448, 4448, 4455, 4455, 4455,
-    4465, 4465, 4465, 4478, 4478, 4478, 4485, 4485, 4485, 4495, 4495, 4495, 4499, 4499, 4499, 4509, 4509, 4509, 4516, 4516, 4516, 4523, 4523, 4523,
-    4530, 4530, 4530, 4543, 4543, 4543, 4556, 4556, 4556, 4563, 4563, 4563, 4575, 4575, 4575, 4591, 4591, 4591, 4601, 4601, 4601, 4623, 4623, 4623,
-    1889, 1889, 1889, 4636, 4636, 4636, 4649, 4649, 4649, 4656, 4656, 4656, 4660, 4660, 4660, 4670, 4670, 4670, 4683, 4683, 4683, 4693, 4693, 4693,
-    4700, 4700, 4700, 4705, 4705, 4705, 4712, 4712, 4712, 4725, 4725, 4725, 4738, 4738, 4738, 1086, 1086, 1086, 4751, 4751, 4751, 4767, 4767, 4767,
-    4774, 4774, 4774, 4781, 4781, 4781, 4794, 4794, 4794, 4807, 4807, 4807, 4814, 4814, 4814, 4591, 4591, 4591, 4821, 4821, 4821, 4831, 4831, 4831,
-    4838, 4838, 4838, 4868, 4868, 4868, 4895, 4895, 4895, 4922, 4922, 4922, 4949, 4949, 4949, 4973, 4973, 4973, 4997, 4997, 4997, 5015, 5015, 5015,
-    5036, 5036, 5036, 5062, 5062, 5062, 5088, 5088, 5088, 5114, 5114, 5114, 5140, 5140, 5140, 5166, 5166, 5166, 5187, 5187, 5187, 5213, 5213, 5213,
-    5239, 5239, 5239, 5265, 5265, 5265, 5288, 5288, 5288, 5314, 5314, 5314, 5340, 5340, 5340, 5366, 5366, 5366, 5389, 5389, 5389, 5408, 5408, 5408,
-    1058, 1058, 1058, 5424, 5424, 5424, 5433, 5433, 5433, 5442, 5442, 5442, 5456, 5456, 5456, 5463, 5463, 5463, 5472, 5472, 5472, 5481, 5481, 5481,
-    5488, 5488, 5488, 5497, 5497, 5497, 5506, 5506, 5506, 5520, 5520, 5520, 5534, 5534, 5534, 5549, 5549, 5549, 5560, 5560, 5560, 5571, 5571, 5571,
-    5621, 5621, 5621, 5656, 5656, 5656, 5666, 5666, 5666, 5697, 5697, 5697, 5748, 5748, 5748, 5781, 5781, 5781, 5811, 5811, 5811, 5821, 5821, 5821,
-    5843, 5843, 5843, 5882, 5882, 5882, 5898, 5898, 5898, 5910, 5910, 5910, 5925, 5925, 5925, 5939, 5939, 5939, 5961, 5961, 5961, 5971, 5971, 5971,
-    5999, 5999, 5999, 6015, 6015, 6015, 6025, 6025, 6025, 6060, 6060, 6060, 6100, 6100, 6100, 6134, 6134, 6134, 6181, 6181, 6181, 6206, 6206, 6206,
-    6231, 6231, 6231, 6238, 6238, 6238, 6252, 6252, 6252, 6265, 6265, 6265, 6275, 6275, 6275, 6308, 6308, 6308, 6336, 6336, 6336, 6346, 6346, 6346,
-    6353, 6353, 6353, 6363, 6363, 6363, 6373, 6373, 6373, 6383, 6383, 6383, 6396, 6396, 6396, 6406, 6406, 6406, 6413, 6413, 6413, 6429, 6429, 6429,
-    6451, 6451, 6451, 6461, 6461, 6461, 6477, 6477, 6477, 6496, 6496, 6496, 6503, 6503, 6503, 6513, 6513, 6513, 6530, 6530, 6530, 6544, 6544, 6544,
-    6560, 6560, 6560, 6573, 6573, 6573, 6598, 6598, 6598, 6606, 6606, 6606, 6613, 6613, 6613, 6653, 6653, 6653, 6675, 6675, 6675, 6688, 6688, 6688,
-    6703, 6703, 6703, 6716, 6716, 6716, 6729, 6729, 6729, 6742, 6742, 6742, 6767, 6767, 6767, 6828, 6828, 6828, 6873, 6873, 6873, 6913, 6913, 6913,
-    6957, 6957, 6957, 7017, 7017, 7017, 7065, 7065, 7065, 7115, 7115, 7115, 7149, 7149, 7149, 7156, 7156, 7156, 7160, 7160, 7160, 4495, 4495, 4495,
-    7165, 7165, 7165, 7169, 7169, 7169, 7175, 7175, 7175, 7182, 7182, 7182, 7190, 7190, 7190, 7215, 7215, 7215, 4683, 4683, 4683, 7227, 7227, 7227,
-    7241, 7241, 7241, 7267, 7267, 7267, 7277, 7277, 7277, 7299, 7299, 7299, 7310, 7310, 7310, 7320, 7320, 7320, 7330, 7330, 7330, 7341, 7341, 7341,
-    181, 181, 181, 7356, 7356, 7356, 7363, 7363, 7363, 7379, 7379, 7379, 7392, 7392, 7392, 7399, 7399, 7399, 7409, 7409, 7409, 7425, 7425, 7425,
-    7438, 7438, 7438, 7448, 7448, 7448, 7455, 7455, 7455, 7468, 7468, 7468, 7475, 7475, 7475, 7488, 7488, 7488, 7495, 7495, 7495, 7509, 7509, 7509,
-    7525, 7525, 7525, 7532, 7532, 7532, 7539, 7539, 7539, 1044, 1044, 1044, 7549, 7549, 7549, 7556, 7556, 7556, 7584, 7584, 7584, 7603, 7603, 7603,
-    548, 548, 548, 7620, 7620, 7620, 7631, 7631, 7631, 7641, 7641, 7641, 7648, 7648, 7648, 7652, 7652, 7652, 7657, 7657, 7657, 7667, 7667, 7667,
-    7674, 7674, 7674, 1058, 1058, 1058, 7681, 7681, 7681, 7712, 7712, 7712, 7719, 7719, 7719, 1058, 1058, 1058, 7739, 7739, 7739, 7755, 7755, 7755,
-    7762, 7762, 7762, 7769, 7769, 7769, 7782, 7782, 7782, 7795, 7795, 7795, 7805, 7805, 7805, 7824, 7824, 7824, 7837, 7837, 7837, 7850, 7850, 7850,
-    7863, 7863, 7863, 7876, 7876, 7876, 7883, 7883, 7883, 7893, 7893, 7893, 7906, 7906, 7906, 7919, 7919, 7919, 7947, 7947, 7947, 7974, 7974, 7974,
-    7992, 7992, 7992, 7992, 7992, 7992, 8005, 8005, 8005, 8012, 8012, 8012, 8036, 8036, 8036, 8043, 8043, 8043, 8083, 8083, 8083, 8115, 8115, 8115,
-    8155, 8155, 8155, 8188, 8188, 8188, 8216, 8216, 8216, 8245, 8245, 8245, 8270, 8270, 8270, 8277, 8277, 8277, 8284, 8284, 8284, 8304, 8304, 8304,
-    8326, 8326, 8326, 8345, 8345, 8345, 8358, 8358, 8358, 4495, 4495, 4495, 8374, 8374, 8374, 8394, 8394, 8394, 8413, 8413, 8413, 8422, 8422, 8422,
-    8448, 8448, 8448, 8464, 8464, 8464, 8477, 8477, 8477, 8509, 8509, 8509, 8522, 8522, 8522, 8544, 8544, 8544, 8568, 8568, 8568, 8591, 8591, 8591,
-    8598, 8598, 8598, 8611, 8611, 8611, 8624, 8624, 8624, 8643, 8643, 8643, 8656, 8656, 8656, 8675, 8675, 8675, 8685, 8685, 8685, 8696, 8696, 8696,
-    8723, 8723, 8723, 8783, 8783, 8783, 8821, 8821, 8821, 8853, 8853, 8853, 8860, 8860, 8860, 3686, 3686, 3686, 8876, 8876, 8876, 8890, 8890, 8890,
-    8924, 8924, 8924, 8942, 8942, 8942, 8955, 8955, 8955, 8968, 8968, 8968, 1072, 1072, 1072, 8976, 8976, 8976, 8989, 8989, 8989, 8999, 8999, 8999,
-    9012, 9012, 9012, 9025, 9025, 9025, 9012, 9012, 9012, 9062, 9062, 9062, 9108, 9108, 9108, 9145, 9145, 9145, 9181, 9181, 9181, 9221, 9221, 9221,
-    9259, 9259, 9259, 9299, 9299, 9299, 9306, 9306, 9306, 9319, 9319, 9319, 9330, 9330, 9330, 9343, 9343, 9343, 9380, 9380, 9380, 9415, 9415, 9415,
-    9441, 9441, 9441, 9473, 9473, 9473, 9492, 9492, 9492, 9499, 9499, 9499, 9506, 9506, 9506, 2216, 2216, 2216, 9492, 9492, 9492, 9519, 9519, 9519,
-    9532, 9532, 9532, 9539, 9539, 9539, 9555, 9555, 9555, 9583, 9583, 9583, 9607, 9607, 9607, 9629, 9629, 9629, 9651, 9651, 9651, 9676, 9676, 9676,
-    9732, 9732, 9732, 9763, 9763, 9763, 9797, 9797, 9797, 9849, 9849, 9849, 9889, 9889, 9889, 9903, 9903, 9903, 9940, 9940, 9940, 9951, 9951, 9951,
-    9965, 9965, 9965, 9972, 9972, 9972, 9985, 9985, 9985, 9992, 9992, 9992, 10011, 10011, 10011, 6606, 6606, 6606, 10018, 10018, 10018, 10029, 10029, 10029,
-    10043, 10043, 10043, 10054, 10054, 10054, 10061, 10061, 10061, 10068, 10068, 10068, 10080, 10080, 10080, 198, 198, 198, 10091, 10091, 10091, 5456, 5456, 5456,
-    10098, 10098, 10098, 10108, 10108, 10108, 10130, 10130, 10130, 10162, 10162, 10162, 10169, 10169, 10169, 10173, 10173, 10173, 10177, 10177, 10177, 10205, 10205, 10205,
-    10242, 10242, 10242, 10252, 10252, 10252, 10266, 10266, 10266, 10273, 10273, 10273, 10280, 10280, 10280, 10287, 10287, 10287, 10294, 10294, 10294, 10307, 10307, 10307,
-    3927, 3927, 3927, 10317, 10317, 10317, 10330, 10330, 10330, 10337, 10337, 10337, 10344, 10344, 10344, 10357, 10357, 10357, 10357, 10357, 10357, 10364, 10364, 10364,
-    10398, 10398, 10398, 10444, 10444, 10444, 10484, 10484, 10484, 10492, 10492, 10492, 10500, 10500, 10500, 10517, 10517, 10517, 10533, 10533, 10533, 10552, 10552, 10552,
-    10569, 10569, 10569, 10582, 10582, 10582, 10595, 10595, 10595, 10613, 10613, 10613, 10637, 10637, 10637, 10647, 10647, 10647, 10287, 10287, 10287, 10661, 10661, 10661,
-    8036, 8036, 8036, 10695, 10695, 10695, 10713, 10713, 10713, 10723, 10723, 10723, 10738, 10738, 10738, 10769, 10769, 10769, 10810, 10810, 10810, 1065, 1065, 1065,
-    10844, 10844, 10844, 10857, 10857, 10857, 10894, 10894, 10894, 10920, 10920, 10920, 10937, 10937, 10937, 10952, 10952, 10952, 10965, 10965, 10965, 10981, 10981, 10981,
-    11000, 11000, 11000, 11007, 11007, 11007, 11020, 11020, 11020, 11030, 11030, 11030, 11072, 11072, 11072, 11106, 11106, 11106, 11140, 11140, 11140, 11162, 11162, 11162,
-    11194, 11194, 11194, 11209, 11209, 11209, 11222, 11222, 11222, 11259, 11259, 11259, 11287, 11287, 11287, 11306, 11306, 11306, 11322, 11322, 11322, 11350, 11350, 11350,
-    11372, 11372, 11372, 7631, 7631, 7631, 1058, 1058, 1058, 11392, 11392, 11392, 11402, 11402, 11402, 11412, 11412, 11412, 11422, 11422, 11422, 11435, 11435, 11435,
-    11445, 11445, 11445, 11452, 11452, 11452, 11477, 11477, 11477, 11487, 11487, 11487, 1065, 1065, 1065, 1065, 1065, 1065, 11509, 11509, 11509, 11522, 11522, 11522,
-    11529, 11529, 11529, 11539, 11539, 11539, 11558, 11558, 11558, 11571, 11571, 11571, 11584, 11584, 11584, 3162, 3162, 3162, 11595, 11595, 11595, 6606, 6606, 6606,
-    11608, 11608, 11608, 1065, 1065, 1065, 11621, 11621, 11621, 11631, 11631, 11631, 11638, 11638, 11638, 11648, 11648, 11648, 7549, 7549, 7549, 11659, 11659, 11659,
-    11672, 11672, 11672, 11682, 11682, 11682, 11705, 11705, 11705, 11720, 11720, 11720, 11733, 11733, 11733, 11747, 11747, 11747, 11760, 11760, 11760, 11767, 11767, 11767,
-    11774, 11774, 11774, 11787, 11787, 11787, 11803, 11803, 11803, 11810, 11810, 11810, 11817, 11817, 11817, 11852, 11852, 11852, 11881, 11881, 11881, 11916, 11916, 11916,
-    11939, 11939, 11939, 11946, 11946, 11946, 11957, 11957, 11957, 11999, 11999, 11999, 12026, 12026, 12026, 12033, 12033, 12033, 12061, 12061, 12061, 12101, 12101, 12101,
-    12128, 12128, 12128, 12150, 12150, 12150, 12184, 12184, 12184, 12215, 12215, 12215, 12234, 12234, 12234, 12268, 12268, 12268, 12284, 12284, 12284, 12303, 12303, 12303,
-    12331, 12331, 12331, 12359, 12359, 12359, 12399, 12399, 12399, 12442, 12442, 12442, 12482, 12482, 12482, 12525, 12525, 12525, 12535, 12535, 12535, 12564, 12564, 12564,
-    12589, 12589, 12589, 12632, 12632, 12632, 135, 135, 135, 12672, 12672, 12672, 12707, 12707, 12707, 12756, 12756, 12756, 12796, 12796, 12796, 12827, 12827, 12827,
-    12863, 12863, 12863, 12916, 12916, 12916, 12962, 12962, 12962, 13000, 13000, 13000, 13037, 13037, 13037, 13098, 13098, 13098, 13130, 13130, 13130, 13177, 13177, 13177,
-    13223, 13223, 13223, 13260, 13260, 13260, 13306, 13306, 13306, 13352, 13352, 13352, 13384, 13384, 13384, 13422, 13422, 13422, 13459, 13459, 13459, 13487, 13487, 13487,
-    13533, 13533, 13533, 13569, 13569, 13569, 2441, 2441, 2441, 13594, 13594, 13594, 13607, 13607, 13607, 13629, 13629, 13629, 13663, 13663, 13663, 13688, 13688, 13688,
-    13719, 13719, 13719, 13747, 13747, 13747, 13766, 13766, 13766, 13796, 13796, 13796, 13822, 13822, 13822, 13847, 13847, 13847, 13872, 13872, 13872, 13891, 13891, 13891,
-    13910, 13910, 13910, 13934, 13934, 13934, 13953, 13953, 13953, 13972, 13972, 13972, 13991, 13991, 13991, 14016, 14016, 14016, 14041, 14041, 14041, 14066, 14066, 14066,
-    14092, 14092, 14092, 14116, 14116, 14116, 14141, 14141, 14141, 14165, 14165, 14165, 14190, 14190, 14190, 14235, 14235, 14235, 14269, 14269, 14269, 14293, 14293, 14293,
-    14327, 14327, 14327, 14351, 14351, 14351, 14391, 14391, 14391, 14415, 14415, 14415, 14434, 14434, 14434, 14459, 14459, 14459, 14481, 14481, 14481, 14506, 14506, 14506,
-    14519, 14519, 14519, 14562, 14562, 14562, 14582, 14582, 14582, 14622, 14622, 14622, 14649, 14649, 14649, 14676, 14676, 14676, 14704, 14704, 14704, 14738, 14738, 14738,
-    14768, 14768, 14768, 14796, 14796, 14796, 14812, 14812, 14812, 14828, 14828, 14828, 14864, 14864, 14864, 14901, 14901, 14901, 14942, 14942, 14942, 14958, 14958, 14958,
-    14983, 14983, 14983, 15036, 15036, 15036, 15058, 15058, 15058, 15076, 15076, 15076, 15104, 15104, 15104, 15123, 15123, 15123, 15139, 15139, 15139, 15170, 15170, 15170,
-    15198, 15198, 15198, 15226, 15226, 15226, 15243, 15243, 15243, 15275, 15275, 15275, 15282, 15282, 15282, 15301, 15301, 15301, 15320, 15320, 15320, 15339, 15339, 15339,
-    15358, 15358, 15358, 15377, 15377, 15377, 15396, 15396, 15396, 15415, 15415, 15415, 15434, 15434, 15434, 15477, 15477, 15477, 15511, 15511, 15511, 15553, 15553, 15553,
-    15578, 15578, 15578, 15606, 15606, 15606, 15625, 15625, 15625, 15650, 15650, 15650, 15683, 15683, 15683, 15708, 15708, 15708, 15736, 15736, 15736, 15767, 15767, 15767,
-    15783, 15783, 15783, 15819, 15819, 15819, 15867, 15867, 15867, 15894, 15894, 15894, 15901, 15901, 15901, 15932, 15932, 15932, 15951, 15951, 15951, 15973, 15973, 15973,
-    16032, 16032, 16032, 16060, 16060, 16060, 16103, 16103, 16103, 16131, 16131, 16131, 694, 694, 694, 16159, 16159, 16159, 16178, 16178, 16178, 16203, 16203, 16203,
-    16228, 16228, 16228, 16264, 16264, 16264, 16298, 16298, 16298, 16320, 16320, 16320, 16339, 16339, 16339, 16367, 16367, 16367, 16389, 16389, 16389, 16396, 16396, 16396,
-    16424, 16424, 16424, 16434, 16434, 16434, 16465, 16465, 16465, 16502, 16502, 16502, 16542, 16542, 16542, 16591, 16591, 16591, 16613, 16613, 16613, 16647, 16647, 16647,
-    16712, 16712, 16712, 16752, 16752, 16752, 16801, 16801, 16801, 16844, 16844, 16844, 16866, 16866, 16866, 16920, 16920, 16920, 16945, 16945, 16945, 16963, 16963, 16963,
-    16989, 16989, 16989, 17023, 17023, 17023, 17072, 17072, 17072, 17103, 17103, 17103, 17134, 17134, 17134, 17159, 17159, 17159, 17187, 17187, 17187, 17211, 17211, 17211,
-    17238, 17238, 17238, 17250, 17250, 17250, 17263, 17263, 17263, 17288, 17288, 17288, 17307, 17307, 17307, 17339, 17339, 17339, 17346, 17346, 17346, 17377, 17377, 17377,
-    17399, 17399, 17399, 17421, 17421, 17421, 17458, 17458, 17458, 17474, 17474, 17474, 17496, 17496, 17496, 17522, 17522, 17522, 17541, 17541, 17541, 17564, 17564, 17564,
-    17571, 17571, 17571, 17638, 17638, 17638, 17645, 17645, 17645, 17652, 17652, 17652, 17674, 17674, 17674, 17698, 17698, 17698, 17726, 17726, 17726, 17736, 17736, 17736,
-    17752, 17752, 17752, 17771, 17771, 17771, 17784, 17784, 17784, 17803, 17803, 17803, 17831, 17831, 17831, 17862, 17862, 17862, 17878, 17878, 17878, 17918, 17918, 17918,
-    17965, 17965, 17965, 18004, 18004, 18004, 18024, 18024, 18024, 18045, 18045, 18045, 18060, 18060, 18060, 18079, 18079, 18079, 18095, 18095, 18095, 18111, 18111, 18111,
-    18139, 18139, 18139, 18155, 18155, 18155, 18180, 18180, 18180, 18211, 18211, 18211, 18236, 18236, 18236, 18258, 18258, 18258, 18280, 18280, 18280, 18290, 18290, 18290,
-    18321, 18321, 18321, 18337, 18337, 18337, 18347, 18347, 18347, 18366, 18366, 18366, 18376, 18376, 18376, 18413, 18413, 18413, 18447, 18447, 18447, 18495, 18495, 18495,
-    18532, 18532, 18532, 18566, 18566, 18566, 18600, 18600, 18600, 18634, 18634, 18634, 18680, 18680, 18680, 18720, 18720, 18720, 18742, 18742, 18742, 18749, 18749, 18749,
-    18783, 18783, 18783, 18790, 18790, 18790, 18807, 18807, 18807, 18844, 18844, 18844, 18875, 18875, 18875, 18894, 18894, 18894, 18931, 18931, 18931, 18938, 18938, 18938,
-    18957, 18957, 18957, 19004, 19004, 19004, 19044, 19044, 19044, 19075, 19075, 19075, 19117, 19117, 19117, 19145, 19145, 19145, 19184, 19184, 19184, 19216, 19216, 19216,
-    19250, 19250, 19250, 19280, 19280, 19280, 19302, 19302, 19302, 19358, 19358, 19358, 19414, 19414, 19414, 19475, 19475, 19475, 19536, 19536, 19536, 19552, 19552, 19552,
-    19574, 19574, 19574, 19581, 19581, 19581, 19603, 19603, 19603, 19625, 19625, 19625, 19671, 19671, 19671, 19717, 19717, 19717, 19757, 19757, 19757, 19770, 19770, 19770,
-    19786, 19786, 19786, 19826, 19826, 19826, 19854, 19854, 19854, 19885, 19885, 19885, 19913, 19913, 19913, 19935, 19935, 19935, 19957, 19957, 19957, 19970, 19970, 19970,
-    19986, 19986, 19986, 20008, 20008, 20008, 20024, 20024, 20024, 20043, 20043, 20043, 20068, 20068, 20068, 20108, 20108, 20108, 20139, 20139, 20139, 20158, 20158, 20158,
-    20190, 20190, 20190, 20190, 20190, 20190, 20212, 20212, 20212, 20231, 20231, 20231, 20247, 20247, 20247, 20275, 20275, 20275, 20297, 20297, 20297, 20337, 20337, 20337,
-    20356, 20356, 20356, 20381, 20381, 20381, 20406, 20406, 20406, 20440, 20440, 20440, 20459, 20459, 20459, 20499, 20499, 20499, 20530, 20530, 20530, 20555, 20555, 20555,
-    20562, 20562, 20562, 20602, 20602, 20602, 2256, 2256, 2256, 20642, 20642, 20642, 20667, 20667, 20667, 20692, 20692, 20692, 20727, 20727, 20727, 20767, 20767, 20767,
-    5408, 5408, 5408, 20801, 20801, 20801, 20841, 20841, 20841, 20872, 20872, 20872, 20901, 20901, 20901, 20918, 20918, 20918, 20925, 20925, 20925, 20932, 20932, 20932,
-    20957, 20957, 20957, 20973, 20973, 20973, 21016, 21016, 21016, 21058, 21058, 21058, 21086, 21086, 21086, 21132, 21132, 21132, 21178, 21178, 21178, 21206, 21206, 21206,
-    21234, 21234, 21234, 21250, 21250, 21250, 21292, 21292, 21292, 21324, 21324, 21324, 21354, 21354, 21354, 21361, 21361, 21361, 21390, 21390, 21390, 21419, 21419, 21419,
-    21444, 21444, 21444, 21469, 21469, 21469, 21491, 21491, 21491, 21527, 21527, 21527, 21556, 21556, 21556, 21579, 21579, 21579, 21602, 21602, 21602, 21625, 21625, 21625,
-    21657, 21657, 21657, 21677, 21677, 21677, 21696, 21696, 21696, 21731, 21731, 21731, 21753, 21753, 21753, 21775, 21775, 21775, 4774, 4774, 4774, 21789, 21789, 21789,
-    21820, 21820, 21820, 1086, 1086, 1086, 21839, 21839, 21839, 21855, 21855, 21855, 21868, 21868, 21868, 21881, 21881, 21881, 21894, 21894, 21894, 21935, 21935, 21935,
-    21973, 21973, 21973, 22004, 22004, 22004, 22047, 22047, 22047, 4807, 4807, 4807, 22078, 22078, 22078, 22111, 22111, 22111, 22154, 22154, 22154, 22179, 22179, 22179,
-    22190, 22190, 22190, 22206, 22206, 22206, 22206, 22206, 22206, 22216, 22216, 22216, 4495, 4495, 4495, 22226, 22226, 22226, 22236, 22236, 22236, 22246, 22246, 22246,
-    22250, 22250, 22250, 5656, 5656, 5656, 1582, 1582, 1582, 22254, 22254, 22254, 22282, 22282, 22282, 22292, 22292, 22292, 22246, 22246, 22246, 22250, 22250, 22250,
-    22299, 22299, 22299, 22306, 22306, 22306, 22313, 22313, 22313, 191, 191, 191, 22320, 22320, 22320, 534, 534, 534, 22334, 22334, 22334, 22347, 22347, 22347,
-    3710, 3710, 3710, 22354, 22354, 22354, 22370, 22370, 22370, 20555, 20555, 20555, 22389, 22389, 22389, 22396, 22396, 22396, 3395, 3395, 3395, 22403, 22403, 22403,
-    3444, 3444, 3444, 22410, 22410, 22410, 22423, 22423, 22423, 3130, 3130, 3130, 22436, 22456, 22456, 22470, 22470, 22470, 22485, 22485, 22485, 22505, 22505, 22505,
-    22564, 22564, 22564, 22571, 22571, 22571, 22578, 22578, 22578, 22590, 22590, 22590, 22611, 22611, 22611, 22630, 22630, 22630, 22651, 22651, 22651, 22665, 22665, 22665,
-    559, 559, 559, 10287, 10287, 10287, 22672, 22672, 22672, 22679, 22679, 22679, 22683, 22683, 22683, 22690, 22690, 22690, 22697, 22710, 22710, 22717, 22730, 22730,
-    22737, 22750, 22750, 22757, 22757, 22757, 22767, 22767, 22767, 22774, 22774, 22774, 22787, 22787, 22787, 22809, 22809, 22809, 22822, 22822, 22822, 1582, 1582, 1582,
-    22844, 22844, 22844, 22854, 22854, 22854, 22861, 22861, 22861, 11402, 11402, 11402, 22868, 22868, 22868, 22875, 22875, 22875, 22891, 22891, 22891, 22904, 22904, 22904,
-    22920, 22920, 22920, 22933, 22933, 22933, 22946, 22946, 22946, 22950, 22950, 22950, 22954, 22954, 22954, 22967, 22967, 22967, 22980, 22980, 22980, 22993, 22993, 22993,
-    23003, 23003, 23003, 11392, 11392, 11392, 11412, 11412, 11412, 11522, 11522, 11522, 23010, 23010, 23010, 23017, 23017, 23017, 23030, 23030, 23030, 1079, 1079, 1079,
-    23046, 23046, 23046, 23059, 23059, 23059, 23072, 23072, 23072, 23085, 23085, 23085, 23092, 23092, 23092, 23105, 23105, 23105, 23118, 23118, 23118, 21354, 21354, 21354,
-    9965, 9965, 9965, 23125, 23125, 23125, 23161, 23161, 23161, 23175, 23175, 23175, 23195, 23195, 23195, 23216, 23216, 23216, 4821, 4821, 4821, 23240, 23240, 23240,
-    23251, 23251, 23251, 23264, 23264, 23264, 23271, 23271, 23271, 23278, 23278, 23278, 23294, 23294, 23294, 23317, 23317, 23317, 23343, 23343, 23343, 23369, 23369, 23369,
-    23398, 23398, 23398, 23405, 23405, 23405, 23409, 23409, 23409, 23434, 23434, 23434, 11747, 11747, 11747, 1170, 1170, 1170, 23463, 23463, 23463, 23479, 23479, 23479,
-    23491, 23491, 23491, 23508, 23508, 23508, 23530, 23530, 23530, 10317, 10317, 10317, 23543, 23543, 23543, 23557, 23557, 23557, 22299, 22299, 22299, 23573, 23573, 23573,
-    23589, 23589, 23589, 23605, 23605, 23605, 22306, 22306, 22306, 23618, 23618, 23618, 23627, 23627, 23627, 23639, 23639, 23639, 23652, 23652, 23652, 23665, 23665, 23665,
-    23672, 23672, 23672, 23685, 23685, 23685, 23698, 23698, 23698, 3267, 3267, 3267, 23705, 23705, 23705, 23718, 23718, 23718, 23731, 23731, 23731, 23744, 23744, 23744,
-    23757, 23757, 23757, 22313, 22313, 22313, 191, 191, 191, 23770, 23770, 23770, 23795, 23795, 23795, 23808, 23808, 23808, 23818, 23818, 23818, 23828, 23828, 23828,
-    22320, 22320, 22320, 534, 534, 534, 23841, 23841, 23841, 23854, 23854, 23854, 8860, 8860, 8860, 23873, 23873, 23873, 23892, 23892, 23892, 23914, 23914, 23914,
-    23927, 23927, 23927, 23937, 23937, 23937, 23954, 23954, 23954, 22334, 22334, 22334, 23976, 23976, 23976, 23992, 23992, 23992, 24005, 24005, 24005, 24023, 24023, 24023,
-    24039, 24039, 24039, 24058, 24058, 24058, 24074, 24074, 24074, 24081, 24081, 24081, 20555, 20555, 20555, 22347, 22347, 22347, 3710, 3710, 3710, 24094, 24094, 24094,
-    22665, 22665, 22665, 24107, 24107, 24107, 24114, 24114, 24114, 24127, 24127, 24127, 24140, 24140, 24140, 24162, 24162, 24162, 24178, 24178, 24178, 24191, 24191, 24191,
-    24215, 24215, 24215, 24239, 24239, 24239, 24263, 24263, 24263, 24276, 24276, 24276, 24289, 24289, 24289, 9972, 9972, 9972, 24308, 24308, 24308, 24315, 24315, 24315,
-    24328, 24328, 24328, 22354, 22354, 22354, 22370, 22370, 22370, 23398, 23398, 23398, 24344, 24344, 24344, 24357, 24357, 24357, 22389, 22389, 22389, 24370, 24370, 24370,
-    22396, 22396, 22396, 24385, 24385, 24385, 24401, 24401, 24401, 24414, 24414, 24414, 24428, 24428, 24428, 24439, 24439, 24439, 24458, 24458, 24458, 24477, 24477, 24477,
-    24496, 24496, 24496, 24502, 24502, 24502, 1086, 1086, 1086, 21881, 21881, 21881, 24515, 24515, 24515, 24525, 24525, 24525, 24538, 24538, 24538, 24554, 24554, 24554,
-    24564, 24564, 24564, 24571, 24571, 24571, 24578, 24578, 24578, 24588, 24588, 24588, 1, 1, 1, 24602, 24602, 24602, 1065, 1065, 1065, 24615, 24615, 24615,
-    24344, 24344, 24344, 24652, 24652, 24652, 4053, 4053, 4053, 24665, 24665, 24665, 24672, 24672, 24672, 24679, 24679, 24679, 24692, 24692, 24692, 24702, 24702, 24702,
-    24715, 24715, 24715, 24728, 24728, 24728, 24741, 24741, 24741, 24754, 24754, 24754, 24773, 24773, 24773, 24787, 24787, 24787, 24800, 24800, 24800, 24816, 24816, 24816,
-    24833, 24833, 24833, 24867, 24867, 24867, 24886, 24886, 24886, 24914, 24914, 24914, 24940, 24940, 24940, 24961, 24961, 24961, 24982, 24982, 24982, 24986, 24986, 24986,
-    24990, 24990, 24990, 24997, 24997, 24997, 25013, 25013, 25013, 25037, 25037, 25037, 25050, 25050, 25050, 25062, 25062, 25062, 25075, 25075, 25075, 25101, 25101, 25101,
-    25117, 25117, 25117, 25137, 25137, 25137, 22206, 22206, 22206, 25160, 25160, 25160, 11621, 11621, 11621, 25179, 25179, 25179, 25186, 25186, 25186, 11682, 11682, 11682,
-    11705, 11705, 11705, 25213, 25213, 25213, 25242, 25242, 25242, 25249, 25249, 25249, 25265, 25265, 25265, 25281, 25281, 25281, 25288, 25288, 25288, 8, 8, 8,
-    25301, 25301, 25301, 25308, 25308, 25308, 25315, 25315, 25315, 25325, 25325, 25325, 25335, 25335, 25335, 25342, 25342, 25342, 25352, 25352, 25352, 25359, 25359, 25359,
-    25366, 25366, 25366, 25370, 25370, 25370, 22854, 22854, 22854, 25383, 25383, 25383, 25390, 25390, 25390, 25397, 25397, 25397, 25401, 25401, 25401, 25411, 25411, 25411,
-    25418, 25418, 25418, 25434, 25434, 25434, 25441, 25441, 25441, 25451, 25451, 25451, 25458, 25458, 25458, 25465, 25465, 25465, 25472, 25472, 25472, 5481, 5481, 5481,
-    3179, 3179, 3179, 25479, 25479, 25479, 25499, 25499, 25499, 25506, 25506, 25506, 25513, 25513, 25513, 25520, 25520, 25520, 25528, 25528, 25528, 25538, 25538, 25538,
-    7165, 7165, 7165, 7156, 7156, 7156, 25548, 25548, 25548, 25552, 25552, 25552, 25557, 25557, 25557, 25567, 25567, 25567, 22672, 22672, 22672, 25574, 25574, 25574,
-    25608, 25608, 25619, 25623, 25623, 25623, 25647, 25647, 25647, 25671, 25671, 25671, 25691, 25691, 25691, 25711, 25711, 25711, 25724, 25724, 25724, 25737, 25737, 25737,
-    25750, 25750, 25750, 25778, 25778, 25778, 25778, 25778, 25778, 25791, 25791, 25791, 25798, 25798, 25798, 25808, 25808, 25808, 1086, 1086, 1086, 25818, 25818, 25818,
-    25892, 25892, 25892, 25963, 25963, 25963, 26000, 26000, 26000, 26071, 26071, 26071, 26131, 26131, 26131, 26168, 26168, 26168, 1086, 1086, 1086, 26202, 26202, 26202,
-    26229, 26229, 26229, 26271, 26271, 26271, 26297, 26297, 26297, 1086, 1086, 1086, 26326, 26326, 26326, 26359, 26359, 26359, 26369, 26369, 26369, 26400, 26400, 26400,
-    26440, 26440, 26440, 26450, 26450, 26450, 26501, 26501, 26501, 26511, 26511, 26511, 26522, 26522, 26522, 26532, 26532, 26532, 26542, 26542, 26542, 12026, 12026, 12026,
-    26549, 26549, 26549, 26563, 26563, 26563, 26577, 26577, 26577,
+    552, 552, 552, 559, 559, 559, 566, 566, 588, 595, 595, 617, 624, 624, 624, 635, 635, 635, 650, 650, 650, 666, 666, 666,
+    683, 683, 683, 694, 694, 694, 708, 708, 708, 683, 683, 683, 728, 728, 728, 746, 746, 746, 756, 756, 756, 780, 780, 780,
+    800, 800, 800, 822, 822, 822, 841, 841, 841, 859, 859, 859, 881, 881, 881, 902, 902, 902, 918, 918, 918, 937, 937, 937,
+    958, 958, 958, 965, 993, 993, 1006, 1040, 1040, 1059, 1059, 1059, 1066, 1066, 1066, 1073, 1073, 1073, 1083, 1083, 1083, 1090, 1090, 1090,
+    1097, 1097, 1097, 1104, 1104, 1104, 1111, 1111, 1111, 1118, 1118, 1118, 1125, 1125, 1125, 1132, 1132, 1132, 1139, 1139, 1158, 1165, 1165, 1165,
+    1173, 1173, 1173, 1186, 1186, 1186, 1193, 1193, 1193, 1203, 1203, 1203, 1216, 1216, 1216, 1224, 1224, 1224, 1235, 1235, 1235, 1246, 1246, 1246,
+    1276, 1276, 1276, 1306, 1306, 1306, 1336, 1336, 1336, 1352, 1352, 1352, 1368, 1368, 1368, 1381, 1381, 1381, 1394, 1394, 1394, 1401, 1401, 1401,
+    1408, 1408, 1408, 1446, 1446, 1446, 1462, 1462, 1462, 1502, 1502, 1502, 1530, 1530, 1530, 1582, 1582, 1582, 1603, 1603, 1603, 1628, 1628, 1628,
+    1635, 1635, 1648, 1658, 1658, 1658, 1677, 1677, 1677, 534, 534, 534, 1693, 1693, 1693, 1706, 1706, 1706, 1716, 1716, 1716, 1727, 1727, 1743,
+    1753, 1753, 1753, 1771, 1771, 1771, 1779, 1779, 1779, 1801, 1801, 1801, 1811, 1811, 1811, 1836, 1836, 1851, 1861, 1861, 1861, 1886, 1886, 1886,
+    1902, 1902, 1902, 1909, 1909, 1909, 1902, 1902, 1902, 1922, 1922, 1922, 1935, 1935, 1935, 1942, 1942, 1942, 1946, 1946, 1946, 1953, 1953, 1953,
+    1966, 1966, 1966, 1973, 1973, 1973, 1997, 1997, 1997, 2036, 2036, 2036, 2055, 2055, 2055, 2062, 2062, 2062, 2108, 2108, 2108, 2144, 2144, 2144,
+    2177, 2177, 2177, 2191, 2191, 2191, 2238, 2238, 2238, 2251, 2251, 2251, 2262, 2262, 2262, 2275, 2275, 2275, 2288, 2288, 2288, 2295, 2295, 2295,
+    2302, 2302, 2302, 2309, 2309, 2309, 1706, 1706, 1706, 1716, 1716, 1716, 2324, 2324, 2324, 2334, 2334, 2334, 2375, 2375, 2375, 2428, 2428, 2428,
+    2487, 2487, 2487, 2506, 2506, 2506, 2539, 2539, 2539, 2578, 2578, 2578, 2611, 2611, 2611, 2644, 2644, 2644, 2668, 2668, 2668, 2698, 2698, 2698,
+    2722, 2722, 2722, 2755, 2755, 2755, 2779, 2779, 2779, 2809, 2809, 2809, 2833, 2833, 2833, 2866, 2866, 2866, 2903, 2903, 2903, 2946, 2946, 2946,
+    2983, 2983, 2983, 3002, 3002, 3002, 3021, 3021, 3021, 3040, 3040, 3040, 3059, 3059, 3059, 3096, 3096, 3096, 3135, 3135, 3135, 3142, 3142, 3142,
+    3152, 3152, 3152, 3159, 3159, 3159, 299, 299, 299, 174, 174, 174, 3169, 3169, 3169, 3176, 3176, 3176, 3183, 3183, 3183, 3190, 3190, 3190,
+    3204, 3204, 3204, 3208, 3208, 3208, 3215, 3215, 3215, 3225, 3225, 3225, 3232, 3232, 3232, 3243, 3243, 3243, 3278, 3278, 3278, 3313, 3313, 3313,
+    3320, 3320, 3320, 3333, 3333, 3333, 3353, 3353, 3353, 3367, 3367, 3367, 3384, 3384, 3384, 3402, 3402, 3402, 3313, 3313, 3313, 3420, 3420, 3420,
+    167, 167, 167, 3441, 3441, 3441, 3448, 3448, 3448, 3452, 3452, 3452, 3452, 3452, 3452, 3456, 3456, 3456, 3460, 3460, 3460, 3464, 3464, 3464,
+    3468, 3468, 3468, 3475, 3475, 3475, 3456, 3456, 3456, 3479, 3479, 3479, 3486, 3486, 3486, 3490, 3490, 3490, 3460, 3460, 3460, 3497, 3497, 3497,
+    3501, 3501, 3501, 3508, 3508, 3508, 3512, 3512, 3512, 3516, 3516, 3516, 167, 167, 167, 3520, 3520, 3520, 3527, 3527, 3527, 3540, 3540, 3540,
+    3552, 3552, 3552, 3565, 3565, 3565, 3587, 3587, 3587, 3595, 3595, 3595, 3606, 3606, 3606, 3622, 3622, 3622, 3629, 3629, 3629, 3643, 3643, 3643,
+    3650, 3650, 3650, 3660, 3660, 3660, 3673, 3673, 3673, 3686, 3686, 3686, 3706, 3706, 3706, 3713, 3713, 3713, 3725, 3725, 3725, 3732, 3732, 3732,
+    3742, 3742, 3742, 3749, 3749, 3749, 3756, 3756, 3756, 3763, 3763, 3763, 3770, 3770, 3770, 3777, 3777, 3777, 3784, 3784, 3784, 3798, 3798, 3798,
+    3802, 3802, 3802, 3818, 3818, 3818, 3828, 3828, 3828, 3838, 3838, 3838, 3848, 3848, 3848, 3852, 3852, 3852, 3865, 3865, 3865, 3884, 3884, 3884,
+    3894, 3894, 3894, 3908, 3908, 3908, 3912, 3912, 3912, 3925, 3925, 3925, 3938, 3938, 3938, 3949, 3949, 3949, 3962, 3962, 3962, 3973, 3973, 3973,
+    3980, 3980, 3980, 3990, 3990, 3990, 4006, 4006, 4006, 4025, 4025, 4025, 4041, 4041, 4041, 4057, 4057, 4057, 4070, 4070, 4070, 4077, 4077, 4077,
+    4099, 4099, 4099, 4106, 4106, 4106, 4125, 4125, 4125, 4151, 4151, 4151, 4179, 4179, 4179, 4192, 4192, 4192, 4202, 4202, 4202, 4215, 4215, 4215,
+    4228, 4228, 4228, 4238, 4238, 4238, 4254, 4254, 4254, 4270, 4270, 4270, 4286, 4286, 4286, 4302, 4302, 4302, 4318, 4318, 4318, 4334, 4334, 4334,
+    4339, 4339, 4339, 4358, 4358, 4358, 4377, 4377, 4377, 4384, 4384, 4384, 4388, 4388, 4388, 4399, 4399, 4399, 4413, 4413, 4413, 4427, 4427, 4427,
+    4438, 4438, 4438, 4449, 4449, 4449, 4453, 4453, 4453, 4467, 4467, 4467, 4480, 4480, 4480, 4487, 4487, 4487, 4494, 4494, 4494, 4501, 4501, 4501,
+    4511, 4511, 4511, 4524, 4524, 4524, 4531, 4531, 4531, 4541, 4541, 4541, 4545, 4545, 4545, 4555, 4555, 4555, 4562, 4562, 4562, 4569, 4569, 4569,
+    4576, 4576, 4576, 4589, 4589, 4589, 4602, 4602, 4602, 4609, 4609, 4609, 4621, 4621, 4621, 4637, 4637, 4637, 4647, 4647, 4647, 4669, 4669, 4669,
+    1935, 1935, 1935, 4682, 4682, 4682, 4695, 4695, 4695, 4702, 4702, 4702, 4706, 4706, 4706, 4716, 4716, 4716, 4729, 4729, 4729, 4739, 4739, 4739,
+    4746, 4746, 4746, 4751, 4751, 4751, 4758, 4758, 4758, 4771, 4771, 4771, 4784, 4784, 4784, 1132, 1132, 1132, 4797, 4797, 4797, 4813, 4813, 4813,
+    4820, 4820, 4820, 4827, 4827, 4827, 4840, 4840, 4840, 4853, 4853, 4853, 4860, 4860, 4860, 4637, 4637, 4637, 4867, 4867, 4867, 4877, 4877, 4877,
+    4884, 4884, 4884, 4914, 4914, 4914, 4941, 4941, 4941, 4968, 4968, 4968, 4995, 4995, 4995, 5019, 5019, 5019, 5043, 5043, 5043, 5061, 5061, 5061,
+    5082, 5082, 5082, 5108, 5108, 5108, 5134, 5134, 5134, 5160, 5160, 5160, 5186, 5186, 5186, 5212, 5212, 5212, 5233, 5233, 5233, 5259, 5259, 5259,
+    5285, 5285, 5285, 5311, 5311, 5311, 5334, 5334, 5334, 5360, 5360, 5360, 5386, 5386, 5386, 5412, 5412, 5412, 5435, 5435, 5435, 5454, 5454, 5454,
+    1104, 1104, 1104, 5470, 5470, 5470, 5479, 5479, 5479, 5488, 5488, 5488, 5502, 5502, 5502, 5509, 5509, 5509, 5518, 5518, 5518, 5527, 5527, 5527,
+    5534, 5534, 5534, 5543, 5543, 5543, 5552, 5552, 5552, 5566, 5566, 5566, 5580, 5580, 5580, 5595, 5595, 5595, 5606, 5606, 5606, 5617, 5617, 5617,
+    5667, 5667, 5667, 5702, 5702, 5702, 5712, 5712, 5712, 5743, 5743, 5743, 5794, 5794, 5794, 5827, 5827, 5827, 5857, 5857, 5857, 5867, 5867, 5867,
+    5889, 5889, 5889, 5896, 5896, 5896, 5912, 5912, 5912, 5931, 5931, 5931, 5943, 5943, 5943, 5958, 5958, 5958, 5972, 5972, 5972, 5994, 5994, 5994,
+    6004, 6004, 6004, 6032, 6032, 6032, 6048, 6048, 6048, 6058, 6058, 6058, 6093, 6093, 6093, 6133, 6133, 6133, 6167, 6167, 6167, 6214, 6214, 6214,
+    6239, 6239, 6239, 6264, 6264, 6264, 6271, 6271, 6271, 6285, 6285, 6285, 6298, 6298, 6298, 6308, 6308, 6308, 6341, 6341, 6341, 6369, 6369, 6369,
+    6379, 6379, 6379, 6386, 6386, 6386, 6396, 6396, 6396, 6406, 6406, 6406, 993, 993, 993, 6416, 6416, 6416, 6426, 6426, 6426, 6433, 6433, 6433,
+    6449, 6449, 6449, 6471, 6471, 6471, 6481, 6481, 6481, 6497, 6497, 6497, 6516, 6516, 6516, 6523, 6523, 6523, 6533, 6533, 6533, 6550, 6550, 6550,
+    6564, 6564, 6564, 6580, 6580, 6580, 6593, 6593, 6593, 6618, 6618, 6618, 6626, 6626, 6626, 6633, 6633, 6633, 6673, 6673, 6673, 6695, 6695, 6695,
+    6708, 6708, 6708, 6723, 6723, 6723, 6736, 6736, 6736, 6749, 6749, 6749, 6762, 6762, 6762, 6787, 6787, 6787, 6848, 6848, 6848, 6893, 6893, 6893,
+    6933, 6933, 6933, 6977, 6977, 6977, 7037, 7037, 7037, 7085, 7085, 7085, 7135, 7135, 7135, 7169, 7169, 7169, 7176, 7176, 7176, 7180, 7180, 7180,
+    4541, 4541, 4541, 7185, 7185, 7185, 7189, 7189, 7189, 7195, 7195, 7195, 7202, 7202, 7202, 7210, 7210, 7210, 7235, 7235, 7235, 4729, 4729, 4729,
+    7247, 7247, 7247, 7261, 7261, 7261, 7287, 7287, 7287, 7297, 7297, 7297, 7319, 7319, 7319, 7330, 7330, 7330, 7340, 7340, 7340, 7350, 7350, 7350,
+    7361, 7361, 7361, 181, 181, 181, 7376, 7376, 7376, 7383, 7383, 7383, 7399, 7399, 7399, 7412, 7412, 7412, 7419, 7419, 7419, 7429, 7429, 7429,
+    7445, 7445, 7445, 7458, 7458, 7458, 7468, 7468, 7468, 7475, 7475, 7475, 7488, 7488, 7488, 7495, 7495, 7495, 7508, 7508, 7508, 7515, 7515, 7515,
+    7529, 7529, 7529, 7545, 7545, 7545, 7552, 7552, 7552, 7559, 7559, 7559, 1090, 1090, 1090, 7569, 7569, 7569, 7576, 7576, 7576, 7604, 7604, 7604,
+    7623, 7623, 7623, 548, 548, 548, 7640, 7640, 7640, 7651, 7651, 7651, 7661, 7661, 7661, 7668, 7668, 7668, 7672, 7672, 7672, 7677, 7677, 7677,
+    7687, 7687, 7687, 7694, 7694, 7694, 1104, 1104, 1104, 7701, 7701, 7701, 7732, 7732, 7732, 1104, 1104, 1104, 7752, 7752, 7752, 7768, 7768, 7768,
+    7775, 7775, 7775, 7782, 7782, 7782, 7795, 7795, 7795, 7808, 7808, 7808, 7818, 7818, 7818, 7837, 7837, 7837, 7850, 7850, 7850, 7863, 7863, 7863,
+    7876, 7876, 7876, 7889, 7889, 7889, 7896, 7896, 7896, 7906, 7906, 7906, 7919, 7919, 7919, 7932, 7932, 7932, 7960, 7960, 7960, 7987, 7987, 7987,
+    8005, 8005, 8005, 8005, 8005, 8005, 8018, 8018, 8018, 8025, 8025, 8025, 8049, 8049, 8049, 8056, 8056, 8056, 8096, 8096, 8096, 8128, 8128, 8128,
+    8168, 8168, 8168, 8201, 8201, 8201, 8229, 8229, 8229, 8258, 8258, 8258, 8283, 8283, 8283, 8290, 8290, 8290, 8297, 8297, 8297, 8317, 8317, 8317,
+    8339, 8339, 8339, 8358, 8358, 8358, 8371, 8371, 8371, 4541, 4541, 4541, 8387, 8387, 8387, 8407, 8407, 8407, 8426, 8426, 8426, 8435, 8435, 8435,
+    8461, 8461, 8461, 8477, 8477, 8477, 8490, 8490, 8490, 8522, 8522, 8522, 8535, 8535, 8535, 8557, 8557, 8557, 8581, 8581, 8581, 8604, 8604, 8604,
+    8611, 8611, 8611, 8624, 8624, 8624, 8637, 8637, 8637, 8656, 8656, 8656, 8669, 8669, 8669, 8688, 8688, 8688, 8698, 8698, 8698, 8725, 8725, 8725,
+    8785, 8785, 8785, 8823, 8823, 8823, 8855, 8855, 8855, 8862, 8882, 8882, 8895, 8917, 8917, 8933, 8933, 8933, 8949, 8988, 9018, 9046, 9087, 9119,
+    3732, 3732, 3732, 9143, 9143, 9143, 9157, 9157, 9157, 9191, 9191, 9191, 9209, 9209, 9209, 9222, 9222, 9222, 9235, 9245, 9245, 9249, 9259, 9259,
+    9263, 9263, 9263, 9271, 9271, 9271, 9281, 9281, 9281, 9285, 9285, 9285, 9298, 9298, 9298, 9285, 9285, 9285, 9335, 9335, 9335, 9381, 9381, 9381,
+    9418, 9418, 9418, 9454, 9454, 9454, 9494, 9494, 9494, 9532, 9532, 9532, 9572, 9594, 9594, 9601, 9601, 9601, 3152, 3152, 3152, 9614, 9614, 9614,
+    9621, 9621, 9621, 9643, 9643, 9643, 9650, 9650, 9650, 9657, 9657, 9657, 9664, 9684, 9684, 9691, 9691, 9691, 9695, 9695, 9695, 9705, 9718, 9718,
+    9725, 9725, 9725, 9736, 9736, 9736, 1090, 1090, 1090, 9743, 9743, 9743, 9750, 9750, 9750, 9750, 9750, 9750, 9760, 9760, 9760, 9767, 9767, 9767,
+    9780, 9780, 9780, 3169, 3169, 3169, 9787, 9787, 9787, 7569, 7569, 7569, 9794, 9794, 9794, 9804, 9804, 9804, 9817, 9817, 9817, 9821, 9821, 9821,
+    9643, 9643, 9643, 9828, 9828, 9828, 9835, 9835, 9835, 9846, 9846, 9846, 9853, 9853, 9853, 9868, 9868, 9868, 9874, 9874, 9874, 5527, 5527, 5527,
+    9887, 9887, 9887, 9898, 9898, 9898, 9905, 9905, 9905, 9912, 9912, 9912, 9925, 9925, 9925, 9936, 9936, 9936, 9949, 9949, 9949, 9986, 9986, 9986,
+    10021, 10021, 10021, 10047, 10047, 10047, 10079, 10079, 10079, 10098, 10098, 10098, 10105, 10105, 10105, 10112, 10112, 10112, 2262, 2262, 2262, 10098, 10098, 10098,
+    10125, 10125, 10125, 10138, 10138, 10138, 10145, 10145, 10145, 10155, 10155, 10155, 10171, 10171, 10171, 10199, 10199, 10199, 10223, 10223, 10223, 10245, 10245, 10245,
+    10267, 10267, 10267, 10292, 10292, 10292, 10348, 10348, 10348, 10379, 10379, 10379, 10413, 10413, 10413, 10465, 10465, 10465, 10505, 10505, 10505, 10519, 10519, 10519,
+    10556, 10556, 10556, 10567, 10567, 10567, 5889, 5889, 5889, 10581, 10581, 10581, 10594, 10594, 10594, 10601, 10601, 10601, 10620, 10620, 10620, 6626, 6626, 6626,
+    10627, 10627, 10627, 10638, 10638, 10638, 10652, 10652, 10652, 10663, 10663, 10663, 10670, 10670, 10670, 10677, 10677, 10677, 10689, 10708, 10708, 10721, 10721, 10721,
+    10734, 10734, 10734, 348, 348, 348, 9657, 9657, 9657, 10741, 10741, 10741, 10748, 10748, 10748, 10755, 10755, 10755, 1090, 1090, 1090, 1090, 1090, 1090,
+    9725, 9725, 9725, 10766, 10766, 10766, 1090, 1090, 1090, 7552, 7552, 7552, 10773, 10773, 10773, 10786, 10786, 10786, 10799, 10799, 10799, 10812, 10828, 10828,
+    10838, 10838, 10838, 10851, 10873, 10873, 10886, 10886, 10886, 10893, 10893, 10893, 10900, 10900, 10900, 191, 191, 191, 10910, 10910, 10910, 10917, 10917, 10917,
+    10924, 10924, 10924, 9846, 9846, 9846, 10931, 10931, 10931, 10947, 10947, 10947, 198, 198, 198, 10910, 10910, 10910, 5502, 5502, 5502, 10958, 10958, 10958,
+    10968, 10968, 10968, 10990, 10990, 10990, 10997, 10997, 10997, 11001, 11001, 11001, 11005, 11049, 11079, 11103, 11146, 11146, 11171, 11216, 11251, 11280, 11280, 11280,
+    11290, 11290, 11290, 11304, 11304, 11304, 11311, 11311, 11311, 9684, 9684, 9684, 11318, 11318, 11318, 11325, 11325, 11325, 11338, 11338, 11338, 3973, 3973, 3973,
+    11348, 11348, 11348, 11361, 11361, 11361, 11368, 11368, 11368, 11375, 11375, 11375, 11388, 11388, 11388, 11388, 11388, 11388, 11395, 11395, 11395, 11429, 11429, 11429,
+    11475, 11475, 11475, 11515, 11515, 11515, 11523, 11523, 11523, 11531, 11531, 11531, 11548, 11548, 11548, 11564, 11564, 11564, 11583, 11583, 11583, 11600, 11600, 11600,
+    11613, 11613, 11613, 11626, 11626, 11626, 11644, 11644, 11644, 11668, 11668, 11668, 11678, 11678, 11678, 11318, 11318, 11318, 11692, 11692, 11692, 8049, 8049, 8049,
+    11726, 11726, 11726, 11744, 11744, 11744, 11754, 11754, 11754, 11769, 11769, 11769, 11800, 11800, 11800, 11841, 11841, 11841, 1111, 1111, 1111, 11875, 11875, 11875,
+    11888, 11888, 11888, 11925, 11925, 11925, 11951, 11951, 11951, 11968, 11968, 11968, 11983, 11983, 11983, 11996, 11996, 11996, 12012, 12012, 12012, 12031, 12031, 12031,
+    12038, 12038, 12038, 12051, 12051, 12051, 12061, 12061, 12061, 12103, 12103, 12103, 12137, 12137, 12137, 12171, 12171, 12171, 12193, 12193, 12193, 12225, 12225, 12225,
+    12240, 12240, 12240, 12253, 12253, 12253, 12290, 12290, 12290, 12318, 12318, 12318, 12337, 12337, 12337, 12353, 12353, 12353, 12381, 12381, 12381, 12403, 12403, 12403,
+    7651, 7651, 7651, 1104, 1104, 1104, 12423, 12423, 12423, 12433, 12433, 12433, 12443, 12443, 12443, 12453, 12453, 12453, 12466, 12466, 12466, 12476, 12476, 12476,
+    12483, 12483, 12483, 12508, 12508, 12508, 12518, 12518, 12518, 1111, 1111, 1111, 1111, 1111, 1111, 12540, 12540, 12540, 12553, 12553, 12553, 12560, 12560, 12560,
+    12570, 12570, 12570, 12589, 12589, 12589, 12602, 12602, 12602, 12615, 12615, 12615, 3208, 3208, 3208, 12626, 12626, 12626, 12639, 12639, 12639, 12650, 12650, 12650,
+    12660, 12660, 12660, 12670, 12670, 12687, 1083, 1083, 1083, 12692, 12692, 12692, 6626, 6626, 6626, 12725, 12725, 12725, 1111, 1111, 1111, 12738, 12738, 12738,
+    12767, 12767, 12767, 12777, 12777, 12777, 12784, 12784, 12784, 12794, 12794, 12794, 7569, 7569, 7569, 12805, 12805, 12805, 12818, 12830, 12830, 9794, 9794, 9794,
+    12836, 12836, 12836, 12859, 12859, 12859, 12874, 12874, 12874, 12887, 12887, 12887, 12901, 12901, 12901, 12914, 12914, 12914, 12921, 12921, 12921, 12928, 12928, 12928,
+    12941, 12941, 12941, 12957, 12957, 12957, 12964, 12964, 12964, 12971, 12971, 12971, 13006, 13006, 13006, 13035, 13035, 13035, 13070, 13070, 13070, 13093, 13093, 13093,
+    13100, 13100, 13100, 13142, 13142, 13142, 13169, 13169, 13169, 13176, 13176, 13176, 13204, 13204, 13204, 13244, 13244, 13244, 13271, 13271, 13271, 13293, 13293, 13293,
+    13327, 13327, 13327, 13358, 13358, 13358, 13377, 13377, 13377, 13411, 13411, 13411, 13427, 13427, 13427, 13446, 13446, 13446, 13474, 13474, 13474, 13502, 13502, 13502,
+    13542, 13542, 13542, 13585, 13585, 13585, 13625, 13625, 13625, 13668, 13668, 13668, 13678, 13678, 13678, 13707, 13707, 13707, 13732, 13732, 13732, 13775, 13775, 13775,
+    135, 135, 135, 13815, 13815, 13815, 13850, 13850, 13850, 13899, 13899, 13899, 13939, 13939, 13939, 13970, 13970, 13970, 14006, 14006, 14006, 14059, 14059, 14059,
+    14105, 14105, 14105, 14143, 14143, 14143, 14180, 14180, 14180, 14241, 14241, 14241, 14273, 14273, 14273, 14320, 14320, 14320, 14366, 14366, 14366, 14403, 14403, 14403,
+    14449, 14449, 14449, 14495, 14495, 14495, 14527, 14527, 14527, 14565, 14565, 14565, 14602, 14602, 14602, 14630, 14630, 14630, 14676, 14676, 14676, 14712, 14712, 14712,
+    2487, 2487, 2487, 14737, 14737, 14737, 14750, 14750, 14750, 14772, 14772, 14772, 14806, 14806, 14806, 14831, 14831, 14831, 14862, 14862, 14862, 14890, 14890, 14890,
+    14909, 14909, 14909, 14939, 14939, 14939, 14965, 14965, 14965, 14990, 14990, 14990, 15015, 15015, 15015, 15034, 15034, 15034, 15053, 15053, 15053, 15077, 15077, 15077,
+    15096, 15096, 15096, 15115, 15115, 15115, 15134, 15134, 15134, 15159, 15159, 15159, 15184, 15184, 15184, 15209, 15209, 15209, 15235, 15235, 15235, 15259, 15259, 15259,
+    15284, 15284, 15284, 15308, 15308, 15308, 15333, 15333, 15333, 15378, 15378, 15378, 15412, 15412, 15412, 15436, 15436, 15436, 15470, 15470, 15470, 15494, 15494, 15494,
+    15534, 15534, 15534, 15558, 15558, 15558, 15577, 15577, 15577, 15602, 15602, 15602, 15624, 15624, 15624, 15649, 15649, 15649, 15662, 15662, 15662, 15705, 15705, 15705,
+    15725, 15725, 15725, 15765, 15765, 15765, 15792, 15792, 15792, 15819, 15819, 15819, 15847, 15847, 15847, 15881, 15881, 15881, 15911, 15911, 15911, 15939, 15939, 15939,
+    15955, 15955, 15955, 15971, 15971, 15971, 16007, 16007, 16007, 16044, 16044, 16044, 16085, 16085, 16085, 16101, 16101, 16101, 16126, 16126, 16126, 16179, 16179, 16179,
+    16201, 16201, 16201, 16219, 16219, 16219, 16247, 16247, 16247, 16266, 16266, 16266, 16282, 16282, 16282, 16313, 16313, 16313, 16341, 16341, 16341, 16369, 16369, 16369,
+    16386, 16386, 16386, 16418, 16418, 16418, 16425, 16425, 16425, 16444, 16444, 16444, 16463, 16463, 16463, 16482, 16482, 16482, 16501, 16501, 16501, 16520, 16520, 16520,
+    16539, 16539, 16539, 16558, 16558, 16558, 16577, 16577, 16577, 16620, 16620, 16620, 16654, 16654, 16654, 16696, 16696, 16696, 16721, 16721, 16721, 16749, 16749, 16749,
+    16768, 16768, 16768, 16793, 16793, 16793, 16826, 16826, 16826, 16851, 16851, 16851, 16879, 16879, 16879, 16910, 16910, 16910, 16926, 16926, 16926, 16962, 16962, 16962,
+    17010, 17010, 17010, 17037, 17037, 17037, 17044, 17044, 17044, 17075, 17075, 17075, 17094, 17094, 17094, 17116, 17116, 17116, 17175, 17175, 17175, 17203, 17203, 17203,
+    17246, 17246, 17246, 17274, 17274, 17274, 708, 708, 708, 17302, 17302, 17302, 17321, 17321, 17321, 17346, 17346, 17346, 17371, 17371, 17371, 17407, 17407, 17407,
+    17441, 17441, 17441, 17463, 17463, 17463, 17482, 17482, 17482, 17510, 17510, 17510, 17532, 17532, 17532, 17539, 17539, 17539, 17567, 17567, 17567, 17577, 17577, 17577,
+    17608, 17608, 17608, 17645, 17645, 17645, 17685, 17685, 17685, 17734, 17734, 17734, 17756, 17756, 17756, 17790, 17790, 17790, 17855, 17855, 17855, 17895, 17895, 17895,
+    17944, 17944, 17944, 17987, 17987, 17987, 18009, 18009, 18009, 18063, 18063, 18063, 18088, 18088, 18088, 18106, 18106, 18106, 18132, 18132, 18132, 18166, 18166, 18166,
+    18215, 18215, 18215, 18246, 18246, 18246, 18277, 18277, 18277, 18302, 18302, 18302, 18330, 18330, 18330, 18354, 18354, 18354, 18381, 18381, 18381, 18393, 18393, 18393,
+    18406, 18406, 18406, 18431, 18431, 18431, 18450, 18450, 18450, 18482, 18482, 18482, 18489, 18489, 18489, 18520, 18520, 18520, 18542, 18542, 18542, 18564, 18564, 18564,
+    18601, 18601, 18601, 18617, 18617, 18617, 18639, 18639, 18639, 18665, 18665, 18665, 18684, 18684, 18684, 18707, 18707, 18707, 18714, 18714, 18714, 9718, 9718, 9718,
+    18781, 18781, 18781, 18788, 18788, 18788, 18810, 18810, 18810, 18834, 18834, 18834, 18862, 18862, 18862, 18872, 18872, 18872, 18888, 18888, 18888, 18907, 18907, 18907,
+    18920, 18920, 18920, 18939, 18939, 18939, 18967, 18967, 18967, 18998, 18998, 18998, 19014, 19014, 19014, 19054, 19054, 19054, 19101, 19101, 19101, 19140, 19140, 19140,
+    19160, 19160, 19160, 19181, 19181, 19181, 19196, 19196, 19196, 19215, 19215, 19215, 19231, 19231, 19231, 19247, 19247, 19247, 19275, 19275, 19275, 19291, 19291, 19291,
+    19316, 19316, 19316, 19347, 19347, 19347, 19372, 19372, 19372, 19394, 19394, 19394, 19416, 19416, 19416, 19426, 19426, 19426, 19457, 19457, 19457, 19473, 19473, 19473,
+    19483, 19483, 19483, 19502, 19502, 19502, 19512, 19512, 19512, 19549, 19549, 19549, 19583, 19583, 19583, 19631, 19631, 19631, 19668, 19668, 19668, 19702, 19702, 19702,
+    19736, 19736, 19736, 19770, 19770, 19770, 19816, 19816, 19816, 19856, 19856, 19856, 9760, 9760, 9760, 19878, 19878, 19878, 19912, 19912, 19912, 19919, 19919, 19919,
+    19936, 19936, 19936, 19973, 19973, 19973, 20004, 20004, 20004, 20023, 20023, 20023, 20060, 20060, 20060, 20067, 20067, 20067, 20086, 20086, 20086, 20133, 20133, 20133,
+    20173, 20173, 20173, 20204, 20204, 20204, 20246, 20246, 20246, 20274, 20274, 20274, 20313, 20313, 20313, 20345, 20345, 20345, 20379, 20379, 20379, 20409, 20409, 20409,
+    20431, 20431, 20431, 20487, 20487, 20487, 20543, 20543, 20543, 20604, 20604, 20604, 20665, 20665, 20665, 20681, 20681, 20681, 9821, 9821, 9821, 20703, 20703, 20703,
+    20725, 20725, 20725, 20747, 20747, 20747, 20793, 20793, 20793, 20839, 20839, 20839, 20879, 20879, 20879, 20892, 20892, 20892, 20908, 20908, 20908, 20948, 20948, 20948,
+    20976, 20976, 20976, 21007, 21007, 21007, 21035, 21035, 21035, 21057, 21057, 21057, 21079, 21079, 21079, 21092, 21092, 21092, 21108, 21108, 21108, 21130, 21130, 21130,
+    21146, 21146, 21146, 21165, 21165, 21165, 21190, 21190, 21190, 21230, 21230, 21230, 21261, 21261, 21261, 21280, 21280, 21280, 21312, 21312, 21312, 21312, 21312, 21312,
+    21334, 21334, 21334, 21353, 21353, 21353, 21369, 21369, 21369, 21397, 21397, 21397, 21419, 21419, 21419, 21459, 21459, 21459, 21478, 21478, 21478, 21503, 21503, 21503,
+    21528, 21528, 21528, 21562, 21562, 21562, 21581, 21581, 21581, 21621, 21621, 21621, 21652, 21652, 21652, 21677, 21677, 21677, 21684, 21684, 21684, 21724, 21724, 21724,
+    2302, 2302, 2302, 21764, 21764, 21764, 21789, 21789, 21789, 21814, 21814, 21814, 21849, 21849, 21849, 21889, 21889, 21889, 5454, 5454, 5454, 21923, 21923, 21923,
+    21963, 21963, 21963, 21994, 21994, 21994, 22023, 22023, 22023, 22040, 22040, 22040, 22047, 22047, 22047, 22054, 22054, 22054, 22079, 22079, 22079, 22095, 22095, 22095,
+    22138, 22138, 22138, 22180, 22180, 22180, 22208, 22208, 22208, 22254, 22254, 22254, 22300, 22300, 22300, 22328, 22328, 22328, 22356, 22356, 22356, 22372, 22372, 22372,
+    22414, 22414, 22414, 22446, 22446, 22446, 22476, 22476, 22476, 22483, 22483, 22483, 22512, 22512, 22512, 22541, 22541, 22541, 22566, 22566, 22566, 22591, 22591, 22591,
+    22613, 22613, 22613, 22649, 22649, 22649, 22678, 22678, 22678, 22701, 22701, 22701, 22724, 22724, 22724, 22747, 22747, 22747, 22779, 22779, 22779, 22799, 22799, 22799,
+    22818, 22818, 22818, 22853, 22853, 22853, 22875, 22875, 22875, 22897, 22897, 22897, 4820, 4820, 4820, 22911, 22911, 22911, 22942, 22942, 22942, 1132, 1132, 1132,
+    22961, 22961, 22961, 22977, 22977, 22977, 22990, 22990, 22990, 23003, 23003, 23003, 23016, 23016, 23016, 23057, 23057, 23057, 23095, 23095, 23095, 23126, 23126, 23126,
+    23169, 23169, 23169, 4853, 4853, 4853, 23200, 23200, 23200, 23233, 23233, 23233, 23276, 23276, 23276, 23301, 23301, 23301, 23312, 23312, 23312, 23328, 23328, 23328,
+    23328, 23328, 23328, 23338, 23338, 23338, 4541, 4541, 4541, 23348, 23348, 23348, 23358, 23358, 23358, 23368, 23368, 23368, 23379, 23379, 23379, 9245, 9245, 9245,
+    9259, 9259, 9259, 5702, 5702, 5702, 1628, 1628, 1628, 23390, 23390, 23390, 23418, 23418, 23418, 23428, 23428, 23428, 9245, 9245, 9245, 9259, 9259, 9259,
+    23435, 23435, 23435, 23442, 23442, 23442, 23449, 23449, 23449, 191, 191, 191, 23456, 23456, 23456, 534, 534, 534, 23470, 23470, 23470, 23483, 23483, 23483,
+    3756, 3756, 3756, 23490, 23490, 23490, 23506, 23506, 23506, 21677, 21677, 21677, 23525, 23525, 23525, 23532, 23532, 23532, 3441, 3441, 3441, 23539, 23539, 23539,
+    3490, 3490, 3490, 23546, 23546, 23546, 23559, 23559, 23559, 23572, 23600, 23600, 3176, 3176, 3176, 23619, 23619, 23619, 23626, 23652, 23666, 23678, 23698, 23698,
+    23712, 23712, 23712, 23727, 23727, 23727, 23747, 23747, 23747, 23806, 23806, 23806, 23813, 23813, 23813, 23820, 23820, 23820, 23832, 23832, 23832, 23853, 23853, 23853,
+    23872, 23872, 23872, 23893, 23893, 23893, 23907, 23907, 23907, 559, 559, 559, 11318, 11318, 11318, 23914, 23914, 23914, 23921, 23921, 23921, 23925, 23925, 23925,
+    23932, 23932, 23932, 23939, 23952, 23952, 23959, 23972, 23972, 23979, 23992, 23992, 23999, 23999, 23999, 24009, 24009, 24009, 24016, 24016, 24016, 24029, 24029, 24029,
+    24051, 24051, 24051, 24064, 24064, 24064, 1628, 1628, 1628, 24086, 24086, 24086, 24096, 24096, 24096, 24103, 24103, 24103, 12433, 12433, 12433, 24110, 24110, 24110,
+    24117, 24117, 24117, 24133, 24133, 24133, 24146, 24146, 24146, 24162, 24162, 24162, 24175, 24175, 24175, 24188, 24188, 24188, 24192, 24192, 24192, 24196, 24196, 24196,
+    24209, 24209, 24209, 24222, 24222, 24222, 24235, 24235, 24235, 24245, 24245, 24245, 12423, 12423, 12423, 12443, 12443, 12443, 12553, 12553, 12553, 24252, 24252, 24252,
+    24259, 24259, 24259, 24272, 24272, 24272, 1125, 1125, 1125, 24288, 24288, 24288, 24301, 24301, 24301, 24314, 24314, 24314, 24327, 24327, 24327, 24334, 24334, 24334,
+    24347, 24347, 24347, 24360, 24360, 24360, 22476, 22476, 22476, 5889, 5889, 5889, 24367, 24367, 24367, 24403, 24403, 24403, 24417, 24417, 24417, 24437, 24437, 24437,
+    24458, 24458, 24458, 4867, 4867, 4867, 24482, 24482, 24482, 24493, 24493, 24493, 24506, 24506, 24506, 24513, 24513, 24513, 24520, 24520, 24520, 24536, 24536, 24536,
+    24559, 24559, 24559, 24585, 24585, 24585, 24611, 24611, 24611, 10893, 10893, 10893, 24640, 24640, 24640, 24644, 24644, 24644, 24669, 24669, 24669, 12901, 12901, 12901,
+    1216, 1216, 1216, 24698, 24698, 24698, 24714, 24714, 24714, 24726, 24726, 24726, 24743, 24743, 24743, 24765, 24765, 24765, 11348, 11348, 11348, 24778, 24778, 24778,
+    24792, 24792, 24792, 23435, 23435, 23435, 24808, 24808, 24808, 24824, 24824, 24824, 24840, 24840, 24840, 23442, 23442, 23442, 24853, 24853, 24853, 24862, 24862, 24862,
+    24874, 24874, 24874, 24887, 24887, 24887, 24900, 24900, 24900, 24907, 24907, 24907, 24920, 24920, 24920, 24933, 24933, 24933, 3313, 3313, 3313, 24940, 24940, 24940,
+    24953, 24953, 24953, 24966, 24966, 24966, 24979, 24979, 24979, 24992, 24992, 24992, 23449, 23449, 23449, 191, 191, 191, 25005, 25005, 25005, 25030, 25030, 25030,
+    25043, 25043, 25043, 25053, 25053, 25053, 25063, 25063, 25063, 23456, 23456, 23456, 534, 534, 534, 25076, 25076, 25076, 25089, 25089, 25089, 8933, 8933, 8933,
+    25108, 25108, 25108, 25127, 25127, 25127, 25149, 25149, 25149, 25162, 25162, 25162, 25172, 25172, 25172, 25189, 25189, 25189, 23470, 23470, 23470, 25211, 25211, 25211,
+    25227, 25227, 25227, 25240, 25240, 25240, 25253, 25253, 25253, 25272, 25272, 25272, 25290, 25290, 25290, 25306, 25306, 25306, 25325, 25325, 25325, 25341, 25341, 25341,
+    25348, 25348, 25348, 21677, 21677, 21677, 23483, 23483, 23483, 3756, 3756, 3756, 25361, 25361, 25361, 23907, 23907, 23907, 25374, 25374, 25374, 25381, 25381, 25381,
+    25394, 25394, 25394, 25407, 25407, 25407, 25429, 25429, 25429, 25445, 25445, 25445, 25469, 25469, 25469, 25493, 25493, 25493, 25517, 25517, 25517, 25530, 25530, 25530,
+    25543, 25543, 25543, 10581, 10581, 10581, 25562, 25562, 25562, 25569, 25569, 25569, 25582, 25582, 25582, 23490, 23490, 23490, 10893, 10893, 10893, 25598, 25598, 25598,
+    25611, 25611, 25611, 23525, 23525, 23525, 25624, 25624, 25624, 23532, 23532, 23532, 25639, 25639, 25639, 25655, 25655, 25655, 25665, 25665, 25665, 25678, 25678, 25678,
+    25692, 25692, 25692, 25703, 25703, 25703, 25722, 25722, 25722, 25741, 25741, 25741, 9868, 9868, 9868, 25760, 25760, 25760, 1132, 1132, 1132, 23003, 23003, 23003,
+    25773, 25773, 25773, 25783, 25783, 25783, 25796, 25796, 25796, 25812, 25812, 25812, 25822, 25822, 25822, 25829, 25829, 25829, 25836, 25836, 25836, 25846, 25846, 25846,
+    1, 1, 1, 25860, 25860, 25860, 1111, 1111, 1111, 25873, 25873, 25873, 25598, 25598, 25598, 25910, 25910, 25910, 4099, 4099, 4099, 25923, 25923, 25923,
+    25930, 25930, 25930, 10721, 10721, 10721, 25937, 25937, 25937, 25947, 25947, 25947, 25960, 25960, 25960, 25973, 25973, 25973, 25986, 25986, 25986, 25999, 25999, 25999,
+    26018, 26018, 26018, 26032, 26032, 26032, 26045, 26045, 26045, 26061, 26061, 26061, 26078, 26078, 26078, 26112, 26112, 26112, 26131, 26131, 26131, 26159, 26159, 26159,
+    26185, 26185, 26185, 26206, 26206, 26206, 26227, 26227, 26227, 26231, 26231, 26231, 26235, 26235, 26235, 10766, 10766, 10766, 26257, 26257, 26257, 26264, 26264, 26264,
+    26280, 26280, 26280, 26304, 26304, 26304, 26317, 26317, 26317, 26329, 26329, 26329, 26342, 26342, 26342, 26368, 26368, 26368, 26384, 26384, 26384, 26404, 26404, 26404,
+    26412, 26412, 26412, 26426, 26426, 26426, 26437, 26437, 26437, 26448, 26448, 26448, 23328, 23328, 23328, 26471, 26471, 26471, 12767, 12767, 12767, 26490, 26490, 26490,
+    26497, 26497, 26497, 26524, 26524, 26524, 11515, 11515, 11515, 12836, 12836, 12836, 12859, 12859, 12859, 26534, 26534, 26534, 26563, 26563, 26563, 26570, 26570, 26570,
+    26586, 26586, 26586, 26602, 26602, 26602, 26609, 26609, 26609, 8, 8, 8, 26622, 26622, 26622, 26629, 26629, 26629, 26636, 26636, 26636, 26646, 26646, 26646,
+    26656, 26656, 26656, 26663, 26663, 26663, 26673, 26673, 26673, 26680, 26680, 26680, 26687, 26687, 26687, 26691, 26691, 26691, 24096, 24096, 24096, 26704, 26704, 26704,
+    26711, 26711, 26711, 26718, 26718, 26718, 26722, 26722, 26722, 26732, 26732, 26732, 26739, 26739, 26739, 26755, 26755, 26755, 26762, 26762, 26762, 26772, 26772, 26772,
+    26779, 26779, 26779, 26786, 26786, 26786, 26793, 26793, 26793, 5527, 5527, 5527, 3225, 3225, 3225, 26800, 26800, 26800, 26820, 26820, 26820, 26827, 26827, 26827,
+    26834, 26834, 26834, 26841, 26841, 26841, 26849, 26849, 26849, 26859, 26859, 26859, 7185, 7185, 7185, 7176, 7176, 7176, 9817, 9817, 9817, 26869, 26869, 26869,
+    26874, 26874, 26874, 26884, 26884, 26884, 23914, 23914, 23914, 26891, 26891, 26891, 26925, 26925, 26936, 26940, 26940, 26940, 26964, 26964, 26964, 26988, 26988, 26988,
+    27008, 27008, 27008, 27028, 27028, 27028, 27041, 27041, 27041, 27054, 27054, 27054, 27067, 27067, 27067, 27095, 27095, 27095, 27095, 27095, 27095, 27108, 27108, 27108,
+    27115, 27115, 27115, 27125, 27125, 27125, 1132, 1132, 1132, 27135, 27135, 27135, 27209, 27209, 27209, 27280, 27280, 27280, 27317, 27317, 27317, 27388, 27388, 27388,
+    27448, 27448, 27448, 27485, 27485, 27485, 1132, 1132, 1132, 27519, 27519, 27519, 27546, 27546, 27546, 27588, 27588, 27588, 27614, 27614, 27614, 1132, 1132, 1132,
+    27643, 27643, 27643, 27676, 27676, 27676, 27686, 27686, 27686, 27717, 27717, 27717, 27757, 27757, 27757, 27767, 27767, 27767, 27818, 27818, 27818, 27828, 27828, 27828,
+    27839, 27839, 27839, 27849, 27849, 27849, 27859, 27859, 27859, 13169, 13169, 13169, 27866, 27866, 27866, 27880, 27880, 27880, 27894, 27894, 27894,
 };
-// Russian: 55384 bytes of text.
+// Russian: 58045 bytes of text.
 constexpr char Text_ru[] =
     "\000\320\241\320\221\320\236\320\240 \320\224\320\220\320\235\320\235\320\253\320\245\000"
     "{0} \320\265\320\264. \320\220\320\246\320\237\000{0} \320\264\320\273\321\217 RUN\000"
@@ -2566,6 +2709,8 @@ constexpr char Text_ru[] =
     "\320\232\320\236\320\234\320\237\320\236\320\235\320\236\320\222\320\232\320\220 \320\250\320\232\320\220\320\233\320\253\000"
     "\320\232\320\236\320\234\320\237\320\236\320\235\320\236\320\222\320\232\320\220\000"
     "\320\220\320\275\320\260\320\273\320\276\320\263\320\276\320\262\321\213\320\271 \320\275\320\276\320\273\321\214\000"
+    "\320\220\320\275\320\260\320\273\320\276\320\263. \320\275\320\276\320\273\321\214\000"
+    "\320\220\320\275. \320\275\320\276\320\273\321\214\000"
     "\320\221\320\276\320\264\320\265 (\320\247\320\245)\000"
     "\320\232\320\260\320\275\320\260\320\273\321\213 \320\277\320\276 \321\206\320\265\320\275\321\202\321\200\321\203\000"
     "\320\246\320\262\320\265\321\202\320\260\000"
@@ -2601,7 +2746,9 @@ constexpr char Text_ru[] =
     "\320\250\320\230\320\234\000\320\275\320\276\320\273\321\214\000"
     "\320\220\320\262\321\202\320\276\000"
     "\320\232\320\273\320\260\321\201\321\201\320\270\320\272\320\260: \321\203\320\264\320\265\321\200\320\266\320\260\320\275\320\270\320\265\000"
+    "\320\232\320\273\320\260\321\201\321\201\320\270\320\272\320\260\000"
     "\320\221\321\213\321\201\321\202\321\200\320\276: \320\275\320\260\320\266\320\260\321\202\320\270\320\265\000"
+    "\320\221\321\213\321\201\321\202\321\200\320\276\000"
     "\320\241\320\276\321\205\321\200\320\260\320\275\321\217\321\202\321\214 0 V\000"
     "\320\272\320\276\320\264 \320\261\320\276\320\273\321\214\321\210\320\265 4095\000"
     "\320\274\320\265\320\275\321\214\321\210\320\265 2 \320\272\320\276\320\264\320\276\320\262\000"
@@ -2623,7 +2770,9 @@ constexpr char Text_ru[] =
     "\320\224\320\260\320\275\320\275\321\213\320\265 USB, {0} \321\202\320\276\321\207.\000"
     "\320\235\320\260\320\267\320\260\320\264\000"
     "\320\222\321\201\321\217 \320\267\320\260\320\277\320\270\321\201\321\214 (\320\262\321\201\320\265 \321\202\320\276\321\207\320\272\320\270)\000"
+    "\320\222\321\201\321\217 \320\267\320\260\320\277\320\270\321\201\321\214\000"
     "\320\255\320\272\321\200\320\260\320\275 (\320\262\320\270\320\264\320\270\320\274\320\276\320\265 \320\276\320\272\320\275\320\276, \320\261\321\213\321\201\321\202\321\200\320\276)\000"
+    "\320\255\320\272\321\200\320\260\320\275 (\320\261\321\213\321\201\321\202\321\200\320\276)\000"
     "\320\227\320\220\320\240\000\320\227\320\275\320\260\321\207\320\276\320\272\000"
     "\320\237\321\200\320\276\321\206\320\265\320\275\321\202\321\213\000"
     "\320\222\320\276\320\273\321\214\321\202\321\213\000"
@@ -2927,8 +3076,9 @@ constexpr char Text_ru[] =
     "CSV \320\224\320\225\320\232\320\236\320\224\320\225\320\240\320\220 \320\236\320\242\320\234\320\225\320\235\320\201\320\235: \320\222\320\253\320\232\320\233\320\256\320\247\320\225\320\235\320\230\320\225\000"
     "\320\264\320\265\320\272\320\276\320\264\320\270\321\200\320\276\320\262\320\260\320\275\320\270\320\265\000"
     "\320\224\320\265\320\272\320\276\320\264\320\270\321\200\320\276\320\262\320\260\320\275\320\270\320\265 \320\267\320\260\320\277\320\270\321\201\320\270...\000"
-    "\320\237\320\236\320\224\320\240\320\236\320\221\320\235\320\236  Up/Down \320\277\321\200\320\276\320\272\321\200\321\203\321\202\320\272\320\260  MENU/F4 \320\275\320\260\320\267\320\260\320\264\000"
+    "\320\277\321\200\320\276\320\272\321\200\321\203\321\202\320\272\320\260\000"
     "{0} \321\201\320\276\320\261. \342\204\226{1}\000"
+    "\320\272\320\260\320\264\321\200\320\276\320\262 {0}, \320\276\321\210\320\270\320\261\320\276\320\272 {1}\000"
     "\320\241\320\275\320\260\321\207\320\260\320\273\320\260 HOLD\000"
     "\320\270\320\267\320\274\320\265\321\200\320\265\320\275\320\270\320\265 {0}%\000"
     "MENU: \320\270\320\267\320\274\320\265\321\200\320\270\321\202\321\214\000"
@@ -3028,7 +3178,6 @@ constexpr char Text_ru[] =
     "\320\227\320\260\320\262\320\276\320\264\321\201\320\272\320\276\320\265\000"
     "\320\237\320\276\320\273\320\265\000"
     "\320\247\320\260\321\201\321\202\320\276\321\202\320\260 \320\276\320\263\321\200\320\260\320\275\320\270\321\207\320\265\320\275\320\260 \320\274\320\260\320\272\321\201\320\270\320\274\321\203\320\274\320\276\320\274 \321\204\320\276\321\200\320\274\321\213\000"
-    "\320\247\320\265\321\200\320\275\320\276\320\262\320\270\320\272\000"
     "{0} (\320\274\320\260\320\272\321\201 {1})\000"
     "\320\247\320\220\320\241\320\242\320\236\320\242\320\220\000"
     "\320\236\321\202 \321\201\321\207\321\221\321\202\321\207\320\270\320\272\320\260\000"
@@ -3047,6 +3196,8 @@ constexpr char Text_ru[] =
     "\320\237\320\276\321\201\321\202. \320\274\320\270\320\273\320\273\320\270\320\262\320\276\320\273\321\214\321\202\321\213\000"
     "\320\237\320\276\321\201\321\202. mV\000"
     "\320\241\320\276\320\277\321\200\320\276\321\202\320\270\320\262\320\273\320\265\320\275\320\270\320\265\000"
+    "\320\241\320\276\320\277\321\200\320\276\321\202\320\270\320\262\320\273.\000"
+    "\320\241\320\276\320\277\321\200.\000"
     "\320\242\320\265\321\200\320\274\320\276\320\277\320\260\321\200\320\260\000"
     "\320\237\320\265\321\200\320\265\320\274. \320\275\320\260\320\277\321\200\321\217\320\266\320\265\320\275\320\270\320\265\000"
     "\320\237\320\265\321\200\320\265\320\274. U\000"
@@ -3089,22 +3240,31 @@ constexpr char Text_ru[] =
     "CH{0} \320\277\321\200\320\276\320\262\320\265\321\200\320\272\320\260\000"
     "CH{0} \320\276\320\266\320\270\320\264\320\260\320\275\320\270\320\265 \320\276\320\277\320\276\321\200\320\275\320\276\320\263\320\276\000"
     "\320\235\320\265\321\201\321\202\320\260\320\261\320\270\320\273\321\214\320\275\320\276\000"
-    "\320\237\321\200\320\270\320\274\320\265\320\275\320\265\320\275\320\276 {0}\000"
     "\320\237\321\200\320\270\320\274\320\265\320\275\320\265\320\275\320\276 {0}, {1} \321\202\320\276\321\207. \320\277\321\200\320\270 {2}\000"
     "\320\223\320\265\320\275\320\265\321\200\320\260\321\202\320\276\321\200 \320\262\321\213\320\272\320\273\321\216\321\207\320\265\320\275: \321\207\320\260\321\201\321\202\320\276\321\202\320\260 \320\262\321\213\321\210\320\265 \320\277\321\200\320\265\320\264\320\265\320\273\320\260 \320\246\320\220\320\237 \320\264\320\273\321\217 \321\215\321\202\320\276\320\263\320\276 \321\202\320\260\320\272\321\202\320\260\000"
     "\320\223\320\265\320\275\320\265\321\200\320\260\321\202\320\276\321\200 \320\276\321\201\321\202\320\260\320\275\320\276\320\262\320\273\320\265\320\275: \320\276\321\210\320\270\320\261\320\272\320\260 \320\277\320\265\321\200\320\265\320\264\320\260\321\207\320\270 DMA\000"
     "\320\223\320\265\320\275\320\265\321\200\320\260\321\202\320\276\321\200 \320\276\321\201\321\202\320\260\320\275\320\276\320\262\320\273\320\265\320\275: \320\276\320\277\321\203\321\201\321\202\320\276\321\210\320\265\320\275\320\270\320\265 \320\246\320\220\320\237\000"
     "\320\244\320\270\320\272\321\201.\000"
+    "ZT703S, \320\262\321\213\321\205\320\276\320\264 \320\246\320\220\320\237\000"
+    "ZT703S, \320\246\320\220\320\237\000"
+    "ZT706S, \320\274\320\276\320\264\321\203\320\273\321\214 \320\263\320\265\320\275\320\265\321\200\320\260\321\202\320\276\321\200\320\260\000"
+    "ZT706S, \320\274\320\276\320\264\321\203\320\273\321\214\000"
     "\320\232\320\236\320\234\320\237\320\236\320\235\320\236\320\222\320\232\320\220 \320\223\320\225\320\235\320\225\320\240\320\220\320\242\320\236\320\240\320\220\000"
+    "{0} \320\264\320\276 {1} \320\275\320\260 \321\215\321\202\320\276\320\271 \320\274\320\276\320\264\320\265\320\273\320\270, \320\277\321\200\320\270\320\274\320\265\320\275\320\265\320\275\320\276 {2}\000"
+    "{0} \320\264\320\276 {1}, \320\277\321\200\320\270\320\274\320\265\320\275\320\265\320\275\320\276 {2}\000"
+    "{0} \320\264\320\276 {1}, \320\277\321\200\320\270\320\274. {2}\000"
+    "{0} \320\264\320\276 {1} \320\275\320\260 \321\215\321\202\320\276\320\271 \320\274\320\276\320\264\320\265\320\273\320\270, \320\275\320\260 \320\277\321\200\320\265\320\264\320\265\320\273\320\265\000"
+    "{0} \320\264\320\276 {1}, \320\275\320\260 \320\277\321\200\320\265\320\264\320\265\320\273\320\265\000"
+    "{0} \320\264\320\276 {1}, \320\277\321\200\320\265\320\264\320\265\320\273\000"
     "\320\235\320\225\320\242 \320\236\320\242\320\222\320\225\320\242\320\220\000GEN {0}\000"
     "GEN {0} {1}, \320\220\320\246\320\237 \320\274\320\260\320\272\321\201 /2\000GEN {0} {1}\000"
     "GEN \320\262\320\272\320\273\000"
     "\320\236\320\250\320\230\320\221\320\232\320\220 \320\222\320\253\320\245\320\236\320\224\320\220\000"
-    "{0} \321\202\320\276\321\207.\000"
-    "\320\237\320\240\320\236\320\241\320\234\320\236\320\242\320\240\000"
-    "\320\247\320\220\320\241\320\242\320\236\320\242\320\220 \320\237\320\236\320\222\320\242\320\236\320\240\320\225\320\235\320\230\320\257\000"
-    "\320\237\320\225\320\240\320\225\320\224\320\220\320\247\320\220\000"
-    "\320\227\320\220\320\224\320\220\320\235\320\235\320\220\320\257 \320\247\320\220\320\241\320\242\320\236\320\242\320\220\000"
+    "\320\222\320\253\320\245\320\236\320\224 \320\222\320\253\320\232\320\233\000"
+    "\320\222\320\253\320\232\320\233\000"
+    "\320\222\320\253\320\245\320\236\320\224 \320\222\320\232\320\233\000"
+    "\320\222\320\232\320\233\000{0} \321\202\320\276\321\207.\000"
+    "\320\237\320\225\320\240\320\225\320\224\320\220\320\247\320\220\000GEN\000"
     "\320\220\320\277\320\277\320\260\321\200\320\260\321\202\320\275\321\213\320\271 \320\275\320\276\320\273\321\214\000"
     "\320\236\320\261\320\260 \320\262\321\205\320\276\320\264\320\260 \320\276\321\201\321\206\320\270\320\273\320\273\320\276\320\263\321\200\320\260\321\204\320\260 \320\264\320\276\320\273\320\266\320\275\321\213 \320\261\321\213\321\202\321\214 \320\267\320\260\320\267\320\265\320\274\320\273\320\265\320\275\321\213\000"
     "\320\220\320\237\320\237\320\220\320\240\320\220\320\242\320\235\320\253\320\231 \320\235\320\236\320\233\320\254\000"
@@ -3120,6 +3280,42 @@ constexpr char Text_ru[] =
     "USB/\320\262\321\213\321\205\320\276\320\264 \320\261\320\273\320\276\320\272\320\270\321\200\321\203\321\216\321\202 \320\260\320\262\321\202\320\276\320\262\321\213\320\272\320\273.\000"
     "AUTO \320\270 \321\203\320\264\320\265\321\200\320\266\320\260\320\275\320\270\321\217 F2/F4 \320\275\320\260 \321\215\320\272\321\200\320\260\320\275\320\265 \320\276\321\201\321\206\320\270\320\273\320\273\320\276\320\263\321\200\320\260\321\204\320\260\000"
     "AUTO \320\270 \321\203\320\264\320\265\321\200\320\266\320\260\320\275\320\270\321\217 F2/F4\000"
+    "\320\270\320\267\320\274\320\265\320\275\320\270\321\202\321\214, \321\201\321\200\320\260\320\267\321\203\000"
+    "\320\270\320\267\320\274\320\265\320\275\320\270\321\202\321\214\000"
+    "\320\220\320\262\321\202\320\276\320\277\321\200\320\265\320\264\320\265\320\273\000"
+    "\320\276\321\202\320\274\320\265\320\275\320\260\000"
+    "\320\270\320\267\320\274\320\265\320\275\320\270\321\202\321\214 \320\262\321\213\320\261\321\200\320\260\320\275\320\275\321\213\320\271 \321\217\321\200\320\273\321\213\320\272\000"
+    "\320\262\321\213\320\261\320\276\321\200\000\321\200\320\260\320\267\321\200\321\217\320\264\000"
+    "\320\222\320\262\320\276\320\264\000"
+    "\320\277\321\200\320\265\320\264. / \321\201\320\273\320\265\320\264. \320\276\321\210\320\270\320\261\320\272\320\260\000"
+    "\320\276\321\210\320\270\320\261\320\272\320\260\000\320\272\320\260\320\264\321\200\000"
+    "\320\264\320\265\321\202\320\260\320\273\320\270 \320\272\320\260\320\264\321\200\320\260\000"
+    "\320\264\320\265\321\202\320\260\320\273\320\270\000"
+    "\320\262\320\265\321\201\321\214 \321\201\320\277\320\270\321\201\320\276\320\272\000"
+    "\321\201\320\277\320\270\321\201\320\276\320\272\000"
+    "\320\243\320\264\320\265\321\200\320\266\320\270\320\262\320\260\321\202\321\214 {0}\000"
+    "\320\243\320\264\320\265\321\200\320\266. {0}\000"
+    "\320\277\321\200\320\270\320\275\321\217\321\202\321\214\000"
+    "\320\272\320\275\320\276\320\277\320\272\320\260\000"
+    "\320\267\320\260\320\277\320\270\321\201\321\214\000"
+    "\320\241\320\273\320\265\320\264\321\203\321\216\321\211\320\270\320\271\000"
+    "\320\241\320\273\320\265\320\264.\000\320\264\320\260\320\273\320\265\320\265\000"
+    "\320\276\321\202\320\272\321\200\321\213\321\202\321\214\000"
+    "\320\276\321\202\320\272\321\200\320\276\320\265\321\202 \320\262\321\213\320\261\321\200\320\260\320\275\320\275\320\276\320\265\000"
+    "\320\276\321\202\320\272\321\200\320\276\320\265\321\202\000"
+    "\320\262\320\260\321\200\320\270\320\260\320\275\321\202\000"
+    "\320\262\321\213\321\205\320\276\320\264\000\320\241\320\264\320\262\320\270\320\263\000"
+    "\320\237\321\200\320\265\320\264\320\265\320\273\000\320\235\320\276\320\273\321\214\000"
+    "\320\241\320\261\321\200\320\276\321\201 \320\262\320\270\320\264\320\260\000"
+    "\320\241\320\261\321\200\320\276\321\201\000\321\201\321\202\321\200\320\276\320\272\320\260\000"
+    "\320\262\321\213\320\277\320\276\320\273\320\275\320\270\321\202\321\214\000"
+    "\320\262\321\213\320\261\321\200\320\260\321\202\321\214\000"
+    "\320\222\321\200\320\265\320\274\321\217/\320\264\320\265\320\273\000"
+    "\320\267\320\275\320\260\321\207\320\265\320\275\320\270\320\265\000"
+    "\320\262\320\270\320\264 {0} \320\270\320\267 {1}\000\320\262\320\270\320\264 {0}/{1}\000"
+    "V/\320\264\320\265\320\273\000\320\247\320\265\321\200\320\265\320\267 1 \321\201\000"
+    "\320\236\320\272\320\275\320\276\000\320\276\320\272\320\275\320\276 {0}\000"
+    "\320\235\321\203\320\273\320\265\320\262\320\260\321\217 \320\273\320\270\320\275\320\270\321\217\000"
     "\320\227\320\260\320\264\320\265\321\200\320\266\320\272\320\260\000"
     "\320\241 \320\267\320\260\320\264\320\265\321\200\320\266\320\272\320\276\320\271\000"
     "{0} \320\265\320\264. \320\274\320\273. \321\200\320\260\320\267\321\200.\000"
@@ -3135,6 +3331,7 @@ constexpr char Text_ru[] =
     "\320\222\321\200\320\265\320\274\321\217 \321\201\321\202\320\260\320\261\320\270\320\273\321\214\320\275\320\276\321\201\321\202\320\270\000"
     "HOLD\000\320\237\320\276\321\200\320\276\320\263 \320\275\321\203\320\273\321\217\000"
     "\320\230\320\227\320\236\320\221\320\240\320\220\320\226\320\225\320\235\320\230\320\225\000"
+    "\320\223\320\265\320\275\320\265\321\200\320\260\321\202\320\276\321\200\000"
     "{0}, \320\260\320\272\321\202\320\270\320\262\320\275\320\276\000"
     "{0}, \320\260\320\272\321\202\320\270\320\262\320\275\320\276, \320\275\320\265 \320\272\320\260\320\273\320\270\320\261\321\200.\000"
     "\320\220\320\262\321\202\320\276: CH1, 10/25 ns\000"
@@ -3150,7 +3347,6 @@ constexpr char Text_ru[] =
     "\320\222\320\272\320\273: \321\202\320\276\320\273\321\214\320\272\320\276 CH1\000"
     "\320\241\320\274\320\265\321\211\320\265\320\275\320\270\320\265 \321\207\320\265\321\200\320\265\320\264\320\276\320\262\320\260\320\275\320\270\321\217 \320\262\320\275\320\265 \320\264\320\270\320\260\320\277\320\260\320\267\320\276\320\275\320\260: \320\275\320\265 \321\201\320\276\321\205\321\200\320\260\320\275\320\265\320\275\320\276\000"
     "CH2 \320\262\320\272\320\273\000\320\246\320\220\320\237 \320\263\320\265\320\275.\000"
-    "\320\277\321\200\320\276\320\272\321\200\321\203\321\202\320\272\320\260\000"
     "\321\202\320\260\320\272\321\202\320\270\321\200\320\276\320\262\320\260\320\275\320\270\320\265\000"
     "\320\277\321\200\320\276\320\261\320\260\000{0}, \320\266\320\264\321\221\321\202: {1}\000"
     "\320\230\320\275\320\262\320\265\321\200\321\201\320\270\321\217\000"
@@ -3158,19 +3354,56 @@ constexpr char Text_ru[] =
     "\320\234\320\232 \320\277\320\276\321\201\321\202\320\276\321\217\320\275\320\275\320\276\000"
     "\320\234\320\232 \320\277\321\200\320\270 \321\201\321\202\320\260\321\200\321\202\320\265\000"
     "\320\227\320\260\320\264\320\260\321\202\321\214 \302\260C\000{0} --\000{0} {1} \302\260C\000"
+    "\320\235\320\260\321\201\321\202\321\200\320\276\320\271\320\272\320\260 \320\262\321\213\320\261\321\200\320\260\320\275\320\275\320\276\320\271 \320\272\320\260\321\200\321\202\320\276\321\207\320\272\320\270\000"
+    "\320\235\320\260\321\201\321\202\321\200\320\276\320\271\320\272\320\260 \320\272\320\260\321\200\321\202\320\276\321\207\320\272\320\270\000"
+    "\320\220\320\262\321\202\320\276\320\275\320\260\321\201\321\202\321\200\320\276\320\271\320\272\320\260\000"
+    "\320\227\320\260\320\272\321\200\321\213\321\202\321\214\000"
+    "\320\227\320\260\320\272\321\200.\000"
+    "\320\237\320\276 \321\203\320\274\320\276\320\273\321\207.\000"
+    "\320\237\321\200\320\260\320\262\320\272\320\260\000"
+    "\320\255\320\272\321\201\320\277\320\276\321\200\321\202\000"
+    "\320\244\320\260\320\271\320\273\321\213\000\320\232 {0}\000"
+    "\320\232\320\233\320\220\320\222\320\230\320\250\320\230\000"
+    "\320\241\320\277\321\200\320\260\320\262\320\272\320\260\000"
+    "\320\243\320\224\320\225\320\240\320\226\320\220\320\235\320\230\320\225 {0}\000"
+    "\320\237\321\200\320\270\320\261\320\276\321\200\321\213\000"
+    "\320\232\320\235\320\236\320\237\320\232\320\220\000"
+    "\320\232\320\273\320\260\320\262\320\270\321\210\320\270\000"
+    "\321\201\320\273\320\265\320\264. \321\204\321\203\320\275\320\272\321\206\320\270\321\217\000"
+    "\321\201\320\273\320\265\320\264. \320\273\320\270\320\275\320\270\321\217\000"
+    "\321\201\320\273\320\265\320\264. \321\200\320\265\320\266\320\270\320\274\000"
+    "\320\241\320\273\320\265\320\264. \321\201\321\202\321\200\320\260\320\275\320\270\321\206\320\260 \320\270\320\267\320\274\320\265\321\200\320\265\320\275\320\270\320\271\000"
+    "\320\241\320\273\320\265\320\264. \320\270\320\267\320\274\320\265\321\200\320\265\320\275\320\270\321\217\000"
+    "\321\201\320\273\320\265\320\264. \320\272\320\260\320\275\320\260\320\273\000"
+    "\320\237\320\260\320\275\320\265\320\273\321\214 \320\262\321\213\320\261\321\200\320\260\320\275\320\275\320\276\320\271 \320\272\320\260\321\200\321\202\320\276\321\207\320\272\320\270\000"
+    "\320\237\320\260\320\275\320\265\320\273\321\214 \320\272\320\260\321\200\321\202\320\276\321\207\320\272\320\270\000"
+    "\320\222\320\265\321\200\320\275\321\203\321\202\321\214\000"
+    "\320\241\320\275\320\270\320\274\320\276\320\272 \321\215\320\272\321\200\320\260\320\275\320\260\000"
+    "\320\257\321\200\320\273\321\213\320\272\320\270\000"
+    "\320\237\320\276\320\272\320\260\320\267\320\260\321\202\321\214\000"
+    "\320\235\320\220\320\226\320\220\320\242\320\230\320\225\000"
+    "\320\255\321\202\320\260 \321\201\321\202\321\200\320\276\320\272\320\260\000"
+    "\320\241\321\202\321\200\320\276\320\272\320\260\000"
+    "\320\227\320\275\320\260\321\207\320\265\320\275\320\270\320\265\000"
+    "\320\234\320\260\321\201\321\210\321\202\320\260\320\261 \320\270 \321\201\320\264\320\262\320\270\320\263\000"
+    "\320\234\320\260\321\201\321\210\321\202\320\260\320\261/\321\201\320\264\320\262\320\270\320\263\000"
     "\320\237\320\276\320\267\320\270\321\206\320\270\321\217 {0}\000"
     "\320\241\320\262\320\276\320\271\000"
     "\320\241\320\262\320\276\320\271 \320\246\320\220\320\237 {0}-{1}\000"
-    "\320\246\320\220\320\237 {0}-{1}, \320\267\320\260\320\262\320\276\320\264\321\201\320\272\320\260\321\217 \320\274\320\265\321\202\320\272\320\260 {2}V\000"
     "\320\250\321\202\320\260\321\202\320\275\321\213\320\271\000"
     "\320\222\321\213\321\201\320\276\320\272\320\270\320\271\000"
     "\320\235\320\270\320\267\320\272\320\270\320\271\000"
-    "\320\220\320\274\320\277\320\273\320\270\321\202\321\203\320\264\320\260 {0} V, \320\275\320\276\320\274\320\270\320\275\320\260\320\273 \320\274\320\276\320\264\321\203\320\273\321\217\000"
-    "\320\233\320\276\320\263\320\270\321\207\320\265\321\201\320\272\320\270\320\271 \320\250\320\230\320\234, \320\267\320\260\320\262\320\276\320\264\321\201\320\272\320\260\321\217 \320\274\320\265\321\202\320\272\320\260 {0}V\000"
+    "\320\243\321\200\320\276\320\262\320\265\320\275\321\214: \320\272\320\276\320\264\321\213 \320\246\320\220\320\237 {0}-{1}, \320\275\320\265 \320\272\320\260\320\273\320\270\320\261\321\200\320\276\320\262\320\260\320\275\320\275\321\213\320\265 \320\262\320\276\320\273\321\214\321\202\321\213\000"
+    "\320\246\320\220\320\237 {0}-{1}, \320\275\320\265 \320\272\320\260\320\273\320\270\320\261\321\200\320\276\320\262\320\260\320\275\320\275\321\213\320\265 \320\262\320\276\320\273\321\214\321\202\321\213\000"
+    "\320\246\320\220\320\237 {0}-{1}, \320\261\320\265\320\267 \320\272\320\260\320\273\320\270\320\261\321\200\320\276\320\262\320\272\320\270\000"
+    "\320\250\320\260\320\263 {0} V. \320\243\321\200\320\276\320\262\320\275\320\270 \320\262\321\213\321\205\320\276\320\264\320\260 \320\275\320\260 \321\215\321\202\320\276\320\271 \320\274\320\276\320\264\320\265\320\273\320\270 \320\275\320\276\320\274\320\270\320\275\320\260\320\273\321\214\320\275\321\213\320\265.\000"
+    "\320\250\320\260\320\263 {0} V, \320\275\320\276\320\274\320\270\320\275\320\260\320\273\000"
+    "\320\243\321\200\320\276\320\262\320\265\320\275\321\214: \320\273\320\276\320\263\320\270\321\207\320\265\321\201\320\272\320\270\320\271 \320\250\320\230\320\234, \320\275\320\265 \320\272\320\260\320\273\320\270\320\261\321\200\320\276\320\262\320\260\320\275\320\275\321\213\320\265 \320\262\320\276\320\273\321\214\321\202\321\213\000"
+    "\320\233\320\276\320\263\320\270\321\207\320\265\321\201\320\272\320\270\320\271 \320\250\320\230\320\234, \320\275\320\265 \320\272\320\260\320\273\320\270\320\261\321\200\320\276\320\262\320\260\320\275\320\275\321\213\320\265 \320\262\320\276\320\273\321\214\321\202\321\213\000"
+    "\320\233\320\276\320\263\320\270\321\207\320\265\321\201\320\272\320\270\320\271 \320\250\320\230\320\234, \320\261\320\265\320\267 \320\272\320\260\320\273\320\270\320\261\321\200\320\276\320\262\320\272\320\270\000"
     "\320\221\320\273\320\276\320\272.\000{0} \320\276\321\210\320\270\320\261.\000"
     "\320\224\320\273\320\270\321\202\320\265\320\273\321\214\320\275\320\276\321\201\321\202\321\214\000"
     "\320\277\320\276 \320\264\320\273\320\270\321\202\320\265\320\273\321\214\320\275\320\276\321\201\321\202\320\270\000"
-    "\320\276\321\210\320\270\320\261\320\272\320\260\000"
     "\320\262\321\200\321\203\321\207\320\275\321\203\321\216\000"
     "\321\201\320\274\320\265\320\275\320\260 \321\200\320\265\320\266\320\270\320\274\320\260\000"
     "\320\267\320\260\320\262\320\265\321\200\321\210\321\221\320\275\000"
@@ -3228,6 +3461,7 @@ constexpr char Text_ru[] =
     "\320\220\320\274\320\277\320\273\320\270\321\202\321\203\320\264\320\260 (\320\262\320\265\321\200\321\205 \342\210\222 \320\275\320\270\320\267)\000"
     "\320\235\320\270\320\267 (\321\203\321\201\321\202\320\276\320\271\321\207\320\270\320\262\321\213\320\271)\000"
     "\320\220\320\277\320\277\320\260\321\200\320\260\321\202\320\275\320\260\321\217 \321\207\320\260\321\201\321\202\320\276\321\202\320\260 / FCNT\000"
+    "\320\247\320\260\321\201\321\202\320\276\321\202\320\260 FCNT\000"
     "\320\234\320\260\320\272\321\201\320\270\320\274\321\203\320\274\000"
     "\320\241\321\200\320\265\320\264\320\275\320\265\320\265\000"
     "\320\234\320\270\320\275\320\270\320\274\321\203\320\274\000"
@@ -3251,15 +3485,21 @@ constexpr char Text_ru[] =
     "\320\235\320\225\320\224\320\236\320\241\320\242.\000"
     "\320\230\321\201\321\202\320\276\321\207\320\275\320\270\320\272 \321\205\320\276\320\273\320\276\320\264\320\275\320\276\320\263\320\276 \321\201\320\277\320\260\321\217\000"
     "\320\245\320\276\320\273\320\276\320\264\320\275\321\213\320\271 \321\201\320\277\320\260\320\271\000"
+    "\320\242\320\276\320\272 10A\000\320\242\320\276\320\272 mA\000"
+    "mV \320\242\320\265\320\274\320\277.\000"
+    "\316\251 \320\237\321\200\320\276\320\267\320\262. \320\201\320\274\320\272.\000"
+    "\316\251 \320\237\321\200. \320\201\320\274\320\272.\000\316\251 C\000"
+    "\320\235\320\265 \320\277\320\276\320\264\320\272\320\273\321\216\321\207\320\260\320\271\321\202\320\265 \320\263\320\275\320\265\320\267\320\264\320\276 {0} \320\272 \320\270\321\201\321\202\320\276\321\207\320\275\320\270\320\272\321\203 \320\275\320\260\320\277\321\200\321\217\320\266\320\265\320\275\320\270\321\217.\000"
     "\320\230\320\227\320\234\320\225\320\240.\000"
     "\320\241\320\277\320\260\320\271 \320\262\321\200\321\203\321\207\320\275\321\203\321\216\000"
     "\320\230\320\267\320\274\320\265\321\200\320\265\320\275\320\270\320\265\000"
+    "\320\232\321\200\320\260\321\201\320\275\321\213\320\271 \321\211\321\203\320\277 \320\262 \320\263\320\275\320\265\320\267\320\264\320\276 {0}\000"
     "\320\235\320\225\320\242 \320\227\320\235\320\220\320\247\320\225\320\235\320\230\320\257\000"
     "\320\237\320\225\320\240\320\225\320\223\320\240\320\243\320\227\320\232\320\220\000"
     "\320\236\321\201\320\275\320\276\320\262\320\275\320\276\320\271\000"
     "\320\237\321\200\320\265\320\264\320\265\320\273 {0}\000"
-    "\320\237\321\200\320\265\320\264\320\265\320\273\000"
     "\320\237\321\200\320\265\320\264\320\265\320\273 \320\275\320\265\320\270\320\267\320\262\320\265\321\201\321\202\320\265\320\275\000"
+    "{0} \320\270\320\267\320\274./\321\201\000{0}/\321\201\000"
     "\320\236\321\202\320\275\320\276\321\201\320\270\321\202\320\265\320\273\321\214\320\275\320\276\000"
     "REL \320\276\320\277\320\276\321\200\320\260: \320\272\320\276\320\275\321\202\321\200\320\276\320\273\320\273\320\265\321\200\000"
     "REL \320\276\320\277\320\276\321\200\320\260 {0}\000"
@@ -3278,7 +3518,6 @@ constexpr char Text_ru[] =
     "\320\237\321\200\320\265\320\264\320\267\320\260\320\277\321\203\321\201\320\272 50%; \320\264\320\273\321\217 \321\203\321\200\320\276\320\262\320\275\321\217 \320\275\321\203\320\266\320\275\320\260 \320\267\320\260\320\277\320\270\321\201\321\214\000"
     "{0} \320\274\320\270\320\275 (\321\201\321\202\320\260\321\200\320\276\320\265)\000"
     "\320\240\320\265\320\266\320\270\320\274\000"
-    "\320\224\320\260\320\273\320\265\320\265 \342\206\223\000"
     "360 MHz \320\275\320\265 \320\267\320\260\320\277\321\203\321\211\320\265\320\275\321\213: \320\267\320\260\321\211\320\270\321\202\320\260 \320\267\320\260\320\263\321\200\321\203\320\267\320\272\320\270 \320\275\320\265\320\264\320\276\321\201\321\202\321\203\320\277\320\275\320\260\000"
     "\320\244\320\260\320\271\320\273 \320\276\321\202\320\272\321\200\321\213\321\202 \320\277\320\276 USB\000"
     "\320\222\321\201\321\221\000"
@@ -3651,11 +3890,11 @@ constexpr char Text_ru[] =
     "\320\235\320\265\321\202 \321\201\320\275\320\270\320\274\320\272\320\276\320\262 \321\215\320\272\321\200\320\260\320\275\320\260\000"
     "\320\235\320\265\320\264\320\276\321\201\321\202\321\203\320\277\320\275\320\276\000"
     "\320\235\320\265 \320\270\320\267\320\274\320\265\321\200\320\265\320\275\320\276\000"
+    "\321\210\320\260\320\263 {0}\000\320\261\321\213\320\273\320\276 {0}\000"
     "\320\222\321\213\320\272\320\273\000\320\222\320\272\320\273\000"
     "\320\275\320\265 \321\201\320\276\321\205\321\200\320\260\320\275\320\265\320\275\320\276; \320\277\321\200\320\265\320\266\320\275\320\265\320\265 \320\276\321\201\321\202\320\260\320\262\320\273\320\265\320\275\320\276\000"
     "\321\201\320\276\321\205\321\200\320\260\320\275\320\265\320\275\320\276\000"
     "\321\202\320\260\320\271\320\274-\320\260\321\203\321\202\000"
-    "\320\222\320\253\320\232\320\233\000\320\222\320\232\320\233\000"
     "\320\236 \320\237\320\240\320\230\320\221\320\236\320\240\320\225\000"
     "\320\236\320\244\320\236\320\240\320\234\320\233\320\225\320\235\320\230\320\225\000"
     "\320\237\320\240\320\230\320\221\320\236\320\240\000\320\255\320\232\320\240\320\220\320\235\000"
@@ -3667,7 +3906,6 @@ constexpr char Text_ru[] =
     "\320\232\320\220\320\233\320\230\320\221\320\240\320\236\320\222\320\232\320\220 \320\236\320\241\320\246\320\230\320\233\320\233\320\236\320\223\320\240\320\220\320\244\320\220\000"
     "\320\232\320\220\320\233\320\230\320\221\320\240\320\236\320\222\320\232\320\220\000"
     "\320\232\320\233\320\220\320\222\320\230\320\250\320\230 \320\236\320\241\320\246\320\230\320\233\320\233\320\236\320\223\320\240\320\220\320\244\320\220\000"
-    "\320\232\320\233\320\220\320\222\320\230\320\250\320\230\000"
     "\320\235\320\220\320\241\320\242\320\240\320\236\320\231\320\232\320\230\000"
     "\320\235\320\220\320\232\320\236\320\237\320\230\320\242\320\225\320\233\320\254\000"
     "\320\237\320\236\320\224\320\241\320\232\320\220\320\227\320\232\320\230\000"
@@ -3675,7 +3913,12 @@ constexpr char Text_ru[] =
     "\320\242\321\221\320\274\320\275\320\260\321\217\000"
     "\320\224\320\262\320\270\320\263\320\260\321\202\321\214 \320\276\320\272\320\275\320\276\000"
     "\320\224\320\262\320\270\320\263\320\260\321\202\321\214 \321\201\320\270\320\263\320\275\320\260\320\273\000"
+    "\320\222\320\266\320\270\320\262\321\203\321\216, \321\206\320\265\320\275\321\202\321\200 {0} \320\270\320\267 {1} \320\264\320\265\320\273\000"
+    "\320\222\320\266\320\270\320\262\321\203\321\216, {0} \320\270\320\267 {1} \320\264\320\265\320\273\000"
     "\320\237\320\220\320\240\320\220\320\234\320\225\320\242\320\240\320\253\000"
+    "\320\267\320\262\321\203\320\272\000"
+    "\320\223\321\200\321\203\320\277\320\277\320\260 {0}, {1} \320\270\320\267 {2}\000"
+    "{0}, {1} \320\270\320\267 {2}\000{0} {1}/{2}\000"
     "\320\230\320\241\320\242\320\236\320\247\320\235\320\230\320\232 FFT \320\235\320\225\320\224\320\236\320\241\320\242\320\243\320\237\320\225\320\235\000"
     "FFT \320\235\320\225\320\224\320\236\320\241\320\242\320\243\320\237\320\235\320\236\000"
     "MATH \320\235/\320\224\000"
@@ -3711,8 +3954,8 @@ constexpr char Text_ru[] =
     "\320\244\320\276\320\275\000"
     "\320\250\320\272\320\260\320\273\320\260 / \321\202\321\200\320\265\320\275\320\264\000"
     "\320\240\320\260\320\274\320\272\320\260 \320\272\320\260\321\200\321\202\321\213\000"
-    "\320\227\320\275\320\260\320\272 \320\272\320\260\321\200\321\202\321\213 \320\260\320\272\321\202\320\270\320\262\320\275\321\213\320\271\000"
-    "\320\227\320\275\320\260\320\272\320\270 \320\272\320\260\321\200\321\202\000"
+    "\320\227\320\260\320\263\320\276\320\273\320\276\320\262\320\276\320\272 \320\260\320\272\321\202\320\270\320\262\320\275\321\213\320\271\000"
+    "\320\227\320\260\320\263\320\276\320\273\320\276\320\262\320\272\320\270 \320\272\320\260\321\200\321\202\000"
     "\320\242\320\265\320\272\321\201\321\202 \320\272\320\260\321\200\321\202\000CH1\000CH2\000"
     "\320\224\321\203\320\263\320\260 \321\210\320\272\320\260\320\273\321\213\000"
     "\320\224\320\265\320\273\320\265\320\275\320\270\321\217 \321\210\320\272\320\260\320\273\321\213\000"
@@ -3808,6 +4051,8 @@ constexpr char Text_ru[] =
     "\320\241\320\274\320\265\321\211\320\265\320\275\320\270\320\265 \321\207\320\265\321\200\320\265\320\264\320\276\320\262\320\260\320\275\320\270\321\217\000"
     "\320\230\320\275\320\262\320\265\321\200\321\201\320\270\321\217 \320\272\320\273\320\260\320\262\320\270\321\210 \320\274\320\260\321\201\321\210\321\202\320\260\320\261\320\260\000"
     "\320\241\320\276\321\205\321\200\320\260\320\275\321\217\321\202\321\214 \320\267\321\203\320\274\000"
+    "\320\241\320\277\321\200\320\260\320\262\320\272\320\260 \320\277\320\276 \320\272\320\273\320\260\320\262\320\270\321\210\320\260\320\274\000"
+    "\320\232\320\273\320\260\320\262\320\270\321\210\320\270 \320\270 \321\217\321\200\320\273\321\213\320\272\320\270\000"
     "\320\257\320\267\321\213\320\272 / Language\000"
     "\320\232\320\273\320\260\320\262\320\270\321\210\320\260 \302\253\320\262\320\273\320\265\320\262\320\276\302\273 \320\262 \320\274\320\265\320\275\321\216\000"
     "\320\222\320\273\320\265\320\262\320\276 \320\262 \320\274\320\265\320\275\321\216\000"
@@ -3826,7 +4071,6 @@ constexpr char Text_ru[] =
     "\320\223\320\273\321\203\320\261\320\270\320\275\320\260 \320\267\320\260\320\277\320\270\321\201\320\270\000"
     "Recovery / \321\204\320\260\320\271\320\273\321\213 \320\277\320\276 USB\000"
     "\320\236\320\277\320\276\321\200\320\275\320\276\320\265 \320\275\320\260 \321\211\321\203\320\277\320\265\000"
-    "\320\250\320\260\320\263 \320\276\320\277\320\276\321\200\320\275\320\276\320\263\320\276\000"
     "\320\237\320\265\321\200\320\265\321\207\320\270\321\202\320\260\321\202\321\214 JSON \320\272\320\260\320\273\320\270\320\261\321\200\320\276\320\262\320\272\320\270\000"
     "\320\237\320\265\321\200\320\265\321\207\320\270\321\202\320\260\321\202\321\214 \320\272\320\260\320\273\320\270\320\261\321\200\320\276\320\262\320\272\321\203\000"
     "\320\237\320\265\321\200\320\265\321\207\320\270\321\202\320\260\321\202\321\214 JSON \320\275\320\260\321\201\321\202\321\200\320\276\320\265\320\272\000"
@@ -3842,9 +4086,8 @@ constexpr char Text_ru[] =
     "\320\241\320\276\321\205\321\200\320\260\320\275\320\265\320\275\320\276\000"
     "\320\241\320\276\321\205\321\200\320\260\320\275\320\265\320\275\320\276: {0}\000"
     "\320\232\320\260\320\273\320\270\320\261\321\200\320\276\320\262\320\272\320\260 \320\276\321\201\321\206\320\270\320\273\320\273\320\276\320\263\321\200\320\260\321\204\320\260\000"
-    "\320\221\321\213\321\201\321\202\321\200\321\213\320\265 \320\272\320\273\320\260\320\262\320\270\321\210\320\270 \320\276\321\201\321\206\320\270\320\273\320\273\320\276\320\263\321\200\320\260\321\204\320\260\000"
-    "\320\232\320\273\320\260\320\262\320\270\321\210\320\270 \320\276\321\201\321\206\320\270\320\273\320\273\320\276\320\263\321\200\320\260\321\204\320\260\000"
     "\320\241\320\275\320\270\320\274\320\272\320\270 \321\215\320\272\321\200\320\260\320\275\320\260\000"
+    "\320\241\320\275\320\270\320\274\320\272\320\270\000"
     "\320\237\321\200\320\276\320\263\321\200\320\260\320\274\320\274\320\275\321\213\320\271 \320\275\320\276\320\273\321\214\000"
     "\320\235\320\260\321\207\320\260\321\202\321\214 \320\270\320\267\320\274\320\265\321\200\320\265\320\275\320\270\320\265\000"
     "\320\235\320\260\320\272\320\276\320\277\320\270\321\202\320\265\320\273\321\214\000"
@@ -3852,6 +4095,7 @@ constexpr char Text_ru[] =
     "\320\237\320\276\320\264\321\201\320\272\320\260\320\267\320\272\320\270\000"
     "\320\241\321\207\321\221\321\202\321\207\320\270\320\272 \320\262 \321\201\321\202\321\200\320\276\320\272\320\265 \321\201\320\276\321\201\321\202\320\276\321\217\320\275\320\270\321\217\000"
     "\320\241\321\207\321\221\321\202\321\207\320\270\320\272 \321\201\320\262\320\265\321\200\321\205\321\203\000"
+    "\320\235\320\265 \321\201\320\276\321\205\321\200.\000"
     "\320\241\320\276\320\262\320\265\321\202\321\213 \320\277\320\276 \321\200\320\260\320\261\320\276\321\202\320\265\000"
     "\320\232\320\276\320\275\321\202\321\200\320\276\320\273\320\273\320\265\321\200 USB\000"
     "\320\243\320\277\321\200\320\260\320\262\320\273\320\265\320\275\320\270\320\265 \320\277\320\276 USB\000"
@@ -3859,7 +4103,6 @@ constexpr char Text_ru[] =
     "\320\222\321\201\321\202\321\200\320\276\320\265\320\275\320\275\320\260\321\217 \321\202\320\265\320\274\320\260\000"
     "\320\230\321\201\320\277\320\276\320\273\321\214\320\267\320\276\320\262\320\260\321\202\321\214 \320\267\320\260\320\262\320\276\320\264\321\201\320\272\320\276\320\265 \321\203\321\201\320\270\320\273\320\265\320\275\320\270\320\265\000"
     "\320\227\320\260\320\262\320\276\320\264\321\201\320\272\320\276\320\271 \320\275\320\276\320\273\321\214\000"
-    "V/\320\264\320\265\320\273\000"
     "\320\237\321\200\320\276\320\261\321\203\320\266\320\264\320\265\320\275\320\270\320\265 \320\277\320\276 \320\270\320\267\320\274\320\265\321\200\320\265\320\275\320\270\321\216\000"
     "\320\237\321\200\320\276\320\261\321\203\320\266\320\264\320\265\320\275\320\270\320\265\000"
     "\320\236\321\201\321\206\320\270\320\273\320\273\320\276\320\263\321\200\320\260\320\274\320\274\321\213\000"
@@ -3899,6 +4142,8 @@ constexpr char Text_ru[] =
     "\320\222\320\275\320\265\321\210\320\275\321\217\321\217 NOR \320\275\320\265\320\264\320\276\321\201\321\202\321\203\320\277\320\275\320\260\000"
     "\320\226\320\270\321\200\320\275\321\213\320\271\000"
     "\320\242\320\276\320\275\320\272\320\270\320\271\000"
+    "\320\237\320\276\320\264\321\201\320\262. {0}, \320\262\321\213\320\272\320\273. {1}\000"
+    "\320\237\320\240\320\230\320\221\320\236\320\240\320\253\000"
     "\320\242\320\265\320\274\320\277\320\265\321\200\320\260\321\202\321\203\321\200\320\260\000"
     "\320\242\320\265\320\274\320\260: \320\262\321\201\321\202\321\200\320\276\320\265\320\275\320\275\320\260\321\217\000"
     "\320\242\320\265\320\274\320\260: \321\201\320\262\320\276\320\271 JSON\000"
@@ -3907,18 +4152,21 @@ constexpr char Text_ru[] =
     "\320\257\321\200\320\272\320\276\321\201\321\202\321\214 \320\273\321\203\321\207\320\260\000"
     "{0} .. {1} / \320\220\320\222\320\242\320\236\320\234\320\220\320\241\320\250\320\242\320\220\320\221\000"
     "{0}  \321\201\321\200\320\265\320\264. {1}\000{0}  \321\201\321\200\320\265\320\264. {1}  OL\000"
+    "{0} \321\201\321\202\321\200\320\276\320\272\000"
+    "{0}, {1} \321\201\321\202\321\200\320\276\320\272\000\320\274\320\260\320\272\321\201 {0}\000"
+    "\320\274\320\270\320\275 {0}\000"
     "\320\274\320\270\320\275 {0}  \320\274\320\260\320\272\321\201 {1}\000"
     "\320\275\320\265\321\202 \320\264\320\260\320\275\320\275\321\213\321\205\000"
     "\320\237\320\276\320\272\320\260 \320\275\320\265\321\202 \320\264\320\276\321\201\321\202\320\276\320\262\320\265\321\200\320\275\321\213\321\205 \320\276\321\202\321\201\321\207\321\221\321\202\320\276\320\262\000"
     "\320\275\320\265\321\202 \320\267\320\275\320\260\321\207\320\265\320\275\320\270\321\217\000"
     "\320\241\320\265\320\271\321\207\320\260\321\201\000"
     "1 \320\276\321\202\321\201\321\207\321\221\321\202 / \320\270\321\201\321\202\320\276\321\200\320\270\321\217 \321\201\320\265\320\260\320\275\321\201\320\260\000"
+    "{0}, {1}\000"
     "\320\236\321\202\321\201\321\207\321\221\321\202\320\276\320\262: {0} / \320\270\321\201\321\202\320\276\321\200\320\270\321\217 \321\201\320\265\320\260\320\275\321\201\320\260\000"
     "\320\233\321\216\320\261\320\260\321\217\000{0} (\320\274\320\260\320\272\321\201)\000"
     "{0} (\320\274\320\270\320\275)\000\320\234\320\265\320\266\320\264\321\203\000"
     "{0} \320\265\320\264.\000\320\244\321\200\320\276\320\275\321\202\000"
     "\320\241\320\277\320\260\320\264\000"
-    "\320\241\320\277\320\260\320\264\320\260\321\216\321\211\320\270\320\271\000"
     "\320\222\320\265\321\200\321\205\320\275\320\270\320\271 \321\203\321\200\320\276\320\262\320\265\320\275\321\214\000"
     "\320\234\320\265\320\275\321\214\321\210\320\265\000"
     "\320\235\320\270\320\266\320\275\320\270\320\271 \321\203\321\200\320\276\320\262\320\265\320\275\321\214\000"
@@ -3934,7 +4182,6 @@ constexpr char Text_ru[] =
     "\320\224\320\273\320\270\321\202. \320\270\320\274\320\277\321\203\320\273\321\214\321\201\320\260\000"
     "{0} (\321\201\321\213\321\200\320\276\320\271)\000"
     "\320\235\320\260\321\200\320\260\321\201\321\202\320\260\320\275\320\270\320\265\000"
-    "\320\235\320\260\321\200\320\260\321\201\321\202\320\260\321\216\321\211\320\270\320\271\000"
     "\320\235\320\265\320\277\320\276\320\273\320\275\321\213\320\271 \320\270\320\274\320\277\321\203\320\273\321\214\321\201\000"
     "\320\240\320\260\320\275\321\202\000"
     "\320\236\320\264\320\275\320\276\320\272\321\200\320\260\321\202\320\275\321\213\320\271\000"
@@ -3948,9 +4195,8 @@ constexpr char Text_ru[] =
     "\320\233\321\216\320\261\320\276\320\265 \320\277\320\276\320\273\320\265\000"
     "\320\233\321\216\320\261\320\260\321\217 \321\201\321\202\321\200\320\276\320\272\320\260\000"
     "\320\241\320\270\320\275\321\205\321\200. \320\277\320\276\000"
-    "\320\237\320\276\320\273\320\265 1\000\320\237\320\276\320\273\320\265 2\000"
-    "\320\241\321\202\321\200\320\276\320\272\320\260\000NTSC\000PAL/SECAM\000"
-    "\320\241\321\202\320\260\320\275\320\264\320\260\321\200\321\202\000"
+    "\320\237\320\276\320\273\320\265 1\000\320\237\320\276\320\273\320\265 2\000NTSC\000"
+    "PAL/SECAM\000\320\241\321\202\320\260\320\275\320\264\320\260\321\200\321\202\000"
     "\320\235\320\265\320\270\320\267\320\262\320\265\321\201\321\202\320\275\320\276\000"
     "\320\235\320\265\321\201\320\276\321\205\321\200\320\260\320\275\321\221\320\275\320\275\321\213\320\265 \320\270\320\267\320\274\320\265\320\275\320\265\320\275\320\270\321\217 \320\276\321\202\320\261\321\200\320\276\321\210\320\265\320\275\321\213. {0}\000"
     "\320\240\320\260\320\261\320\276\321\202\320\260 {0}\000{0}\000"
@@ -3996,211 +4242,222 @@ constexpr char Text_ru[] =
     "\320\234\320\220\320\241\320\250\320\242\320\220\320\221 {0}  Up/Dn \320\274\320\260\321\201\321\210\321\202\320\260\320\261  L/R {1}\000";
 constexpr uint16_t Offsets_ru[TextCount * VariantCount] = {
     1, 1, 1, 23, 23, 23, 40, 40, 40, 55, 55, 55, 68, 68, 68, 87, 87, 87, 155, 155, 155, 184, 216, 216,
-    237, 237, 237, 267, 267, 267, 283, 283, 283, 314, 314, 314, 325, 325, 325, 340, 340, 340, 355, 378, 378, 389, 389, 389,
-    410, 410, 410, 448, 448, 448, 476, 529, 529, 555, 608, 608, 634, 634, 634, 651, 651, 651, 674, 674, 674, 687, 687, 687,
-    709, 709, 709, 762, 762, 762, 786, 786, 786, 801, 801, 801, 843, 843, 843, 854, 854, 854, 878, 878, 878, 910, 910, 910,
-    921, 921, 921, 932, 932, 932, 948, 948, 948, 987, 987, 987, 1005, 1005, 1005, 1063, 1063, 1063, 1080, 1080, 1080, 1103, 1103, 1103,
-    1110, 1110, 1110, 1119, 1119, 1119, 1128, 1128, 1128, 1165, 1165, 1165, 1194, 1194, 1194, 1217, 1217, 1217, 1242, 1242, 1242, 1268, 1268, 1268,
-    1295, 1295, 1295, 1308, 1308, 1308, 1325, 1325, 1325, 1354, 1354, 1354, 1369, 1369, 1369, 1391, 1391, 1391, 1434, 1434, 1434, 1473, 1473, 1473,
-    1497, 1497, 1497, 1534, 1534, 1534, 1563, 1563, 1563, 1591, 1591, 1591, 1627, 1627, 1627, 1646, 1646, 1646, 1675, 1675, 1675, 1708, 1708, 1708,
-    1738, 1738, 1738, 1749, 1749, 1749, 1789, 1789, 1789, 1840, 1840, 1840, 1847, 1847, 1847, 1860, 1860, 1860, 1877, 1877, 1877, 1890, 1890, 1890,
-    1903, 1903, 1903, 1914, 1914, 1914, 1929, 1929, 1929, 1948, 1948, 1948, 1965, 1965, 1965, 1984, 1984, 1984, 2011, 2011, 2039, 2050, 2050, 2050,
-    2061, 2061, 2061, 2082, 2082, 2082, 2095, 2095, 2095, 2117, 2117, 2117, 2142, 2142, 2142, 2150, 2150, 2173, 2185, 2185, 2208, 2220, 2220, 2220,
-    2266, 2266, 2266, 2306, 2306, 2306, 2341, 2341, 2341, 2372, 2372, 2372, 2401, 2401, 2401, 2421, 2421, 2421, 2439, 2439, 2439, 2452, 2452, 2452,
-    2475, 2475, 2475, 2539, 2539, 2539, 2548, 2548, 2548, 2612, 2612, 2612, 2667, 2667, 2667, 2746, 2746, 2746, 2772, 2772, 2772, 2802, 2802, 2802,
-    2811, 2811, 2837, 2854, 2854, 2854, 2888, 2888, 2888, 2914, 2914, 2914, 2931, 2964, 2992, 3013, 3013, 3013, 3026, 3026, 3026, 3039, 3039, 3069,
-    3083, 3083, 3083, 3110, 3110, 3110, 3127, 3127, 3127, 3170, 3170, 3190, 3205, 3205, 3205, 3236, 3236, 3264, 3281, 3281, 3281, 3318, 3318, 3318,
-    3334, 3334, 3334, 3347, 3347, 3347, 3375, 3375, 3375, 3388, 3388, 3388, 3404, 3404, 3404, 3411, 3411, 3411, 3418, 3418, 3418, 3427, 3427, 3427,
-    3452, 3452, 3452, 3465, 3465, 3465, 3498, 3498, 3498, 3550, 3550, 3550, 3579, 3579, 3579, 3600, 3600, 3600, 3667, 3667, 3667, 3763, 3763, 3763,
-    3838, 3838, 3838, 3850, 3850, 3850, 3903, 3903, 3903, 3931, 3931, 3931, 3954, 3954, 3954, 3979, 3979, 3979, 4009, 4009, 4009, 4020, 4020, 4020,
-    4020, 4020, 4020, 4029, 4029, 4029, 4046, 4046, 4046, 4059, 4059, 4059, 4072, 4072, 4100, 4115, 4115, 4115, 4195, 4195, 4195, 4294, 4294, 4294,
-    4404, 4404, 4404, 4455, 4455, 4455, 4547, 4547, 4547, 4654, 4654, 4654, 4752, 4752, 4752, 4836, 4836, 4836, 4897, 4897, 4897, 4973, 4973, 4973,
-    5040, 5040, 5040, 5118, 5118, 5118, 5179, 5179, 5179, 5255, 5255, 5255, 5322, 5322, 5322, 5400, 5400, 5400, 5476, 5476, 5476, 5563, 5563, 5563,
-    5645, 5645, 5645, 5696, 5696, 5696, 5743, 5743, 5743, 5800, 5800, 5800, 5843, 5843, 5843, 5909, 5909, 5909, 5963, 5963, 5963, 5984, 5984, 5984,
-    5993, 5993, 5993, 6006, 6006, 6006, 6023, 6023, 6023, 6036, 6036, 6036, 6049, 6049, 6049, 6060, 6060, 6060, 6072, 6072, 6072, 6091, 6091, 6091,
-    6111, 6111, 6111, 6115, 6115, 6115, 6132, 6132, 6132, 6151, 6151, 6151, 6164, 6164, 6164, 6183, 6183, 6183, 6242, 6242, 6242, 6301, 6301, 6301,
-    6312, 6312, 6312, 6327, 6327, 6327, 6355, 6355, 6355, 6375, 6375, 6375, 6404, 6404, 6404, 6421, 6421, 6421, 6438, 6438, 6438, 6449, 6449, 6449,
-    6481, 6481, 6481, 6490, 6490, 6490, 6507, 6507, 6507, 6520, 6520, 6520, 6520, 6520, 6520, 6531, 6531, 6531, 6546, 6546, 6546, 6561, 6561, 6561,
-    6580, 6580, 6580, 6593, 6593, 6593, 6531, 6531, 6531, 6604, 6604, 6604, 6626, 6626, 6626, 6645, 6645, 6645, 6546, 6546, 6546, 6658, 6658, 6658,
-    6681, 6681, 6681, 6698, 6698, 6698, 6719, 6719, 6719, 6730, 6730, 6730, 6743, 6743, 6743, 6754, 6754, 6754, 6780, 6780, 6780, 6810, 6810, 6810,
-    6826, 6865, 6865, 6881, 6881, 6881, 6909, 6909, 6909, 6917, 6917, 6917, 6926, 6926, 6926, 6939, 6939, 6939, 6952, 6952, 6952, 6966, 6966, 6966,
-    6987, 6987, 6987, 7010, 7010, 7010, 7044, 7044, 7044, 7076, 7076, 7076, 7102, 7102, 7102, 7111, 7111, 7111, 7123, 7123, 7123, 7138, 7138, 7138,
-    7158, 7158, 7158, 7175, 7175, 7175, 7192, 7192, 7192, 7207, 7207, 7207, 7224, 7224, 7224, 7239, 7239, 7239, 7254, 7254, 7254, 7268, 7268, 7268,
-    7281, 7281, 7281, 6151, 6151, 6151, 7310, 7310, 7310, 7323, 7323, 7323, 7342, 7342, 7342, 7346, 7390, 7390, 7417, 7457, 7457, 7480, 7480, 7480,
-    7497, 7497, 7497, 7518, 7518, 7518, 7522, 7522, 7522, 7552, 7552, 7552, 7569, 7569, 7569, 7585, 7585, 7585, 7596, 7596, 7596, 7625, 7625, 7625,
-    7644, 7644, 7644, 7664, 7664, 7664, 7688, 7688, 7688, 7713, 7713, 7713, 7762, 7762, 7762, 7803, 7803, 7803, 7835, 7835, 7835, 7844, 7844, 7844,
-    7865, 7865, 7865, 7886, 7886, 7886, 7907, 7907, 7907, 7945, 7995, 7995, 8027, 8027, 8027, 8055, 8055, 8055, 8076, 8076, 8076, 8116, 8116, 8116,
-    8148, 8148, 8148, 8163, 8163, 8163, 8194, 8194, 8194, 8225, 8225, 8225, 8252, 8252, 8252, 8283, 8283, 8283, 8314, 8314, 8314, 8341, 8341, 8341,
-    8346, 8346, 8346, 8379, 8379, 8379, 8412, 8412, 8412, 8431, 8431, 8431, 8435, 8435, 8435, 8460, 8497, 8497, 8529, 8566, 8566, 8580, 8580, 8580,
-    8595, 8595, 8595, 8616, 8616, 8616, 8620, 8620, 8620, 8633, 8633, 8633, 8663, 8663, 8663, 8674, 8674, 8674, 8691, 8691, 8691, 8702, 8702, 8702,
-    8709, 8709, 8709, 8735, 8735, 8735, 8748, 8748, 8748, 8765, 8765, 8765, 8772, 8772, 8772, 8790, 8790, 8790, 8805, 8805, 8805, 8826, 8826, 8826,
-    8851, 8851, 8851, 8874, 8874, 8874, 8902, 8902, 8902, 8919, 8919, 8919, 8935, 8935, 8935, 8972, 8972, 8972, 8994, 8994, 8994, 9030, 9077, 9077,
-    9116, 9116, 9116, 9131, 9131, 9131, 9161, 9161, 9161, 9188, 9188, 9188, 9199, 9199, 9199, 9215, 9215, 9215, 9247, 9247, 9247, 9262, 9262, 9262,
-    9275, 9275, 9275, 9280, 9280, 9280, 9293, 9293, 9293, 9325, 9325, 9325, 9355, 9355, 9355, 9375, 9375, 9375, 9382, 9382, 9382, 9408, 9408, 9408,
-    9423, 9423, 9423, 9430, 9430, 9430, 9447, 9447, 9447, 9483, 9483, 9483, 9498, 9498, 9498, 9512, 9512, 9512, 9534, 9576, 9576, 9603, 9603, 9603,
-    9614, 9614, 9614, 9678, 9678, 9678, 9739, 9739, 9739, 9796, 9796, 9796, 9847, 9847, 9847, 9901, 9901, 9901, 9949, 9949, 9949, 9981, 9981, 9981,
-    10017, 10017, 10017, 10065, 10065, 10065, 10121, 10121, 10121, 10183, 10183, 10183, 10231, 10231, 10231, 10281, 10281, 10281, 10305, 10305, 10305, 10341, 10341, 10341,
-    10385, 10385, 10385, 10425, 10425, 10425, 10478, 10478, 10478, 10506, 10506, 10506, 10556, 10556, 10556, 10592, 10592, 10592, 10639, 10639, 10639, 10696, 10696, 10696,
-    1914, 1914, 1914, 10738, 10738, 10738, 10755, 10755, 10755, 10772, 10772, 10772, 10802, 10802, 10802, 10817, 10817, 10817, 10834, 10834, 10834, 10851, 10851, 10851,
-    10862, 10862, 10862, 10875, 10875, 10875, 10888, 10888, 10888, 10914, 10914, 10914, 10927, 10927, 10927, 10950, 10950, 10950, 10966, 10966, 10966, 10980, 10980, 10980,
-    11041, 11041, 11041, 11120, 11120, 11120, 11137, 11137, 11137, 11211, 11211, 11211, 11286, 11286, 11286, 11343, 11343, 11343, 11401, 11401, 11401, 11428, 11428, 11428,
-    11471, 11471, 11471, 11536, 11536, 11536, 11555, 11555, 11555, 11575, 11575, 11575, 11599, 11599, 11599, 11622, 11622, 11622, 11669, 11669, 11669, 11697, 11697, 11697,
-    11761, 11761, 11761, 11804, 11804, 11804, 11816, 11816, 11816, 11897, 11897, 11897, 11962, 11962, 11962, 12045, 12045, 12045, 12105, 12105, 12105, 12161, 12161, 12161,
-    12219, 12219, 12219, 12242, 12242, 12242, 7522, 7522, 7522, 12266, 12266, 12266, 12288, 12288, 12288, 12319, 12319, 12319, 12351, 12351, 12351, 12368, 12368, 12368,
-    12351, 12351, 12351, 12394, 12394, 12394, 12428, 12428, 12428, 12453, 12453, 12453, 12471, 12471, 12471, 12493, 12493, 12493, 12506, 12506, 12506, 12544, 12544, 12544,
-    12566, 12566, 12566, 12589, 12589, 12589, 12622, 12622, 12622, 12651, 12651, 12651, 12672, 12672, 12672, 12696, 12696, 12696, 12713, 12713, 12713, 12732, 12732, 12732,
-    12764, 12764, 12764, 12790, 12790, 12790, 12835, 12835, 12835, 12850, 12850, 12850, 12869, 12869, 12869, 12950, 12950, 12950, 12992, 12992, 12992, 13020, 13020, 13020,
-    13040, 13040, 13040, 13064, 13064, 13064, 13087, 13087, 13087, 13115, 13115, 13115, 13156, 13156, 13156, 13235, 13235, 13235, 13278, 13278, 13278, 13350, 13350, 13350,
-    13430, 13430, 13430, 13484, 13484, 13484, 13563, 13563, 13563, 13635, 13635, 13635, 13705, 13705, 13705, 13722, 13722, 13722, 13729, 13729, 13729, 8765, 8765, 8765,
-    13734, 13734, 13734, 13745, 13745, 13745, 13751, 13751, 13751, 13762, 13762, 13762, 13777, 13777, 13777, 13810, 13810, 13810, 13823, 13823, 13823, 13849, 13849, 13849,
-    13869, 13869, 13869, 13900, 13900, 13900, 13910, 13910, 13910, 13931, 13931, 13931, 13946, 13946, 13946, 13976, 13976, 13976, 13994, 13994, 13994, 14009, 14009, 14009,
-    14028, 14028, 14028, 14043, 14043, 14043, 14064, 14064, 14064, 14090, 14090, 14090, 14118, 14118, 14118, 14138, 14138, 14138, 14162, 14162, 14162, 14198, 14198, 14198,
-    14226, 14226, 14226, 14256, 14256, 14256, 14275, 14275, 14275, 14303, 14303, 14303, 9161, 9161, 9161, 14318, 14318, 14318, 14327, 14327, 14327, 14344, 216, 216,
-    14374, 14374, 14374, 14391, 14391, 14391, 14406, 14406, 14406, 14432, 14432, 14432, 14447, 14447, 14447, 14462, 14462, 14462, 14528, 14528, 14528, 14561, 14561, 14561,
-    1103, 1103, 1103, 14583, 14583, 14583, 14603, 14634, 14634, 14655, 14655, 14655, 14670, 14670, 14670, 14674, 14674, 14674, 14679, 14679, 14679, 14700, 14700, 14700,
-    14719, 14719, 14719, 1914, 1914, 1914, 14728, 14728, 14728, 14796, 14796, 14796, 14813, 14813, 14813, 14832, 14832, 14832, 14847, 14847, 14847, 14869, 14869, 14869,
-    14884, 14884, 14884, 14903, 14903, 14903, 14922, 14922, 14922, 14939, 14939, 14939, 14948, 14948, 14948, 14968, 15003, 15003, 15018, 15051, 15051, 15064, 15099, 15099,
-    15114, 15147, 15147, 15160, 15160, 15160, 15187, 15187, 15187, 15206, 15239, 15239, 15253, 15284, 15284, 15296, 15296, 15296, 15359, 15359, 15359, 15396, 15396, 15396,
-    15423, 15423, 15423, 15461, 15461, 15461, 15499, 15499, 15499, 15512, 15512, 15512, 15553, 15553, 15553, 15570, 15570, 15570, 15643, 15643, 15643, 15691, 15691, 15691,
-    15761, 15761, 15761, 15811, 15811, 15811, 15874, 15874, 15874, 15930, 15930, 15930, 15974, 15974, 15974, 15985, 15985, 15985, 15994, 15994, 15994, 16025, 16025, 16025,
-    16069, 16069, 16069, 16111, 16111, 16111, 16145, 16145, 16145, 16190, 16190, 16190, 16197, 16197, 16197, 16220, 16220, 16220, 16255, 16255, 16255, 16264, 16264, 16264,
-    16289, 16289, 16289, 16317, 16317, 16317, 16353, 16353, 16353, 16422, 16422, 16422, 16449, 16449, 16449, 16511, 16511, 16511, 16547, 16547, 16547, 16582, 16582, 16582,
-    16589, 16589, 16589, 16606, 16606, 16606, 16627, 16627, 16627, 16661, 16661, 16661, 16684, 16684, 16684, 16724, 16724, 16724, 16747, 16747, 16747, 16770, 16770, 16770,
-    16817, 16817, 16817, 16929, 16929, 16929, 17004, 17004, 17004, 17075, 17075, 17075, 17085, 216, 216, 17127, 17127, 17127, 17147, 17147, 17147, 17155, 17155, 17155,
-    17187, 17187, 17187, 17199, 17199, 17199, 17210, 17210, 17210, 17236, 17236, 17236, 17248, 17248, 17248, 17265, 17265, 17265, 17301, 17301, 17301, 17318, 17318, 17318,
-    17350, 17350, 17350, 17380, 17380, 17380, 17464, 17464, 17464, 17494, 17575, 17575, 17628, 17689, 17689, 17716, 17774, 17774, 17803, 17879, 17879, 17911, 17998, 17998,
-    18050, 18126, 18126, 18159, 18159, 18159, 18176, 18176, 18176, 18198, 18198, 18198, 18224, 18224, 18224, 18251, 18251, 18251, 18329, 18329, 18329, 18388, 18388, 18388,
-    18444, 18444, 18444, 18508, 18508, 18508, 18540, 18540, 18540, 18559, 18559, 18559, 18580, 18580, 18580, 18618, 18618, 18618, 18654, 18654, 18654, 18659, 18659, 18659,
-    18679, 18679, 18679, 18702, 18702, 18702, 18722, 18722, 18722, 18762, 18762, 18762, 18786, 18830, 18830, 18859, 18859, 18859, 18916, 18916, 18916, 18995, 18995, 18995,
-    19080, 19080, 19080, 19162, 19162, 19162, 19249, 19249, 19249, 19323, 19323, 19323, 19396, 19396, 19396, 19421, 19421, 19421, 19512, 19512, 19512, 19523, 19523, 19523,
-    19538, 19538, 19538, 19557, 19557, 19557, 19582, 19582, 19582, 19593, 19593, 19593, 19612, 19612, 19612, 19629, 19629, 19629, 19641, 19641, 19641, 19665, 19665, 19665,
-    19690, 19690, 19690, 4009, 4009, 4009, 19707, 19707, 19707, 19714, 19714, 19714, 19726, 19726, 19726, 216, 216, 216, 16582, 16582, 16582, 10802, 10802, 10802,
-    19745, 19745, 19745, 19754, 19754, 19754, 19778, 19778, 19778, 19829, 19829, 19829, 19844, 19844, 19844, 19859, 19859, 19859, 19872, 19872, 19872, 19926, 19926, 19926,
-    19990, 19990, 19990, 20000, 20000, 20000, 20014, 20014, 20014, 20039, 20039, 20039, 20069, 20069, 20069, 20082, 20082, 20082, 20097, 20097, 20097, 20121, 20121, 20121,
-    20138, 20138, 20138, 20159, 20159, 20159, 20191, 20191, 20191, 20204, 20204, 20204, 20219, 20219, 20219, 20247, 20247, 20247, 20247, 20247, 20247, 20264, 20264, 20264,
-    20334, 20334, 20334, 20405, 20405, 20405, 20490, 20490, 20490, 20498, 20498, 20498, 20510, 20510, 20510, 20533, 20533, 20533, 20569, 20569, 20569, 20603, 20603, 20603,
-    20628, 20628, 20628, 20652, 20652, 20652, 20684, 20684, 20684, 20702, 20702, 20702, 20754, 20754, 20754, 20776, 20776, 20776, 20788, 20788, 20788, 20801, 20801, 20801,
-    20869, 20869, 20869, 20888, 20888, 20888, 20926, 20926, 20926, 20952, 20952, 20952, 20977, 20977, 20977, 21047, 21047, 21047, 21110, 21110, 21110, 21165, 21165, 21165,
-    21182, 21182, 21182, 21210, 21210, 21210, 21285, 21285, 21285, 21321, 21321, 21321, 21343, 21343, 21343, 21360, 21360, 21360, 21392, 21392, 21392, 21418, 21418, 21418,
-    21457, 21457, 21457, 21472, 21472, 21472, 21502, 21502, 21502, 21523, 21523, 21523, 21588, 21588, 21588, 21672, 21672, 21672, 21743, 21743, 21743, 21784, 21784, 21784,
-    21842, 21842, 21842, 21863, 21863, 21863, 21889, 21889, 21889, 21958, 21958, 21958, 22018, 22018, 22018, 22035, 22035, 22035, 22054, 22054, 22054, 22095, 22095, 22095,
-    22125, 22125, 22125, 14603, 14634, 14634, 1914, 1914, 1914, 22168, 22168, 22168, 22185, 22185, 22185, 22200, 22200, 22200, 22215, 22237, 22237, 22250, 22250, 22250,
-    22263, 22263, 22263, 22276, 22276, 22276, 22308, 22308, 22308, 22315, 22315, 22315, 22347, 22347, 22347, 22366, 22366, 22366, 22385, 22385, 22385, 22407, 22407, 22407,
-    22428, 1903, 1903, 22464, 22464, 22464, 22490, 22490, 22490, 22516, 22516, 22516, 22542, 22542, 22542, 22559, 22584, 22584, 22598, 22643, 22643, 22669, 22669, 22669,
-    22681, 22681, 22681, 22705, 22705, 22705, 22724, 22724, 22724, 22748, 22748, 22748, 22769, 22769, 22769, 22786, 22786, 22786, 22803, 22803, 22803, 22816, 22816, 22816,
-    22850, 22850, 22850, 22875, 22875, 22875, 22912, 22912, 22912, 22931, 22931, 22931, 22963, 22963, 22963, 22979, 22979, 22979, 23005, 23005, 23005, 23022, 23022, 23022,
-    23043, 23081, 23081, 23110, 23110, 23110, 23136, 23136, 23136, 23147, 23147, 23147, 23164, 23164, 23164, 23222, 23222, 23222, 23293, 23293, 23293, 23363, 23363, 23363,
-    23389, 23389, 23389, 23400, 23400, 23400, 23415, 23415, 23415, 23497, 23497, 23497, 23528, 23528, 23528, 23535, 23535, 23535, 23598, 23598, 23598, 23688, 23688, 23688,
-    23740, 23740, 23740, 23784, 23784, 23784, 23855, 23855, 23855, 23940, 23940, 23940, 23972, 23972, 23972, 24041, 24041, 24041, 24071, 24071, 24071, 24117, 24117, 24117,
-    24166, 24166, 24166, 24205, 24205, 24205, 24315, 24315, 24315, 24426, 24426, 24426, 24537, 24537, 24537, 24633, 24633, 24633, 24642, 24642, 24642, 24686, 24686, 24686,
-    24730, 24730, 24730, 24803, 24803, 24803, 24874, 24874, 24874, 24890, 24890, 24890, 24944, 24944, 24944, 25055, 25055, 25055, 25119, 25119, 25119, 25163, 25163, 25163,
-    25225, 25225, 25225, 25298, 25298, 25298, 25389, 25389, 25389, 25452, 25452, 25452, 25494, 25494, 25494, 25617, 25617, 25617, 25655, 25655, 25655, 25745, 25745, 25745,
-    25814, 25814, 25814, 25877, 25877, 25877, 25968, 25968, 25968, 26050, 26050, 26050, 26111, 26111, 26111, 26191, 26191, 26191, 26258, 26258, 26258, 26315, 26315, 26315,
-    26407, 26407, 26407, 26469, 26469, 26469, 4404, 4404, 4404, 26549, 26549, 26549, 26590, 26590, 26590, 26641, 26641, 26641, 26714, 26714, 26714, 26785, 26785, 26785,
-    26851, 26851, 26851, 26910, 26910, 26910, 26968, 26968, 26968, 27041, 27041, 27041, 27089, 27089, 27089, 27146, 27146, 27146, 27211, 27211, 27211, 27257, 27257, 27257,
-    27305, 27305, 27305, 27370, 27370, 27370, 27414, 27414, 27414, 27472, 27472, 27472, 27518, 27518, 27518, 27575, 27575, 27575, 27664, 27664, 27664, 27743, 27743, 27743,
-    27795, 27795, 27795, 27856, 27856, 27856, 27915, 27915, 27915, 27968, 27968, 27968, 28031, 28031, 28031, 28128, 28128, 28128, 28185, 28185, 28185, 28252, 28252, 28252,
-    28327, 28327, 28327, 28388, 28388, 28388, 28474, 28474, 28474, 28524, 28524, 28524, 28568, 28568, 28568, 28649, 28649, 28649, 28709, 28709, 28709, 28790, 28790, 28790,
-    28818, 28818, 28818, 28901, 28901, 28901, 28967, 28967, 28967, 29008, 29008, 29008, 29055, 29055, 29055, 29102, 29102, 29102, 29158, 29158, 29158, 29224, 29224, 29224,
-    29280, 29280, 29280, 29343, 29343, 29343, 29372, 29372, 29372, 29415, 29415, 29415, 29474, 29474, 29474, 29557, 29557, 29557, 29628, 29628, 29628, 29650, 29650, 29650,
-    29700, 29700, 29700, 29782, 29782, 29782, 29831, 29831, 29831, 29861, 29861, 29861, 29945, 29945, 29945, 29990, 29990, 29990, 30020, 30020, 30020, 30083, 30083, 30083,
-    30151, 30151, 30151, 30222, 30222, 30222, 30252, 30252, 30252, 30315, 30315, 30315, 30330, 30330, 30330, 30378, 30378, 30378, 30427, 30427, 30427, 30484, 30484, 30484,
-    30529, 30529, 30529, 30590, 30590, 30590, 30629, 30629, 30629, 30656, 30656, 30656, 30699, 30699, 30699, 30782, 30782, 30782, 30837, 30837, 30837, 30926, 30926, 30926,
-    30995, 30995, 30995, 31061, 31061, 31061, 31130, 31130, 31130, 31161, 31161, 31161, 31233, 31233, 31233, 31279, 31279, 31279, 31352, 31352, 31352, 31417, 31417, 31417,
-    31439, 31439, 31439, 31512, 31512, 31512, 31609, 31609, 31609, 6049, 6049, 6049, 31666, 31666, 31666, 31720, 31720, 31720, 31771, 31771, 31771, 31832, 31832, 31832,
-    31968, 31968, 31968, 32041, 32041, 32041, 32146, 32146, 32146, 32224, 32224, 32224, 32289, 32289, 32289, 32318, 32318, 32318, 32355, 32355, 32355, 32421, 32421, 32421,
-    32485, 32485, 32485, 32566, 32566, 32566, 32632, 32632, 32632, 32692, 32692, 32692, 32747, 32747, 32747, 32829, 32829, 32829, 32866, 32866, 32866, 32881, 32881, 32881,
-    32944, 32944, 32944, 32957, 32957, 32957, 33036, 33036, 33036, 33107, 33107, 33107, 33188, 33188, 33188, 33288, 33288, 33288, 33347, 33347, 33347, 33436, 33436, 33436,
-    33555, 33555, 33555, 33635, 33635, 33635, 33733, 33733, 33733, 33810, 33810, 33810, 33840, 33840, 33840, 33944, 33944, 33944, 33982, 33982, 33982, 34006, 34006, 34006,
-    34042, 34042, 34042, 34135, 34135, 34135, 34228, 34228, 34228, 34281, 34281, 34281, 34342, 34342, 34342, 34399, 34399, 34399, 34462, 34462, 34462, 34527, 34527, 34527,
-    34588, 34588, 34588, 34606, 34606, 34606, 34657, 34657, 34657, 34711, 34711, 34711, 34760, 34760, 34760, 34832, 34832, 34832, 34847, 34847, 34847, 34913, 34913, 34913,
-    34946, 34946, 34946, 35007, 35007, 35007, 35084, 35084, 35084, 35116, 35116, 35116, 35175, 35175, 35175, 35223, 35223, 35223, 35282, 35282, 35282, 35327, 35327, 35327,
-    35342, 35342, 35342, 35442, 35442, 35442, 35455, 35455, 35455, 35474, 35474, 35474, 35517, 35517, 35517, 35565, 35565, 35565, 35638, 35638, 35638, 35653, 35653, 35653,
-    35693, 35693, 35693, 35750, 35750, 35750, 35774, 35774, 35774, 35821, 35821, 35821, 35883, 35883, 35883, 35950, 35950, 35950, 35988, 35988, 35988, 36057, 36057, 36057,
-    36149, 36149, 36149, 36221, 36221, 36221, 36267, 36267, 36267, 36306, 36306, 36306, 36330, 36330, 36330, 36375, 36375, 36375, 36402, 36402, 36402, 36429, 36429, 36429,
-    36481, 36481, 36481, 36524, 36524, 36524, 36598, 36598, 36598, 36673, 36673, 36673, 36727, 36727, 36727, 36767, 36767, 36767, 36825, 36825, 36825, 36847, 36847, 36847,
-    36921, 36921, 36921, 36968, 36968, 36968, 37000, 37000, 37000, 37034, 37034, 37034, 37058, 37058, 37058, 37144, 37144, 37144, 37244, 37244, 37244, 37349, 37349, 37349,
-    37416, 37416, 37416, 37487, 37487, 37487, 37560, 37560, 37560, 37643, 37643, 37643, 37721, 37721, 37721, 37816, 37816, 37816, 37858, 37858, 37858, 37873, 37873, 37873,
-    37926, 37926, 37926, 37939, 37939, 37939, 37979, 37979, 37979, 38041, 38041, 38041, 38105, 38105, 38105, 38148, 38148, 38148, 38237, 38237, 38237, 38254, 38254, 38254,
-    38297, 38297, 38297, 38412, 38412, 38412, 38475, 38475, 38475, 38527, 38527, 38527, 38615, 38615, 38615, 38682, 38682, 38682, 38747, 38747, 38747, 38826, 38826, 38826,
-    38888, 38888, 38888, 38976, 38976, 38976, 39035, 39035, 39035, 39144, 39144, 39144, 39254, 39254, 39254, 39372, 39372, 39372, 39479, 39479, 39479, 39526, 39526, 39526,
-    39563, 39563, 39563, 39572, 39572, 39572, 39623, 39623, 39623, 39667, 39667, 39667, 39748, 39748, 39748, 39838, 39838, 39838, 39929, 39929, 39929, 39963, 39963, 39963,
-    40012, 40012, 40012, 40093, 40093, 40093, 40167, 40167, 40167, 40249, 40249, 40249, 40315, 40315, 40315, 40352, 40352, 40352, 40403, 40403, 40403, 40427, 40427, 40427,
-    40441, 40441, 40441, 40488, 40488, 40488, 40516, 40516, 40516, 40563, 40563, 40563, 40608, 40608, 40608, 40676, 40676, 40676, 40733, 40733, 40733, 40786, 40786, 40786,
-    40848, 40848, 40848, 40848, 40848, 40848, 40906, 40906, 40906, 40945, 40945, 40945, 40971, 40971, 40971, 41045, 41045, 41045, 41100, 41100, 41100, 41194, 41194, 41194,
-    41255, 41255, 41255, 41305, 41305, 41305, 41378, 41378, 41378, 41451, 41451, 41451, 41498, 41498, 41498, 41574, 41574, 41574, 41639, 41639, 41639, 41720, 41720, 41720,
-    41732, 41732, 41732, 41812, 41812, 41812, 4020, 4020, 4020, 41887, 41887, 41887, 41929, 41929, 41929, 41965, 41965, 41965, 42027, 42027, 42027, 42120, 42120, 42120,
-    10696, 10696, 10696, 42204, 42204, 42204, 42269, 42269, 42269, 42323, 42323, 42323, 42365, 42365, 42365, 42402, 42402, 42402, 42411, 42411, 42411, 42426, 42426, 42426,
-    42488, 42488, 42488, 42516, 42516, 42516, 42598, 42598, 42598, 42686, 42686, 42686, 42753, 42753, 42753, 42822, 42822, 42822, 42947, 42947, 42947, 43001, 43001, 43001,
-    43053, 43053, 43053, 43084, 43084, 43084, 43182, 43182, 43182, 43240, 43240, 43240, 43291, 43291, 43291, 43306, 43306, 43306, 43370, 43370, 43370, 43434, 43434, 43434,
-    43495, 43495, 43495, 43560, 43560, 43560, 43635, 43635, 43635, 43715, 43715, 43715, 43766, 43766, 43766, 43801, 43801, 43801, 43841, 43841, 43841, 43883, 43883, 43883,
-    43962, 43962, 43962, 44011, 44011, 44011, 44046, 44046, 44046, 44102, 44102, 44102, 44139, 44139, 44139, 44168, 44168, 44168, 9423, 9423, 9423, 44205, 44205, 44205,
-    44275, 44275, 44275, 44311, 44311, 44311, 44322, 44322, 44322, 44364, 44364, 44364, 44379, 44379, 44379, 44398, 44398, 44398, 44436, 44436, 44436, 44507, 44507, 44507,
-    44559, 44559, 44559, 44630, 44630, 44630, 44712, 44712, 44712, 9483, 9483, 9483, 44771, 44771, 44771, 44839, 44839, 44839, 44909, 44909, 44909, 44955, 44955, 44955,
-    44970, 44970, 44970, 45013, 45013, 45013, 45033, 45033, 45033, 45053, 45053, 45053, 8765, 8765, 8765, 45088, 45088, 45088, 45109, 45109, 45109, 45131, 45131, 45131,
-    45140, 45140, 45140, 11120, 11120, 11120, 20069, 20069, 20069, 45147, 45147, 45147, 45206, 45206, 45206, 45225, 45225, 45225, 45241, 45241, 45241, 45250, 45250, 45250,
-    45257, 45257, 45257, 45275, 45275, 45275, 45296, 45296, 45296, 45309, 45309, 45309, 45320, 45320, 45320, 45338, 45338, 45338, 45355, 45355, 45355, 45395, 45395, 45395,
-    45432, 45432, 45432, 45447, 45493, 45493, 45514, 45554, 45554, 45569, 45569, 45569, 45588, 45588, 45588, 45609, 45609, 45609, 45628, 45628, 45628, 45645, 45645, 45645,
-    6645, 6645, 6645, 45658, 45658, 45658, 45682, 45682, 45682, 45710, 45710, 45710, 45729, 45771, 45771, 45796, 45796, 45796, 45807, 45807, 45807, 45838, 45838, 45838,
-    45931, 45931, 45931, 45958, 45958, 45958, 45971, 45971, 45971, 45991, 45991, 45991, 46017, 46017, 46017, 46041, 46041, 46041, 46077, 46077, 46077, 46102, 46102, 46102,
-    46109, 46109, 46109, 46118, 46118, 46118, 46127, 46127, 46127, 46139, 46139, 46139, 46154, 46154, 46154, 2439, 2439, 2439, 46169, 46193, 46193, 46204, 46224, 46224,
-    46231, 46257, 46257, 46270, 46270, 46270, 46289, 46289, 46289, 46306, 46306, 46306, 46330, 46374, 46374, 46402, 46402, 46402, 46421, 46421, 46421, 46446, 46446, 46446,
-    46455, 46455, 46455, 46461, 46461, 46461, 46466, 46466, 46466, 46483, 46483, 46483, 46509, 46509, 46509, 46516, 46516, 46516, 46540, 46540, 46540, 46562, 46562, 46562,
-    46599, 46599, 46599, 46619, 46619, 46619, 46639, 46639, 46639, 46643, 46643, 46643, 46647, 46647, 46647, 46667, 46667, 46667, 46693, 46693, 46693, 46717, 46717, 46717,
-    46738, 46738, 46738, 46759, 46759, 46759, 46785, 46785, 46785, 46809, 46809, 46809, 46824, 46824, 46824, 46837, 46837, 46837, 46856, 46856, 46856, 46876, 46876, 46876,
-    46895, 46895, 46895, 46917, 46917, 46917, 46936, 46936, 46936, 46966, 46966, 46966, 46985, 46985, 46985, 47023, 47023, 47023, 47045, 47045, 47045, 43291, 43291, 43291,
-    47056, 47056, 47056, 47075, 47075, 47075, 47138, 47138, 47138, 47151, 47151, 47151, 47171, 47171, 47171, 47196, 47196, 47196, 47220, 47262, 47262, 6164, 47289, 47289,
-    47304, 47304, 47304, 47328, 47328, 47328, 47343, 47343, 47343, 47358, 216, 216, 47404, 47404, 47404, 47439, 47439, 47439, 47479, 47479, 47479, 47516, 47516, 47516,
-    47557, 47557, 47557, 47583, 47583, 47583, 47594, 47594, 47594, 47640, 47640, 47640, 47690, 47690, 47690, 2142, 2142, 2142, 47716, 47716, 47716, 47732, 47732, 47732,
-    47750, 47750, 47750, 47767, 47767, 47767, 47800, 47800, 47800, 20159, 20159, 20159, 47834, 47834, 47834, 47860, 47860, 47860, 47896, 47896, 47896, 47914, 47914, 47914,
-    47952, 48011, 48011, 48051, 48051, 48051, 48080, 48080, 48080, 48101, 48101, 48101, 48121, 48168, 48168, 48190, 48190, 48190, 48219, 48219, 48219, 48254, 48254, 48254,
-    48269, 48307, 48307, 48332, 48332, 48332, 48364, 48364, 48364, 6301, 6301, 6301, 48379, 48420, 48420, 48448, 48448, 48448, 48490, 48541, 48541, 48571, 48571, 48571,
-    48592, 48634, 48634, 48657, 48657, 48657, 378, 378, 378, 48670, 48670, 48670, 48711, 48743, 48743, 48766, 48766, 48766, 48788, 48788, 48788, 48810, 48810, 48810,
-    48846, 48846, 48846, 2914, 2914, 2914, 48864, 48904, 48904, 48929, 48974, 48974, 49013, 49013, 49013, 49055, 49055, 49055, 49089, 49089, 49089, 49128, 49128, 49128,
-    49165, 49165, 49165, 49184, 49184, 49184, 49211, 49263, 49263, 49309, 49309, 49309, 49349, 49349, 49349, 49396, 49396, 49396, 49422, 49422, 49422, 49442, 49484, 49484,
-    49507, 49559, 49559, 49592, 49592, 49592, 49618, 49618, 49618, 49635, 49635, 49635, 49671, 49671, 49671, 49690, 49690, 49690, 7192, 7192, 7192, 49727, 49774, 49774,
-    46102, 46102, 46102, 49803, 49803, 49803, 49831, 49872, 49872, 49894, 49894, 49894, 49922, 49922, 49922, 49953, 49953, 49953, 49982, 49982, 49982, 50006, 50053, 50053,
-    50095, 50138, 50138, 50178, 50178, 50178, 50213, 50213, 50213, 50248, 50288, 50288, 50309, 50309, 50309, 50345, 50381, 50381, 50406, 50406, 50406, 50425, 50425, 50425,
-    50444, 50444, 50444, 50468, 5963, 5963, 50514, 50569, 50569, 50609, 50609, 50609, 50635, 50635, 50635, 50667, 50667, 50667, 50699, 50699, 50699, 50720, 50720, 50720,
-    50745, 50745, 50745, 50764, 50814, 50814, 50842, 50842, 50842, 50873, 50873, 50873, 50898, 50928, 50928, 50945, 50945, 50945, 50975, 48810, 48810, 51036, 51036, 51036,
-    51064, 51064, 51064, 51073, 51120, 51120, 51143, 51143, 51143, 51170, 51208, 51208, 51237, 51237, 51237, 51262, 51262, 51262, 51281, 51281, 51281, 51308, 51308, 51308,
-    51317, 51317, 51317, 51328, 51328, 51328, 51341, 51341, 51341, 51364, 51364, 51364, 51394, 51394, 51394, 51416, 51416, 51416, 1929, 1929, 1929, 51452, 51452, 51452,
-    51536, 51536, 51536, 51568, 51568, 51568, 51594, 51594, 51594, 51603, 51603, 51603, 51612, 51612, 51612, 51619, 51619, 51619, 45493, 45493, 45493, 51646, 51646, 51646,
-    51680, 51680, 51680, 51706, 51744, 51744, 51769, 51769, 51769, 51798, 51843, 51843, 51875, 51875, 51875, 51895, 51895, 51895, 51925, 51925, 51925, 51951, 51951, 51951,
-    51977, 51977, 51977, 52020, 52020, 52020, 52052, 52052, 52052, 52103, 52103, 52103, 52149, 52149, 52149, 52177, 52177, 52177, 52217, 52217, 52217, 52230, 52230, 52230,
-    52243, 52243, 52243, 52266, 52266, 52266, 52297, 52297, 52297, 52321, 52321, 52321, 52341, 52341, 52341, 52367, 52367, 52367, 52391, 52391, 52391, 52427, 52427, 52427,
-    52446, 52446, 52446, 52469, 52469, 52469, 52494, 52494, 52494, 52514, 52514, 52514, 52570, 52570, 52570, 52594, 52594, 52594, 52607, 52607, 52607, 22875, 22875, 22875,
-    22912, 22912, 22912, 52652, 52652, 52652, 52704, 52704, 52704, 52715, 52715, 52715, 52730, 52730, 52730, 52743, 52743, 52743, 43053, 43053, 43053, 52754, 52754, 52754,
-    52764, 52764, 52764, 52775, 52775, 52775, 52784, 52784, 52784, 52803, 52803, 52803, 52833, 52833, 52833, 52846, 52846, 52846, 52874, 52874, 52874, 52902, 52902, 52902,
-    52915, 52915, 52915, 52942, 52942, 52942, 52972, 52972, 52972, 52985, 52985, 52985, 52992, 52992, 52992, 53013, 53013, 53013, 53040, 53040, 53040, 53061, 53103, 53103,
-    53130, 53130, 53130, 53147, 53147, 53147, 53168, 53168, 53168, 53191, 53223, 53223, 53232, 53232, 53232, 53255, 53255, 53255, 53270, 53270, 53270, 10851, 10851, 10851,
-    53287, 53287, 53287, 53300, 53300, 53300, 53336, 53336, 53336, 53343, 53343, 53343, 53373, 53373, 53373, 53384, 53384, 53384, 53404, 53404, 53404, 53428, 53428, 53428,
-    53445, 53445, 53445, 53456, 53456, 53456, 53467, 53467, 53467, 53480, 53480, 53480, 53485, 53485, 53485, 53495, 53495, 53495, 53512, 53512, 53512, 53533, 53533, 53533,
-    53603, 53603, 53620, 53624, 53624, 53624, 53656, 53656, 53656, 53686, 53686, 53686, 53712, 53712, 53712, 53736, 53736, 53736, 53750, 53750, 53750, 53778, 53778, 53778,
-    53792, 53792, 53792, 53850, 53850, 53850, 53886, 53886, 53886, 53922, 53922, 53922, 53929, 53929, 53929, 53950, 53950, 53950, 44311, 44311, 44311, 53973, 53973, 53973,
-    54072, 54072, 54072, 54176, 54176, 54176, 54255, 54255, 54255, 54364, 54364, 54364, 54459, 54459, 54459, 54545, 54545, 54545, 54621, 54621, 54621, 54632, 54632, 54632,
-    54679, 54679, 54679, 54741, 54741, 54741, 54792, 54792, 54792, 54843, 54843, 54843, 54870, 54870, 54870, 54903, 54903, 54903, 54924, 54924, 54924, 54999, 54999, 54999,
-    55075, 55075, 55075, 55099, 55099, 55099, 55191, 55191, 55191, 55220, 55220, 55220, 55245, 55245, 55245, 3954, 3954, 3954, 55260, 55260, 55260, 55279, 55279, 55279,
-    55286, 55286, 55286, 55310, 55310, 55310, 55334, 55334, 55334,
+    237, 267, 290, 305, 305, 305, 321, 321, 321, 352, 352, 352, 363, 363, 363, 378, 378, 378, 393, 416, 416, 427, 427, 427,
+    448, 448, 448, 486, 486, 486, 514, 567, 567, 593, 646, 646, 672, 672, 672, 689, 689, 689, 712, 712, 712, 725, 725, 725,
+    747, 747, 747, 800, 800, 800, 824, 824, 824, 839, 839, 839, 881, 881, 881, 892, 892, 892, 916, 916, 916, 948, 948, 948,
+    959, 959, 959, 970, 970, 970, 986, 986, 986, 1025, 1025, 1025, 1043, 1043, 1043, 1101, 1101, 1101, 1118, 1118, 1118, 1141, 1141, 1141,
+    1148, 1148, 1148, 1157, 1157, 1157, 1166, 1166, 1203, 1220, 1220, 1249, 1262, 1262, 1262, 1285, 1285, 1285, 1310, 1310, 1310, 1336, 1336, 1336,
+    1363, 1363, 1363, 1376, 1376, 1376, 1393, 1393, 1393, 1422, 1422, 1422, 1437, 1437, 1437, 1459, 1459, 1459, 1502, 1502, 1502, 1541, 1541, 1541,
+    1565, 1565, 1565, 1602, 1602, 1602, 1631, 1631, 1631, 1659, 1659, 1659, 1695, 1695, 1695, 1714, 1714, 1714, 1743, 1743, 1743, 1776, 1776, 1776,
+    1806, 1806, 1806, 1817, 1857, 1857, 1877, 1928, 1928, 1954, 1954, 1954, 1961, 1961, 1961, 1974, 1974, 1974, 1991, 1991, 1991, 2004, 2004, 2004,
+    2017, 2017, 2017, 2028, 2028, 2028, 2043, 2043, 2043, 2062, 2062, 2062, 2079, 2079, 2079, 2098, 2098, 2098, 2125, 2125, 2153, 2164, 2164, 2164,
+    2175, 2175, 2175, 2196, 2196, 2196, 2209, 2209, 2209, 2231, 2231, 2231, 2256, 2256, 2256, 2264, 2264, 2287, 2299, 2299, 2322, 2334, 2334, 2334,
+    2380, 2380, 2380, 2420, 2420, 2420, 2455, 2455, 2455, 2486, 2486, 2486, 2515, 2515, 2515, 2535, 2535, 2535, 2553, 2553, 2553, 2566, 2566, 2566,
+    2589, 2589, 2589, 2653, 2653, 2653, 2662, 2662, 2662, 2726, 2726, 2726, 2781, 2781, 2781, 2860, 2860, 2860, 2886, 2886, 2886, 2916, 2916, 2916,
+    2925, 2925, 2951, 2968, 2968, 2968, 3002, 3002, 3002, 3028, 3028, 3028, 3045, 3078, 3106, 3127, 3127, 3127, 3140, 3140, 3140, 3153, 3153, 3183,
+    3197, 3197, 3197, 3224, 3224, 3224, 3241, 3241, 3241, 3284, 3284, 3304, 3319, 3319, 3319, 3350, 3350, 3378, 3395, 3395, 3395, 3432, 3432, 3432,
+    3448, 3448, 3448, 3461, 3461, 3461, 3489, 3489, 3489, 3502, 3502, 3502, 3518, 3518, 3518, 3525, 3525, 3525, 3532, 3532, 3532, 3541, 3541, 3541,
+    3566, 3566, 3566, 3579, 3579, 3579, 3612, 3612, 3612, 3664, 3664, 3664, 3693, 3693, 3693, 3714, 3714, 3714, 3781, 3781, 3781, 3877, 3877, 3877,
+    3952, 3952, 3952, 3964, 3964, 3964, 4017, 4017, 4017, 4045, 4045, 4045, 4068, 4068, 4068, 4093, 4093, 4093, 4123, 4123, 4123, 4134, 4134, 4134,
+    4134, 4134, 4134, 4143, 4143, 4143, 4160, 4160, 4160, 4173, 4173, 4173, 4186, 4186, 4214, 4229, 4229, 4229, 4309, 4309, 4309, 4408, 4408, 4408,
+    4518, 4518, 4518, 4569, 4569, 4569, 4661, 4661, 4661, 4768, 4768, 4768, 4866, 4866, 4866, 4950, 4950, 4950, 5011, 5011, 5011, 5087, 5087, 5087,
+    5154, 5154, 5154, 5232, 5232, 5232, 5293, 5293, 5293, 5369, 5369, 5369, 5436, 5436, 5436, 5514, 5514, 5514, 5590, 5590, 5590, 5677, 5677, 5677,
+    5759, 5759, 5759, 5810, 5810, 5810, 5857, 5857, 5857, 5914, 5914, 5914, 5957, 5957, 5957, 6023, 6023, 6023, 6077, 6077, 6077, 6098, 6098, 6098,
+    6107, 6107, 6107, 6120, 6120, 6120, 6137, 6137, 6137, 6150, 6150, 6150, 6163, 6163, 6163, 6174, 6174, 6174, 6186, 6186, 6186, 6205, 6205, 6205,
+    6225, 6225, 6225, 6229, 6229, 6229, 6246, 6246, 6246, 6265, 6265, 6265, 6278, 6278, 6278, 6297, 6297, 6297, 6356, 6356, 6356, 6415, 6415, 6415,
+    6426, 6426, 6426, 6441, 6441, 6441, 6469, 6469, 6469, 6489, 6489, 6489, 6518, 6518, 6518, 6535, 6535, 6535, 6552, 6552, 6552, 6563, 6563, 6563,
+    6595, 6595, 6595, 6604, 6604, 6604, 6621, 6621, 6621, 6634, 6634, 6634, 6634, 6634, 6634, 6645, 6645, 6645, 6660, 6660, 6660, 6675, 6675, 6675,
+    6694, 6694, 6694, 6707, 6707, 6707, 6645, 6645, 6645, 6718, 6718, 6718, 6740, 6740, 6740, 6759, 6759, 6759, 6660, 6660, 6660, 6772, 6772, 6772,
+    6795, 6795, 6795, 6812, 6812, 6812, 6833, 6833, 6833, 6844, 6844, 6844, 6857, 6857, 6857, 6868, 6868, 6868, 6894, 6894, 6894, 6924, 6924, 6924,
+    6940, 6979, 6979, 6995, 6995, 6995, 7023, 7023, 7023, 7031, 7031, 7031, 7040, 7040, 7040, 7053, 7053, 7053, 7066, 7066, 7066, 7080, 7080, 7080,
+    7101, 7101, 7101, 7124, 7124, 7124, 7158, 7158, 7158, 7190, 7190, 7190, 7216, 7216, 7216, 7225, 7225, 7225, 7237, 7237, 7237, 7252, 7252, 7252,
+    7272, 7272, 7272, 7289, 7289, 7289, 7306, 7306, 7306, 7321, 7321, 7321, 7338, 7338, 7338, 7353, 7353, 7353, 7368, 7368, 7368, 7382, 7382, 7382,
+    7395, 7395, 7395, 6265, 6265, 6265, 7424, 7424, 7424, 7437, 7437, 7437, 7456, 7456, 7456, 7460, 7504, 7504, 7531, 7571, 7571, 7594, 7594, 7594,
+    7611, 7611, 7611, 7632, 7632, 7632, 7636, 7636, 7636, 7666, 7666, 7666, 7683, 7683, 7683, 7699, 7699, 7699, 7710, 7710, 7710, 7739, 7739, 7739,
+    7758, 7758, 7758, 7778, 7778, 7778, 7802, 7802, 7802, 7827, 7827, 7827, 7876, 7876, 7876, 7917, 7917, 7917, 7949, 7949, 7949, 7958, 7958, 7958,
+    7979, 7979, 7979, 8000, 8000, 8000, 8021, 8021, 8021, 8059, 8109, 8109, 8141, 8141, 8141, 8169, 8169, 8169, 8190, 8190, 8190, 8230, 8230, 8230,
+    8262, 8262, 8262, 8277, 8277, 8277, 8308, 8308, 8308, 8339, 8339, 8339, 8366, 8366, 8366, 8397, 8397, 8397, 8428, 8428, 8428, 8455, 8455, 8455,
+    8460, 8460, 8460, 8493, 8493, 8493, 8526, 8526, 8526, 8545, 8545, 8545, 8549, 8549, 8549, 8574, 8611, 8611, 8643, 8680, 8680, 8694, 8694, 8694,
+    8709, 8709, 8709, 8730, 8730, 8730, 8734, 8734, 8734, 8747, 8747, 8747, 8777, 8777, 8777, 8788, 8788, 8788, 8805, 8805, 8805, 8816, 8816, 8816,
+    8823, 8823, 8823, 8849, 8849, 8849, 8862, 8862, 8862, 8879, 8879, 8879, 8886, 8886, 8886, 8904, 8904, 8904, 8919, 8919, 8919, 8940, 8940, 8940,
+    8965, 8965, 8965, 8988, 8988, 8988, 9016, 9016, 9016, 9033, 9033, 9033, 9049, 9049, 9049, 9086, 9086, 9086, 9108, 9108, 9108, 9144, 9191, 9191,
+    9230, 9230, 9230, 9245, 9245, 9245, 9275, 9275, 9275, 9302, 9302, 9302, 9313, 9313, 9313, 9329, 9329, 9329, 9361, 9361, 9361, 9376, 9376, 9376,
+    9389, 9389, 9389, 9394, 9394, 9394, 9407, 9407, 9407, 9439, 9439, 9439, 9469, 9469, 9469, 9489, 9489, 9489, 9496, 9496, 9496, 9522, 9522, 9522,
+    9537, 9537, 9537, 9544, 9544, 9544, 9561, 9561, 9561, 9597, 9597, 9597, 9612, 9612, 9612, 9626, 9626, 9626, 9648, 9690, 9690, 9717, 9717, 9717,
+    9728, 9728, 9728, 9792, 9792, 9792, 9853, 9853, 9853, 9910, 9910, 9910, 9961, 9961, 9961, 10015, 10015, 10015, 10063, 10063, 10063, 10095, 10095, 10095,
+    10131, 10131, 10131, 10179, 10179, 10179, 10235, 10235, 10235, 10297, 10297, 10297, 10345, 10345, 10345, 10395, 10395, 10395, 10419, 10419, 10419, 10455, 10455, 10455,
+    10499, 10499, 10499, 10539, 10539, 10539, 10592, 10592, 10592, 10620, 10620, 10620, 10670, 10670, 10670, 10706, 10706, 10706, 10753, 10753, 10753, 10810, 10810, 10810,
+    2028, 2028, 2028, 10852, 10852, 10852, 10869, 10869, 10869, 10886, 10886, 10886, 10916, 10916, 10916, 10931, 10931, 10931, 10948, 10948, 10948, 10965, 10965, 10965,
+    10976, 10976, 10976, 10989, 10989, 10989, 11002, 11002, 11002, 11028, 11028, 11028, 11041, 11041, 11041, 11064, 11064, 11064, 11080, 11080, 11080, 11094, 11094, 11094,
+    11155, 11155, 11155, 11234, 11234, 11234, 11251, 11251, 11251, 11325, 11325, 11325, 11400, 11400, 11400, 11457, 11457, 11457, 11515, 11515, 11515, 11542, 11542, 11542,
+    11585, 11585, 11585, 11604, 11604, 11604, 11623, 11623, 11623, 11658, 11658, 11658, 11678, 11678, 11678, 11702, 11702, 11702, 11725, 11725, 11725, 11772, 11772, 11772,
+    11800, 11800, 11800, 11864, 11864, 11864, 11907, 11907, 11907, 11919, 11919, 11919, 12000, 12000, 12000, 12065, 12065, 12065, 12148, 12148, 12148, 12208, 12208, 12208,
+    12264, 12264, 12264, 12322, 12322, 12322, 12345, 12345, 12345, 7636, 7636, 7636, 12369, 12369, 12369, 12391, 12391, 12391, 12422, 12422, 12422, 12454, 12454, 12454,
+    12471, 12471, 12471, 12454, 12454, 12454, 12497, 12497, 12497, 12531, 12531, 12531, 12556, 12556, 12556, 12574, 12574, 12574, 12596, 12596, 12596, 12609, 12609, 12609,
+    12647, 12647, 12647, 12669, 12669, 12669, 12692, 12692, 12692, 12725, 12725, 12725, 12754, 12754, 12754, 12775, 12775, 12775, 12799, 12799, 12799, 12816, 12816, 12816,
+    12835, 12835, 12835, 12867, 12867, 12867, 12893, 12893, 12893, 12938, 12938, 12938, 12953, 12953, 12953, 12972, 12972, 12972, 13053, 13053, 13053, 13095, 13095, 13095,
+    13123, 13123, 13123, 13143, 13143, 13143, 13167, 13167, 13167, 13190, 13190, 13190, 13218, 13218, 13218, 13259, 13259, 13259, 13338, 13338, 13338, 13381, 13381, 13381,
+    13453, 13453, 13453, 13533, 13533, 13533, 13587, 13587, 13587, 13666, 13666, 13666, 13738, 13738, 13738, 13808, 13808, 13808, 13825, 13825, 13825, 13832, 13832, 13832,
+    8879, 8879, 8879, 13837, 13837, 13837, 13848, 13848, 13848, 13854, 13854, 13854, 13865, 13865, 13865, 13880, 13880, 13880, 13913, 13913, 13913, 13926, 13926, 13926,
+    13952, 13952, 13952, 13972, 13972, 13972, 14003, 14003, 14003, 14013, 14013, 14013, 14034, 14034, 14034, 14049, 14049, 14049, 14079, 14079, 14079, 14097, 14097, 14097,
+    14112, 14112, 14112, 14131, 14131, 14131, 14146, 14146, 14146, 14167, 14167, 14167, 14193, 14193, 14193, 14221, 14221, 14221, 14241, 14241, 14241, 14265, 14265, 14265,
+    14301, 14301, 14301, 14329, 14329, 14329, 14359, 14359, 14359, 14378, 14378, 14378, 14406, 14406, 14406, 9275, 9275, 9275, 14421, 14421, 14421, 14430, 14430, 14430,
+    14447, 216, 216, 14477, 14477, 14477, 14494, 14494, 14494, 14509, 14509, 14509, 14535, 14535, 14535, 14550, 14550, 14550, 14565, 14565, 14565, 14631, 14631, 14631,
+    14664, 14664, 14664, 1141, 1141, 1141, 14686, 14686, 14686, 14706, 14737, 14737, 14758, 14758, 14758, 14773, 14773, 14773, 14777, 14777, 14777, 14782, 14782, 14782,
+    14803, 14803, 14803, 14822, 14822, 14822, 2028, 2028, 2028, 14831, 14831, 14831, 14899, 14899, 14899, 14918, 14918, 14918, 14933, 14933, 14933, 14955, 14955, 14955,
+    14970, 14970, 14970, 14989, 14989, 14989, 15008, 15008, 15008, 15025, 15025, 15025, 15034, 15034, 15034, 15054, 15089, 15089, 15104, 15137, 15137, 15150, 15185, 15185,
+    15200, 15233, 15233, 15246, 15273, 15293, 15303, 15303, 15303, 15322, 15355, 15355, 15369, 15400, 15400, 15412, 15412, 15412, 15475, 15475, 15475, 15512, 15512, 15512,
+    15539, 15539, 15539, 15577, 15577, 15577, 15615, 15615, 15615, 15628, 15628, 15628, 15669, 15669, 15669, 15686, 15686, 15686, 15759, 15759, 15759, 15807, 15807, 15807,
+    15877, 15877, 15877, 15927, 15927, 15927, 15990, 15990, 15990, 16046, 16046, 16046, 16090, 16090, 16090, 16101, 16101, 16101, 16110, 16110, 16110, 16141, 16141, 16141,
+    16185, 16185, 16185, 16227, 16227, 16227, 16261, 16261, 16261, 16306, 16306, 16306, 16313, 16313, 16313, 16336, 16336, 16336, 16371, 16371, 16371, 16380, 16380, 16380,
+    16405, 16405, 16405, 16433, 16433, 16433, 16469, 16469, 16469, 16538, 16538, 16538, 16565, 16565, 16565, 16627, 16627, 16627, 16663, 16663, 16663, 16698, 16698, 16698,
+    16705, 16705, 16705, 16722, 16722, 16722, 16743, 16743, 16743, 16777, 16777, 16777, 16800, 16800, 16800, 16840, 16840, 16840, 16863, 16863, 16863, 16910, 16910, 16910,
+    17022, 17022, 17022, 17097, 17097, 17097, 17168, 17168, 17168, 17178, 17204, 17204, 17219, 17261, 17261, 17282, 216, 216, 17324, 17388, 17425, 17453, 17514, 17548,
+    17575, 17575, 17575, 17595, 17595, 17595, 17603, 17603, 17603, 17635, 17635, 17635, 17647, 17647, 17647, 17658, 17658, 17658, 17684, 17704, 17704, 17713, 17731, 17731,
+    17738, 17738, 17738, 17750, 17750, 17750, 17767, 17767, 17767, 17771, 17771, 17771, 17801, 17801, 17801, 17885, 17885, 17885, 17915, 17996, 17996, 18049, 18110, 18110,
+    18137, 18195, 18195, 18224, 18300, 18300, 18332, 18419, 18419, 18471, 18547, 18547, 18580, 18609, 18609, 18626, 1157, 1157, 18647, 18647, 18647, 18609, 18609, 18609,
+    18660, 18609, 18609, 18707, 18707, 18707, 18718, 18718, 18718, 18731, 18731, 18731, 18740, 18775, 18775, 18788, 18788, 18788, 18797, 18821, 18821, 18834, 18856, 18856,
+    18869, 18894, 18894, 18910, 18910, 18910, 18925, 18925, 18925, 18938, 18938, 18938, 18951, 18970, 18970, 18980, 18980, 18980, 18991, 18991, 18991, 19006, 19040, 19040,
+    19055, 19055, 19055, 19070, 19070, 19070, 19081, 19081, 19081, 19092, 19092, 19092, 19105, 19105, 19105, 19114, 19134, 19134, 19145, 19145, 19145, 19158, 19158, 19158,
+    19177, 19177, 19177, 18910, 18910, 18910, 19192, 19192, 19192, 19210, 19210, 19210, 19227, 19247, 19247, 19262, 19262, 19262, 19271, 19271, 19271, 19287, 19287, 19287,
+    19296, 19296, 19296, 19309, 19105, 19105, 19335, 19335, 19335, 19352, 19352, 19352, 19374, 19374, 19374, 19400, 19400, 19400, 19427, 19427, 19427, 19505, 19505, 19505,
+    19564, 19564, 19564, 19620, 19620, 19620, 19684, 19684, 19684, 19716, 19716, 19716, 19735, 19735, 19735, 19756, 19756, 19756, 19794, 19794, 19794, 19830, 19830, 19830,
+    19835, 19835, 19835, 19855, 19855, 19855, 19878, 19878, 19878, 19897, 19897, 19897, 19917, 19917, 19917, 19957, 19957, 19957, 19981, 20025, 20025, 20054, 20054, 20054,
+    20111, 20111, 20111, 20190, 20190, 20190, 20275, 20275, 20275, 20357, 20357, 20357, 20444, 20444, 20444, 20518, 20518, 20518, 20591, 20591, 20591, 20616, 20616, 20616,
+    20707, 20707, 20707, 20718, 20718, 20718, 11585, 11585, 11585, 20733, 20733, 20733, 20758, 20758, 20758, 20769, 20769, 20769, 20788, 20788, 20788, 20805, 20805, 20805,
+    20817, 20817, 20817, 20841, 20841, 20841, 20866, 20866, 20866, 4123, 4123, 4123, 20883, 20883, 20883, 20890, 20890, 20890, 20902, 20957, 20957, 20993, 20993, 20993,
+    21020, 21035, 21035, 21045, 21045, 21045, 21062, 21062, 21062, 21075, 21075, 21075, 21090, 21090, 21090, 21101, 21101, 21101, 21108, 21108, 21108, 21123, 21123, 21123,
+    21138, 21138, 21138, 21161, 21161, 21161, 21176, 21176, 21176, 21189, 21189, 21189, 21204, 21204, 21204, 21229, 21229, 21229, 21250, 21250, 21250, 21271, 21317, 21317,
+    21346, 21346, 21346, 21367, 21416, 21416, 21446, 21446, 21446, 21461, 21461, 21461, 21487, 21487, 21487, 21500, 21500, 21500, 16698, 16698, 16698, 21517, 21517, 21517,
+    21532, 21552, 21552, 21565, 21565, 21565, 21582, 21611, 21611, 21637, 21637, 21637, 216, 216, 216, 16698, 16698, 16698, 10916, 10916, 10916, 21656, 21656, 21656,
+    21665, 21665, 21665, 21689, 21689, 21689, 21704, 21704, 21704, 21719, 21719, 21719, 21732, 21818, 21879, 21923, 22014, 22014, 22043, 22133, 22207, 22264, 22264, 22264,
+    22274, 22274, 22274, 22288, 22288, 22288, 22313, 22313, 22313, 18775, 18775, 18775, 22343, 22343, 22343, 22358, 22358, 22358, 22382, 22382, 22382, 22399, 22399, 22399,
+    22420, 22420, 22420, 22452, 22452, 22452, 22465, 22465, 22465, 22480, 22480, 22480, 22508, 22508, 22508, 22508, 22508, 22508, 22525, 22525, 22525, 22595, 22595, 22595,
+    22666, 22666, 22666, 22751, 22751, 22751, 22759, 22759, 22759, 22771, 22771, 22771, 22794, 22794, 22794, 22830, 22830, 22830, 22864, 22864, 22864, 22889, 22889, 22889,
+    22913, 22913, 22913, 22945, 22945, 22945, 22963, 22963, 22963, 23015, 23015, 23015, 23037, 23037, 23037, 23049, 23049, 23049, 23062, 23062, 23062, 23130, 23130, 23130,
+    23149, 23149, 23149, 23187, 23187, 23187, 23213, 23213, 23213, 23238, 23238, 23238, 23308, 23308, 23308, 23371, 23371, 23371, 23426, 23426, 23426, 23443, 23443, 23443,
+    23471, 23471, 23471, 23546, 23546, 23546, 23582, 23582, 23582, 23604, 23604, 23604, 23621, 23621, 23621, 23653, 23653, 23653, 23679, 23679, 23679, 23718, 23718, 23718,
+    23733, 23733, 23733, 23763, 23763, 23763, 23784, 23784, 23784, 23849, 23849, 23849, 23933, 23933, 23933, 24004, 24004, 24004, 24045, 24045, 24045, 24103, 24103, 24103,
+    24124, 24124, 24124, 24150, 24150, 24150, 24219, 24219, 24219, 24279, 24279, 24279, 24296, 24296, 24296, 24315, 68, 68, 24356, 24356, 24356, 24386, 24429, 24429,
+    14706, 14737, 14737, 2028, 2028, 2028, 24449, 24449, 24449, 24466, 24466, 24466, 24481, 24481, 24481, 24496, 24518, 24518, 24531, 24531, 24531, 24544, 24544, 24544,
+    24557, 24557, 24557, 24589, 24589, 24589, 24596, 24596, 24596, 24628, 24628, 24628, 24647, 24647, 24647, 24666, 24666, 24666, 24688, 24688, 24688, 24709, 2017, 2017,
+    24745, 24745, 24745, 24771, 24771, 24771, 24797, 24797, 24797, 24823, 24823, 24823, 24840, 24865, 24865, 24879, 24924, 24924, 24950, 24950, 24950, 24961, 24961, 24961,
+    24971, 24971, 24971, 24984, 25007, 25024, 1991, 1991, 1991, 25029, 25029, 25029, 25118, 25118, 25118, 25130, 25130, 25130, 25154, 25154, 25154, 25173, 25173, 25173,
+    25215, 25215, 25215, 25239, 25239, 25239, 25260, 25260, 25260, 25277, 25277, 25277, 19092, 19092, 19092, 25294, 25294, 25294, 25328, 25343, 25343, 25350, 25350, 25350,
+    25375, 25375, 25375, 25412, 25412, 25412, 25431, 25431, 25431, 25463, 25463, 25463, 25479, 25479, 25479, 25505, 25505, 25505, 25522, 25522, 25522, 25543, 25581, 25581,
+    25610, 25610, 25610, 25636, 25636, 25636, 25647, 25647, 25647, 25664, 25664, 25664, 25722, 25722, 25722, 25793, 25793, 25793, 25863, 25863, 25863, 25889, 25889, 25889,
+    25900, 25900, 25900, 25982, 25982, 25982, 26013, 26013, 26013, 26020, 26020, 26020, 26083, 26083, 26083, 26173, 26173, 26173, 26225, 26225, 26225, 26269, 26269, 26269,
+    26340, 26340, 26340, 26425, 26425, 26425, 26457, 26457, 26457, 26526, 26526, 26526, 26556, 26556, 26556, 26602, 26602, 26602, 26651, 26651, 26651, 26690, 26690, 26690,
+    26800, 26800, 26800, 26911, 26911, 26911, 27022, 27022, 27022, 27118, 27118, 27118, 27127, 27127, 27127, 27171, 27171, 27171, 27215, 27215, 27215, 27288, 27288, 27288,
+    27359, 27359, 27359, 27375, 27375, 27375, 27429, 27429, 27429, 27540, 27540, 27540, 27604, 27604, 27604, 27648, 27648, 27648, 27710, 27710, 27710, 27783, 27783, 27783,
+    27874, 27874, 27874, 27937, 27937, 27937, 27979, 27979, 27979, 28102, 28102, 28102, 28140, 28140, 28140, 28230, 28230, 28230, 28299, 28299, 28299, 28362, 28362, 28362,
+    28453, 28453, 28453, 28535, 28535, 28535, 28596, 28596, 28596, 28676, 28676, 28676, 28743, 28743, 28743, 28800, 28800, 28800, 28892, 28892, 28892, 28954, 28954, 28954,
+    4518, 4518, 4518, 29034, 29034, 29034, 29075, 29075, 29075, 29126, 29126, 29126, 29199, 29199, 29199, 29270, 29270, 29270, 29336, 29336, 29336, 29395, 29395, 29395,
+    29453, 29453, 29453, 29526, 29526, 29526, 29574, 29574, 29574, 29631, 29631, 29631, 29696, 29696, 29696, 29742, 29742, 29742, 29790, 29790, 29790, 29855, 29855, 29855,
+    29899, 29899, 29899, 29957, 29957, 29957, 30003, 30003, 30003, 30060, 30060, 30060, 30149, 30149, 30149, 30228, 30228, 30228, 30280, 30280, 30280, 30341, 30341, 30341,
+    30400, 30400, 30400, 30453, 30453, 30453, 30516, 30516, 30516, 30613, 30613, 30613, 30670, 30670, 30670, 30737, 30737, 30737, 30812, 30812, 30812, 30873, 30873, 30873,
+    30959, 30959, 30959, 31009, 31009, 31009, 31053, 31053, 31053, 31134, 31134, 31134, 31194, 31194, 31194, 31275, 31275, 31275, 31303, 31303, 31303, 31386, 31386, 31386,
+    31452, 31452, 31452, 31493, 31493, 31493, 31540, 31540, 31540, 31587, 31587, 31587, 31643, 31643, 31643, 31709, 31709, 31709, 31765, 31765, 31765, 31828, 31828, 31828,
+    31857, 31857, 31857, 31900, 31900, 31900, 31959, 31959, 31959, 32042, 32042, 32042, 32113, 32113, 32113, 32135, 32135, 32135, 32185, 32185, 32185, 32267, 32267, 32267,
+    32316, 32316, 32316, 32346, 32346, 32346, 32430, 32430, 32430, 32475, 32475, 32475, 32505, 32505, 32505, 32568, 32568, 32568, 32636, 32636, 32636, 32707, 32707, 32707,
+    32737, 32737, 32737, 32800, 32800, 32800, 32815, 32815, 32815, 32863, 32863, 32863, 32912, 32912, 32912, 32969, 32969, 32969, 33014, 33014, 33014, 33075, 33075, 33075,
+    33114, 33114, 33114, 33141, 33141, 33141, 33184, 33184, 33184, 33267, 33267, 33267, 33322, 33322, 33322, 33411, 33411, 33411, 33480, 33480, 33480, 33546, 33546, 33546,
+    33615, 33615, 33615, 33646, 33646, 33646, 33718, 33718, 33718, 33764, 33764, 33764, 33837, 33837, 33837, 33902, 33902, 33902, 33924, 33924, 33924, 33997, 33997, 33997,
+    34094, 34094, 34094, 6163, 6163, 6163, 34151, 34151, 34151, 34205, 34205, 34205, 34256, 34256, 34256, 34317, 34317, 34317, 34453, 34453, 34453, 34526, 34526, 34526,
+    34631, 34631, 34631, 34709, 34709, 34709, 34774, 34774, 34774, 34803, 34803, 34803, 34840, 34840, 34840, 34906, 34906, 34906, 34970, 34970, 34970, 35051, 35051, 35051,
+    35117, 35117, 35117, 35177, 35177, 35177, 35232, 35232, 35232, 35314, 35314, 35314, 35351, 35351, 35351, 35366, 35366, 35366, 35429, 35429, 35429, 35442, 35442, 35442,
+    35521, 35521, 35521, 35592, 35592, 35592, 35673, 35673, 35673, 35773, 35773, 35773, 35832, 35832, 35832, 35921, 35921, 35921, 36040, 36040, 36040, 36120, 36120, 36120,
+    36218, 36218, 36218, 36295, 36295, 36295, 36325, 36325, 36325, 36429, 36429, 36429, 36467, 36467, 36467, 36491, 36491, 36491, 36527, 36527, 36527, 36620, 36620, 36620,
+    36713, 36713, 36713, 36766, 36766, 36766, 36827, 36827, 36827, 36884, 36884, 36884, 36947, 36947, 36947, 37012, 37012, 37012, 37073, 37073, 37073, 37091, 37091, 37091,
+    37142, 37142, 37142, 37196, 37196, 37196, 37245, 37245, 37245, 37317, 37317, 37317, 37332, 37332, 37332, 37398, 37398, 37398, 37431, 37431, 37431, 37492, 37492, 37492,
+    37569, 37569, 37569, 37601, 37601, 37601, 37660, 37660, 37660, 37708, 37708, 37708, 37767, 37767, 37767, 37812, 37812, 37812, 37827, 37827, 37827, 37927, 37927, 37927,
+    37940, 37940, 37940, 37959, 37959, 37959, 38002, 38002, 38002, 38050, 38050, 38050, 38123, 38123, 38123, 38138, 38138, 38138, 38178, 38178, 38178, 38235, 38235, 38235,
+    38259, 38259, 38259, 38306, 38306, 38306, 38368, 38368, 38368, 38435, 38435, 38435, 38473, 38473, 38473, 38542, 38542, 38542, 38634, 38634, 38634, 38706, 38706, 38706,
+    38752, 38752, 38752, 38791, 38791, 38791, 38815, 38815, 38815, 38860, 38860, 38860, 38887, 38887, 38887, 38914, 38914, 38914, 38966, 38966, 38966, 39009, 39009, 39009,
+    39083, 39083, 39083, 39158, 39158, 39158, 39212, 39212, 39212, 39252, 39252, 39252, 39310, 39310, 39310, 39332, 39332, 39332, 39406, 39406, 39406, 39453, 39453, 39453,
+    39485, 39485, 39485, 39519, 39519, 39519, 39543, 39543, 39543, 39629, 39629, 39629, 39729, 39729, 39729, 39834, 39834, 39834, 39901, 39901, 39901, 39972, 39972, 39972,
+    40045, 40045, 40045, 40128, 40128, 40128, 40206, 40206, 40206, 40301, 40301, 40301, 40343, 40343, 40343, 40358, 40358, 40358, 40411, 40411, 40411, 40424, 40424, 40424,
+    40464, 40464, 40464, 40526, 40526, 40526, 40590, 40590, 40590, 40633, 40633, 40633, 40722, 40722, 40722, 40739, 40739, 40739, 40782, 40782, 40782, 40897, 40897, 40897,
+    40960, 40960, 40960, 41012, 41012, 41012, 41100, 41100, 41100, 41167, 41167, 41167, 41232, 41232, 41232, 41311, 41311, 41311, 41373, 41373, 41373, 41461, 41461, 41461,
+    41520, 41520, 41520, 41629, 41629, 41629, 41739, 41739, 41739, 41857, 41857, 41857, 41964, 41964, 41964, 42011, 42011, 42011, 42048, 42048, 42048, 42057, 42057, 42057,
+    42108, 42108, 42108, 42152, 42152, 42152, 42233, 42233, 42233, 42323, 42323, 42323, 42414, 42414, 42414, 42448, 42448, 42448, 42497, 42497, 42497, 42578, 42578, 42578,
+    42652, 42652, 42652, 42734, 42734, 42734, 42800, 42800, 42800, 42837, 42837, 42837, 42888, 42888, 42888, 42912, 42912, 42912, 42926, 42926, 42926, 42973, 42973, 42973,
+    43001, 43001, 43001, 43048, 43048, 43048, 43093, 43093, 43093, 43161, 43161, 43161, 43218, 43218, 43218, 43271, 43271, 43271, 43333, 43333, 43333, 43333, 43333, 43333,
+    43391, 43391, 43391, 43430, 43430, 43430, 43456, 43456, 43456, 43530, 43530, 43530, 43585, 43585, 43585, 43679, 43679, 43679, 43740, 43740, 43740, 43790, 43790, 43790,
+    43863, 43863, 43863, 43936, 43936, 43936, 43983, 43983, 43983, 44059, 44059, 44059, 44124, 44124, 44124, 44205, 44205, 44205, 44217, 44217, 44217, 44297, 44297, 44297,
+    4134, 4134, 4134, 44372, 44372, 44372, 44414, 44414, 44414, 44450, 44450, 44450, 44512, 44512, 44512, 44605, 44605, 44605, 10810, 10810, 10810, 44689, 44689, 44689,
+    44754, 44754, 44754, 44808, 44808, 44808, 44850, 44850, 44850, 44887, 44887, 44887, 44896, 44896, 44896, 44911, 44911, 44911, 44973, 44973, 44973, 45001, 45001, 45001,
+    45083, 45083, 45083, 45171, 45171, 45171, 45238, 45238, 45238, 45307, 45307, 45307, 45432, 45432, 45432, 45486, 45486, 45486, 45538, 45538, 45538, 45569, 45569, 45569,
+    45667, 45667, 45667, 45725, 45725, 45725, 45776, 45776, 45776, 45791, 45791, 45791, 45855, 45855, 45855, 45919, 45919, 45919, 45980, 45980, 45980, 46045, 46045, 46045,
+    46120, 46120, 46120, 46200, 46200, 46200, 46251, 46251, 46251, 46286, 46286, 46286, 46326, 46326, 46326, 46368, 46368, 46368, 46447, 46447, 46447, 46496, 46496, 46496,
+    46531, 46531, 46531, 46587, 46587, 46587, 46624, 46624, 46624, 46653, 46653, 46653, 9537, 9537, 9537, 46690, 46690, 46690, 46760, 46760, 46760, 46796, 46796, 46796,
+    46807, 46807, 46807, 46849, 46849, 46849, 46864, 46864, 46864, 46883, 46883, 46883, 46921, 46921, 46921, 46992, 46992, 46992, 47044, 47044, 47044, 47115, 47115, 47115,
+    47197, 47197, 47197, 9597, 9597, 9597, 47256, 47256, 47256, 47324, 47324, 47324, 47394, 47394, 47394, 47440, 47440, 47440, 47455, 47455, 47455, 47498, 47498, 47498,
+    47518, 47518, 47518, 47538, 47538, 47538, 8879, 8879, 8879, 47573, 47573, 47573, 47594, 47594, 47594, 47616, 47616, 47616, 47627, 47627, 47627, 47640, 47640, 47640,
+    47649, 47649, 47649, 11234, 11234, 11234, 18775, 18775, 18775, 47656, 47656, 47656, 47715, 47715, 47715, 47734, 47734, 47734, 17704, 17704, 17704, 17731, 17731, 17731,
+    47750, 47750, 47750, 47768, 47768, 47768, 47789, 47789, 47789, 47802, 47802, 47802, 47813, 47813, 47813, 47831, 47831, 47831, 47848, 47848, 47848, 47888, 47888, 47888,
+    47925, 47925, 47925, 47940, 47986, 47986, 48007, 21108, 21108, 48047, 48047, 48047, 48066, 48066, 48066, 48087, 48087, 48087, 48106, 48106, 48106, 48123, 48123, 48123,
+    6759, 6759, 6759, 48136, 48136, 48136, 48160, 48160, 48160, 48188, 48233, 48233, 48267, 48267, 48267, 48286, 48286, 48286, 48295, 48326, 48344, 48356, 48398, 48398,
+    48423, 48423, 48423, 48434, 48434, 48434, 48465, 48465, 48465, 48558, 48558, 48558, 48585, 48585, 48585, 48598, 48598, 48598, 48618, 48618, 48618, 48644, 48644, 48644,
+    48668, 48668, 48668, 48704, 48704, 48704, 48729, 48729, 48729, 48736, 48736, 48736, 48745, 48745, 48745, 48754, 48754, 48754, 48766, 48766, 48766, 48781, 48781, 48781,
+    2553, 2553, 2553, 48796, 48820, 48820, 48831, 48851, 48851, 48858, 48884, 48884, 48897, 48897, 48897, 48916, 48916, 48916, 48933, 48933, 48933, 48957, 49001, 49001,
+    49029, 49029, 49029, 49048, 49048, 49048, 49073, 49073, 49073, 49082, 49082, 49082, 49088, 49088, 49088, 49093, 49093, 49093, 49110, 49110, 49110, 49136, 49136, 49136,
+    49143, 49143, 49143, 49167, 49167, 49167, 49189, 49189, 49189, 49225, 49225, 49225, 49253, 49253, 49253, 49273, 49273, 49273, 49277, 49277, 49277, 49281, 49281, 49281,
+    49301, 49301, 49301, 49327, 49327, 49327, 49351, 49351, 49351, 49372, 49372, 49372, 49393, 49393, 49393, 49419, 49419, 49419, 49443, 49443, 49443, 49458, 49458, 49458,
+    49471, 49471, 49471, 49490, 49490, 49490, 49510, 49510, 49510, 49529, 49529, 49529, 49551, 49551, 49551, 49570, 49570, 49570, 49600, 49600, 49600, 49619, 49619, 49619,
+    49657, 49657, 49657, 49679, 49679, 49679, 45776, 45776, 45776, 49690, 49690, 49690, 49709, 49709, 49709, 49772, 49772, 49772, 49785, 49785, 49785, 49805, 49805, 49805,
+    49830, 49830, 49830, 49854, 49896, 49896, 6278, 49923, 49923, 49938, 9597, 9597, 49962, 49962, 49962, 49977, 49977, 49977, 49992, 216, 216, 50038, 50038, 50038,
+    50073, 50073, 50073, 50113, 50113, 50113, 50150, 50150, 50150, 50191, 50191, 50191, 50217, 50217, 50217, 50228, 50228, 50228, 50274, 50274, 50274, 50324, 50324, 50324,
+    2256, 2256, 2256, 50350, 50350, 50350, 50366, 50366, 50366, 50384, 50384, 50384, 50401, 50401, 50401, 50434, 50434, 50434, 22420, 22420, 22420, 50468, 50468, 50468,
+    50494, 50494, 50494, 50530, 50530, 50530, 50548, 50548, 50548, 50586, 50645, 50645, 50685, 50685, 50685, 50714, 50714, 50714, 50735, 50735, 50735, 50755, 50802, 50802,
+    50824, 50824, 50824, 50853, 50853, 50853, 50888, 50888, 50888, 50903, 50941, 50941, 50966, 50966, 50966, 50998, 50998, 50998, 6415, 6415, 6415, 51013, 51054, 51054,
+    51082, 51082, 51082, 51124, 51175, 51175, 51205, 51205, 51205, 51226, 51268, 51268, 51291, 51291, 51291, 416, 416, 416, 51304, 51304, 51304, 51345, 51377, 51377,
+    51400, 51400, 51400, 51422, 51422, 51422, 51444, 51444, 51444, 51480, 51480, 51480, 3028, 3028, 3028, 51498, 51538, 51538, 51563, 51608, 51608, 51647, 51647, 51647,
+    51689, 51689, 51689, 51723, 51723, 51723, 51762, 51762, 51762, 51799, 51799, 51799, 51818, 51818, 51818, 51845, 51897, 51897, 51943, 51943, 51943, 51983, 51983, 51983,
+    52030, 52030, 52030, 52056, 21189, 21189, 52093, 21189, 21189, 52124, 52124, 52124, 52144, 52186, 52186, 52209, 52261, 52261, 52294, 52294, 52294, 52320, 52320, 52320,
+    52337, 52337, 52337, 52373, 52373, 52373, 52392, 52392, 52392, 7306, 7306, 7306, 52429, 52476, 52476, 48729, 48729, 48729, 52505, 52505, 52505, 52533, 52574, 52574,
+    52596, 52596, 52596, 52624, 52624, 52624, 52655, 52655, 52655, 52684, 52731, 52731, 52773, 52816, 52816, 52856, 52856, 52856, 52891, 52891, 52891, 52926, 52966, 52966,
+    52987, 52987, 52987, 53023, 53059, 53059, 53084, 53084, 53084, 53103, 53103, 53103, 53122, 53122, 53122, 53146, 6077, 6077, 53192, 53218, 53218, 53231, 53231, 53231,
+    53263, 53263, 53263, 53295, 53295, 53295, 53316, 53316, 53316, 53341, 53341, 53341, 53360, 53410, 53410, 53438, 53438, 53438, 53453, 53453, 53453, 53484, 53484, 53484,
+    53509, 53539, 53539, 53556, 53556, 53556, 53586, 51444, 51444, 53647, 53647, 53647, 19262, 19262, 19262, 53675, 53722, 53722, 53745, 53745, 53745, 53772, 53810, 53810,
+    53839, 53839, 53839, 53864, 53864, 53864, 53883, 53883, 53883, 53910, 53910, 53910, 53919, 53919, 53919, 53930, 53930, 53930, 53943, 53943, 53943, 53966, 53966, 53966,
+    53996, 53996, 53996, 54018, 54018, 54018, 2043, 2043, 2043, 54054, 54054, 54054, 54138, 54138, 54138, 54170, 54170, 54170, 54196, 54196, 54196, 54205, 54205, 54205,
+    54214, 54214, 54214, 54221, 54221, 54221, 47986, 47986, 47986, 54248, 54248, 54248, 54282, 54282, 54282, 54308, 54346, 54346, 54371, 54371, 54371, 54400, 54445, 54445,
+    54477, 54477, 54477, 54497, 54497, 54497, 54527, 54527, 54527, 54553, 54553, 54553, 54579, 54579, 54579, 54622, 54622, 54622, 54654, 54654, 54654, 54705, 54705, 54705,
+    54751, 54751, 54751, 54779, 54779, 54779, 54819, 54819, 54819, 54832, 54832, 54832, 54845, 54845, 54845, 54876, 54876, 54876, 54891, 54891, 54891, 54914, 54914, 54914,
+    54945, 54945, 54945, 54969, 54969, 54969, 54989, 54989, 54989, 55015, 55015, 55015, 55039, 55039, 55039, 55075, 55075, 55075, 55094, 55094, 55094, 55117, 55117, 55117,
+    55132, 55132, 55132, 55152, 55152, 55152, 55165, 55165, 55165, 55176, 55176, 55176, 55201, 55201, 55201, 55221, 55221, 55221, 55277, 55277, 55277, 55301, 55301, 55301,
+    55314, 55314, 55314, 55359, 55359, 55359, 22751, 22751, 22751, 25375, 25375, 25375, 25412, 25412, 25412, 55368, 55368, 55368, 55420, 55420, 55420, 55431, 55431, 55431,
+    55446, 55446, 55446, 55459, 55459, 55459, 45538, 45538, 45538, 55470, 55470, 55470, 55480, 55480, 55480, 55491, 55491, 55491, 55491, 55491, 55491, 55500, 55500, 55500,
+    55530, 55530, 55530, 55543, 55543, 55543, 55571, 55571, 55571, 55599, 55599, 55599, 55612, 55612, 55612, 55639, 55639, 55639, 55669, 55669, 55669, 55682, 55682, 55682,
+    55689, 55689, 55689, 55710, 55710, 55710, 55737, 55737, 55737, 55758, 55800, 55800, 55827, 55827, 55827, 55844, 55844, 55844, 55844, 55844, 55844, 55865, 55897, 55897,
+    55906, 55906, 55906, 55929, 55929, 55929, 55944, 55944, 55944, 10965, 10965, 10965, 55961, 55961, 55961, 55974, 55974, 55974, 56010, 56010, 56010, 56017, 56017, 56017,
+    56047, 56047, 56047, 56058, 56058, 56058, 56078, 56078, 56078, 56102, 56102, 56102, 56119, 56119, 56119, 56130, 56130, 56130, 21552, 21552, 21552, 56141, 56141, 56141,
+    56146, 56146, 56146, 56156, 56156, 56156, 56173, 56173, 56173, 56194, 56194, 56194, 56264, 56264, 56281, 56285, 56285, 56285, 56317, 56317, 56317, 56347, 56347, 56347,
+    56373, 56373, 56373, 56397, 56397, 56397, 56411, 56411, 56411, 56439, 56439, 56439, 56453, 56453, 56453, 56511, 56511, 56511, 56547, 56547, 56547, 56583, 56583, 56583,
+    56590, 56590, 56590, 56611, 56611, 56611, 46796, 46796, 46796, 56634, 56634, 56634, 56733, 56733, 56733, 56837, 56837, 56837, 56916, 56916, 56916, 57025, 57025, 57025,
+    57120, 57120, 57120, 57206, 57206, 57206, 57282, 57282, 57282, 57293, 57293, 57293, 57340, 57340, 57340, 57402, 57402, 57402, 57453, 57453, 57453, 57504, 57504, 57504,
+    57531, 57531, 57531, 57564, 57564, 57564, 57585, 57585, 57585, 57660, 57660, 57660, 57736, 57736, 57736, 57760, 57760, 57760, 57852, 57852, 57852, 57881, 57881, 57881,
+    57906, 57906, 57906, 4068, 4068, 4068, 57921, 57921, 57921, 57940, 57940, 57940, 57947, 57947, 57947, 57971, 57971, 57971, 57995, 57995, 57995,
 };
-// Spanish: 39277 bytes of text.
+// Spanish: 40829 bytes of text.
 constexpr char Text_es[] =
     "\000ADQUISICI\303\223N\000{0} c\303\263digos\000{0} para RUN\000Siempre\000Amplitud\000Ampl.\000"
     "Amplitud limitada al l\303\255mite de la forma\000{0} V (m\303\241x {1}) nom.\000"
     "DISPOSICI\303\223N ANAL\303\223GICA\000DISPOSICI\303\223N\000Cero anal\303\263gico\000"
-    "Bode (FRA)\000Centrar canales\000Centrar\000Colores\000Cursores\000Decodificador\000Pantalla\000"
-    "Disposici\303\263n\000Rearmar \303\272nico\000Rearmar\000Restablecer desplazamiento\000"
-    "Restablecer desplaz.\000Guardar forma de onda CSV.gz\000Guardar CSV.gz\000"
-    "Guardar forma de onda RAW.gz\000Guardar RAW.gz\000Espectro FFT\000Ajustes FFT\000"
-    "AN\303\201LISIS\000Disparo 50%\000Todos los elementos restablecidos a la base\000"
+    "Cero anal\303\263g.\000Bode (FRA)\000Centrar canales\000Centrar\000Colores\000Cursores\000"
+    "Decodificador\000Pantalla\000Disposici\303\263n\000Rearmar \303\272nico\000Rearmar\000"
+    "Restablecer desplazamiento\000Restablecer desplaz.\000Guardar forma de onda CSV.gz\000"
+    "Guardar CSV.gz\000Guardar forma de onda RAW.gz\000Guardar RAW.gz\000Espectro FFT\000"
+    "Ajustes FFT\000AN\303\201LISIS\000Disparo 50%\000Todos los elementos restablecidos a la base\000"
     "Predeterminado\000Elemento\000Elemento restablecido a la base\000Fuente\000Restablecer todo\000"
     "Restabl. todo\000Restablecer elemento\000Restabl. elemento\000Esquema\000Estilo\000"
     "C\303\263digos DAC\000AWG: c\303\263digos DAC de la forma de onda 0-4095\000"
     "AWG: c\303\263digos DAC 0-4095\000C\303\263digos 8 bits\000"
     "AWG: c\303\263digos 0-4095 enviados como bytes del m\303\263dulo 0-255\000"
     "AWG: c\303\263digos 0-4095 como bytes 0-255\000ganancia\000intercalado\000PWM\000cero\000"
-    "Auto\000Cl\303\241sico: mantener ajusta\000Cl\303\241sico: mantener\000"
-    "R\303\241pido: pulsar ajusta\000R\303\241pido: pulsar\000Mantener 0 V\000"
+    "Auto\000Cl\303\241sico: mantener ajusta\000Cl\303\241sico: mantener\000Cl\303\241sico\000"
+    "R\303\241pido: pulsar ajusta\000R\303\241pido: pulsar\000R\303\241pido\000Mantener 0 V\000"
     "c\303\263digo mayor de 4095\000menos de 2 c\303\263digos\000menos de 20 c\303\263digos\000"
     "Archivo AWG\000{0}, {1} ptos\000archivo mayor de 64 KiB\000ARCHIVOS AWG\000"
     "L\303\255nea {0}: {1}\000l\303\255nea demasiado larga\000Cargado {0}: {1} puntos\000"
@@ -4332,11 +4589,10 @@ constexpr char Text_es[] =
     "Fuente con acoplamiento AC: ponga DC en CH1 y CH2\000Fuente en AC: ponga DC en CH1/CH2\000"
     "CSV decodificado ocupado: exportaci\303\263n en curso\000CSV ocupado: exportando\000"
     "CSV DECODE CANCELADO: APAGADO\000decodificando\000Decodificando el registro...\000"
-    "Decodificando...\000DETALLE  Up/Down desplazar  MENU/F4 atr\303\241s\000{0} ev. #{1}\000"
-    "Primero HOLD\000midiendo {0}%\000MENU: medir\000Sin eventos en este registro\000Sin eventos\000"
-    "sin resultado\000Fuente sin calibrar: sin umbral\000Fuente sin calibrar\000"
-    "velocidad incierta\000vel. incierta\000ninguno: {0}\000"
-    "Ninguna decodificaci\303\263n completa que guardar\012{0}\000"
+    "Decodificando...\000desplazar\000{0} ev. #{1}\000{0} tramas, {1} errores\000Primero HOLD\000"
+    "midiendo {0}%\000MENU: medir\000Sin eventos en este registro\000Sin eventos\000sin resultado\000"
+    "Fuente sin calibrar: sin umbral\000Fuente sin calibrar\000velocidad incierta\000"
+    "vel. incierta\000ninguno: {0}\000Ninguna decodificaci\303\263n completa que guardar\012{0}\000"
     "Decodificador inactivo: nada que guardar\000Decodif. inactivo: nada\000"
     "Resultado decodificado ilegible: no guardado\000Resultado ilegible\000"
     "Guardando CSV: {0} {1} ev., registro {2}\000Umbral fuera del rango de la fuente\000"
@@ -4374,9 +4630,9 @@ constexpr char Text_es[] =
     "tecla\000rango\000El mult\303\255metro no confirm\303\263 el comando de {0}\000"
     "F\303\241brica: DAC <1kHz\000{0}, ahora {1}\000PWM siempre\000Ciclo de trabajo\000"
     "Ciclo trab.\000Activado\000IBM\000Segmentos\000F\303\241brica\000Campo\000"
-    "Frecuencia limitada al m\303\241ximo de la forma\000Borrador\000{0} (m\303\241x {1})\000"
-    "FRECUENCIA\000Del contador\000Capacidad\000Capac.\000Continuidad\000Contin.\000Corriente CA\000"
-    "A CA\000Corriente CC\000A CC\000Diodo\000Diodo + pitido\000Miliamperios CA\000mA CA\000"
+    "Frecuencia limitada al m\303\241ximo de la forma\000{0} (m\303\241x {1})\000FRECUENCIA\000"
+    "Del contador\000Capacidad\000Capac.\000Continuidad\000Contin.\000Corriente CA\000A CA\000"
+    "Corriente CC\000A CC\000Diodo\000Diodo + pitido\000Miliamperios CA\000mA CA\000"
     "Miliamperios CC\000mA CC\000Milivoltios CA\000mV CA\000Milivoltios CC\000mV CC\000"
     "Resistencia\000Resist.\000Termopar\000Tensi\303\263n CA\000V CA\000Tensi\303\263n CC\000V CC\000"
     "Aplique la referencia a la punta\000Aplique {0} a la punta de CH{1}\000"
@@ -4396,31 +4652,41 @@ constexpr char Text_es[] =
     "Otra vez a GND\000Guarde o cancele el resultado\000{0} c\303\263digos (m\303\241s de 110)\000"
     "{0} c\303\263digos (menos de 40)\000Paso\000CH{0} masa\000CH{0} referencia\000"
     "CH{0}: punta a GND otra vez\000CH{0}: otra vez a GND\000CH{0} revisi\303\263n\000"
-    "CH{0} esperando referencia\000CH{0} espera ref.\000Inestable\000Aplicado {0}\000"
-    "Aplicado {0}, {1} ptos a {2}\000"
+    "CH{0} esperando referencia\000CH{0} espera ref.\000Inestable\000Aplicado {0}, {1} ptos a {2}\000"
     "Generador inactivo: frecuencia sobre el l\303\255mite del DAC con este reloj\000"
     "Generador inactivo: frec. > l\303\255mite DAC\000"
     "Generador detenido: error de transferencia DMA\000Generador detenido: error DMA\000"
     "Generador detenido: subdesbordamiento del DAC\000Generador detenido: DAC vac\303\255o\000"
-    "Fija\000DISPOSICI\303\223N DEL GENERADOR\000SIN ACK\000GEN {0}\000"
-    "GEN {0} {1}, ADC m\303\241x /2\000GEN {0} {1}\000GEN activo\000ERROR DE SALIDA\000"
-    "ERROR SALIDA\000{0} ptos\000VISTA PREVIA\000FRECUENCIA DE REPETICI\303\223N\000"
-    "FREC. REPETICI\303\223N\000ENVIANDO\000FRECUENCIA AJUSTADA\000FREC. AJUSTADA\000"
+    "Fija\000ZT703S, salida DAC\000ZT703S, DAC\000ZT706S, m\303\263dulo generador\000"
+    "ZT706S, m\303\263dulo\000DISPOSICI\303\223N DEL GENERADOR\000"
+    "{0} hasta {1} en este modelo, aplicado {2}\000{0} hasta {1}, aplicado {2}\000"
+    "{0} m\303\241x. {1}, aplic. {2}\000{0} hasta {1} en este modelo, en el l\303\255mite\000"
+    "{0} hasta {1}, en el l\303\255mite\000{0} m\303\241x. {1}, l\303\255mite\000SIN ACK\000"
+    "GEN {0}\000GEN {0} {1}, ADC m\303\241x /2\000GEN {0} {1}\000GEN activo\000ERROR DE SALIDA\000"
+    "ERROR SALIDA\000SALIDA OFF\000OFF\000SALIDA ON\000ON\000{0} ptos\000ENVIANDO\000GEN\000"
     "Cero por hardware\000Mantenga ambas entradas del osciloscopio a masa\000CERO POR HARDWARE\000"
     "Cero: entradas a masa. Ganancia: ref. CC\000Cero: a masa. Gan.: ref. CC\000"
     "Voltios en la punta, atenuaci\303\263n una vez\000Voltios en la punta\000"
     "Offset ADC HIGH, nuevos registros CH1\000Offset ADC HIGH\000"
     "Datos USB solo a 200 MHz, sin reinicio\000USB solo a 200 MHz\000"
     "USB / salida activa impiden autoapagado\000USB/salida impiden autoapagado\000"
-    "AUTO y F2/F4 mantenidas en Osciloscopio\000AUTO y F2/F4 mantenidas\000Retardo\000Retardado\000"
-    "{0} d\303\255gitos\000Lecturas m\303\255n.\000Lect. m\303\255n.\000"
-    "HOLD auto omite valores casi cero en V/A/F\000HOLD: cuenta atr\303\241s y luego una lectura\000"
-    "HOLD: la lectura al pulsar la tecla\000HOLD: espera una lectura estable\000Umbral de rearme\000"
-    "Umbral rearme\000Retenci\303\263n\000Estable\000Banda estable\000Banda est.\000"
-    "Tiempo estable\000T. estable\000HOLD\000Umbral de cero\000Umbral cero\000IMAGEN\000"
-    "{0}, activo\000{0}, activo sin calibrar\000Auto: CH1, 10/25 ns\000"
-    "Auto: reglas de f\303\241brica\000Auto: f\303\241brica\000Offset de intercalado cancelado\000"
-    "Offset cancelado\000No se puede guardar el offset de intercalado\000Error al guardar offset\000"
+    "AUTO y F2/F4 mantenidas en Osciloscopio\000AUTO y F2/F4 mantenidas\000ajustar, al instante\000"
+    "ajustar\000Rango auto\000cancelar\000cambiar\000cambiar el atajo marcado\000cambiar atajo\000"
+    "elegir\000d\303\255gito\000Editar\000error anterior / siguiente\000error\000trama\000"
+    "detalle de trama\000detalle\000lista completa\000lista\000Mantener {0}\000Mant. {0}\000"
+    "conservar\000registro\000Siguiente\000Sig.\000siguiente\000sig.\000abrir\000abre el marcado\000"
+    "abre\000opci\303\263n\000salida\000Desplazar\000Despl.\000Rango\000Cero\000Restablecer vista\000"
+    "Restabl.\000fila\000ejecutar\000aplicar ya\000ya\000Tiempo/div\000t/div\000valor\000"
+    "vista {0} de {1}\000vista {0}/{1}\000V/div\000Espera 1 s\000Ventana\000ventana {0}\000"
+    "L\303\255nea cero\000Retardo\000Retardado\000{0} d\303\255gitos\000Lecturas m\303\255n.\000"
+    "Lect. m\303\255n.\000HOLD auto omite valores casi cero en V/A/F\000"
+    "HOLD: cuenta atr\303\241s y luego una lectura\000HOLD: la lectura al pulsar la tecla\000"
+    "HOLD: espera una lectura estable\000Umbral de rearme\000Umbral rearme\000Retenci\303\263n\000"
+    "Estable\000Banda estable\000Banda est.\000Tiempo estable\000T. estable\000HOLD\000"
+    "Umbral de cero\000Umbral cero\000IMAGEN\000Generador\000{0}, activo\000"
+    "{0}, activo sin calibrar\000Auto: CH1, 10/25 ns\000Auto: reglas de f\303\241brica\000"
+    "Auto: f\303\241brica\000Offset de intercalado cancelado\000Offset cancelado\000"
+    "No se puede guardar el offset de intercalado\000Error al guardar offset\000"
     "Entrada en el l\303\255mite del ADC: CH1 a masa, no guardado\000"
     "L\303\255mite ADC: CH1 a masa\000Offset de intercalado interrumpido: no guardado\000"
     "Offset interrumpido\000Sin registros: offset de intercalado no guardado\000"
@@ -4429,15 +4695,22 @@ constexpr char Text_es[] =
     "Offset de intercalado fuera de rango: no guardado\000Offset fuera de rango\000CH2 activo\000"
     "DAC gen.\000Roll\000modo de reloj\000prueba\000{0}, espera: {1}\000Invertir\000MCU en vivo\000"
     "MCU vivo\000MCU al arrancar\000MCU inicio\000Fijar \302\260C\000{0} --\000{0} {1} \302\260C\000"
-    "Posici\303\263n {0}\000Personalizado\000Pers.\000DAC propio {0}-{1}\000"
-    "DAC {0}-{1}, etiqueta de f\303\241brica {2}V\000DAC {0}-{1}, etiqueta {2}V\000Dedicado\000"
-    "Alto\000Bajo\000Amplitud {0} V, nominal del m\303\263dulo\000"
-    "Ampl. {0} V, nominal m\303\263dulo\000"
-    "Nivel l\303\263gico PWM, etiqueta de f\303\241brica {0}V\000PWM l\303\263gico, etiqueta {0}V\000"
-    "Bloqueado\000{0} err.\000duraci\303\263n\000error\000manual\000cambio de modo\000camb. modo\000"
-    "terminada\000apagado\000memoria llena\000mem. llena\000Estimaci\303\263n\000Evento\000"
-    "Banda de evento\000Banda evento\000Intervalo\000"
-    "Un registro cada vez que la lectura sale de su banda\000"
+    "Ajustar la tarjeta elegida\000Ajustar tarjeta\000Autoajuste\000Cerrar\000Predet.\000Editando\000"
+    "Edit.\000Exportar\000Archivos\000Ir a {0}\000TECLAS\000Ayuda\000MANTENER {0}\000Instrumentos\000"
+    "TECLA\000Teclas\000funci\303\263n siguiente\000l\303\255nea siguiente\000modo siguiente\000"
+    "P\303\241gina de lecturas siguiente\000Lecturas sig.\000traza siguiente\000"
+    "Panel de la tarjeta elegida\000Panel de tarjeta\000Restaurar\000Captura de pantalla\000"
+    "Captura\000Atajos\000Ver para\000PULSAR\000Esta fila\000Fila\000Valor\000"
+    "Zoom y desplazamiento\000Zoom/desplaz.\000Posici\303\263n {0}\000Personalizado\000Pers.\000"
+    "DAC propio {0}-{1}\000Dedicado\000Alto\000Bajo\000"
+    "Nivel: c\303\263digos DAC {0}-{1}, no son voltios calibrados\000"
+    "DAC {0}-{1}, no son voltios calibrados\000DAC {0}-{1}, sin calibrar\000"
+    "Pasos de {0} V. Niveles de salida nominales en este modelo.\000Pasos de {0} V, nominal\000"
+    "Nivel l\303\263gico PWM, no son voltios calibrados\000"
+    "PWM l\303\263gico, no son voltios calibrados\000PWM l\303\263gico, sin calibrar\000Bloqueado\000"
+    "{0} err.\000duraci\303\263n\000manual\000cambio de modo\000camb. modo\000terminada\000"
+    "apagado\000memoria llena\000mem. llena\000Estimaci\303\263n\000Evento\000Banda de evento\000"
+    "Banda evento\000Intervalo\000Un registro cada vez que la lectura sale de su banda\000"
     "Registro al salir la lectura de su banda\000"
     "Una fila por intervalo: m\303\255n, m\303\241x, prom\000"
     "Fila por intervalo: m\303\255n, m\303\241x, prom\000"
@@ -4461,21 +4734,23 @@ constexpr char Text_es[] =
     "Intercambiar\000Intercambiar requiere atenuaciones iguales\000Requiere atenuaciones iguales\000"
     "Intercambie las sondas, ambas en la fuente\000CH{0} a CH{1}\000RMS CA\000"
     "Amplitud (Alto - Bajo)\000Ampl. (alto-bajo)\000Bajo (m\303\255nimo robusto)\000"
-    "Bajo (robusto)\000Frecuencia por hardware / FCNT\000Frec. hardware / FCNT\000M\303\241ximo\000"
-    "Media\000M\303\255nimo\000Medir sobre\000Medir en\000Pico a pico\000Pico-pico\000Periodo\000"
+    "Bajo (robusto)\000Frecuencia por hardware / FCNT\000Frec. FCNT\000M\303\241ximo\000Media\000"
+    "M\303\255nimo\000Medir sobre\000Medir en\000Pico a pico\000Pico-pico\000Periodo\000"
     "Pulsos (flancos ascendentes)\000Pulsos (flancos asc.)\000RMS\000Alto (m\303\241ximo robusto)\000"
     "Alto (robusto)\000MEDICI\303\223N\000MEDICIONES\000Midiendo...\000Anal\303\263gico\000"
     "Gr\303\241fico de barras\000Barra\000Unidad de la barra\000Unidad barra\000Colores base\000"
     "D\303\255gitos base\000Registro CSV\000NO V\303\201LIDO\000"
-    "Fuente de uni\303\263n fr\303\255a\000Uni\303\263n fr\303\255a\000EN VIVO\000"
-    "Uni\303\263n manual\000Uni\303\263n man.\000Medici\303\263n\000SIN VALOR\000SOBRECARGA\000"
-    "Rango {0}\000Rango\000Rango no disponible\000Relativo\000REL ref.: controlador\000"
-    "REL ref. {0}\000Restablecer estad\303\255sticas\000Borrar estad\303\255sticas\000"
-    "Serie 115200\000Registro de sesi\303\263n\000Registro sesi\303\263n\000OBSOLETO\000"
-    "Estad\303\255sticas\000Unidades de temperatura\000Unidades temp.\000Tipo de termopar\000"
-    "Tendencia\000Esperando\000Nivel de disparo y predisparo al 50%\000"
-    "50% requiere una captura de canal completa\000Predisparo 50%; el nivel requiere una captura\000"
-    "{0} min (antiguo)\000Modo\000M\303\241s \342\206\223\000"
+    "Fuente de uni\303\263n fr\303\255a\000Uni\303\263n fr\303\255a\000Amp. 10A\000Amp. mA\000"
+    "mV Temp.\000\316\251 Cont Cap\000\316\251 C\000"
+    "No conecte la toma {0} a una fuente de tensi\303\263n.\000EN VIVO\000Uni\303\263n manual\000"
+    "Uni\303\263n man.\000Medici\303\263n\000Mueva la punta roja a {0}\000SIN VALOR\000SOBRECARGA\000"
+    "Rango {0}\000Rango no disponible\000{0} lecturas/s\000{0}/s\000Relativo\000"
+    "REL ref.: controlador\000REL ref. {0}\000Restablecer estad\303\255sticas\000"
+    "Borrar estad\303\255sticas\000Serie 115200\000Registro de sesi\303\263n\000"
+    "Registro sesi\303\263n\000OBSOLETO\000Estad\303\255sticas\000Unidades de temperatura\000"
+    "Unidades temp.\000Tipo de termopar\000Tendencia\000Esperando\000"
+    "Nivel de disparo y predisparo al 50%\00050% requiere una captura de canal completa\000"
+    "Predisparo 50%; el nivel requiere una captura\000{0} min (antiguo)\000Modo\000"
     "360 MHz no iniciado: protecci\303\263n de arranque no disponible\000"
     "Hay un archivo abierto por USB\000Todo\000Las cuatro ranuras de perfil est\303\241n ocupadas\000"
     "Cualquier CC en una entrada se toma como offset\000Aplique el seno solicitado a CH1\000"
@@ -4686,14 +4961,16 @@ constexpr char Text_es[] =
     "Selecci\303\263n de cero no disponible / ocupada\000"
     "Zoom y desplazamiento requieren un registro Y-T\000Zoom y desplazamiento: no en Roll\000"
     "Zoom y desplazamiento restablecidos\000Siguiente {0}\000Ninguna captura completa\000"
-    "SIN DATOS\000Sin datos\000Sin capturas\000Ninguno\000No disponible\000No medido\000No\000"
-    "S\303\255\000fallo\000error al guardar; se conserva el anterior\000guardado\000"
-    "tiempo agotado\000APAGADA\000ENCENDIDA\000ACERCA DE\000APARIENCIA\000DISPOSITIVO\000PANTALLA\000"
-    "ARCHIVOS Y USB\000GANANCIA\000OFFSET DE INTERCALADO\000OFFSET INTERCAL.\000RENDIMIENTO\000"
-    "ENERG\303\215A\000CALIBRACI\303\223N DEL OSCILOSCOPIO\000CALIBRACI\303\223N\000"
+    "SIN DATOS\000Sin datos\000Sin capturas\000Ninguno\000No disponible\000No medido\000paso {0}\000"
+    "antes {0}\000No\000S\303\255\000fallo\000error al guardar; se conserva el anterior\000"
+    "guardado\000tiempo agotado\000APAGADA\000ENCENDIDA\000ACERCA DE\000APARIENCIA\000DISPOSITIVO\000"
+    "PANTALLA\000ARCHIVOS Y USB\000GANANCIA\000OFFSET DE INTERCALADO\000OFFSET INTERCAL.\000"
+    "RENDIMIENTO\000ENERG\303\215A\000CALIBRACI\303\223N DEL OSCILOSCOPIO\000CALIBRACI\303\223N\000"
     "ATAJOS DEL OSCILOSCOPIO\000ATAJOS\000AJUSTES\000ALMACENAMIENTO\000AYUDAS EMERGENTES\000"
-    "AYUDAS\000Oscura\000Mover vista\000Mover forma de onda\000Mover onda\000PAR\303\201METROS\000"
-    "FUENTE FFT NO DISPONIBLE\000FFT NO DISPONIBLE\000MATH N/D\000XY REQUIERE CH1 + CH2\000"
+    "AYUDAS\000Oscura\000Mover vista\000Mover forma de onda\000Mover onda\000"
+    "En vivo, {0} div centrales de {1}\000En vivo, {0}/{1} div\000PAR\303\201METROS\000pitido\000"
+    "Grupo {0}, {1} de {2}\000{0}, {1} de {2}\000{0} {1}/{2}\000FUENTE FFT NO DISPONIBLE\000"
+    "FFT NO DISPONIBLE\000MATH N/D\000XY REQUIERE CH1 + CH2\000"
     "Modo {0}; Osc. {1}; GEN {2}; Mult\303\255metro {3}\000Preajuste\000H\303\255brido\000"
     "Referencia 1kHz\000Ref. 1kHz\000Predisparo al 100%\000Predisparo al 0%\000"
     "Predisparo {0} para RUN\000Predisparo {0}\000Sonda\000AUTO\000MANUAL\000DESCONOCIDO\000"
@@ -4701,20 +4978,21 @@ constexpr char Text_es[] =
     "FUERA\000INICIO DEL REGISTRO\000INICIO\000rechazado\000Remoto\000Vista inicial\000"
     "Restablecer zoom y desplaz.\000Restablecer zoom\000Restaurar \303\272ltimo\000"
     "Restaurar \303\272ltimo ({0})\000FALLO\000n/d\000OK\000pendiente\000Valor PROM\000Fondo\000"
-    "Barra / tendencia\000Marco de tarjeta\000Marco tarjeta\000Signo de tarjeta activo\000"
-    "Signo activo\000Signos de tarjetas\000Signos tarjetas\000Texto de tarjetas\000Texto tarjetas\000"
-    "CH1\000CH2\000Arco de la escala\000Arco escala\000Marcas de la escala\000Marcas escala\000"
-    "Signo de funci\303\263n\000Signo funci\303\263n\000L\303\255nea de informaci\303\263n\000"
-    "L\303\255nea info\000Matem\303\241ticas\000Valor M\303\201X\000Valor M\303\215N\000Aguja\000"
-    "Paneles\000Rango / REL\000AUTO / MANUAL\000Lecturas\000N\303\272meros de la escala\000"
-    "N\303\272meros escala\000Secundario\000Texto secundario\000Texto sec.\000Selecci\303\263n\000"
-    "Nombres de estad\303\255sticas\000Nombres estad.\000Texto de etiquetas\000Texto etiquetas\000"
-    "Texto\000{0} MHz aplicado (excede la especificaci\303\263n)\000{0}: {1} MHz\000"
-    "HSI (guardado {0})\000CPU {0} MHz  ADC {1}\000{0} MHz (guardado {1})\000"
-    "FRECUENCIA DE MUESTREO\000MUESTREO\000Escala {0}\000Escala / div\000Actual\000"
-    "Luz de d\303\255a\000DISPOSICI\303\223N DEL OSCILOSCOPIO\000Imagen guardada como {0}\000"
-    "Guardando captura: {0}%\000Capturas borradas: {0}/{1}\000Eliminando im\303\241genes: {0}/{1}\000"
-    "CAPTURAS DE PANTALLA\000CAPTURAS\000Vac\303\255a\000Error del registro de sesi\303\263n: {0}\000"
+    "Barra / tendencia\000Marco de tarjeta\000Marco tarjeta\000T\303\255tulo de tarjeta activo\000"
+    "T\303\255tulo activo\000T\303\255tulos de tarjeta\000T\303\255tulos\000Texto de tarjetas\000"
+    "Texto tarjetas\000CH1\000CH2\000Arco de la escala\000Arco escala\000Marcas de la escala\000"
+    "Marcas escala\000Signo de funci\303\263n\000Signo funci\303\263n\000"
+    "L\303\255nea de informaci\303\263n\000L\303\255nea info\000Matem\303\241ticas\000"
+    "Valor M\303\201X\000Valor M\303\215N\000Aguja\000Paneles\000Rango / REL\000AUTO / MANUAL\000"
+    "Lecturas\000N\303\272meros de la escala\000N\303\272meros escala\000Secundario\000"
+    "Texto secundario\000Texto sec.\000Selecci\303\263n\000Nombres de estad\303\255sticas\000"
+    "Nombres estad.\000Texto de etiquetas\000Texto etiquetas\000Texto\000"
+    "{0} MHz aplicado (excede la especificaci\303\263n)\000{0}: {1} MHz\000HSI (guardado {0})\000"
+    "CPU {0} MHz  ADC {1}\000{0} MHz (guardado {1})\000FRECUENCIA DE MUESTREO\000MUESTREO\000"
+    "Escala {0}\000Escala / div\000Actual\000Luz de d\303\255a\000"
+    "DISPOSICI\303\223N DEL OSCILOSCOPIO\000Imagen guardada como {0}\000Guardando captura: {0}%\000"
+    "Capturas borradas: {0}/{1}\000Eliminando im\303\241genes: {0}/{1}\000CAPTURAS DE PANTALLA\000"
+    "CAPTURAS\000Vac\303\255a\000Error del registro de sesi\303\263n: {0}\000"
     "Sesi\303\263n llena, guardada {0}\000REGISTRO DE SESI\303\223N\000No es una sesi\303\263n\000"
     "Leyendo {0}%\000Grabando {0}\000Sesi\303\263n guardada: {0}\000error de almacenamiento\000"
     "error almacenam.\000{0} sin terminar\000SESIONES DEL MULT\303\215METRO\000SESIONES DMM\000"
@@ -4735,24 +5013,23 @@ constexpr char Text_es[] =
     "Retroiluminaci\303\263n en reposo\000Retroilum. reposo\000Vigente\000Intercalado CH1\000"
     "Ganancia y tiempo de intercalado\000Intercal.: ganancia y tiempo\000Intercal.: gan. y tiempo\000"
     "Offset de intercalado\000Offset intercal.\000Invertir teclas de escala\000Conservar zoom\000"
-    "Idioma / Language\000Tecla izquierda en men\303\272s\000Izquierda en men\303\272s\000"
-    "Igualar al otro canal\000Igualar canal\000Contraste del men\303\272\000Offset\000"
-    "Direcci\303\263n de desplazamiento\000Dir. desplazamiento\000Ajustes\000Rendimiento\000"
-    "Pulsaci\303\263n para apagar\000Pulsaci\303\263n apagado\000Progreso\000"
-    "Tama\303\261o de d\303\255gitos de lectura\000Tama\303\261o de d\303\255gitos\000"
-    "Memoria de registro\000Memoria registro\000Recovery / archivos USB\000Recovery / USB\000"
-    "Referencia en la punta\000Ref. en la punta\000Paso de referencia\000Paso ref.\000"
+    "Gu\303\255a de teclas\000Teclas y atajos\000Idioma / Language\000"
+    "Tecla izquierda en men\303\272s\000Izquierda en men\303\272s\000Igualar al otro canal\000"
+    "Igualar canal\000Contraste del men\303\272\000Offset\000Direcci\303\263n de desplazamiento\000"
+    "Dir. desplazamiento\000Ajustes\000Rendimiento\000Pulsaci\303\263n para apagar\000"
+    "Pulsaci\303\263n apagado\000Progreso\000Tama\303\261o de d\303\255gitos de lectura\000"
+    "Tama\303\261o de d\303\255gitos\000Memoria de registro\000Memoria registro\000"
+    "Recovery / archivos USB\000Recovery / USB\000Referencia en la punta\000Ref. en la punta\000"
     "Recargar JSON de calibraci\303\263n\000Recargar calibraci\303\263n\000"
     "Recargar JSON de ajustes\000Recargar ajustes\000Recargar JSON del tema\000Recargar tema JSON\000"
     "Restablecer de f\303\241brica\000Valores f\303\241brica\000Reiniciar dispositivo\000"
     "Reiniciar\000Restablecer ajustes\000Restablecer\000Modo de reloj\000Guardar\000Guardado\000"
-    "Guardado: {0}\000Calibraci\303\263n del osciloscopio\000Atajos del osciloscopio\000"
-    "Atajos osciloscopio\000Capturas de pantalla\000Capturas\000Cero por software\000"
-    "Cero software\000Iniciar medici\303\263n\000Almacenamiento\000Intercambiar CH1/CH2\000"
-    "Ayudas emergentes\000Contador en barra superior\000Contador superior\000Consejos de uso\000"
-    "Controlador USB\000USB remoto\000Usar tema integrado\000Tema integrado\000"
-    "Usar ganancia de f\303\241brica\000Usar cero de f\303\241brica\000Cero de f\303\241brica\000"
-    "V/div\000Despertar al medir\000Despertar\000Formas de onda\000"
+    "Guardado: {0}\000Calibraci\303\263n del osciloscopio\000Capturas de pantalla\000Capturas\000"
+    "Cero por software\000Cero software\000Iniciar medici\303\263n\000Almacenamiento\000"
+    "Intercambiar CH1/CH2\000Ayudas emergentes\000Contador en barra superior\000Contador superior\000"
+    "Sin guardar\000Consejos de uso\000Controlador USB\000USB remoto\000Usar tema integrado\000"
+    "Tema integrado\000Usar ganancia de f\303\241brica\000Usar cero de f\303\241brica\000"
+    "Cero de f\303\241brica\000Despertar al medir\000Despertar\000Formas de onda\000"
     "M\303\263dulo inal\303\241mbrico\000M\303\263d. inal\303\241mbrico\000Arbitraria\000"
     "Media senoide\000Medio seno\000Seno positivo\000Diente de sierra\000Sierra\000Seno\000"
     "Cuadrada\000Triangular\000Ventana corta f/T\000Vent. corta f/T\000Adquisici\303\263n\000"
@@ -4764,12 +5041,13 @@ constexpr char Text_es[] =
     "ESPERANDO DATOS\000ESPERANDO\000FAT: montado\000Libre: {0} KiB\000"
     "Espacio libre no disponible ({0})\000Almacenamiento lleno\000"
     "Error al preparar carpetas ({0})\000Error al montar FAT ({0})\000NOR externa: {0} MiB\000"
-    "NOR externa no disponible\000Negrita\000Fino\000Temperatura\000Tema: integrado\000"
-    "Tema: JSON propio\000Tiempo / div\000{0} puntos en total\000Brillo de traza\000Brillo traza\000"
-    "{0} .. {1} / ESCALA AUTO\000{0}  prom {1}\000{0}  prom {1}  OL\000"
+    "NOR externa no disponible\000Negrita\000Fino\000Luz {0}, apag. {1}\000INSTRUMENTOS\000"
+    "Temperatura\000Tema: integrado\000Tema: JSON propio\000Tiempo / div\000{0} puntos en total\000"
+    "Brillo de traza\000Brillo traza\000{0} .. {1} / ESCALA AUTO\000{0}  prom {1}\000"
+    "{0}  prom {1}  OL\000{0} filas\000{0}, {1} filas\000m\303\241x {0}\000m\303\255n {0}\000"
     "m\303\255n {0}  m\303\241x {1}\000sin datos\000A\303\272n no hay muestras v\303\241lidas\000"
     "sin valor\000Ahora\0001 muestra / historial de sesi\303\263n\0001 muestra / historial\000"
-    "REL referencia: controlador\000REL referencia {0}\000"
+    "{0}, {1}\000REL referencia: controlador\000REL referencia {0}\000"
     "{0} muestras / historial de sesi\303\263n\000Cualquiera\000{0} (m\303\241x)\000"
     "{0} (m\303\255n)\000Entre\000Centrar disparo\000{0} c\303\263d.\000Flanco\000Bajada\000"
     "Descendente\000Descend.\000Nivel alto\000Menor que\000Nivel bajo\000L\303\255mite inferior\000"
@@ -4802,194 +5080,205 @@ constexpr char Text_es[] =
     "ZOOM {0}  Up/Dn zoom  L/R {1}\000";
 constexpr uint16_t Offsets_es[TextCount * VariantCount] = {
     1, 1, 1, 14, 14, 14, 27, 27, 27, 40, 40, 40, 48, 57, 57, 63, 63, 63, 104, 104, 104, 126, 150, 150,
-    163, 163, 163, 179, 179, 179, 190, 206, 206, 214, 214, 214, 222, 222, 222, 231, 231, 231, 245, 245, 245, 254, 254, 254,
-    267, 282, 282, 290, 317, 317, 338, 367, 367, 382, 411, 411, 426, 426, 426, 439, 439, 439, 451, 451, 451, 461, 461, 461,
-    473, 473, 473, 517, 517, 517, 532, 532, 532, 541, 541, 541, 573, 573, 573, 580, 597, 597, 611, 632, 632, 650, 650, 650,
-    658, 658, 658, 665, 665, 665, 678, 723, 723, 748, 748, 748, 764, 823, 823, 861, 861, 861, 870, 870, 870, 882, 882, 882,
-    886, 886, 886, 891, 891, 891, 896, 922, 922, 941, 964, 964, 980, 980, 980, 993, 993, 993, 1015, 1015, 1015, 1035, 1035, 1035,
-    1056, 1056, 1056, 1068, 1068, 1068, 1082, 1082, 1082, 1106, 1106, 1106, 1119, 1119, 1119, 1135, 1135, 1135, 1158, 1158, 1158, 1182, 1182, 1182,
-    1198, 1231, 1231, 1255, 1255, 1255, 1277, 1277, 1277, 1298, 1324, 1324, 1344, 1344, 1344, 1368, 1368, 1368, 1384, 1384, 1384, 1410, 1410, 1410,
-    1430, 1430, 1430, 1437, 1474, 1474, 1492, 1528, 1528, 1547, 1547, 1547, 1551, 1551, 1551, 1557, 1557, 1557, 1568, 1568, 1568, 1576, 1576, 1576,
-    1584, 1584, 1584, 1591, 1602, 1602, 1608, 1608, 1608, 1619, 1632, 1632, 1638, 1638, 1638, 1646, 1660, 1660, 1665, 1665, 1679, 1685, 1685, 1685,
-    1691, 1691, 1691, 1701, 1716, 1716, 1728, 1728, 1728, 1741, 1741, 1741, 1757, 1757, 1757, 1765, 1765, 1779, 1791, 1791, 1805, 1817, 1844, 1844,
-    1867, 1867, 1867, 1896, 1896, 1896, 1922, 1942, 1942, 1960, 1980, 1980, 1998, 1998, 1998, 2013, 2013, 2013, 2028, 2028, 2028, 2034, 2034, 2034,
-    2046, 2046, 2046, 2090, 2090, 2090, 2099, 2099, 2099, 2138, 2138, 2138, 2167, 2167, 2167, 2222, 2222, 2222, 2244, 2244, 2244, 2270, 2270, 2270,
-    2276, 2276, 2289, 2300, 2316, 2316, 2328, 2328, 2328, 2338, 2338, 2338, 2347, 2366, 2366, 2378, 2378, 2378, 2386, 2386, 2386, 2395, 2395, 2415,
-    2426, 2426, 2426, 2447, 2447, 2447, 2456, 2481, 2481, 2501, 2501, 2513, 2523, 2546, 2546, 2561, 2561, 2580, 2589, 2618, 2618, 2634, 2634, 2634,
-    2643, 2643, 2643, 2650, 2666, 2666, 2679, 2679, 2679, 2686, 2686, 2686, 2698, 2698, 2698, 2703, 2703, 2703, 2708, 2708, 2708, 2713, 2728, 2728,
-    2740, 2740, 2740, 2749, 2749, 2749, 2776, 2776, 2776, 2814, 2829, 2829, 2840, 2840, 2840, 2851, 2851, 2851, 2893, 2944, 2944, 2977, 3021, 3021,
-    3051, 3051, 3051, 3063, 3063, 3063, 3106, 3122, 3122, 3130, 3130, 3130, 3142, 3142, 3142, 3155, 2740, 2740, 3172, 3172, 3172, 3179, 3179, 3179,
-    3183, 3183, 3183, 3192, 3192, 3192, 3208, 3208, 3208, 3216, 3216, 3216, 3225, 3225, 3238, 3247, 3247, 3247, 3296, 3296, 3296, 3361, 3361, 3361,
-    3436, 3472, 3472, 3495, 3547, 3547, 3579, 3641, 3641, 3678, 3733, 3733, 3766, 3814, 3814, 3842, 3879, 3879, 3907, 3954, 3954, 3987, 4027, 4027,
-    4056, 4106, 4106, 4130, 4170, 4170, 4201, 4251, 4251, 4287, 4330, 4330, 4362, 4415, 4415, 4442, 4490, 4490, 4530, 4587, 4587, 4626, 4677, 4677,
-    4720, 4755, 4755, 4781, 4810, 4810, 4835, 4868, 4868, 4896, 4927, 4927, 4949, 4993, 4993, 5029, 5029, 5029, 5072, 5072, 5072, 5085, 5085, 5085,
-    5094, 5094, 5094, 5103, 5103, 5103, 5113, 5113, 5113, 5123, 5123, 5123, 5130, 5130, 5130, 5137, 5137, 5137, 5145, 5145, 5145, 5155, 5155, 5155,
-    5169, 5169, 5169, 5173, 5173, 5173, 5184, 5184, 5184, 5194, 5194, 5194, 5202, 5202, 5202, 5211, 5242, 5242, 5268, 5299, 5299, 5325, 5325, 5325,
-    5331, 5331, 5331, 5345, 5345, 5345, 5369, 5369, 5369, 5384, 5384, 5384, 5402, 5402, 5402, 5418, 5418, 5418, 5434, 5434, 5434, 5440, 5468, 5468,
-    5490, 5490, 5490, 5496, 5496, 5496, 5503, 5503, 5503, 5509, 5509, 5509, 5509, 5509, 5509, 5514, 5514, 5514, 5520, 5520, 5520, 5525, 5525, 5525,
-    5530, 5530, 5530, 5538, 5538, 5538, 5514, 5514, 5514, 5543, 5543, 5543, 5555, 5555, 5555, 5563, 5563, 5563, 5520, 5520, 5520, 5569, 5569, 5569,
-    5575, 5575, 5575, 5583, 5583, 5583, 5591, 5591, 5591, 5598, 5598, 5598, 5607, 5607, 5607, 5615, 5631, 5631, 5644, 5662, 5662, 5670, 5670, 5670,
-    5686, 5705, 5705, 5714, 5714, 5714, 5731, 5731, 5731, 5739, 5739, 5739, 5748, 5748, 5748, 5761, 5761, 5761, 5771, 5771, 5771, 5783, 5783, 5783,
-    5792, 5792, 5792, 5803, 5821, 5821, 5836, 5855, 5855, 5871, 5890, 5890, 5903, 5903, 5903, 5907, 5907, 5907, 5919, 5919, 5919, 5925, 5925, 5925,
-    5939, 5939, 5939, 5953, 5953, 5953, 5961, 5961, 5961, 5970, 5970, 5970, 5980, 5980, 5980, 5988, 5988, 5988, 5994, 5994, 5994, 6008, 6008, 6008,
-    6015, 6032, 6032, 6048, 6048, 6048, 6058, 6058, 6058, 6068, 6068, 6068, 6079, 6079, 6079, 6083, 6100, 6100, 6112, 6130, 6130, 6142, 6142, 6142,
-    6153, 6153, 6153, 6167, 6167, 6167, 6171, 6189, 6189, 6202, 6202, 6202, 6213, 6213, 6213, 6228, 6228, 6228, 6239, 6256, 6256, 6270, 6270, 6270,
-    6277, 6277, 6287, 6295, 6295, 6295, 6310, 6310, 6328, 6344, 6364, 6364, 6382, 6407, 6420, 6431, 6431, 6431, 6446, 6446, 6446, 6451, 6451, 6451,
-    6466, 6466, 6466, 6475, 6475, 6475, 6492, 6492, 6492, 6518, 6548, 6548, 6565, 6586, 6586, 6598, 6614, 6614, 6624, 6645, 6645, 6663, 6663, 6663,
-    6673, 6673, 6673, 6682, 6697, 6697, 6708, 6723, 6723, 6737, 6753, 6753, 6764, 6779, 6779, 6790, 6805, 6805, 6819, 6835, 6835, 6846, 6846, 6846,
-    6851, 6851, 6851, 6874, 6874, 6874, 6895, 6895, 6895, 6906, 6906, 6906, 6910, 6910, 6910, 6924, 6949, 6949, 6967, 6989, 6989, 7000, 7000, 7000,
-    7011, 7011, 7011, 7022, 7022, 7022, 7026, 7026, 7026, 7038, 7061, 7061, 7076, 7076, 7076, 7083, 7083, 7083, 7094, 7094, 7094, 7104, 7104, 7104,
-    7109, 7129, 7129, 7146, 7146, 7146, 7155, 7155, 7155, 7165, 7165, 7165, 7173, 7173, 7173, 7182, 7182, 7182, 7192, 7192, 7192, 7201, 7216, 7216,
-    7226, 7226, 7226, 7241, 7259, 7259, 7274, 7274, 7274, 7281, 7299, 7299, 7311, 7334, 7334, 7346, 7346, 7346, 7357, 7357, 7357, 7382, 7403, 7403,
-    2698, 2698, 2698, 7420, 7440, 7440, 7456, 7456, 7456, 7469, 7469, 7469, 7476, 7476, 7476, 7486, 7513, 7513, 7529, 7529, 7529, 7538, 7538, 7538,
-    7547, 7547, 7547, 7552, 7552, 7552, 7559, 7559, 7559, 7578, 7597, 7597, 7613, 7634, 7634, 7648, 7648, 7648, 7654, 7654, 7654, 7669, 7669, 7669,
-    1632, 1632, 1632, 7678, 7678, 7678, 7692, 7713, 7713, 7731, 7731, 7731, 7736, 7736, 7736, 7740, 7740, 7740, 7751, 7774, 7774, 7789, 7789, 7789,
-    7802, 7841, 7841, 7861, 7897, 7897, 7914, 7953, 7953, 7980, 8016, 8016, 8038, 8074, 8074, 8098, 8131, 8131, 8150, 8150, 8150, 8169, 8169, 8169,
-    8190, 8214, 8214, 8234, 8265, 8265, 8290, 8327, 8327, 8352, 8383, 8383, 8407, 8444, 8444, 8467, 8467, 8467, 8485, 8485, 8485, 8506, 8534, 8534,
-    8556, 8587, 8587, 8615, 8647, 8647, 8669, 8669, 8669, 8689, 8723, 8723, 8745, 8773, 8773, 8794, 8828, 8828, 8848, 8875, 8875, 8893, 8922, 8922,
-    1591, 1602, 1602, 8947, 8947, 8947, 8955, 8955, 8955, 8963, 8980, 8980, 8992, 8992, 8992, 8998, 8998, 8998, 9006, 9006, 9006, 9014, 9014, 9014,
-    9021, 9021, 9021, 9030, 9030, 9030, 9039, 9039, 9039, 9052, 9052, 9052, 9063, 9063, 9063, 9083, 9083, 9083, 9092, 9092, 9092, 9101, 9101, 9101,
-    9140, 9181, 9181, 9210, 9210, 9210, 9220, 9267, 9267, 9289, 9339, 9339, 9373, 9421, 9421, 9445, 1844, 1844, 9475, 9475, 9475, 9489, 9518, 9518,
-    9535, 9535, 9535, 9578, 9578, 9578, 9591, 9591, 9591, 9604, 9604, 9604, 9618, 9618, 9618, 9630, 9659, 9659, 9671, 9671, 9671, 9685, 9717, 9717,
-    9737, 9756, 9756, 9770, 9770, 9770, 9783, 9783, 9783, 9832, 9873, 9873, 9897, 9942, 9942, 9961, 9961, 9961, 10002, 10038, 10038, 10060, 10094, 10094,
-    10122, 10122, 10122, 10131, 10131, 10131, 10142, 10164, 10164, 10183, 10198, 10198, 10209, 10209, 10209, 10234, 10234, 10234, 10264, 10264, 10264, 10272, 10286, 10286,
-    10297, 10315, 10315, 10325, 10347, 10347, 10356, 10356, 10356, 10365, 10365, 10365, 10374, 10388, 10388, 10399, 10399, 10399, 10405, 10422, 10422, 10437, 10437, 10437,
-    10459, 10459, 10459, 10468, 10487, 10487, 10501, 10501, 10501, 10513, 10513, 10513, 10525, 10525, 10525, 10540, 10540, 10540, 10553, 10569, 10569, 10582, 10599, 10599,
-    10611, 10627, 10627, 10640, 10664, 10664, 10683, 10683, 10683, 10694, 10694, 10694, 10702, 10739, 10739, 10761, 10785, 10785, 10799, 10799, 10799, 10811, 10811, 10811,
-    10823, 10837, 10837, 10849, 10849, 10849, 10861, 10861, 10861, 10873, 10894, 10894, 10913, 10913, 10913, 10976, 10976, 10976, 11019, 11019, 11019, 11068, 11068, 11068,
-    11122, 11122, 11122, 11171, 11171, 11171, 11219, 11219, 11219, 11263, 11263, 11263, 11305, 11305, 11305, 11313, 11313, 11313, 11317, 11317, 11317, 7165, 7165, 7165,
-    11323, 11323, 11323, 11329, 11329, 11329, 11337, 11337, 11337, 11343, 11343, 11343, 11353, 11376, 11376, 11390, 11390, 11390, 11401, 11419, 11419, 11434, 11434, 11434,
-    11447, 11447, 11447, 11471, 11471, 11471, 11481, 11481, 11481, 11502, 11502, 11502, 11511, 11527, 11527, 11540, 11555, 11555, 11567, 11567, 11567, 11578, 11578, 11578,
-    11593, 11593, 11593, 11607, 11607, 11607, 11622, 11641, 11641, 11654, 11673, 11673, 11687, 11704, 11704, 11717, 11735, 11735, 11750, 11779, 11779, 11794, 11814, 11814,
-    11829, 11846, 11846, 11860, 11860, 11860, 11869, 11887, 11887, 214, 214, 214, 11902, 11924, 11924, 11934, 11934, 11934, 11939, 11939, 11939, 11953, 150, 150,
-    11974, 11974, 11974, 11986, 11986, 11986, 11995, 12010, 12010, 12016, 12016, 12016, 12022, 12022, 12022, 12028, 12028, 12028, 12074, 12074, 12074, 12094, 12094, 12094,
-    882, 882, 882, 12109, 12109, 12109, 12121, 12138, 12138, 12150, 12150, 12150, 12159, 12159, 12159, 11934, 11934, 11934, 12163, 12163, 12163, 12173, 12173, 12173,
-    12182, 12182, 12182, 1591, 1602, 1602, 12188, 12188, 12188, 12231, 12231, 12231, 12240, 12240, 12240, 12255, 12255, 12255, 12266, 12266, 12266, 12279, 12289, 12289,
-    12296, 12308, 12308, 12316, 12329, 12329, 12334, 12347, 12347, 12352, 12352, 12352, 12358, 12358, 12358, 12373, 12389, 12389, 12395, 12411, 12411, 12417, 12432, 12432,
-    12438, 12453, 12453, 12459, 12471, 12471, 12479, 12479, 12479, 12488, 12500, 12500, 12505, 12517, 12517, 12522, 12522, 12522, 12555, 12555, 12555, 12587, 12609, 12609,
-    12621, 12621, 12621, 12646, 12646, 12646, 12671, 12671, 12671, 12677, 12677, 12677, 12706, 12706, 12706, 12718, 12718, 12718, 12767, 12767, 12767, 12805, 12805, 12805,
-    12863, 12863, 12863, 12900, 12900, 12900, 12938, 12938, 12938, 12977, 12977, 12977, 13002, 13002, 13002, 13007, 13007, 13007, 13015, 13015, 13015, 13052, 13052, 13052,
-    13087, 13087, 13087, 13115, 13133, 13133, 13149, 13172, 13172, 13192, 13192, 13192, 13200, 13200, 13200, 13216, 13240, 13240, 13254, 13254, 13254, 13263, 13263, 13263,
-    13287, 13307, 13307, 13321, 13321, 13321, 13344, 13344, 13344, 13390, 13411, 13411, 13426, 13426, 13426, 13456, 13456, 13456, 13483, 13483, 13483, 13510, 13510, 13510,
-    13515, 13515, 13515, 13526, 13526, 13526, 13543, 13571, 13571, 13593, 13593, 13593, 13609, 13636, 13636, 13654, 13654, 13654, 13664, 13664, 13664, 13677, 13677, 13677,
-    13706, 13777, 13777, 13817, 13864, 13864, 13894, 13940, 13940, 13971, 13971, 13971, 13976, 150, 150, 14003, 14003, 14003, 14011, 14011, 14011, 14019, 14019, 14019,
-    14044, 14044, 14044, 14056, 14056, 14056, 14067, 14083, 14083, 14096, 14096, 14096, 14105, 14105, 14105, 14118, 14144, 14144, 14162, 14162, 14162, 14171, 14191, 14191,
-    14206, 14206, 14206, 14224, 14224, 14224, 14272, 14272, 14272, 14290, 14331, 14331, 14359, 14400, 14400, 14420, 14458, 14458, 14474, 14513, 14513, 14532, 14572, 14572,
-    14603, 14643, 14643, 14667, 14667, 14667, 14675, 14675, 14675, 14685, 14685, 14685, 14698, 14713, 14713, 14725, 14725, 14725, 14768, 14768, 14768, 14808, 14808, 14808,
-    14844, 14844, 14844, 14877, 14894, 14894, 14908, 14908, 14908, 14919, 14919, 14919, 14927, 14941, 14941, 14952, 14967, 14967, 14978, 14978, 14978, 14983, 14998, 14998,
-    15010, 15010, 15010, 15017, 15017, 15017, 15029, 15029, 15029, 15054, 15054, 15054, 15074, 15099, 15099, 15114, 15146, 15146, 15163, 15208, 15208, 15232, 15287, 15287,
-    15311, 15359, 15359, 15379, 15428, 15428, 15455, 15455, 15455, 15508, 15508, 15508, 15553, 15553, 15553, 15567, 15617, 15617, 15639, 15639, 15639, 15650, 15650, 15650,
-    15659, 15659, 15659, 15664, 15664, 15664, 15678, 15678, 15678, 15685, 15685, 15685, 15702, 15702, 15702, 10694, 10694, 10694, 15711, 15723, 15723, 15732, 15748, 15748,
-    15759, 15759, 15759, 3172, 3172, 3172, 15769, 15769, 15769, 15776, 15776, 15776, 15788, 15788, 15788, 150, 150, 150, 13510, 13510, 13510, 8992, 8992, 8992,
-    15802, 15816, 15816, 15822, 15822, 15822, 15841, 15880, 15880, 15907, 15907, 15907, 15916, 15916, 15916, 15921, 15921, 15921, 15926, 15962, 15962, 15991, 16036, 16036,
-    16063, 16063, 16063, 16073, 16073, 16073, 11924, 11924, 11924, 16082, 16082, 16082, 16092, 16092, 16092, 16098, 16098, 16098, 16105, 16120, 16120, 16131, 16131, 16131,
-    16141, 16141, 16141, 16149, 16163, 16163, 16174, 16174, 16174, 16186, 16186, 16186, 16193, 16209, 16209, 16222, 16222, 16222, 16222, 16222, 16222, 16232, 16285, 16285,
-    16326, 16367, 16367, 16404, 16404, 16404, 16455, 16455, 16455, 16463, 16463, 16463, 16472, 16472, 16472, 16490, 16509, 16509, 16518, 16518, 16518, 16536, 16536, 16536,
-    16550, 16550, 16550, 16566, 16566, 16566, 16582, 16582, 16582, 16600, 16600, 16600, 16633, 16633, 16633, 16646, 16646, 16646, 16659, 16659, 16659, 16666, 16666, 16666,
-    16703, 16703, 16703, 16712, 16737, 16737, 16759, 16774, 16774, 16786, 16786, 16786, 16801, 16801, 16801, 16840, 16840, 16840, 16890, 16890, 16890, 16925, 16925, 16925,
-    16931, 16946, 16946, 16961, 16961, 16961, 17020, 17020, 17020, 17043, 17043, 17043, 17059, 17059, 17059, 17074, 17091, 17091, 17107, 17129, 17129, 17147, 17147, 17147,
-    17178, 17178, 17178, 17189, 17189, 17189, 17214, 17214, 17214, 17226, 17226, 17226, 17271, 17318, 17318, 17346, 17346, 17346, 17379, 17379, 17379, 17404, 17404, 17404,
-    17440, 17440, 17440, 17459, 17479, 17479, 17492, 17535, 17535, 17565, 17565, 17565, 17608, 17608, 17608, 17622, 17622, 17622, 17629, 17652, 17652, 17670, 17693, 17693,
-    17708, 17739, 17739, 12121, 12138, 12138, 1591, 1591, 1591, 17761, 17761, 17761, 17769, 17769, 17769, 17775, 17775, 17775, 17783, 17795, 17795, 17804, 17816, 17816,
-    17826, 17826, 17826, 17834, 17863, 17863, 17885, 17885, 17885, 17889, 17912, 17912, 17927, 17927, 17927, 17937, 17937, 17937, 17948, 17948, 17948, 17960, 17960, 17960,
-    17971, 17990, 17990, 17996, 18015, 18015, 18028, 18028, 18028, 18041, 18041, 18041, 18055, 18055, 18055, 18068, 18068, 18068, 18079, 18102, 18102, 18115, 18115, 18115,
-    18123, 18137, 18137, 18149, 18149, 18149, 18159, 18159, 18159, 18169, 18169, 18169, 7155, 7155, 7155, 18180, 18180, 18180, 18190, 18190, 18190, 18196, 18196, 18196,
-    18216, 18216, 18216, 18225, 18225, 18225, 18247, 18247, 18247, 18260, 18286, 18286, 18307, 18307, 18307, 18320, 18340, 18340, 18357, 18357, 18357, 18366, 18366, 18366,
-    18380, 18404, 18404, 18419, 18419, 18419, 18436, 18436, 18436, 18446, 18446, 18446, 18456, 18456, 18456, 18493, 18493, 18493, 18536, 18536, 18536, 18582, 18582, 18582,
-    18600, 18600, 18600, 18605, 18605, 18605, 18614, 18614, 18614, 18673, 18673, 18673, 18704, 18704, 18704, 18709, 18709, 18709, 18754, 18754, 18754, 18802, 18802, 18802,
-    18835, 18835, 18835, 18856, 18856, 18856, 18898, 18898, 18898, 18937, 18937, 18937, 18954, 18954, 18954, 18997, 18997, 18997, 19011, 19011, 19011, 19033, 19033, 19033,
-    19061, 19061, 19061, 19088, 19088, 19088, 19147, 19147, 19147, 19210, 19210, 19210, 19271, 19271, 19271, 19322, 19322, 19322, 19327, 19327, 19327, 19359, 19359, 19359,
-    19385, 19385, 19385, 19415, 19415, 19415, 19453, 19453, 19453, 19464, 19464, 19464, 19496, 19496, 19496, 19548, 19548, 19548, 19587, 19614, 19614, 19637, 19673, 19673,
-    19699, 19754, 19754, 19772, 19814, 19814, 19838, 19838, 19838, 19871, 19871, 19871, 19904, 19904, 19904, 19964, 19964, 19964, 19987, 19987, 19987, 20041, 20041, 20041,
-    20077, 20077, 20077, 20110, 20110, 20110, 20165, 20165, 20165, 20216, 20216, 20216, 20242, 20242, 20242, 20292, 20292, 20292, 20347, 20347, 20347, 20397, 20397, 20397,
-    20447, 20447, 20447, 20486, 20486, 20486, 3436, 3436, 3436, 20527, 20527, 20527, 20548, 20548, 20548, 20578, 20578, 20578, 20620, 20620, 20620, 20656, 20656, 20656,
-    20697, 20697, 20697, 20740, 20740, 20740, 20769, 20769, 20769, 20819, 20819, 20819, 20850, 20850, 20850, 20890, 20890, 20890, 20934, 20934, 20934, 20966, 20966, 20966,
-    20996, 20996, 20996, 21039, 21039, 21039, 21068, 21068, 21068, 21096, 21096, 21096, 21125, 21125, 21125, 21165, 21165, 21165, 21212, 21212, 21212, 21253, 21253, 21253,
-    21283, 21283, 21283, 21319, 21319, 21319, 21355, 21355, 21355, 21389, 21389, 21389, 21429, 21429, 21429, 21492, 21492, 21492, 21538, 21538, 21538, 21578, 21578, 21578,
-    21620, 21620, 21620, 21659, 21659, 21659, 21714, 21714, 21714, 21750, 21750, 21750, 21781, 21781, 21781, 21818, 21818, 21818, 21851, 21851, 21851, 21896, 21896, 21896,
-    21918, 21918, 21918, 21966, 21966, 21966, 21998, 21998, 21998, 22032, 22032, 22032, 22057, 22057, 22057, 22082, 22082, 22082, 22121, 22121, 22121, 22160, 22160, 22160,
-    22198, 22198, 22198, 22228, 22228, 22228, 22247, 22247, 22247, 22272, 22272, 22272, 22317, 22317, 22317, 22368, 22368, 22368, 22414, 22414, 22414, 22430, 22430, 22430,
-    22462, 22462, 22462, 22513, 22513, 22513, 22547, 22547, 22547, 22569, 22569, 22569, 22621, 22662, 22662, 22689, 22689, 22689, 22705, 22705, 22705, 22746, 22746, 22746,
-    22792, 22839, 22839, 22872, 22872, 22872, 22894, 22894, 22894, 22933, 22933, 22933, 22942, 22942, 22942, 22982, 22982, 22982, 23016, 23016, 23016, 23048, 23048, 23048,
-    23081, 23081, 23081, 23120, 23120, 23120, 23144, 23144, 23144, 23169, 23169, 23169, 23200, 23200, 23200, 23247, 23247, 23247, 23287, 23287, 23287, 23340, 23340, 23340,
-    23391, 23391, 23391, 23422, 23422, 23422, 23453, 23453, 23453, 23481, 23481, 23481, 23526, 23526, 23526, 23559, 23559, 23559, 23608, 23608, 23608, 23654, 23654, 23654,
-    23667, 23667, 23667, 23706, 23706, 23706, 23751, 23751, 23751, 23785, 23785, 23785, 23791, 23791, 23791, 23836, 23836, 23836, 23873, 23873, 23873, 23912, 23912, 23912,
-    23989, 23989, 23989, 24037, 24037, 24037, 24099, 24099, 24099, 24142, 24142, 24142, 24186, 24186, 24186, 24210, 24210, 24210, 24235, 24235, 24235, 24275, 24275, 24275,
-    24317, 24317, 24317, 24363, 24402, 24402, 24424, 24424, 24424, 24465, 24465, 24465, 24497, 24497, 24497, 24537, 24537, 24537, 24561, 24561, 24561, 24569, 24569, 24569,
-    10365, 10365, 10365, 24616, 24616, 24616, 24665, 24665, 24665, 24707, 24707, 24707, 24755, 24755, 24755, 24808, 24808, 24808, 24842, 24842, 24842, 24885, 24885, 24885,
-    24950, 24950, 24950, 25005, 25005, 25005, 25060, 25060, 25060, 25105, 25105, 25105, 25122, 25122, 25122, 25182, 25182, 25182, 25207, 25207, 25207, 25221, 25221, 25221,
-    25248, 25248, 25248, 25297, 25297, 25297, 25354, 25354, 25354, 25388, 25388, 25388, 25420, 25420, 25420, 25445, 25445, 25445, 25481, 25481, 25481, 25515, 25515, 25515,
-    25544, 25544, 25544, 25554, 25554, 25554, 25583, 25583, 25583, 25619, 25619, 25619, 25643, 25643, 25643, 25690, 25690, 25690, 25698, 25698, 25698, 25740, 25740, 25740,
-    25757, 25757, 25757, 25795, 25795, 25795, 25840, 25840, 25840, 25864, 25864, 25864, 25895, 25895, 25895, 25924, 25924, 25924, 25957, 25957, 25957, 25982, 25982, 25982,
-    25989, 25989, 25989, 26068, 26068, 26068, 26074, 26074, 26074, 26081, 26081, 26081, 26100, 26100, 26100, 26133, 26133, 26133, 7155, 7155, 7155, 26171, 26171, 26171,
-    26184, 26184, 26184, 26212, 26212, 26212, 26223, 26223, 26223, 26252, 26252, 26252, 26286, 26286, 26286, 26329, 26329, 26329, 26342, 26342, 26342, 26388, 26388, 26388,
-    26431, 26431, 26431, 26474, 26474, 26474, 26502, 26536, 26536, 26561, 26561, 26561, 26578, 26578, 26578, 26607, 26607, 26607, 26631, 26631, 26631, 26660, 26660, 26660,
-    26690, 26690, 26690, 26718, 26718, 26718, 26761, 26761, 26761, 26802, 26802, 26802, 26841, 26841, 26841, 26868, 26868, 26868, 26898, 26898, 26898, 26912, 26912, 26912,
-    26961, 26961, 26961, 26996, 26996, 26996, 27015, 27015, 27015, 27043, 27043, 27043, 27055, 27055, 27055, 27101, 27101, 27101, 27149, 27149, 27149, 27198, 27198, 27198,
-    27243, 27243, 27243, 27290, 27290, 27290, 27337, 27337, 27337, 27390, 27390, 27390, 27454, 27454, 27454, 27505, 27505, 27505, 27535, 27535, 27535, 27541, 27541, 27541,
-    27581, 27581, 27581, 27588, 27588, 27588, 27615, 27615, 27615, 27638, 27638, 27638, 27680, 27680, 27680, 27709, 27709, 27709, 27751, 27751, 27751, 27761, 27761, 27761,
-    27786, 27786, 27786, 27854, 27854, 27854, 27894, 27894, 27894, 27925, 27925, 27925, 27977, 27977, 27977, 28019, 28019, 28019, 28063, 28063, 28063, 28103, 28103, 28103,
-    28140, 28140, 28140, 28183, 28183, 28183, 28218, 28218, 28218, 28291, 28291, 28291, 28357, 28357, 28357, 28421, 28421, 28421, 28492, 28492, 28492, 28516, 28516, 28516,
-    28539, 28539, 28539, 28547, 28547, 28547, 28571, 28571, 28571, 28594, 28594, 28594, 28643, 28643, 28643, 28695, 28695, 28695, 28744, 28744, 28744, 28759, 28759, 28759,
-    28779, 28779, 28779, 28832, 28832, 28832, 28869, 28869, 28869, 28908, 28908, 28908, 28941, 28941, 28941, 28962, 28962, 28962, 28989, 29005, 29005, 29021, 29021, 29021,
-    29033, 29033, 29033, 29075, 29075, 29075, 29093, 29093, 29093, 29123, 29123, 29123, 29163, 29163, 29163, 29215, 29215, 29215, 29258, 29258, 29258, 29294, 29294, 29294,
-    29354, 29354, 29354, 29391, 29391, 29391, 29428, 29428, 29428, 29458, 29458, 29458, 29477, 29477, 29477, 29519, 29519, 29519, 29551, 29551, 29551, 29584, 29584, 29584,
-    29609, 29609, 29609, 29645, 29645, 29645, 29695, 29695, 29695, 29749, 29749, 29749, 29780, 29780, 29780, 29820, 29820, 29820, 29851, 29851, 29851, 29896, 29896, 29896,
-    29904, 29904, 29904, 29962, 29962, 29962, 29995, 29995, 29995, 30003, 30003, 30003, 30026, 30026, 30026, 30046, 30046, 30046, 30082, 30082, 30082, 30141, 30141, 30141,
-    30192, 30192, 30192, 30221, 30221, 30221, 30268, 30268, 30268, 30306, 30306, 30306, 30339, 30339, 30339, 3122, 3122, 3122, 30373, 30373, 30373, 30379, 30379, 30379,
-    30422, 30422, 30422, 30435, 30435, 30435, 30482, 30482, 30482, 30537, 30537, 30537, 30574, 30574, 30574, 30616, 30616, 30616, 30677, 30677, 30677, 30706, 30706, 30706,
-    30735, 30735, 30735, 30752, 30752, 30752, 30795, 30795, 30795, 30840, 30840, 30840, 30876, 30876, 30876, 30883, 30883, 30883, 30909, 30909, 30909, 30935, 30935, 30935,
-    30968, 30968, 30968, 30999, 30999, 30999, 31034, 31034, 31034, 31081, 31081, 31081, 31117, 31117, 31117, 31138, 31138, 31138, 31163, 31163, 31163, 31191, 31191, 31191,
-    31228, 31228, 31228, 31251, 31251, 31251, 31277, 31277, 31277, 31314, 31314, 31314, 31343, 31343, 31343, 31368, 31368, 31368, 1632, 1632, 1632, 31385, 31385, 31385,
-    31429, 31429, 31429, 1646, 1646, 1646, 31452, 31452, 31452, 31476, 31476, 31476, 31488, 31488, 31488, 31506, 31506, 31506, 31527, 31527, 31527, 31568, 31568, 31568,
-    31602, 31602, 31602, 31647, 31647, 31647, 31690, 31690, 31690, 7731, 7731, 7731, 31733, 31733, 31733, 31781, 31781, 31781, 31815, 31815, 31815, 31851, 31851, 31851,
-    31865, 31865, 31865, 31890, 31890, 31890, 31900, 31900, 31900, 31910, 31910, 31910, 31923, 31923, 31923, 31931, 31931, 31931, 31945, 31945, 31945, 31955, 31955, 31955,
-    31958, 31958, 31958, 9210, 9210, 9210, 31962, 31962, 31962, 31968, 31968, 31968, 32010, 32010, 32010, 32019, 32019, 32019, 32034, 32034, 32034, 32042, 32042, 32042,
-    32052, 32052, 32052, 32062, 32062, 32062, 32073, 32073, 32073, 32085, 32085, 32085, 32094, 32094, 32094, 32109, 32109, 32109, 32118, 32140, 32140, 32157, 32157, 32157,
-    32169, 32169, 32169, 32178, 32208, 32208, 32221, 32245, 32245, 32252, 32252, 32252, 32260, 32260, 32260, 32275, 32293, 32293, 5496, 5496, 5496, 32300, 32300, 32300,
-    5563, 5563, 5563, 32307, 32307, 32307, 32319, 32339, 32339, 32350, 32350, 32350, 32362, 32387, 32387, 32405, 32405, 32405, 32414, 32414, 32414, 32436, 32436, 32436,
-    32481, 32481, 32481, 32491, 32491, 32491, 32500, 32516, 32516, 32526, 32526, 32526, 32545, 32545, 32545, 32562, 32562, 32562, 32586, 32586, 32586, 32601, 32601, 32601,
-    32607, 32607, 32607, 32612, 32612, 32612, 32619, 32631, 32631, 32639, 32639, 32639, 32646, 32646, 32646, 32653, 32653, 32653, 32659, 32676, 32676, 32680, 32699, 32699,
-    32705, 32725, 32725, 32732, 32732, 32732, 32742, 32742, 32742, 32749, 32749, 32749, 32763, 32791, 32791, 32808, 32808, 32808, 32826, 32826, 32826, 32850, 32850, 32850,
-    32856, 32856, 32856, 32860, 32860, 32860, 32863, 32863, 32863, 32873, 32873, 32873, 32884, 32884, 32884, 32890, 32890, 32890, 32908, 32925, 32925, 32939, 32963, 32963,
-    32976, 32995, 32995, 33011, 33029, 33029, 33044, 33044, 33044, 33048, 33048, 33048, 33052, 33070, 33070, 33082, 33102, 33102, 33116, 33134, 33134, 33149, 33172, 33172,
-    33184, 33184, 33184, 33197, 33197, 33197, 33208, 33208, 33208, 33219, 33219, 33219, 33225, 33225, 33225, 33233, 33233, 33233, 33245, 33245, 33245, 33259, 33259, 33259,
-    33268, 33290, 33290, 33306, 33306, 33306, 33317, 33334, 33334, 33345, 33345, 33345, 33356, 33381, 33381, 33396, 33415, 33415, 33431, 33431, 33431, 30876, 30876, 30876,
-    15659, 15659, 15659, 33437, 33437, 33437, 33482, 33482, 33482, 33495, 33495, 33495, 33514, 33514, 33514, 33535, 33535, 33535, 33558, 33581, 33581, 33590, 33590, 33590,
-    33601, 33601, 33601, 33614, 33614, 33614, 33621, 33621, 33621, 33633, 150, 150, 33663, 33663, 33663, 33688, 33688, 33688, 33712, 33712, 33712, 33739, 33739, 33739,
-    33769, 33790, 33790, 33799, 33799, 33799, 33806, 33806, 33806, 33841, 33841, 33841, 33869, 33869, 33869, 1757, 1757, 1757, 33889, 33889, 33889, 33907, 33907, 33907,
-    33920, 33920, 33920, 33933, 33933, 33933, 33955, 33979, 33979, 16149, 16163, 16163, 33996, 33996, 33996, 34013, 34038, 34038, 34051, 34051, 34051, 34061, 34083, 34083,
-    34095, 34125, 34125, 34146, 34172, 34172, 34185, 34185, 34185, 34196, 34196, 34196, 34207, 34236, 34236, 34257, 34277, 34277, 34289, 34317, 34317, 34335, 34335, 34335,
-    34344, 34365, 34365, 34379, 34398, 34398, 34410, 34410, 34410, 5325, 5325, 5325, 34417, 34445, 34445, 34461, 34483, 34483, 34496, 34515, 34515, 34531, 34531, 34531,
-    34546, 34564, 34564, 34572, 34572, 34572, 245, 245, 245, 34584, 34584, 34584, 34607, 34627, 34627, 34643, 34643, 34643, 34656, 34656, 34656, 34669, 34690, 34690,
-    34704, 34704, 34704, 2338, 2338, 2338, 34719, 34736, 34736, 34749, 34771, 34771, 34788, 34815, 34815, 34833, 34853, 34853, 34870, 34894, 34894, 34914, 34942, 34942,
-    34960, 34960, 34960, 34968, 34968, 34968, 34984, 35017, 35046, 35071, 35093, 35093, 35110, 35110, 35110, 35136, 35136, 35136, 35151, 35151, 35151, 35169, 35195, 35195,
-    35215, 35237, 35237, 35251, 35251, 35251, 35271, 35271, 35271, 35278, 35307, 35307, 35327, 35327, 35327, 35335, 35335, 35335, 5961, 5961, 5961, 35347, 35370, 35370,
-    32601, 32601, 32601, 35389, 35389, 35389, 35398, 35429, 35429, 35449, 35469, 35469, 35486, 35510, 35510, 35525, 35548, 35548, 35565, 35584, 35584, 35594, 35624, 35624,
-    35646, 35671, 35671, 35688, 35711, 35711, 35730, 35754, 35754, 35771, 35793, 35793, 35803, 35823, 35823, 35835, 35835, 35835, 35849, 35849, 35849, 35857, 35857, 35857,
-    35866, 35866, 35866, 35880, 5072, 5072, 35910, 35934, 35934, 35954, 35975, 35975, 35984, 36002, 36002, 36016, 16925, 16925, 36034, 36034, 36034, 36049, 36049, 36049,
-    36070, 36070, 36070, 36088, 36115, 36115, 36133, 36133, 36133, 36149, 36149, 36149, 36165, 36165, 36165, 36176, 36196, 36196, 36211, 34669, 34669, 36237, 36259, 36259,
-    36276, 36276, 36276, 36282, 36301, 36301, 36311, 36311, 36311, 36326, 36347, 36347, 36366, 36366, 36366, 36377, 36391, 36391, 36402, 5184, 5184, 36416, 36433, 36433,
-    36440, 36440, 36440, 36445, 36445, 36445, 36454, 36454, 36454, 36465, 36483, 36483, 36499, 36499, 36499, 36512, 222, 222, 1608, 1608, 1608, 36532, 36532, 36532,
-    36587, 36587, 36587, 36605, 36621, 36621, 36635, 36635, 36635, 36640, 36640, 36640, 36645, 36645, 36645, 36650, 36650, 36650, 36661, 36661, 36661, 36672, 36694, 36694,
-    36707, 36724, 36724, 36738, 36764, 36764, 36779, 36805, 36805, 36821, 36849, 36849, 36863, 36863, 36863, 36876, 36892, 36892, 36902, 36902, 36902, 36915, 36915, 36915,
-    36930, 36930, 36930, 36964, 36964, 36964, 36985, 36985, 36985, 37018, 37018, 37018, 37044, 37044, 37044, 37065, 37065, 37065, 37091, 37091, 37091, 37099, 37099, 37099,
-    37104, 37104, 37104, 37116, 37116, 37116, 37132, 37132, 37132, 37150, 37150, 37150, 37163, 37163, 37163, 37183, 37199, 37199, 37212, 37212, 37212, 37237, 37237, 37237,
-    37251, 37251, 37251, 37269, 37269, 37269, 37288, 37288, 37288, 37298, 37298, 37298, 37328, 37328, 37328, 37338, 37338, 37338, 37344, 37377, 37377, 37399, 18225, 18225,
-    37427, 37427, 37427, 37446, 37446, 37446, 37482, 37482, 37482, 37493, 37493, 37493, 37504, 37504, 37504, 37515, 37515, 37515, 37521, 206, 206, 37537, 37537, 37537,
-    37547, 37547, 37547, 37554, 37554, 37554, 37561, 37573, 37573, 37582, 37582, 37582, 37593, 37593, 37593, 37603, 37603, 37603, 37614, 37631, 37631, 37646, 37646, 37646,
-    37656, 37656, 37656, 37665, 37682, 37682, 32646, 32646, 32646, 37696, 37696, 37696, 37702, 37702, 37702, 37712, 37712, 37712, 37721, 37721, 37721, 37732, 37747, 37747,
-    37759, 37759, 37759, 37771, 37771, 37771, 37778, 37789, 37789, 37797, 37808, 37808, 37813, 37813, 37813, 37820, 37820, 37820, 573, 573, 573, 9014, 9014, 9014,
-    37830, 37830, 37830, 37838, 37862, 37862, 37879, 37879, 37879, 37884, 37901, 37901, 37916, 37916, 37916, 37923, 37923, 37923, 37939, 37939, 37939, 37956, 37956, 37956,
-    37971, 37971, 37971, 37979, 37979, 37979, 37987, 37987, 37987, 37994, 37994, 37994, 37999, 37999, 37999, 38009, 38009, 38009, 38015, 38015, 38015, 38027, 38027, 38027,
-    38065, 38065, 38076, 38080, 38080, 38080, 38100, 38100, 38100, 38124, 38124, 38124, 38144, 38144, 38144, 38165, 38165, 38165, 38175, 38175, 38175, 38192, 38192, 38192,
-    38202, 38202, 38202, 38236, 38236, 38236, 38254, 38254, 38254, 38272, 38272, 38272, 38278, 38278, 38278, 38290, 38290, 38290, 1660, 1660, 1660, 38303, 38303, 38303,
-    38364, 38364, 38364, 38432, 38477, 38477, 38502, 38502, 38502, 38572, 38572, 38572, 38633, 38681, 38681, 38712, 38762, 38762, 38791, 38805, 38805, 38810, 38810, 38810,
-    38842, 38842, 38842, 38880, 38880, 38880, 38913, 38913, 38913, 38948, 38963, 38963, 38969, 38969, 38969, 39000, 39000, 39000, 39010, 39010, 39010, 39056, 39056, 39056,
-    39099, 39099, 39099, 39113, 39113, 39113, 39158, 39158, 39158, 39170, 39170, 39170, 39183, 39183, 39183, 39195, 39195, 39195, 39205, 39205, 39205, 39212, 39212, 39212,
-    39217, 39217, 39217, 39232, 39232, 39232, 39247, 39247, 39247,
+    163, 179, 179, 193, 193, 193, 204, 220, 220, 228, 228, 228, 236, 236, 236, 245, 245, 245, 259, 259, 259, 268, 268, 268,
+    281, 296, 296, 304, 331, 331, 352, 381, 381, 396, 425, 425, 440, 440, 440, 453, 453, 453, 465, 465, 465, 475, 475, 475,
+    487, 487, 487, 531, 531, 531, 546, 546, 546, 555, 555, 555, 587, 587, 587, 594, 611, 611, 625, 646, 646, 664, 664, 664,
+    672, 672, 672, 679, 679, 679, 692, 737, 737, 762, 762, 762, 778, 837, 837, 875, 875, 875, 884, 884, 884, 896, 896, 896,
+    900, 900, 900, 905, 905, 905, 910, 936, 955, 964, 987, 1003, 1011, 1011, 1011, 1024, 1024, 1024, 1046, 1046, 1046, 1066, 1066, 1066,
+    1087, 1087, 1087, 1099, 1099, 1099, 1113, 1113, 1113, 1137, 1137, 1137, 1150, 1150, 1150, 1166, 1166, 1166, 1189, 1189, 1189, 1213, 1213, 1213,
+    1229, 1262, 1262, 1286, 1286, 1286, 1308, 1308, 1308, 1329, 1355, 1355, 1375, 1375, 1375, 1399, 1399, 1399, 1415, 1415, 1415, 1441, 1441, 1441,
+    1461, 1461, 1461, 1468, 1505, 1505, 1523, 1559, 1559, 1578, 1578, 1578, 1582, 1582, 1582, 1588, 1588, 1588, 1599, 1599, 1599, 1607, 1607, 1607,
+    1615, 1615, 1615, 1622, 1633, 1633, 1639, 1639, 1639, 1650, 1663, 1663, 1669, 1669, 1669, 1677, 1691, 1691, 1696, 1696, 1710, 1716, 1716, 1716,
+    1722, 1722, 1722, 1732, 1747, 1747, 1759, 1759, 1759, 1772, 1772, 1772, 1788, 1788, 1788, 1796, 1796, 1810, 1822, 1822, 1836, 1848, 1875, 1875,
+    1898, 1898, 1898, 1927, 1927, 1927, 1953, 1973, 1973, 1991, 2011, 2011, 2029, 2029, 2029, 2044, 2044, 2044, 2059, 2059, 2059, 2065, 2065, 2065,
+    2077, 2077, 2077, 2121, 2121, 2121, 2130, 2130, 2130, 2169, 2169, 2169, 2198, 2198, 2198, 2253, 2253, 2253, 2275, 2275, 2275, 2301, 2301, 2301,
+    2307, 2307, 2320, 2331, 2347, 2347, 2359, 2359, 2359, 2369, 2369, 2369, 2378, 2397, 2397, 2409, 2409, 2409, 2417, 2417, 2417, 2426, 2426, 2446,
+    2457, 2457, 2457, 2478, 2478, 2478, 2487, 2512, 2512, 2532, 2532, 2544, 2554, 2577, 2577, 2592, 2592, 2611, 2620, 2649, 2649, 2665, 2665, 2665,
+    2674, 2674, 2674, 2681, 2697, 2697, 2710, 2710, 2710, 2717, 2717, 2717, 2729, 2729, 2729, 2734, 2734, 2734, 2739, 2739, 2739, 2744, 2759, 2759,
+    2771, 2771, 2771, 2780, 2780, 2780, 2807, 2807, 2807, 2845, 2860, 2860, 2871, 2871, 2871, 2882, 2882, 2882, 2924, 2975, 2975, 3008, 3052, 3052,
+    3082, 3082, 3082, 3094, 3094, 3094, 3137, 3153, 3153, 3161, 3161, 3161, 3173, 3173, 3173, 3186, 2771, 2771, 3203, 3203, 3203, 3210, 3210, 3210,
+    3214, 3214, 3214, 3223, 3223, 3223, 3239, 3239, 3239, 3247, 3247, 3247, 3256, 3256, 3269, 3278, 3278, 3278, 3327, 3327, 3327, 3392, 3392, 3392,
+    3467, 3503, 3503, 3526, 3578, 3578, 3610, 3672, 3672, 3709, 3764, 3764, 3797, 3845, 3845, 3873, 3910, 3910, 3938, 3985, 3985, 4018, 4058, 4058,
+    4087, 4137, 4137, 4161, 4201, 4201, 4232, 4282, 4282, 4318, 4361, 4361, 4393, 4446, 4446, 4473, 4521, 4521, 4561, 4618, 4618, 4657, 4708, 4708,
+    4751, 4786, 4786, 4812, 4841, 4841, 4866, 4899, 4899, 4927, 4958, 4958, 4980, 5024, 5024, 5060, 5060, 5060, 5103, 5103, 5103, 5116, 5116, 5116,
+    5125, 5125, 5125, 5134, 5134, 5134, 5144, 5144, 5144, 5154, 5154, 5154, 5161, 5161, 5161, 5168, 5168, 5168, 5176, 5176, 5176, 5186, 5186, 5186,
+    5200, 5200, 5200, 5204, 5204, 5204, 5215, 5215, 5215, 5225, 5225, 5225, 5233, 5233, 5233, 5242, 5273, 5273, 5299, 5330, 5330, 5356, 5356, 5356,
+    5362, 5362, 5362, 5376, 5376, 5376, 5400, 5400, 5400, 5415, 5415, 5415, 5433, 5433, 5433, 5449, 5449, 5449, 5465, 5465, 5465, 5471, 5499, 5499,
+    5521, 5521, 5521, 5527, 5527, 5527, 5534, 5534, 5534, 5540, 5540, 5540, 5540, 5540, 5540, 5545, 5545, 5545, 5551, 5551, 5551, 5556, 5556, 5556,
+    5561, 5561, 5561, 5569, 5569, 5569, 5545, 5545, 5545, 5574, 5574, 5574, 5586, 5586, 5586, 5594, 5594, 5594, 5551, 5551, 5551, 5600, 5600, 5600,
+    5606, 5606, 5606, 5614, 5614, 5614, 5622, 5622, 5622, 5629, 5629, 5629, 5638, 5638, 5638, 5646, 5662, 5662, 5675, 5693, 5693, 5701, 5701, 5701,
+    5717, 5736, 5736, 5745, 5745, 5745, 5762, 5762, 5762, 5770, 5770, 5770, 5779, 5779, 5779, 5792, 5792, 5792, 5802, 5802, 5802, 5814, 5814, 5814,
+    5823, 5823, 5823, 5834, 5852, 5852, 5867, 5886, 5886, 5902, 5921, 5921, 5934, 5934, 5934, 5938, 5938, 5938, 5950, 5950, 5950, 5956, 5956, 5956,
+    5970, 5970, 5970, 5984, 5984, 5984, 5992, 5992, 5992, 6001, 6001, 6001, 6011, 6011, 6011, 6019, 6019, 6019, 6025, 6025, 6025, 6039, 6039, 6039,
+    6046, 6063, 6063, 6079, 6079, 6079, 6089, 6089, 6089, 6099, 6099, 6099, 6110, 6110, 6110, 6114, 6131, 6131, 6143, 6161, 6161, 6173, 6173, 6173,
+    6184, 6184, 6184, 6198, 6198, 6198, 6202, 6220, 6220, 6233, 6233, 6233, 6244, 6244, 6244, 6259, 6259, 6259, 6270, 6287, 6287, 6301, 6301, 6301,
+    6308, 6308, 6318, 6326, 6326, 6326, 6341, 6341, 6359, 6375, 6395, 6395, 6413, 6438, 6451, 6462, 6462, 6462, 6477, 6477, 6477, 6482, 6482, 6482,
+    6497, 6497, 6497, 6506, 6506, 6506, 6523, 6523, 6523, 6549, 6579, 6579, 6596, 6617, 6617, 6629, 6645, 6645, 6655, 6676, 6676, 6694, 6694, 6694,
+    6704, 6704, 6704, 6713, 6728, 6728, 6739, 6754, 6754, 6768, 6784, 6784, 6795, 6810, 6810, 6821, 6836, 6836, 6850, 6866, 6866, 6877, 6877, 6877,
+    6882, 6882, 6882, 6905, 6905, 6905, 6926, 6926, 6926, 6937, 6937, 6937, 6941, 6941, 6941, 6955, 6980, 6980, 6998, 7020, 7020, 7031, 7031, 7031,
+    7042, 7042, 7042, 7053, 7053, 7053, 7057, 7057, 7057, 7069, 7092, 7092, 7107, 7107, 7107, 7114, 7114, 7114, 7125, 7125, 7125, 7135, 7135, 7135,
+    7140, 7160, 7160, 7177, 7177, 7177, 7186, 7186, 7186, 7196, 7196, 7196, 7204, 7204, 7204, 7213, 7213, 7213, 7223, 7223, 7223, 7232, 7247, 7247,
+    7257, 7257, 7257, 7272, 7290, 7290, 7305, 7305, 7305, 7312, 7330, 7330, 7342, 7365, 7365, 7377, 7377, 7377, 7388, 7388, 7388, 7413, 7434, 7434,
+    2729, 2729, 2729, 7451, 7471, 7471, 7487, 7487, 7487, 7500, 7500, 7500, 7507, 7507, 7507, 7517, 7544, 7544, 7560, 7560, 7560, 7569, 7569, 7569,
+    7578, 7578, 7578, 7583, 7583, 7583, 7590, 7590, 7590, 7609, 7628, 7628, 7644, 7665, 7665, 7679, 7679, 7679, 7685, 7685, 7685, 7700, 7700, 7700,
+    1663, 1663, 1663, 7709, 7709, 7709, 7723, 7744, 7744, 7762, 7762, 7762, 7767, 7767, 7767, 7771, 7771, 7771, 7782, 7805, 7805, 7820, 7820, 7820,
+    7833, 7872, 7872, 7892, 7928, 7928, 7945, 7984, 7984, 8011, 8047, 8047, 8069, 8105, 8105, 8129, 8162, 8162, 8181, 8181, 8181, 8200, 8200, 8200,
+    8221, 8245, 8245, 8265, 8296, 8296, 8321, 8358, 8358, 8383, 8414, 8414, 8438, 8475, 8475, 8498, 8498, 8498, 8516, 8516, 8516, 8537, 8565, 8565,
+    8587, 8618, 8618, 8646, 8678, 8678, 8700, 8700, 8700, 8720, 8754, 8754, 8776, 8804, 8804, 8825, 8859, 8859, 8879, 8906, 8906, 8924, 8953, 8953,
+    1622, 1633, 1633, 8978, 8978, 8978, 8986, 8986, 8986, 8994, 9011, 9011, 9023, 9023, 9023, 9029, 9029, 9029, 9037, 9037, 9037, 9045, 9045, 9045,
+    9052, 9052, 9052, 9061, 9061, 9061, 9070, 9070, 9070, 9083, 9083, 9083, 9094, 9094, 9094, 9114, 9114, 9114, 9123, 9123, 9123, 9132, 9132, 9132,
+    9171, 9212, 9212, 9241, 9241, 9241, 9251, 9298, 9298, 9320, 9370, 9370, 9404, 9452, 9452, 9476, 1875, 1875, 9506, 9506, 9506, 9520, 9549, 9549,
+    9566, 9566, 9566, 9576, 9576, 9576, 9589, 9589, 9589, 9613, 9613, 9613, 9626, 9626, 9626, 9640, 9640, 9640, 9652, 9681, 9681, 9693, 9693, 9693,
+    9707, 9739, 9739, 9759, 9778, 9778, 9792, 9792, 9792, 9805, 9805, 9805, 9854, 9895, 9895, 9919, 9964, 9964, 9983, 9983, 9983, 10024, 10060, 10060,
+    10082, 10116, 10116, 10144, 10144, 10144, 10153, 10153, 10153, 10164, 10186, 10186, 10205, 10220, 10220, 10231, 10231, 10231, 10256, 10256, 10256, 10286, 10286, 10286,
+    10294, 10308, 10308, 10319, 10337, 10337, 10347, 10369, 10369, 10378, 10378, 10378, 10387, 10387, 10387, 10396, 10410, 10410, 10421, 10421, 10421, 10427, 10444, 10444,
+    10459, 10459, 10459, 10481, 10481, 10481, 10490, 10509, 10509, 10523, 10523, 10523, 10535, 10535, 10535, 10547, 10547, 10547, 10562, 10562, 10562, 10575, 10591, 10591,
+    10604, 10621, 10621, 10633, 10649, 10649, 10662, 10686, 10686, 10705, 10705, 10705, 10716, 10716, 10716, 10724, 10761, 10761, 10783, 10807, 10807, 10821, 10821, 10821,
+    10833, 10833, 10833, 10845, 10859, 10859, 10871, 10871, 10871, 10883, 10883, 10883, 10895, 10916, 10916, 10935, 10935, 10935, 10998, 10998, 10998, 11041, 11041, 11041,
+    11090, 11090, 11090, 11144, 11144, 11144, 11193, 11193, 11193, 11241, 11241, 11241, 11285, 11285, 11285, 11327, 11327, 11327, 11335, 11335, 11335, 11339, 11339, 11339,
+    7196, 7196, 7196, 11345, 11345, 11345, 11351, 11351, 11351, 11359, 11359, 11359, 11365, 11365, 11365, 11375, 11398, 11398, 11412, 11412, 11412, 11423, 11441, 11441,
+    11456, 11456, 11456, 11469, 11469, 11469, 11493, 11493, 11493, 11503, 11503, 11503, 11524, 11524, 11524, 11533, 11549, 11549, 11562, 11577, 11577, 11589, 11589, 11589,
+    11600, 11600, 11600, 11615, 11615, 11615, 11629, 11629, 11629, 11644, 11663, 11663, 11676, 11695, 11695, 11709, 11726, 11726, 11739, 11757, 11757, 11772, 11801, 11801,
+    11816, 11836, 11836, 11851, 11868, 11868, 11882, 11882, 11882, 11891, 11909, 11909, 228, 228, 228, 11924, 11946, 11946, 11956, 11956, 11956, 11961, 11961, 11961,
+    11975, 150, 150, 11996, 11996, 11996, 12008, 12008, 12008, 12017, 12032, 12032, 12038, 12038, 12038, 12044, 12044, 12044, 12050, 12050, 12050, 12096, 12096, 12096,
+    12116, 12116, 12116, 896, 896, 896, 12131, 12131, 12131, 12143, 12160, 12160, 12172, 12172, 12172, 12181, 12181, 12181, 11956, 11956, 11956, 12185, 12185, 12185,
+    12195, 12195, 12195, 12204, 12204, 12204, 1622, 1633, 1633, 12210, 12210, 12210, 12253, 12253, 12253, 12268, 12268, 12268, 12279, 12279, 12279, 12292, 12302, 12302,
+    12309, 12321, 12321, 12329, 12342, 12342, 12347, 12360, 12360, 12365, 12365, 12365, 12371, 12371, 12371, 12386, 12402, 12402, 12408, 12424, 12424, 12430, 12445, 12445,
+    12451, 12466, 12466, 12472, 12484, 12484, 12492, 12492, 12492, 12501, 12513, 12513, 12518, 12530, 12530, 12535, 12535, 12535, 12568, 12568, 12568, 12600, 12622, 12622,
+    12634, 12634, 12634, 12659, 12659, 12659, 12684, 12684, 12684, 12690, 12690, 12690, 12719, 12719, 12719, 12731, 12731, 12731, 12780, 12780, 12780, 12818, 12818, 12818,
+    12876, 12876, 12876, 12913, 12913, 12913, 12951, 12951, 12951, 12990, 12990, 12990, 13015, 13015, 13015, 13020, 13020, 13020, 13028, 13028, 13028, 13065, 13065, 13065,
+    13100, 13100, 13100, 13128, 13146, 13146, 13162, 13185, 13185, 13205, 13205, 13205, 13213, 13213, 13213, 13229, 13253, 13253, 13267, 13267, 13267, 13276, 13276, 13276,
+    13300, 13320, 13320, 13334, 13334, 13334, 13357, 13357, 13357, 13403, 13424, 13424, 13439, 13439, 13439, 13469, 13469, 13469, 13496, 13496, 13496, 13523, 13523, 13523,
+    13528, 13528, 13528, 13539, 13539, 13539, 13556, 13584, 13584, 13606, 13606, 13606, 13622, 13649, 13649, 13667, 13667, 13667, 13677, 13677, 13677, 13706, 13777, 13777,
+    13817, 13864, 13864, 13894, 13940, 13940, 13971, 13971, 13971, 13976, 13995, 13995, 14007, 14033, 14033, 14049, 150, 150, 14076, 14119, 14147, 14173, 14217, 14246,
+    14269, 14269, 14269, 14277, 14277, 14277, 14285, 14285, 14285, 14310, 14310, 14310, 14322, 14322, 14322, 14333, 14349, 14349, 14362, 14373, 14373, 14377, 14387, 14387,
+    14390, 14390, 14390, 14399, 14399, 14399, 14408, 14408, 14408, 14412, 14412, 14412, 14430, 14430, 14430, 14478, 14478, 14478, 14496, 14537, 14537, 14565, 14606, 14606,
+    14626, 14664, 14664, 14680, 14719, 14719, 14738, 14778, 14778, 14809, 14849, 14849, 14873, 14894, 14894, 14902, 905, 905, 14913, 14913, 14913, 14922, 14922, 14922,
+    14930, 14955, 14955, 14969, 14969, 14969, 14976, 14976, 14976, 14984, 14984, 14984, 14991, 15018, 15018, 15024, 15024, 15024, 15030, 15047, 15047, 15055, 15070, 15070,
+    15076, 15089, 15089, 15099, 15099, 15099, 12038, 12038, 12038, 15109, 15109, 15109, 15118, 15128, 15128, 15133, 15143, 15143, 15148, 15148, 15148, 15154, 15170, 15170,
+    15175, 15175, 15175, 15183, 15183, 15183, 15190, 15200, 15200, 15207, 15207, 15207, 15213, 15213, 15213, 15218, 15236, 15236, 15245, 15245, 15245, 15250, 15250, 15250,
+    14969, 14969, 14969, 15259, 15270, 15270, 15273, 15284, 15284, 15290, 15290, 15290, 15296, 15313, 15313, 15327, 15327, 15327, 15333, 15333, 15333, 15344, 15344, 15344,
+    15352, 15352, 15352, 15364, 15213, 15213, 15376, 15376, 15376, 15384, 15384, 15384, 15394, 15394, 15394, 15407, 15422, 15422, 15434, 15434, 15434, 15477, 15477, 15477,
+    15517, 15517, 15517, 15553, 15553, 15553, 15586, 15603, 15603, 15617, 15617, 15617, 15628, 15628, 15628, 15636, 15650, 15650, 15661, 15676, 15676, 15687, 15687, 15687,
+    15692, 15707, 15707, 15719, 15719, 15719, 15726, 15726, 15726, 15736, 15736, 15736, 15748, 15748, 15748, 15773, 15773, 15773, 15793, 15818, 15818, 15833, 15865, 15865,
+    15882, 15927, 15927, 15951, 16006, 16006, 16030, 16078, 16078, 16098, 16147, 16147, 16174, 16174, 16174, 16227, 16227, 16227, 16272, 16272, 16272, 16286, 16336, 16336,
+    16358, 16358, 16358, 16369, 16369, 16369, 16378, 16378, 16378, 16383, 16383, 16383, 16397, 16397, 16397, 16404, 16404, 16404, 16421, 16421, 16421, 10716, 10716, 10716,
+    16430, 16442, 16442, 16451, 16467, 16467, 16478, 16478, 16478, 3203, 3203, 3203, 16488, 16488, 16488, 16495, 16495, 16495, 16507, 16534, 16534, 16550, 16550, 16550,
+    16561, 16561, 16561, 16568, 16568, 16568, 16576, 16585, 16585, 16591, 16591, 16591, 16600, 16600, 16600, 16609, 16609, 16609, 16618, 16618, 16618, 16625, 16625, 16625,
+    16631, 16631, 16631, 16644, 16644, 16644, 16657, 16657, 16657, 16663, 16663, 16663, 16670, 16670, 16670, 16689, 16689, 16689, 16706, 16706, 16706, 16721, 16751, 16751,
+    16765, 16765, 16765, 16781, 16809, 16809, 16826, 16826, 16826, 16836, 16856, 16856, 16864, 16864, 16864, 16871, 16871, 16871, 13523, 13523, 13523, 16880, 16880, 16880,
+    16887, 16897, 16897, 16902, 16902, 16902, 16908, 16930, 16930, 16944, 16944, 16944, 150, 150, 150, 13523, 13523, 13523, 9023, 9023, 9023, 16958, 16972, 16972,
+    16978, 16978, 16978, 16997, 16997, 16997, 17006, 17006, 17006, 17011, 17011, 17011, 17016, 17071, 17110, 17136, 17196, 17196, 17220, 17265, 17304, 17330, 17330, 17330,
+    17340, 17340, 17340, 11946, 11946, 11946, 17349, 17349, 17349, 15018, 15018, 15018, 17359, 17359, 17359, 17366, 17381, 17381, 17392, 17392, 17392, 17402, 17402, 17402,
+    17410, 17424, 17424, 17435, 17435, 17435, 17447, 17447, 17447, 17454, 17470, 17470, 17483, 17483, 17483, 17483, 17483, 17483, 17493, 17546, 17546, 17587, 17628, 17628,
+    17665, 17665, 17665, 17716, 17716, 17716, 17724, 17724, 17724, 17733, 17733, 17733, 17751, 17770, 17770, 17779, 17779, 17779, 17797, 17797, 17797, 17811, 17811, 17811,
+    17827, 17827, 17827, 17843, 17843, 17843, 17861, 17861, 17861, 17894, 17894, 17894, 17907, 17907, 17907, 17920, 17920, 17920, 17927, 17927, 17927, 17964, 17964, 17964,
+    17973, 17998, 17998, 18020, 18035, 18035, 18047, 18047, 18047, 18062, 18062, 18062, 18101, 18101, 18101, 18151, 18151, 18151, 18186, 18186, 18186, 18192, 18207, 18207,
+    18222, 18222, 18222, 18281, 18281, 18281, 18304, 18304, 18304, 18320, 18320, 18320, 18335, 18352, 18352, 18368, 18390, 18390, 18408, 18408, 18408, 18439, 18439, 18439,
+    18450, 18450, 18450, 18475, 18475, 18475, 18487, 18487, 18487, 18532, 18579, 18579, 18607, 18607, 18607, 18640, 18640, 18640, 18665, 18665, 18665, 18701, 18701, 18701,
+    18720, 18740, 18740, 18753, 18796, 18796, 18826, 18826, 18826, 18869, 18869, 18869, 18883, 18883, 18883, 18890, 18913, 18913, 18931, 18954, 18954, 18969, 19000, 19000,
+    12143, 12160, 12160, 1622, 1622, 1622, 19011, 19011, 19011, 19019, 19019, 19019, 19025, 19025, 19025, 19033, 19045, 19045, 19054, 19066, 19066, 19076, 19076, 19076,
+    19084, 19113, 19113, 19135, 19135, 19135, 19139, 19162, 19162, 19177, 19177, 19177, 19187, 19187, 19187, 19198, 19198, 19198, 19210, 19210, 19210, 19221, 19240, 19240,
+    19246, 19265, 19265, 19278, 19278, 19278, 19291, 19291, 19291, 19305, 19305, 19305, 19318, 19318, 19318, 19329, 19352, 19352, 19365, 19365, 19365, 19374, 19374, 19374,
+    19382, 19382, 19382, 19391, 19391, 19403, 1599, 1599, 1599, 19408, 19408, 19408, 19457, 19457, 19457, 19465, 19479, 19479, 19491, 19491, 19491, 19501, 19501, 19501,
+    19527, 19527, 19527, 19537, 19537, 19537, 7186, 7186, 7186, 19548, 19548, 19548, 15207, 15207, 15207, 19558, 19558, 19558, 19578, 19593, 19593, 19599, 19599, 19599,
+    19608, 19608, 19608, 19630, 19630, 19630, 19643, 19669, 19669, 19690, 19690, 19690, 19703, 19723, 19723, 19740, 19740, 19740, 19749, 19749, 19749, 19763, 19787, 19787,
+    19802, 19802, 19802, 19819, 19819, 19819, 19829, 19829, 19829, 19839, 19839, 19839, 19876, 19876, 19876, 19919, 19919, 19919, 19965, 19965, 19965, 19983, 19983, 19983,
+    19988, 19988, 19988, 20047, 20047, 20047, 20078, 20078, 20078, 20083, 20083, 20083, 20128, 20128, 20128, 20176, 20176, 20176, 20209, 20209, 20209, 20230, 20230, 20230,
+    20272, 20272, 20272, 20311, 20311, 20311, 20328, 20328, 20328, 20371, 20371, 20371, 20385, 20385, 20385, 20407, 20407, 20407, 20435, 20435, 20435, 20462, 20462, 20462,
+    20521, 20521, 20521, 20584, 20584, 20584, 20645, 20645, 20645, 20696, 20696, 20696, 20701, 20701, 20701, 20733, 20733, 20733, 20759, 20759, 20759, 20789, 20789, 20789,
+    20827, 20827, 20827, 20838, 20838, 20838, 20870, 20870, 20870, 20922, 20922, 20922, 20961, 20988, 20988, 21011, 21047, 21047, 21073, 21128, 21128, 21146, 21188, 21188,
+    21212, 21212, 21212, 21245, 21245, 21245, 21278, 21278, 21278, 21338, 21338, 21338, 21361, 21361, 21361, 21415, 21415, 21415, 21451, 21451, 21451, 21484, 21484, 21484,
+    21539, 21539, 21539, 21590, 21590, 21590, 21616, 21616, 21616, 21666, 21666, 21666, 21721, 21721, 21721, 21771, 21771, 21771, 21821, 21821, 21821, 21860, 21860, 21860,
+    3467, 3467, 3467, 21901, 21901, 21901, 21922, 21922, 21922, 21952, 21952, 21952, 21994, 21994, 21994, 22030, 22030, 22030, 22071, 22071, 22071, 22114, 22114, 22114,
+    22143, 22143, 22143, 22193, 22193, 22193, 22224, 22224, 22224, 22264, 22264, 22264, 22308, 22308, 22308, 22340, 22340, 22340, 22370, 22370, 22370, 22413, 22413, 22413,
+    22442, 22442, 22442, 22470, 22470, 22470, 22499, 22499, 22499, 22539, 22539, 22539, 22586, 22586, 22586, 22627, 22627, 22627, 22657, 22657, 22657, 22693, 22693, 22693,
+    22729, 22729, 22729, 22763, 22763, 22763, 22803, 22803, 22803, 22866, 22866, 22866, 22912, 22912, 22912, 22952, 22952, 22952, 22994, 22994, 22994, 23033, 23033, 23033,
+    23088, 23088, 23088, 23124, 23124, 23124, 23155, 23155, 23155, 23192, 23192, 23192, 23225, 23225, 23225, 23270, 23270, 23270, 23292, 23292, 23292, 23340, 23340, 23340,
+    23372, 23372, 23372, 23406, 23406, 23406, 23431, 23431, 23431, 23456, 23456, 23456, 23495, 23495, 23495, 23534, 23534, 23534, 23572, 23572, 23572, 23602, 23602, 23602,
+    23621, 23621, 23621, 23646, 23646, 23646, 23691, 23691, 23691, 23742, 23742, 23742, 23788, 23788, 23788, 23804, 23804, 23804, 23836, 23836, 23836, 23887, 23887, 23887,
+    23921, 23921, 23921, 23943, 23943, 23943, 23995, 24036, 24036, 24063, 24063, 24063, 24079, 24079, 24079, 24120, 24120, 24120, 24166, 24213, 24213, 24246, 24246, 24246,
+    24268, 24268, 24268, 24307, 24307, 24307, 24316, 24316, 24316, 24356, 24356, 24356, 24390, 24390, 24390, 24422, 24422, 24422, 24455, 24455, 24455, 24494, 24494, 24494,
+    24518, 24518, 24518, 24543, 24543, 24543, 24574, 24574, 24574, 24621, 24621, 24621, 24661, 24661, 24661, 24714, 24714, 24714, 24765, 24765, 24765, 24796, 24796, 24796,
+    24827, 24827, 24827, 24855, 24855, 24855, 24900, 24900, 24900, 24933, 24933, 24933, 24982, 24982, 24982, 25028, 25028, 25028, 25041, 25041, 25041, 25080, 25080, 25080,
+    25125, 25125, 25125, 25159, 25159, 25159, 25165, 25165, 25165, 25210, 25210, 25210, 25247, 25247, 25247, 25286, 25286, 25286, 25363, 25363, 25363, 25411, 25411, 25411,
+    25473, 25473, 25473, 25516, 25516, 25516, 25560, 25560, 25560, 25584, 25584, 25584, 25609, 25609, 25609, 25649, 25649, 25649, 25691, 25691, 25691, 25737, 25776, 25776,
+    25798, 25798, 25798, 25839, 25839, 25839, 25871, 25871, 25871, 25911, 25911, 25911, 25935, 25935, 25935, 25943, 25943, 25943, 10387, 10387, 10387, 25990, 25990, 25990,
+    26039, 26039, 26039, 26081, 26081, 26081, 26129, 26129, 26129, 26182, 26182, 26182, 26216, 26216, 26216, 26259, 26259, 26259, 26324, 26324, 26324, 26379, 26379, 26379,
+    26434, 26434, 26434, 26479, 26479, 26479, 26496, 26496, 26496, 26556, 26556, 26556, 26581, 26581, 26581, 26595, 26595, 26595, 26622, 26622, 26622, 26671, 26671, 26671,
+    26728, 26728, 26728, 26762, 26762, 26762, 26794, 26794, 26794, 26819, 26819, 26819, 26855, 26855, 26855, 26889, 26889, 26889, 26918, 26918, 26918, 26928, 26928, 26928,
+    26957, 26957, 26957, 26993, 26993, 26993, 27017, 27017, 27017, 27064, 27064, 27064, 27072, 27072, 27072, 27114, 27114, 27114, 27131, 27131, 27131, 27169, 27169, 27169,
+    27214, 27214, 27214, 27238, 27238, 27238, 27269, 27269, 27269, 27298, 27298, 27298, 27331, 27331, 27331, 27356, 27356, 27356, 27363, 27363, 27363, 27442, 27442, 27442,
+    27448, 27448, 27448, 27455, 27455, 27455, 27474, 27474, 27474, 27507, 27507, 27507, 7186, 7186, 7186, 27545, 27545, 27545, 27558, 27558, 27558, 27586, 27586, 27586,
+    27597, 27597, 27597, 27626, 27626, 27626, 27660, 27660, 27660, 27703, 27703, 27703, 27716, 27716, 27716, 27762, 27762, 27762, 27805, 27805, 27805, 27848, 27848, 27848,
+    27876, 27910, 27910, 27935, 27935, 27935, 27952, 27952, 27952, 27981, 27981, 27981, 28005, 28005, 28005, 28034, 28034, 28034, 28064, 28064, 28064, 28092, 28092, 28092,
+    28135, 28135, 28135, 28176, 28176, 28176, 28215, 28215, 28215, 28242, 28242, 28242, 28272, 28272, 28272, 28286, 28286, 28286, 28335, 28335, 28335, 28370, 28370, 28370,
+    28389, 28389, 28389, 28417, 28417, 28417, 28429, 28429, 28429, 28475, 28475, 28475, 28523, 28523, 28523, 28572, 28572, 28572, 28617, 28617, 28617, 28664, 28664, 28664,
+    28711, 28711, 28711, 28764, 28764, 28764, 28828, 28828, 28828, 28879, 28879, 28879, 28909, 28909, 28909, 28915, 28915, 28915, 28955, 28955, 28955, 28962, 28962, 28962,
+    28989, 28989, 28989, 29012, 29012, 29012, 29054, 29054, 29054, 29083, 29083, 29083, 29125, 29125, 29125, 29135, 29135, 29135, 29160, 29160, 29160, 29228, 29228, 29228,
+    29268, 29268, 29268, 29299, 29299, 29299, 29351, 29351, 29351, 29393, 29393, 29393, 29437, 29437, 29437, 29477, 29477, 29477, 29514, 29514, 29514, 29557, 29557, 29557,
+    29592, 29592, 29592, 29665, 29665, 29665, 29731, 29731, 29731, 29795, 29795, 29795, 29866, 29866, 29866, 29890, 29890, 29890, 29913, 29913, 29913, 29921, 29921, 29921,
+    29945, 29945, 29945, 29968, 29968, 29968, 30017, 30017, 30017, 30069, 30069, 30069, 30118, 30118, 30118, 30133, 30133, 30133, 30153, 30153, 30153, 30206, 30206, 30206,
+    30243, 30243, 30243, 30282, 30282, 30282, 30315, 30315, 30315, 30336, 30336, 30336, 30363, 30379, 30379, 30395, 30395, 30395, 30407, 30407, 30407, 30449, 30449, 30449,
+    30467, 30467, 30467, 30497, 30497, 30497, 30537, 30537, 30537, 30589, 30589, 30589, 30632, 30632, 30632, 30668, 30668, 30668, 30728, 30728, 30728, 30765, 30765, 30765,
+    30802, 30802, 30802, 30832, 30832, 30832, 30851, 30851, 30851, 30893, 30893, 30893, 30925, 30925, 30925, 30958, 30958, 30958, 30983, 30983, 30983, 31019, 31019, 31019,
+    31069, 31069, 31069, 31123, 31123, 31123, 31154, 31154, 31154, 31194, 31194, 31194, 31225, 31225, 31225, 31270, 31270, 31270, 31278, 31278, 31278, 31336, 31336, 31336,
+    31369, 31369, 31369, 31377, 31377, 31377, 31400, 31400, 31400, 31420, 31420, 31420, 31456, 31456, 31456, 31515, 31515, 31515, 31566, 31566, 31566, 31595, 31595, 31595,
+    31642, 31642, 31642, 31680, 31680, 31680, 31713, 31713, 31713, 3153, 3153, 3153, 31747, 31747, 31747, 31753, 31753, 31753, 31796, 31796, 31796, 31809, 31809, 31809,
+    31856, 31856, 31856, 31911, 31911, 31911, 31948, 31948, 31948, 31990, 31990, 31990, 32051, 32051, 32051, 32080, 32080, 32080, 32109, 32109, 32109, 32126, 32126, 32126,
+    32169, 32169, 32169, 32214, 32214, 32214, 32250, 32250, 32250, 32257, 32257, 32257, 32283, 32283, 32283, 32309, 32309, 32309, 32342, 32342, 32342, 32373, 32373, 32373,
+    32408, 32408, 32408, 32455, 32455, 32455, 32491, 32491, 32491, 32512, 32512, 32512, 32537, 32537, 32537, 32565, 32565, 32565, 32602, 32602, 32602, 32625, 32625, 32625,
+    32651, 32651, 32651, 32688, 32688, 32688, 32717, 32717, 32717, 32742, 32742, 32742, 1663, 1663, 1663, 32759, 32759, 32759, 32803, 32803, 32803, 1677, 1677, 1677,
+    32826, 32826, 32826, 32850, 32850, 32850, 32862, 32862, 32862, 32880, 32880, 32880, 32901, 32901, 32901, 32942, 32942, 32942, 32976, 32976, 32976, 33021, 33021, 33021,
+    33064, 33064, 33064, 7762, 7762, 7762, 33107, 33107, 33107, 33155, 33155, 33155, 33189, 33189, 33189, 33225, 33225, 33225, 33239, 33239, 33239, 33264, 33264, 33264,
+    33274, 33274, 33274, 33284, 33284, 33284, 33297, 33297, 33297, 33305, 33305, 33305, 33319, 33319, 33319, 33329, 33329, 33329, 33338, 33338, 33338, 33348, 33348, 33348,
+    33351, 33351, 33351, 9241, 9241, 9241, 33355, 33355, 33355, 33361, 33361, 33361, 33403, 33403, 33403, 33412, 33412, 33412, 33427, 33427, 33427, 33435, 33435, 33435,
+    33445, 33445, 33445, 33455, 33455, 33455, 33466, 33466, 33466, 33478, 33478, 33478, 33487, 33487, 33487, 33502, 33502, 33502, 33511, 33533, 33533, 33550, 33550, 33550,
+    33562, 33562, 33562, 33571, 33601, 33601, 33614, 33638, 33638, 33645, 33645, 33645, 33653, 33653, 33653, 33668, 33686, 33686, 5527, 5527, 5527, 33693, 33693, 33693,
+    5594, 5594, 5594, 33700, 33700, 33700, 33712, 33732, 33732, 33743, 33777, 33777, 33798, 33798, 33798, 33810, 33810, 33810, 33817, 33839, 33855, 33867, 33892, 33892,
+    33910, 33910, 33910, 33919, 33919, 33919, 33941, 33941, 33941, 33986, 33986, 33986, 33996, 33996, 33996, 34005, 34021, 34021, 34031, 34031, 34031, 34050, 34050, 34050,
+    34067, 34067, 34067, 34091, 34091, 34091, 34106, 34106, 34106, 34112, 34112, 34112, 34117, 34117, 34117, 34124, 34136, 34136, 34144, 34144, 34144, 34151, 34151, 34151,
+    34158, 34158, 34158, 34164, 34181, 34181, 34185, 34204, 34204, 34210, 34230, 34230, 34237, 34237, 34237, 34247, 34247, 34247, 34254, 34254, 34254, 34268, 34296, 34296,
+    34313, 34313, 34313, 34331, 34331, 34331, 34355, 34355, 34355, 34361, 34361, 34361, 34365, 34365, 34365, 34368, 34368, 34368, 34378, 34378, 34378, 34389, 34389, 34389,
+    34395, 34395, 34395, 34413, 34430, 34430, 34444, 34470, 34470, 34485, 34505, 34505, 34514, 34532, 34532, 34547, 34547, 34547, 34551, 34551, 34551, 34555, 34573, 34573,
+    34585, 34605, 34605, 34619, 34637, 34637, 34652, 34675, 34675, 34687, 34687, 34687, 34700, 34700, 34700, 34711, 34711, 34711, 34722, 34722, 34722, 34728, 34728, 34728,
+    34736, 34736, 34736, 34748, 34748, 34748, 34762, 34762, 34762, 34771, 34793, 34793, 34809, 34809, 34809, 34820, 34837, 34837, 34848, 34848, 34848, 34859, 34884, 34884,
+    34899, 34918, 34918, 34934, 34934, 34934, 32250, 32250, 32250, 16378, 16378, 16378, 34940, 34940, 34940, 34985, 34985, 34985, 34998, 34998, 34998, 35017, 35017, 35017,
+    35038, 35038, 35038, 35061, 35084, 35084, 35093, 35093, 35093, 35104, 35104, 35104, 35117, 35117, 35117, 35124, 35124, 35124, 35136, 150, 150, 35166, 35166, 35166,
+    35191, 35191, 35191, 35215, 35215, 35215, 35242, 35242, 35242, 35272, 35293, 35293, 35302, 35302, 35302, 35309, 35309, 35309, 35344, 35344, 35344, 35372, 35372, 35372,
+    1788, 1788, 1788, 35392, 35392, 35392, 35410, 35410, 35410, 35423, 35423, 35423, 35436, 35436, 35436, 35458, 35482, 35482, 17410, 17424, 17424, 35499, 35499, 35499,
+    35516, 35541, 35541, 35554, 35554, 35554, 35564, 35586, 35586, 35598, 35628, 35628, 35649, 35675, 35675, 35688, 35688, 35688, 35699, 35699, 35699, 35710, 35739, 35739,
+    35760, 35780, 35780, 35792, 35820, 35820, 35838, 35838, 35838, 35847, 35868, 35868, 35882, 35901, 35901, 35913, 35913, 35913, 5356, 5356, 5356, 35920, 35948, 35948,
+    35964, 35986, 35986, 35999, 36018, 36018, 36034, 36034, 36034, 36049, 36067, 36067, 36075, 36075, 36075, 259, 259, 259, 36087, 36087, 36087, 36110, 36130, 36130,
+    36146, 36146, 36146, 36159, 36159, 36159, 36172, 36193, 36193, 36207, 36207, 36207, 2369, 2369, 2369, 36222, 36239, 36239, 36252, 36274, 36274, 36291, 36318, 36318,
+    36336, 36356, 36356, 36373, 36397, 36397, 36417, 36445, 36445, 36463, 36463, 36463, 36471, 36471, 36471, 36487, 36520, 36549, 36574, 36596, 36596, 36613, 36613, 36613,
+    36639, 36639, 36639, 36654, 36654, 36654, 36670, 36670, 36670, 36686, 36686, 36686, 36704, 36730, 36730, 36750, 36772, 36772, 36786, 36786, 36786, 36806, 36806, 36806,
+    36813, 36842, 36842, 36862, 36862, 36862, 36870, 36870, 36870, 5992, 5992, 5992, 36882, 36905, 36905, 34106, 34106, 34106, 36924, 36924, 36924, 36933, 36964, 36964,
+    36984, 37004, 37004, 37021, 37045, 37045, 37060, 37083, 37083, 37100, 37130, 37130, 37152, 37177, 37177, 37194, 37217, 37217, 37236, 37260, 37260, 37277, 37299, 37299,
+    37309, 37329, 37329, 37341, 37341, 37341, 37355, 37355, 37355, 37363, 37363, 37363, 37372, 37372, 37372, 37386, 5103, 5103, 37416, 37437, 37437, 37446, 37464, 37464,
+    37478, 18186, 18186, 37496, 37496, 37496, 37511, 37511, 37511, 37532, 37532, 37532, 37550, 37577, 37577, 37595, 37595, 37595, 37607, 37607, 37607, 37623, 37623, 37623,
+    37639, 37639, 37639, 37650, 37670, 37670, 37685, 36172, 36172, 37711, 37733, 37733, 15327, 15327, 15327, 37750, 37769, 37769, 37779, 37779, 37779, 37794, 37815, 37815,
+    37834, 37834, 37834, 37845, 37859, 37859, 37870, 5215, 5215, 37884, 37901, 37901, 37908, 37908, 37908, 37913, 37913, 37913, 37922, 37922, 37922, 37933, 37951, 37951,
+    37967, 37967, 37967, 37980, 236, 236, 1639, 1639, 1639, 38000, 38000, 38000, 38055, 38055, 38055, 38073, 38089, 38089, 38103, 38103, 38103, 38108, 38108, 38108,
+    38113, 38113, 38113, 38118, 38118, 38118, 38129, 38129, 38129, 38140, 38162, 38162, 38175, 38192, 38192, 38206, 38232, 38232, 38247, 38273, 38273, 38289, 38317, 38317,
+    38331, 38331, 38331, 38344, 38360, 38360, 38370, 38370, 38370, 38383, 38383, 38383, 38398, 38398, 38398, 38432, 38432, 38432, 38453, 38453, 38453, 38486, 38486, 38486,
+    38512, 38512, 38512, 38533, 38533, 38533, 38559, 38559, 38559, 38567, 38567, 38567, 38572, 38572, 38572, 38591, 38591, 38591, 38604, 38604, 38604, 38616, 38616, 38616,
+    38632, 38632, 38632, 38650, 38650, 38650, 38663, 38663, 38663, 38683, 38699, 38699, 38712, 38712, 38712, 38737, 38737, 38737, 38751, 38751, 38751, 38769, 38769, 38769,
+    38779, 38779, 38779, 38794, 38794, 38794, 38803, 38803, 38803, 38812, 38812, 38812, 38831, 38831, 38831, 38841, 38841, 38841, 38871, 38871, 38871, 38881, 38881, 38881,
+    38887, 38920, 38920, 38942, 38942, 38942, 17716, 17716, 17716, 38951, 19608, 19608, 38979, 38979, 38979, 38998, 38998, 38998, 39034, 39034, 39034, 39045, 39045, 39045,
+    39056, 39056, 39056, 39067, 39067, 39067, 39073, 220, 220, 39089, 39089, 39089, 39099, 39099, 39099, 39106, 39106, 39106, 39113, 39125, 39125, 39134, 39134, 39134,
+    39145, 39145, 39145, 39155, 39155, 39155, 39166, 39183, 39183, 39198, 39198, 39198, 39208, 39208, 39208, 39217, 39234, 39234, 34151, 34151, 34151, 39248, 39248, 39248,
+    39254, 39254, 39254, 39264, 39264, 39264, 39273, 39273, 39273, 39284, 39299, 39299, 39311, 39311, 39311, 39323, 39323, 39323, 39330, 39341, 39341, 39349, 39360, 39360,
+    39365, 39365, 39365, 39372, 39372, 39372, 587, 587, 587, 9045, 9045, 9045, 39382, 39382, 39382, 39390, 39414, 39414, 39431, 39431, 39431, 39436, 39453, 39453,
+    39468, 39468, 39468, 39475, 39475, 39475, 39491, 39491, 39491, 39508, 39508, 39508, 39523, 39523, 39523, 39531, 39531, 39531, 39539, 39539, 39539, 39546, 39546, 39546,
+    39551, 39551, 39551, 39561, 39561, 39561, 39567, 39567, 39567, 39579, 39579, 39579, 39617, 39617, 39628, 39632, 39632, 39632, 39652, 39652, 39652, 39676, 39676, 39676,
+    39696, 39696, 39696, 39717, 39717, 39717, 39727, 39727, 39727, 39744, 39744, 39744, 39754, 39754, 39754, 39788, 39788, 39788, 39806, 39806, 39806, 39824, 39824, 39824,
+    39830, 39830, 39830, 39842, 39842, 39842, 1691, 1691, 1691, 39855, 39855, 39855, 39916, 39916, 39916, 39984, 40029, 40029, 40054, 40054, 40054, 40124, 40124, 40124,
+    40185, 40233, 40233, 40264, 40314, 40314, 40343, 40357, 40357, 40362, 40362, 40362, 40394, 40394, 40394, 40432, 40432, 40432, 40465, 40465, 40465, 40500, 40515, 40515,
+    40521, 40521, 40521, 40552, 40552, 40552, 40562, 40562, 40562, 40608, 40608, 40608, 40651, 40651, 40651, 40665, 40665, 40665, 40710, 40710, 40710, 40722, 40722, 40722,
+    40735, 40735, 40735, 40747, 40747, 40747, 40757, 40757, 40757, 40764, 40764, 40764, 40769, 40769, 40769, 40784, 40784, 40784, 40799, 40799, 40799,
 };
-// Ukrainian: 56772 bytes of text.
+// Ukrainian: 59374 bytes of text.
 constexpr char Text_uk[] =
     "\000\320\227\320\221\320\206\320\240 \320\224\320\220\320\235\320\230\320\245\000"
     "{0} \320\276\320\264.\000{0} \320\264\320\273\321\217 RUN\000"
@@ -5000,6 +5289,8 @@ constexpr char Text_uk[] =
     "\320\232\320\236\320\234\320\237\320\236\320\235\320\243\320\222\320\220\320\235\320\235\320\257 \320\250\320\232\320\220\320\233\320\230\000"
     "\320\232\320\236\320\234\320\237\320\236\320\235\320\243\320\222\320\220\320\235\320\235\320\257\000"
     "\320\220\320\275\320\260\320\273\320\276\320\263\320\276\320\262\320\270\320\271 \320\275\321\203\320\273\321\214\000"
+    "\320\220\320\275\320\260\320\273\320\276\320\263. \320\275\321\203\320\273\321\214\000"
+    "\320\220\320\275. \320\275\321\203\320\273\321\214\000"
     "\320\221\320\276\320\264\320\265 (\320\247\320\245)\000"
     "\320\246\320\265\320\275\321\202\321\200\321\203\320\262\320\260\321\202\320\270 \320\272\320\260\320\275\320\260\320\273\320\270\000"
     "\320\232\320\276\320\273\321\214\320\276\321\200\320\270\000"
@@ -5035,7 +5326,9 @@ constexpr char Text_uk[] =
     "\320\250\320\206\320\234\000\320\275\321\203\320\273\321\214\000"
     "\320\220\320\262\321\202\320\276\000"
     "\320\232\320\273\320\260\321\201\320\270\321\207\320\275\320\276: \321\203\321\202\321\200\320\270\320\274\320\260\320\275\320\275\321\217\000"
+    "\320\232\320\273\320\260\321\201\320\270\321\207\320\275\320\276\000"
     "\320\250\320\262\320\270\320\264\320\272\320\276: \320\275\320\260\321\202\320\270\321\201\320\272\320\260\320\275\320\275\321\217\000"
+    "\320\250\320\262\320\270\320\264\320\272\320\276\000"
     "\320\227\320\261\320\265\321\200\321\226\320\263\320\260\321\202\320\270 0 V\000"
     "\320\272\320\276\320\264 \320\261\321\226\320\273\321\214\321\210\320\270\320\271 \320\267\320\260 4095\000"
     "\320\274\320\265\320\275\321\210\320\265 2 \320\272\320\276\320\264\321\226\320\262\000"
@@ -5057,7 +5350,9 @@ constexpr char Text_uk[] =
     "\320\224\320\260\320\275\321\226 USB, {0} \321\202\320\276\321\207.\000"
     "\320\235\320\260\320\267\320\260\320\264\000"
     "\320\243\320\262\320\265\321\201\321\214 \320\267\320\260\320\277\320\270\321\201 (\321\203\321\201\321\226 \321\202\320\276\321\207\320\272\320\270)\000"
+    "\320\243\320\262\320\265\321\201\321\214 \320\267\320\260\320\277\320\270\321\201\000"
     "\320\225\320\272\321\200\320\260\320\275 (\320\262\320\270\320\264\320\270\320\274\320\265 \320\262\321\226\320\272\320\275\320\276, \321\210\320\262\320\270\320\264\320\272\320\276)\000"
+    "\320\225\320\272\321\200\320\260\320\275 (\321\210\320\262\320\270\320\264\320\272\320\276)\000"
     "\320\227\320\220\320\240\000\320\227\320\275\320\260\321\207\320\276\320\272\000"
     "\320\222\321\226\320\264\321\201\320\276\321\202\320\272\320\270\000"
     "\320\222\320\276\320\273\321\214\321\202\320\270\000"
@@ -5364,8 +5659,9 @@ constexpr char Text_uk[] =
     "CSV \320\224\320\225\320\232\320\236\320\224\320\225\320\240\320\220 \320\241\320\232\320\220\320\241\320\236\320\222\320\220\320\235\320\236: \320\222\320\230\320\234\320\232\320\235\320\225\320\235\320\235\320\257\000"
     "\320\264\320\265\320\272\320\276\320\264\321\203\320\262\320\260\320\275\320\275\321\217\000"
     "\320\224\320\265\320\272\320\276\320\264\321\203\320\262\320\260\320\275\320\275\321\217 \320\267\320\260\320\277\320\270\321\201\321\203...\000"
-    "\320\224\320\225\320\242\320\220\320\233\320\206  Up/Down \320\277\321\200\320\276\320\272\321\200\321\203\321\202\320\272\320\260  MENU/F4 \320\275\320\260\320\267\320\260\320\264\000"
+    "\320\277\321\200\320\276\320\272\321\200\321\203\321\202\320\272\320\260\000"
     "{0} \320\277\320\276\320\264. \342\204\226{1}\000"
+    "\320\272\320\260\320\264\321\200\321\226\320\262 {0}, \320\277\320\276\320\274\320\270\320\273\320\276\320\272 {1}\000"
     "\320\241\320\277\320\265\321\200\321\210\321\203 HOLD\000"
     "\320\262\320\270\320\274\321\226\321\200\321\216\320\262\320\260\320\275\320\275\321\217 {0}%\000"
     "MENU: \320\262\320\270\320\274\321\226\321\200\321\217\321\202\320\270\000"
@@ -5467,7 +5763,6 @@ constexpr char Text_uk[] =
     "\320\227\320\260\320\262\320\276\320\264\321\201\321\214\320\272\320\265\000"
     "\320\237\320\276\320\273\320\265\000"
     "\320\247\320\260\321\201\321\202\320\276\321\202\321\203 \320\276\320\261\320\274\320\265\320\266\320\265\320\275\320\276 \320\274\320\260\320\272\321\201\320\270\320\274\321\203\320\274\320\276\320\274 \321\204\320\276\321\200\320\274\320\270\000"
-    "\320\247\320\265\321\200\320\275\320\265\321\202\320\272\320\260\000"
     "{0} (\320\274\320\260\320\272\321\201 {1})\000"
     "\320\247\320\220\320\241\320\242\320\236\320\242\320\220\000"
     "\320\227 \320\273\321\226\321\207\320\270\320\273\321\214\320\275\320\270\320\272\320\260\000"
@@ -5528,23 +5823,33 @@ constexpr char Text_uk[] =
     "CH{0} \320\277\320\265\321\200\320\265\320\262\321\226\321\200\320\272\320\260\000"
     "CH{0} \320\276\321\207\321\226\320\272\321\203\320\262\320\260\320\275\320\275\321\217 \320\276\320\277\320\276\321\200\320\275\320\276\321\227\000"
     "\320\235\320\265\321\201\321\202\320\260\320\261\321\226\320\273\321\214\320\275\320\276\000"
-    "\320\227\320\260\321\201\321\202\320\276\321\201\320\276\320\262\320\260\320\275\320\276 {0}\000"
     "\320\227\320\260\321\201\321\202\320\276\321\201\320\276\320\262\320\260\320\275\320\276 {0}, {1} \321\202\320\276\321\207. \320\277\321\200\320\270 {2}\000"
     "\320\223\320\265\320\275\320\265\321\200\320\260\321\202\320\276\321\200 \320\262\320\270\320\274\320\272\320\275\320\265\320\275\320\276: \321\207\320\260\321\201\321\202\320\276\321\202\320\260 \320\262\320\270\321\211\320\260 \320\267\320\260 \320\274\320\265\320\266\321\203 \320\246\320\220\320\237 \320\264\320\273\321\217 \321\206\321\214\320\276\320\263\320\276 \321\202\320\260\320\272\321\202\321\203\000"
     "\320\223\320\265\320\275\320\265\321\200\320\260\321\202\320\276\321\200 \320\267\321\203\320\277\320\270\320\275\320\265\320\275\320\276: \320\277\320\276\320\274\320\270\320\273\320\272\320\260 \320\277\320\265\321\200\320\265\320\264\320\260\320\262\320\260\320\275\320\275\321\217 DMA\000"
     "\320\223\320\265\320\275\320\265\321\200\320\260\321\202\320\276\321\200 \320\267\321\203\320\277\320\270\320\275\320\265\320\275\320\276: \320\261\321\203\321\204\320\265\321\200 \320\246\320\220\320\237 \321\201\320\277\320\276\321\200\320\276\320\266\320\275\321\226\320\262\000"
     "\320\244\321\226\320\272\321\201.\000"
+    "ZT703S, \320\262\320\270\321\205\321\226\320\264 \320\246\320\220\320\237\000"
+    "ZT703S, \320\246\320\220\320\237\000"
+    "ZT706S, \320\274\320\276\320\264\321\203\320\273\321\214 \320\263\320\265\320\275\320\265\321\200\320\260\321\202\320\276\321\200\320\260\000"
+    "ZT706S, \320\274\320\276\320\264\321\203\320\273\321\214\000"
     "\320\232\320\236\320\234\320\237\320\236\320\235\320\243\320\222\320\220\320\235\320\235\320\257 \320\223\320\225\320\235\320\225\320\240\320\220\320\242\320\236\320\240\320\220\000"
+    "{0} \320\264\320\276 {1} \320\275\320\260 \321\206\321\226\320\271 \320\274\320\276\320\264\320\265\320\273\321\226, \320\267\320\260\321\201\321\202\320\276\321\201\320\276\320\262\320\260\320\275\320\276 {2}\000"
+    "{0} \320\264\320\276 {1}, \320\267\320\260\321\201\321\202\320\276\321\201\320\276\320\262\320\260\320\275\320\276 {2}\000"
+    "{0} \320\264\320\276 {1}, \320\267\320\260\321\201\321\202. {2}\000"
+    "{0} \320\264\320\276 {1} \320\275\320\260 \321\206\321\226\320\271 \320\274\320\276\320\264\320\265\320\273\321\226, \320\275\320\260 \320\274\320\265\320\266\321\226\000"
+    "{0} \320\264\320\276 {1}, \320\275\320\260 \320\274\320\265\320\266\321\226\000"
+    "{0} \320\264\320\276 {1}, \320\274\320\265\320\266\320\260\000"
     "\320\235\320\225\320\234\320\220\320\204 \320\222\320\206\320\224\320\237\320\236\320\222\320\206\320\224\320\206\000"
     "\320\221\320\225\320\227 \320\222\320\206\320\224\320\237.\000GEN {0}\000"
     "GEN {0} {1}, \320\220\320\246\320\237 \320\274\320\260\320\272\321\201 /2\000GEN {0} {1}\000"
     "GEN \321\203\320\262\321\226\320\274\320\272.\000"
     "\320\237\320\236\320\234\320\230\320\233\320\232\320\220 \320\222\320\230\320\245\320\236\320\224\320\243\000"
-    "{0} \321\202\320\276\321\207.\000"
-    "\320\237\320\225\320\240\320\225\320\223\320\233\320\257\320\224\000"
-    "\320\247\320\220\320\241\320\242\320\236\320\242\320\220 \320\237\320\236\320\222\320\242\320\236\320\240\320\225\320\235\320\235\320\257\000"
+    "\320\222\320\230\320\245\320\206\320\224 \320\222\320\230\320\234\320\232\000"
+    "\320\222\320\230\320\234\320\232\000"
+    "\320\222\320\230\320\245\320\206\320\224 \320\243\320\222\320\206\320\234\320\232\000"
+    "\320\243\320\222\320\206\320\234\320\232\000{0} \321\202\320\276\321\207.\000"
     "\320\237\320\225\320\240\320\225\320\224\320\220\320\222\320\220\320\235\320\235\320\257\000"
-    "\320\227\320\220\320\224\320\220\320\235\320\220 \320\247\320\220\320\241\320\242\320\236\320\242\320\220\000"
+    "GEN\000"
     "\320\220\320\277\320\260\321\200\320\260\321\202\320\275\320\270\320\271 \320\275\321\203\320\273\321\214\000"
     "\320\236\320\261\320\270\320\264\320\262\320\260 \320\262\321\205\320\276\320\264\320\270 \320\276\321\201\321\206\320\270\320\273\320\276\320\263\321\200\320\260\321\204\320\260 \320\274\320\260\321\216\321\202\321\214 \320\261\321\203\321\202\320\270 \320\267\320\260\320\267\320\265\320\274\320\273\320\265\320\275\321\226\000"
     "\320\220\320\237\320\220\320\240\320\220\320\242\320\235\320\230\320\231 \320\235\320\243\320\233\320\254\000"
@@ -5560,6 +5865,43 @@ constexpr char Text_uk[] =
     "USB/\320\262\320\270\321\205\321\226\320\264 \320\261\320\273\320\276\320\272\321\203\321\216\321\202\321\214 \320\260\320\262\321\202\320\276\320\262\320\270\320\274\320\272.\000"
     "AUTO \321\226 \321\203\321\202\321\200\320\270\320\274\320\260\320\275\320\275\321\217 F2/F4 \320\275\320\260 \320\265\320\272\321\200\320\260\320\275\321\226 \320\276\321\201\321\206\320\270\320\273\320\276\320\263\321\200\320\260\321\204\320\260\000"
     "AUTO \321\226 \321\203\321\202\321\200\320\270\320\274\320\260\320\275\320\275\321\217 F2/F4\000"
+    "\320\267\320\274\321\226\320\275\320\270\321\202\320\270, \320\276\320\264\321\200\320\260\320\267\321\203\000"
+    "\320\267\320\274\321\226\320\275\320\270\321\202\320\270\000"
+    "\320\220\320\262\321\202\320\276\320\274\320\265\320\266\320\260\000"
+    "\321\201\320\272\320\260\321\201\321\203\320\262\320\260\321\202\320\270\000"
+    "\321\201\320\272\320\260\321\201.\000"
+    "\320\267\320\274\321\226\320\275\320\270\321\202\320\270 \320\262\320\270\320\261\321\200\320\260\320\275\320\270\320\271 \321\217\321\200\320\273\320\270\320\272\000"
+    "\320\262\320\270\320\261\321\226\321\200\000\321\200\320\276\320\267\321\200\321\217\320\264\000"
+    "\320\222\320\262\321\226\320\264\000"
+    "\320\277\320\276\320\277\320\265\321\200. / \320\275\320\260\321\201\321\202. \320\277\320\276\320\274\320\270\320\273\320\272\320\260\000"
+    "\320\277\320\276\320\274\320\270\320\273\320\272\320\260\000\320\272\320\260\320\264\321\200\000"
+    "\320\264\320\265\321\202\320\260\320\273\321\226 \320\272\320\260\320\264\321\200\321\203\000"
+    "\320\264\320\265\321\202\320\260\320\273\321\226\000"
+    "\320\262\320\265\321\201\321\214 \321\201\320\277\320\270\321\201\320\276\320\272\000"
+    "\321\201\320\277\320\270\321\201\320\276\320\272\000"
+    "\320\243\321\202\321\200\320\270\320\274\321\203\320\262\320\260\321\202\320\270 {0}\000"
+    "\320\243\321\202\321\200\320\270\320\274. {0}\000"
+    "\320\277\321\200\320\270\320\271\320\275\321\217\321\202\320\270\000"
+    "\320\272\320\275\320\276\320\277\320\272\320\260\000\320\267\320\260\320\277\320\270\321\201\000"
+    "\320\235\320\260\321\201\321\202\321\203\320\277\320\275\320\270\320\271\000"
+    "\320\235\320\260\321\201\321\202.\000\320\264\320\260\320\273\321\226\000"
+    "\320\262\321\226\320\264\320\272\321\200\320\270\321\202\320\270\000"
+    "\320\262\321\226\320\264\320\272\321\200\320\270\321\224 \320\262\320\270\320\261\321\200\320\260\320\275\320\265\000"
+    "\320\262\321\226\320\264\320\272\321\200\320\270\321\224\000"
+    "\320\262\320\260\321\200\321\226\320\260\320\275\321\202\000"
+    "\320\262\320\270\321\205\321\226\320\264\000\320\227\321\201\321\203\320\262\000"
+    "\320\234\320\265\320\266\320\260\000\320\235\321\203\320\273\321\214\000"
+    "\320\241\320\272\320\270\320\275\321\203\321\202\320\270 \320\262\320\270\320\263\320\273\321\217\320\264\000"
+    "\320\241\320\272\320\270\320\275\321\203\321\202\320\270\000"
+    "\321\200\321\217\320\264\320\276\320\272\000"
+    "\320\262\320\270\320\272\320\276\320\275\320\260\321\202\320\270\000"
+    "\320\262\320\270\320\261\321\200\320\260\321\202\320\270\000"
+    "\320\247\320\260\321\201/\320\277\320\276\320\264\000"
+    "\320\267\320\275\320\260\321\207\320\265\320\275\320\275\321\217\000"
+    "\320\262\320\270\320\264 {0} \320\267 {1}\000\320\262\320\270\320\264 {0}/{1}\000"
+    "V/\320\277\320\276\320\264\000\320\247\320\265\321\200\320\265\320\267 1 \321\201\000"
+    "\320\222\321\226\320\272\320\275\320\276\000\320\262\321\226\320\272\320\275\320\276 {0}\000"
+    "\320\235\321\203\320\273\321\214\320\276\320\262\320\260 \320\273\321\226\320\275\321\226\321\217\000"
     "\320\227\320\260\321\202\321\200\320\270\320\274\320\272\320\260\000"
     "\320\206\320\267 \320\267\320\260\321\202\321\200\320\270\320\274\320\272\320\276\321\216\000"
     "{0} \320\276\320\264. \320\274\320\276\320\273. \321\200\320\276\320\267\321\200.\000"
@@ -5574,6 +5916,7 @@ constexpr char Text_uk[] =
     "\320\247\320\260\321\201 \321\201\321\202\320\260\320\261\321\226\320\273\321\214\320\275\320\276\321\201\321\202\321\226\000"
     "\320\237\320\276\321\200\321\226\320\263 \320\275\321\203\320\273\321\217\000"
     "\320\227\320\236\320\221\320\240\320\220\320\226\320\225\320\235\320\235\320\257\000"
+    "\320\223\320\265\320\275\320\265\321\200\320\260\321\202\320\276\321\200\000"
     "{0}, \320\260\320\272\321\202\320\270\320\262\320\275\320\265\000"
     "{0}, \320\260\320\272\321\202\320\270\320\262\320\275\320\265, \320\275\320\265 \320\272\320\260\320\273\321\226\320\261\321\200.\000"
     "\320\220\320\262\321\202\320\276: CH1, 10/25 ns\000"
@@ -5599,20 +5942,55 @@ constexpr char Text_uk[] =
     "\320\234\320\232 \320\277\320\276\321\201\321\202\321\226\320\271\320\275\320\276\000"
     "\320\234\320\232 \320\277\321\200\320\270 \321\201\321\202\320\260\321\200\321\202\321\226\000"
     "\320\227\320\260\320\264\320\260\321\202\320\270 \302\260C\000{0} --\000{0} {1} \302\260C\000"
+    "\320\235\320\260\320\273\320\260\321\210\321\202\321\203\320\262\320\260\320\275\320\275\321\217 \320\262\320\270\320\261\321\200\320\260\320\275\320\276\321\227 \320\272\320\260\321\200\321\202\320\272\320\270\000"
+    "\320\235\320\260\320\273\320\260\321\210\321\202\321\203\320\262. \320\272\320\260\321\200\321\202\320\272\320\270\000"
+    "\320\220\320\262\321\202\320\276\320\275\320\260\320\273\320\260\321\210\321\202\321\203\320\262\320\260\320\275\320\275\321\217\000"
+    "\320\220\320\262\321\202\320\276\320\275\320\260\320\273\320\260\321\210\321\202.\000"
+    "\320\227\320\260\320\272\321\200\320\270\321\202\320\270\000"
+    "\320\227\320\260\320\272\321\200.\000\320\237\321\200\320\260\320\262\320\272\320\260\000"
+    "\320\225\320\272\321\201\320\277\320\276\321\200\321\202\000"
+    "\320\244\320\260\320\271\320\273\320\270\000\320\224\320\276 {0}\000"
+    "\320\232\320\233\320\220\320\222\320\206\320\250\320\206\000"
+    "\320\224\320\276\320\262\321\226\320\264\320\272\320\260\000"
+    "\320\243\320\242\320\240\320\230\320\234\320\220\320\235\320\235\320\257 {0}\000"
+    "\320\237\321\200\320\270\320\273\320\260\320\264\320\270\000"
+    "\320\232\320\235\320\236\320\237\320\232\320\220\000"
+    "\320\232\320\273\320\260\320\262\321\226\321\210\321\226\000"
+    "\320\275\320\260\321\201\321\202. \321\204\321\203\320\275\320\272\321\206\321\226\321\217\000"
+    "\320\275\320\260\321\201\321\202. \320\273\321\226\320\275\321\226\321\217\000"
+    "\320\275\320\260\321\201\321\202. \321\200\320\265\320\266\320\270\320\274\000"
+    "\320\235\320\260\321\201\321\202. \321\201\321\202\320\276\321\200\321\226\320\275\320\272\320\260 \320\262\320\270\320\274\321\226\321\200\321\216\320\262\320\260\320\275\321\214\000"
+    "\320\235\320\260\321\201\321\202. \320\262\320\270\320\274\321\226\321\200\321\216\320\262\320\260\320\275\320\275\321\217\000"
+    "\320\275\320\260\321\201\321\202. \320\272\320\260\320\275\320\260\320\273\000"
+    "\320\237\320\260\320\275\320\265\320\273\321\214 \320\262\320\270\320\261\321\200\320\260\320\275\320\276\321\227 \320\272\320\260\321\200\321\202\320\272\320\270\000"
+    "\320\237\320\260\320\275\320\265\320\273\321\214 \320\272\320\260\321\200\321\202\320\272\320\270\000"
+    "\320\237\320\276\320\262\320\265\321\200\320\275\321\203\321\202\320\270\000"
+    "\320\227\320\275\321\226\320\274\320\276\320\272 \320\265\320\272\321\200\320\260\320\275\320\260\000"
+    "\320\257\321\200\320\273\320\270\320\272\320\270\000"
+    "\320\237\320\276\320\272\320\260\320\267\320\260\321\202\320\270\000"
+    "\320\235\320\220\320\242\320\230\320\241\320\232\000"
+    "\320\246\320\265\320\271 \321\200\321\217\320\264\320\276\320\272\000"
+    "\320\240\321\217\320\264\320\276\320\272\000"
+    "\320\227\320\275\320\260\321\207\320\265\320\275\320\275\321\217\000"
+    "\320\234\320\260\321\201\321\210\321\202\320\260\320\261 \321\226 \320\267\321\201\321\203\320\262\000"
+    "\320\234\320\260\321\201\321\210\321\202\320\260\320\261/\320\267\321\201\321\203\320\262\000"
     "\320\237\320\276\320\267\320\270\321\206\321\226\321\217 {0}\000"
     "\320\241\320\262\321\226\320\271\000"
     "\320\241\320\262\321\226\320\271 \320\246\320\220\320\237 {0}-{1}\000"
-    "\320\246\320\220\320\237 {0}-{1}, \320\267\320\260\320\262\320\276\320\264\321\201\321\214\320\272\320\260 \320\274\321\226\321\202\320\272\320\260 {2}V\000"
     "\320\250\321\202\320\260\321\202\320\275\320\270\320\271\000"
     "\320\222\320\270\321\201\320\276\320\272\320\270\320\271\000"
     "\320\235\320\270\320\267\321\214\320\272\320\270\320\271\000"
-    "\320\220\320\274\320\277\320\273\321\226\321\202\321\203\320\264\320\260 {0} V, \320\275\320\276\320\274\321\226\320\275\320\260\320\273 \320\274\320\276\320\264\321\203\320\273\321\217\000"
-    "\320\233\320\276\320\263\321\226\321\207\320\275\320\270\320\271 \321\200\321\226\320\262\320\265\320\275\321\214 \320\250\320\206\320\234, \320\267\320\260\320\262\320\276\320\264\321\201\321\214\320\272\320\260 \320\277\320\276\320\267\320\275\320\260\321\207\320\272\320\260 {0}V\000"
-    "\320\233\320\276\320\263\321\226\321\207\320\275\320\270\320\271 \320\250\320\206\320\234, \320\277\320\276\320\267\320\275\320\260\321\207\320\272\320\260 {0}V\000"
+    "\320\240\321\226\320\262\320\265\320\275\321\214: \320\272\320\276\320\264\320\270 \320\246\320\220\320\237 {0}-{1}, \320\275\320\265 \320\272\320\260\320\273\321\226\320\261\321\200\320\276\320\262\320\260\320\275\321\226 \320\262\320\276\320\273\321\214\321\202\320\270\000"
+    "\320\246\320\220\320\237 {0}-{1}, \320\275\320\265 \320\272\320\260\320\273\321\226\320\261\321\200\320\276\320\262\320\260\320\275\321\226 \320\262\320\276\320\273\321\214\321\202\320\270\000"
+    "\320\246\320\220\320\237 {0}-{1}, \320\261\320\265\320\267 \320\272\320\260\320\273\321\226\320\261\321\200\321\203\320\262\320\260\320\275\320\275\321\217\000"
+    "\320\232\321\200\320\276\320\272 {0} V. \320\240\321\226\320\262\320\275\321\226 \320\262\320\270\321\205\320\276\320\264\321\203 \320\275\320\260 \321\206\321\226\320\271 \320\274\320\276\320\264\320\265\320\273\321\226 \320\275\320\276\320\274\321\226\320\275\320\260\320\273\321\214\320\275\321\226.\000"
+    "\320\232\321\200\320\276\320\272 {0} V, \320\275\320\276\320\274\321\226\320\275\320\260\320\273\000"
+    "\320\240\321\226\320\262\320\265\320\275\321\214: \320\273\320\276\320\263\321\226\321\207\320\275\320\270\320\271 \320\250\320\206\320\234, \320\275\320\265 \320\272\320\260\320\273\321\226\320\261\321\200\320\276\320\262\320\260\320\275\321\226 \320\262\320\276\320\273\321\214\321\202\320\270\000"
+    "\320\233\320\276\320\263\321\226\321\207\320\275\320\270\320\271 \320\250\320\206\320\234, \320\275\320\265 \320\272\320\260\320\273\321\226\320\261\321\200\320\276\320\262\320\260\320\275\321\226 \320\262\320\276\320\273\321\214\321\202\320\270\000"
+    "\320\233\320\276\320\263\321\226\321\207\320\275\320\270\320\271 \320\250\320\206\320\234, \320\261\320\265\320\267 \320\272\320\260\320\273\321\226\320\261\321\200\321\203\320\262\320\260\320\275\320\275\321\217\000"
     "\320\221\320\273\320\276\320\272.\000{0} \320\277\320\276\321\210\320\272.\000"
     "\320\242\321\200\320\270\320\262\320\260\320\273\321\226\321\201\321\202\321\214\000"
     "\320\267\320\260 \321\202\321\200\320\270\320\262\320\260\320\273\321\226\321\201\321\202\321\216\000"
-    "\320\277\320\276\320\274\320\270\320\273\320\272\320\260\000"
     "\320\262\321\200\321\203\321\207\320\275\321\203\000"
     "\320\267\320\274\321\226\320\275\320\260 \321\200\320\265\320\266\320\270\320\274\321\203\000"
     "\320\267\320\260\320\262\320\265\321\200\321\210\320\265\320\275\320\270\320\271\000"
@@ -5669,6 +6047,7 @@ constexpr char Text_uk[] =
     "\320\220\320\274\320\277\320\273\321\226\321\202\321\203\320\264\320\260 (\320\262\320\265\321\200\321\205 \342\210\222 \320\275\320\270\320\267)\000"
     "\320\235\320\270\320\267 (\321\201\321\202\321\226\320\271\320\272\320\270\320\271)\000"
     "\320\220\320\277\320\260\321\200\320\260\321\202\320\275\320\260 \321\207\320\260\321\201\321\202\320\276\321\202\320\260 / FCNT\000"
+    "\320\247\320\260\321\201\321\202\320\276\321\202\320\260 FCNT\000"
     "\320\232\320\276\320\265\321\204\321\226\321\206\321\226\321\224\320\275\321\202 \320\267\320\260\320\277\320\276\320\262\320\275\320\265\320\275\320\275\321\217\000"
     "\320\232\320\276\320\265\321\204. \320\267\320\260\320\277\320\276\320\262\320\275.\000"
     "\320\234\320\260\320\272\321\201\320\270\320\274\321\203\320\274\000"
@@ -5693,13 +6072,20 @@ constexpr char Text_uk[] =
     "\320\235\320\225\320\224\320\236\320\241\320\242\320\236\320\222\320\206\320\240\320\235\320\236\000"
     "\320\224\320\266\320\265\321\200\320\265\320\273\320\276 \321\205\320\276\320\273\320\276\320\264\320\275\320\276\320\263\320\276 \321\201\320\277\320\260\321\216\000"
     "\320\245\320\276\320\273\320\276\320\264\320\275\320\270\320\271 \321\201\320\277\320\260\320\271\000"
+    "\320\241\321\202\321\200\321\203\320\274 10A\000\320\241\321\202\321\200\321\203\320\274 mA\000"
+    "mV \320\242\320\265\320\274\320\277.\000"
+    "\316\251 \320\237\321\200\320\276\320\264\320\267\320\262. \320\204\320\274\320\275.\000"
+    "\316\251 \320\237\321\200. \320\204\320\274\320\275.\000\316\251 C\000"
+    "\320\235\320\265 \320\277\321\226\320\264\320\272\320\273\321\216\321\207\320\260\320\271\321\202\320\265 \320\263\320\275\321\226\320\267\320\264\320\276 {0} \320\264\320\276 \320\264\320\266\320\265\321\200\320\265\320\273\320\260 \320\275\320\260\320\277\321\200\321\203\320\263\320\270.\000"
     "\320\222\320\230\320\234\320\206\320\240.\000"
     "\320\241\320\277\320\260\320\271 \320\262\321\200\321\203\321\207\320\275\321\203\000"
+    "\320\247\320\265\321\200\320\262\320\276\320\275\320\270\320\271 \321\211\321\203\320\277 \321\203 \320\263\320\275\321\226\320\267\320\264\320\276 {0}\000"
     "\320\235\320\225\320\234\320\220\320\204 \320\227\320\235\320\220\320\247\320\225\320\235\320\235\320\257\000"
     "\320\237\320\225\320\240\320\225\320\222\320\220\320\235\320\242\320\220\320\226\320\225\320\235\320\235\320\257\000"
     "\320\236\321\201\320\275\320\276\320\262\320\275\320\270\320\271\000"
-    "\320\234\320\265\320\266\320\260 {0}\000\320\234\320\265\320\266\320\260\000"
+    "\320\234\320\265\320\266\320\260 {0}\000"
     "\320\234\320\265\320\266\320\260 \320\275\320\265\320\262\321\226\320\264\320\276\320\274\320\260\000"
+    "{0} \320\262\320\270\320\274./\321\201\000{0}/\321\201\000"
     "\320\222\321\226\320\264\320\275\320\276\321\201\320\275\320\270\320\271\000"
     "REL \320\261\320\260\320\267\320\260: \320\272\320\276\320\275\321\202\321\200\320\276\320\273\320\265\321\200\000"
     "REL \320\261\320\260\320\267\320\260 {0}\000"
@@ -5717,7 +6103,7 @@ constexpr char Text_uk[] =
     "\320\224\320\273\321\217 50% \320\277\320\276\321\202\321\200\321\226\320\261\320\265\320\275 \320\267\320\260\320\262\320\265\321\200\321\210\320\265\320\275\320\270\320\271 \320\267\320\260\320\277\320\270\321\201 \320\272\320\260\320\275\320\260\320\273\321\203\000"
     "\320\237\320\265\321\200\320\265\320\264\321\202\321\200\320\270\320\263\320\265\321\200 50%; \320\264\320\273\321\217 \321\200\321\226\320\262\320\275\321\217 \320\277\320\276\321\202\321\200\321\226\320\261\320\265\320\275 \320\267\320\260\320\277\320\270\321\201\000"
     "{0} \321\205\320\262 (\321\201\321\202\320\260\321\200\320\265)\000"
-    "\320\240\320\265\320\266\320\270\320\274\000\320\224\320\260\320\273\321\226 \342\206\223\000"
+    "\320\240\320\265\320\266\320\270\320\274\000"
     "360 MHz \320\275\320\265 \320\267\320\260\320\277\321\203\321\211\320\265\320\275\320\276: \320\267\320\260\321\205\320\270\321\201\321\202 \320\267\320\260\320\262\320\260\320\275\321\202\320\260\320\266\320\265\320\275\320\275\321\217 \320\275\320\265\320\264\320\276\321\201\321\202\321\203\320\277\320\275\320\270\320\271\000"
     "\320\244\320\260\320\271\320\273 \320\262\321\226\320\264\320\272\321\200\320\270\321\202\320\276 \321\207\320\265\321\200\320\265\320\267 USB\000"
     "\320\243\321\201\320\265\000"
@@ -6092,6 +6478,7 @@ constexpr char Text_uk[] =
     "\320\235\320\265\320\274\320\260\321\224 \320\267\320\275\321\226\320\274\320\272\321\226\320\262 \320\265\320\272\321\200\320\260\320\275\320\260\000"
     "\320\235\320\265\320\264\320\276\321\201\321\202\321\203\320\277\320\275\320\276\000"
     "\320\235\320\265 \320\262\320\270\320\274\321\226\321\200\321\217\320\275\320\276\000"
+    "\320\272\321\200\320\276\320\272 {0}\000\320\261\321\203\320\273\320\276 {0}\000"
     "\320\222\320\270\320\274\320\272.\000\320\243\320\262\321\226\320\274\320\272.\000"
     "\320\275\320\265 \320\267\320\261\320\265\321\200\320\265\320\266\320\265\320\275\320\276; \320\277\320\276\320\277\320\265\321\200\320\265\320\264\320\275\321\224 \320\267\320\260\320\273\320\270\321\210\320\265\320\275\320\276\000"
     "\320\267\320\261\320\265\321\200\320\265\320\266\320\265\320\275\320\276\000"
@@ -6108,7 +6495,6 @@ constexpr char Text_uk[] =
     "\320\232\320\220\320\233\320\206\320\221\320\240\320\243\320\222\320\220\320\235\320\235\320\257 \320\236\320\241\320\246\320\230\320\233\320\236\320\223\320\240\320\220\320\244\320\220\000"
     "\320\232\320\220\320\233\320\206\320\221\320\240\320\243\320\222\320\220\320\235\320\235\320\257\000"
     "\320\232\320\233\320\220\320\222\320\206\320\250\320\206 \320\236\320\241\320\246\320\230\320\233\320\236\320\223\320\240\320\220\320\244\320\220\000"
-    "\320\232\320\233\320\220\320\222\320\206\320\250\320\206\000"
     "\320\235\320\220\320\233\320\220\320\250\320\242\320\243\320\222\320\220\320\235\320\235\320\257\000"
     "\320\235\320\220\320\232\320\236\320\237\320\230\320\247\320\243\320\222\320\220\320\247\000"
     "\320\237\320\206\320\224\320\232\320\220\320\227\320\232\320\230\000"
@@ -6118,7 +6504,12 @@ constexpr char Text_uk[] =
     "\320\240\321\203\321\205\320\260\321\202\320\270 \320\262\321\226\320\272\320\275\320\276\000"
     "\320\240\321\203\321\205\320\260\321\202\320\270 \320\276\321\201\321\206\320\270\320\273\320\276\320\263\321\200\320\260\320\274\321\203\000"
     "\320\240\321\203\321\205\320\260\321\202\320\270 \321\201\320\270\320\263\320\275\320\260\320\273\000"
+    "\320\235\320\260\320\266\320\270\320\262\320\276, \321\206\320\265\320\275\321\202\321\200 {0} \320\267 {1} \320\277\320\276\320\264\000"
+    "\320\235\320\260\320\266\320\270\320\262\320\276, {0} \320\267 {1} \320\277\320\276\320\264\000"
     "\320\237\320\220\320\240\320\220\320\234\320\225\320\242\320\240\320\230\000"
+    "\320\267\320\262\321\203\320\272\000"
+    "\320\223\321\200\321\203\320\277\320\260 {0}, {1} \320\267 {2}\000{0}, {1} \320\267 {2}\000"
+    "{0} {1}/{2}\000"
     "\320\224\320\226\320\225\320\240\320\225\320\233\320\236 FFT \320\235\320\225\320\224\320\236\320\241\320\242\320\243\320\237\320\235\320\225\000"
     "FFT \320\235\320\225\320\224\320\236\320\241\320\242\320\243\320\237\320\235\320\225\000"
     "MATH \320\235/\320\224\000"
@@ -6155,8 +6546,8 @@ constexpr char Text_uk[] =
     "\320\242\320\273\320\276\000"
     "\320\241\321\202\320\276\320\262\320\277\321\207\320\270\320\272 / \321\202\321\200\320\265\320\275\320\264\000"
     "\320\240\320\260\320\274\320\272\320\260 \320\272\320\260\321\200\321\202\320\272\320\270\000"
-    "\320\227\320\275\320\260\320\272 \320\272\320\260\321\200\321\202\320\272\320\270 \320\260\320\272\321\202\320\270\320\262\320\275\320\270\320\271\000"
-    "\320\227\320\275\320\260\320\272\320\270 \320\272\320\260\321\200\321\202\320\276\320\272\000"
+    "\320\227\320\260\320\263\320\276\320\273\320\276\320\262\320\276\320\272 \320\260\320\272\321\202\320\270\320\262\320\275\320\270\320\271\000"
+    "\320\227\320\260\320\263\320\276\320\273\320\276\320\262\320\272\320\270 \320\272\320\260\321\200\321\202\320\276\320\272\000"
     "\320\242\320\265\320\272\321\201\321\202 \320\272\320\260\321\200\321\202\320\276\320\272\000"
     "CH1\000CH2\000\320\224\321\203\320\263\320\260 \321\210\320\272\320\260\320\273\320\270\000"
     "\320\237\320\276\320\264\321\226\320\273\320\272\320\270 \321\210\320\272\320\260\320\273\320\270\000"
@@ -6255,6 +6646,8 @@ constexpr char Text_uk[] =
     "\320\206\320\275\320\262\320\265\321\200\321\201\321\226\321\217 \321\201\321\202\321\200\321\226\320\273\320\276\320\272 V/\320\277\320\276\320\264 \321\226 \321\207\320\260\321\201/\320\277\320\276\320\264\000"
     "\320\206\320\275\320\262\320\265\321\200\321\201\321\226\321\217 \321\201\321\202\321\200\321\226\320\273\320\276\320\272 F1\000"
     "\320\227\320\261\320\265\321\200\321\226\320\263\320\260\321\202\320\270 \320\274\320\260\321\201\321\210\321\202\320\260\320\261\000"
+    "\320\224\320\276\320\262\321\226\320\264\320\272\320\260 \320\267 \320\272\320\273\320\260\320\262\321\226\321\210\000"
+    "\320\232\320\273\320\260\320\262\321\226\321\210\321\226 \321\202\320\260 \321\217\321\200\320\273\320\270\320\272\320\270\000"
     "\320\234\320\276\320\262\320\260 / Language\000"
     "\320\232\320\273\320\260\320\262\321\226\321\210\320\260 \302\253\320\262\320\273\321\226\320\262\320\276\302\273 \320\262 \320\274\320\265\320\275\321\216\000"
     "\320\222\320\273\321\226\320\262\320\276 \320\262 \320\274\320\265\320\275\321\216\000"
@@ -6273,7 +6666,6 @@ constexpr char Text_uk[] =
     "\320\223\320\273\320\270\320\261\320\270\320\275\320\260 \320\267\320\260\320\277\320\270\321\201\321\203\000"
     "Recovery / \321\204\320\260\320\271\320\273\320\270 \321\207\320\265\321\200\320\265\320\267 USB\000"
     "\320\236\320\277\320\276\321\200\320\275\320\260 \320\275\320\260 \321\211\321\203\320\277\321\226\000"
-    "\320\232\321\200\320\276\320\272 \320\276\320\277\320\276\321\200\320\275\320\276\321\227\000"
     "\320\237\320\265\321\200\320\265\321\207\320\270\321\202\320\260\321\202\320\270 JSON \320\272\320\260\320\273\321\226\320\261\321\200\321\203\320\262\320\260\320\275\320\275\321\217\000"
     "\320\237\320\265\321\200\320\265\321\207\320\270\321\202\320\260\321\202\320\270 \320\272\320\260\320\273\321\226\320\261\321\200.\000"
     "\320\237\320\265\321\200\320\265\321\207\320\270\321\202\320\260\321\202\320\270 JSON \320\275\320\260\320\273\320\260\321\210\321\202\321\203\320\262\320\260\320\275\321\214\000"
@@ -6290,9 +6682,8 @@ constexpr char Text_uk[] =
     "\320\227\320\261\320\265\321\200\320\265\320\266\320\265\320\275\320\265\000"
     "\320\227\320\261\320\265\321\200\320\265\320\266\320\265\320\275\320\276: {0}\000"
     "\320\232\320\260\320\273\321\226\320\261\321\200\321\203\320\262\320\260\320\275\320\275\321\217 \320\276\321\201\321\206\320\270\320\273\320\276\320\263\321\200\320\260\321\204\320\260\000"
-    "\320\250\320\262\320\270\320\264\320\272\321\226 \320\272\320\273\320\260\320\262\321\226\321\210\321\226 \320\276\321\201\321\206\320\270\320\273\320\276\320\263\321\200\320\260\321\204\320\260\000"
-    "\320\232\320\273\320\260\320\262\321\226\321\210\321\226 \320\276\321\201\321\206\320\270\320\273\320\276\320\263\321\200\320\260\321\204\320\260\000"
     "\320\227\320\275\321\226\320\274\320\272\320\270 \320\265\320\272\321\200\320\260\320\275\320\260\000"
+    "\320\227\320\275\321\226\320\274\320\272\320\270\000"
     "\320\237\321\200\320\276\320\263\321\200\320\260\320\274\320\275\320\270\320\271 \320\275\321\203\320\273\321\214\000"
     "\320\237\320\276\321\207\320\260\321\202\320\270 \320\262\320\270\320\274\321\226\321\200\321\216\320\262\320\260\320\275\320\275\321\217\000"
     "\320\235\320\260\320\272\320\276\320\277\320\270\321\207\321\203\320\262\320\260\321\207\000"
@@ -6300,6 +6691,7 @@ constexpr char Text_uk[] =
     "\320\237\321\226\320\264\320\272\320\260\320\267\320\272\320\270\000"
     "\320\233\321\226\321\207\320\270\320\273\321\214\320\275\320\270\320\272 \321\203 \321\200\321\217\320\264\320\272\321\203 \321\201\321\202\320\260\320\275\321\203\000"
     "\320\233\321\226\321\207\320\270\320\273\321\214\320\275\320\270\320\272 \321\203\320\263\320\276\321\200\321\226\000"
+    "\320\235\320\265 \320\267\320\261\320\265\321\200\320\265\320\266.\000"
     "\320\237\320\276\321\200\320\260\320\264\320\270 \320\267 \321\200\320\276\320\261\320\276\321\202\320\270\000"
     "\320\232\320\276\320\275\321\202\321\200\320\276\320\273\320\265\321\200 USB\000"
     "\320\232\320\265\321\200\321\203\320\262\320\260\320\275\320\275\321\217 \321\207\320\265\321\200\320\265\320\267 USB\000"
@@ -6307,7 +6699,6 @@ constexpr char Text_uk[] =
     "\320\222\320\261\321\203\320\264\320\276\320\262\320\260\320\275\320\260 \321\202\320\265\320\274\320\260\000"
     "\320\222\320\270\320\272\320\276\321\200\320\270\321\201\321\202\320\260\321\202\320\270 \320\267\320\260\320\262\320\276\320\264\321\201\321\214\320\272\320\265 \320\277\321\226\320\264\321\201\320\270\320\273\320\265\320\275\320\275\321\217\000"
     "\320\227\320\260\320\262\320\276\320\264\321\201\321\214\320\272\320\270\320\271 \320\275\321\203\320\273\321\214\000"
-    "V/\320\277\320\276\320\264\000"
     "\320\237\321\200\320\276\320\261\321\203\320\264\320\266\320\265\320\275\320\275\321\217 \320\267\320\260 \320\262\320\270\320\274\321\226\321\200\321\216\320\262\320\260\320\275\320\275\321\217\320\274\000"
     "\320\237\321\200\320\276\320\261\321\203\320\264\320\266\320\265\320\275\320\275\321\217\000"
     "\320\236\321\201\321\206\320\270\320\273\320\276\320\263\321\200\320\260\320\274\320\270\000"
@@ -6348,6 +6739,8 @@ constexpr char Text_uk[] =
     "\320\227\320\276\320\262\320\275\321\226\321\210\320\275\321\217 NOR \320\275\320\265\320\264\320\276\321\201\321\202\321\203\320\277\320\275\320\260\000"
     "\320\226\320\270\321\200\320\275\320\270\320\271\000"
     "\320\242\320\276\320\275\320\272\320\270\320\271\000"
+    "\320\237\321\226\320\264\321\201\320\262. {0}, \320\262\320\270\320\274\320\272. {1}\000"
+    "\320\237\320\240\320\230\320\233\320\220\320\224\320\230\000"
     "\320\242\320\265\320\274\320\277\320\265\321\200\320\260\321\202\321\203\321\200\320\260\000"
     "\320\242\320\265\320\274\320\260: \320\262\320\261\321\203\320\264\320\276\320\262\320\260\320\275\320\260\000"
     "\320\242\320\265\320\274\320\260: \321\201\320\262\321\226\320\271 JSON\000"
@@ -6356,17 +6749,21 @@ constexpr char Text_uk[] =
     "\320\257\321\201\320\272\321\200\320\260\320\262\321\226\321\201\321\202\321\214 \320\277\321\200\320\276\320\274\320\265\320\275\321\217\000"
     "{0} .. {1} / \320\220\320\222\320\242\320\236\320\234\320\220\320\241\320\250\320\242\320\220\320\221\000"
     "{0}  \321\201\320\265\321\200. {1}\000{0}  \321\201\320\265\321\200. {1}  OL\000"
+    "{0} \321\200\321\217\320\264\320\272\321\226\320\262\000"
+    "{0}, {1} \321\200\321\217\320\264\320\272\321\226\320\262\000"
+    "\320\274\320\260\320\272\321\201 {0}\000\320\274\321\226\320\275 {0}\000"
     "\320\274\321\226\320\275 {0}  \320\274\320\260\320\272\321\201 {1}\000"
     "\320\275\320\265\320\274\320\260\321\224 \320\264\320\260\320\275\320\270\321\205\000"
     "\320\251\320\265 \320\275\320\265\320\274\320\260\321\224 \320\264\320\276\321\201\321\202\320\276\320\262\321\226\321\200\320\275\320\270\321\205 \320\262\321\226\320\264\320\273\321\226\320\272\321\226\320\262\000"
     "\320\275\320\265\320\274\320\260\321\224 \320\267\320\275\320\260\321\207\320\265\320\275\320\275\321\217\000"
     "\320\227\320\260\321\200\320\260\320\267\000"
     "1 \320\262\321\226\320\264\320\273\321\226\320\272 / \321\226\321\201\321\202\320\276\321\200\321\226\321\217 \321\201\320\265\320\260\320\275\321\201\321\203\000"
+    "{0}, {1}\000"
     "\320\222\321\226\320\264\320\273\321\226\320\272\321\226\320\262: {0} / \321\226\321\201\321\202\320\276\321\200\321\226\321\217 \321\201\320\265\320\260\320\275\321\201\321\203\000"
     "\320\221\321\203\320\264\321\214-\321\217\320\272\320\260\000"
     "{0} (\320\274\320\260\320\272\321\201)\000{0} (\320\274\321\226\320\275)\000"
     "\320\234\321\226\320\266\000\320\244\321\200\320\276\320\275\321\202\000"
-    "\320\241\320\277\320\260\320\264\000\320\241\320\277\320\260\320\264\320\275\320\270\320\271\000"
+    "\320\241\320\277\320\260\320\264\000"
     "\320\222\320\265\321\200\321\205\320\275\321\226\320\271 \321\200\321\226\320\262\320\265\320\275\321\214\000"
     "\320\234\320\265\320\275\321\210\320\265\000"
     "\320\235\320\270\320\266\320\275\321\226\320\271 \321\200\321\226\320\262\320\265\320\275\321\214\000"
@@ -6382,7 +6779,6 @@ constexpr char Text_uk[] =
     "\320\242\321\200\320\270\320\262. \321\226\320\274\320\277\321\203\320\273\321\214\321\201\321\203\000"
     "{0} (\321\201\320\270\321\200\320\270\320\271)\000"
     "\320\235\320\260\321\200\320\276\321\201\321\202\320\260\320\275\320\275\321\217\000"
-    "\320\235\320\260\321\200\320\276\321\201\321\202\320\260\321\216\321\207\320\270\320\271\000"
     "\320\235\320\265\320\277\320\276\320\262\320\275\320\270\320\271 \321\226\320\274\320\277\321\203\320\273\321\214\321\201\000"
     "\320\240\320\260\320\275\321\202\000"
     "\320\236\320\264\320\275\320\276\321\200\320\260\320\267\320\276\320\262\320\270\320\271\000"
@@ -6396,9 +6792,8 @@ constexpr char Text_uk[] =
     "\320\221\321\203\320\264\321\214-\321\217\320\272\320\265 \320\277\320\276\320\273\320\265\000"
     "\320\221\321\203\320\264\321\214-\321\217\320\272\320\270\320\271 \321\200\321\217\320\264\320\276\320\272\000"
     "\320\241\320\270\320\275\321\205\321\200. \320\267\320\260\000"
-    "\320\237\320\276\320\273\320\265 1\000\320\237\320\276\320\273\320\265 2\000"
-    "\320\240\321\217\320\264\320\276\320\272\000NTSC\000PAL/SECAM\000"
-    "\320\241\321\202\320\260\320\275\320\264\320\260\321\200\321\202\000"
+    "\320\237\320\276\320\273\320\265 1\000\320\237\320\276\320\273\320\265 2\000NTSC\000"
+    "PAL/SECAM\000\320\241\321\202\320\260\320\275\320\264\320\260\321\200\321\202\000"
     "\320\235\320\265\320\262\321\226\320\264\320\276\320\274\320\276\000"
     "\320\235\320\265\320\267\320\261\320\265\321\200\320\265\320\266\320\265\320\275\321\226 \320\267\320\274\321\226\320\275\320\270 \320\262\321\226\320\264\320\272\320\270\320\275\321\203\321\202\320\276. {0}\000"
     "\320\240\320\276\320\261\320\276\321\202\320\260 {0}\000{0}\000"
@@ -6446,217 +6841,230 @@ constexpr char Text_uk[] =
     "\320\234\320\220\320\241\320\250\320\242\320\220\320\221 {0}  Up/Dn \320\274\320\260\321\201\321\210\321\202\320\260\320\261  L/R {1}\000";
 constexpr uint16_t Offsets_uk[TextCount * VariantCount] = {
     1, 1, 1, 21, 21, 21, 31, 31, 31, 46, 46, 46, 59, 59, 59, 78, 78, 78, 136, 136, 136, 165, 201, 201,
-    226, 226, 226, 256, 256, 256, 272, 272, 272, 306, 306, 306, 321, 321, 321, 336, 336, 336, 351, 376, 376, 387, 387, 387,
-    412, 412, 412, 454, 454, 454, 478, 525, 525, 549, 596, 596, 620, 620, 620, 637, 637, 637, 666, 666, 666, 679, 679, 679,
-    701, 701, 701, 760, 760, 760, 773, 773, 773, 788, 788, 788, 840, 840, 840, 851, 851, 851, 873, 873, 873, 903, 903, 903,
-    914, 914, 914, 925, 925, 925, 941, 941, 941, 980, 980, 980, 998, 998, 998, 1054, 1054, 1054, 1075, 1075, 1075, 1096, 1096, 1096,
-    1103, 1103, 1103, 1112, 1112, 1112, 1121, 1121, 1121, 1158, 1158, 1158, 1193, 1193, 1193, 1216, 1216, 1216, 1248, 1248, 1248, 1272, 1272, 1272,
-    1297, 1297, 1297, 1310, 1310, 1310, 1327, 1327, 1327, 1363, 1363, 1363, 1378, 1378, 1378, 1398, 1398, 1398, 1426, 1426, 1426, 1469, 1469, 1469,
-    1501, 1501, 1501, 1542, 1542, 1542, 1571, 1571, 1571, 1599, 1599, 1599, 1643, 1643, 1643, 1662, 1662, 1662, 1695, 1695, 1695, 1728, 1728, 1728,
-    1754, 1754, 1754, 1765, 1765, 1765, 1807, 1807, 1807, 1858, 1858, 1858, 1865, 1865, 1865, 1878, 1878, 1878, 1895, 1895, 1895, 1908, 1908, 1908,
-    1921, 1921, 1921, 1932, 1932, 1932, 1947, 1947, 1947, 1970, 1970, 1970, 1987, 1987, 1987, 1998, 1998, 1998, 2021, 2021, 2049, 2060, 2060, 2060,
-    2069, 2069, 2069, 2092, 2126, 2126, 2137, 2137, 2137, 2163, 2163, 2163, 2192, 2192, 2192, 2200, 2200, 2221, 2233, 2233, 2254, 2266, 2266, 2266,
-    2313, 2313, 2313, 2355, 2355, 2355, 2392, 2392, 2392, 2423, 2423, 2423, 2452, 2452, 2452, 2472, 2472, 2472, 2490, 2490, 2490, 2503, 2503, 2503,
-    2522, 2522, 2522, 2582, 2582, 2582, 2591, 2591, 2591, 2651, 2651, 2651, 2700, 2700, 2700, 2777, 2777, 2777, 2809, 2809, 2809, 2845, 2845, 2845,
-    2854, 2854, 2884, 2901, 2901, 2901, 2933, 2933, 2933, 2944, 2944, 2944, 2965, 3004, 3036, 3061, 3061, 3061, 3078, 3078, 3078, 3091, 3091, 3119,
-    3136, 3136, 3136, 3169, 3169, 3169, 3188, 3188, 3188, 3235, 3235, 3259, 3274, 3274, 3274, 3309, 3309, 3341, 3358, 3358, 3358, 3399, 3399, 3399,
-    3419, 3419, 3419, 3432, 3432, 3432, 3460, 3460, 3460, 3473, 3473, 3473, 3491, 3491, 3491, 3498, 3498, 3498, 3505, 3505, 3505, 3514, 3514, 3514,
-    3541, 3541, 3541, 3554, 3554, 3554, 3593, 3593, 3593, 3647, 3647, 3647, 3676, 3676, 3676, 3697, 3697, 3697, 3762, 3762, 3762, 3854, 3854, 3854,
-    3932, 3932, 3932, 3946, 3946, 3946, 3999, 3999, 3999, 4027, 4027, 4027, 4048, 4048, 4048, 4067, 4067, 4067, 4097, 4097, 4097, 4108, 4108, 4108,
-    4108, 4108, 4108, 4117, 4117, 4117, 4134, 4134, 4134, 4151, 4151, 4151, 4164, 4164, 4192, 4207, 4207, 4207, 4281, 4281, 4281, 4378, 4378, 4378,
-    4490, 4490, 4490, 4547, 4547, 4547, 4637, 4637, 4637, 4736, 4736, 4736, 4826, 4826, 4826, 4904, 4904, 4904, 4969, 4969, 4969, 5043, 5043, 5043,
-    5108, 5108, 5108, 5184, 5184, 5184, 5247, 5247, 5247, 5319, 5319, 5319, 5382, 5382, 5382, 5456, 5456, 5456, 5536, 5536, 5536, 5623, 5623, 5623,
-    5703, 5703, 5703, 5762, 5762, 5762, 5813, 5813, 5813, 5872, 5872, 5872, 5919, 5919, 5919, 5987, 5987, 5987, 6045, 6070, 6070, 6088, 6088, 6088,
-    6097, 6097, 6097, 6116, 6116, 6116, 6133, 6133, 6133, 6146, 6146, 6146, 6159, 6159, 6159, 6170, 6170, 6170, 6182, 6182, 6182, 6201, 6201, 6201,
-    6221, 6221, 6221, 6225, 6225, 6225, 6246, 6246, 6246, 6265, 6265, 6265, 6278, 6278, 6278, 6297, 6297, 6297, 6354, 6354, 6354, 6411, 6411, 6411,
-    6422, 6422, 6422, 6438, 6438, 6438, 6467, 6467, 6467, 6492, 6492, 6492, 6513, 6513, 6513, 6530, 6530, 6530, 6547, 6547, 6547, 6558, 6558, 6558,
-    6588, 6588, 6588, 6599, 6599, 6599, 6622, 6622, 6622, 6635, 6635, 6635, 6635, 6635, 6635, 6646, 6646, 6646, 6661, 6661, 6661, 6678, 6678, 6678,
-    6697, 6697, 6697, 6718, 6718, 6718, 6646, 6646, 6646, 6729, 6729, 6729, 6751, 6751, 6751, 6776, 6776, 6776, 6661, 6661, 6661, 6795, 6795, 6795,
-    6816, 6816, 6816, 6835, 6835, 6835, 6856, 6856, 6856, 6867, 6867, 6867, 6880, 6880, 6880, 6895, 6895, 6895, 6921, 6921, 6921, 6947, 6947, 6947,
-    6965, 7004, 7004, 7020, 7020, 7020, 7048, 7048, 7048, 7056, 7056, 7056, 7065, 7065, 7065, 7078, 7078, 7078, 7091, 7091, 7091, 7105, 7105, 7105,
-    7130, 7130, 7130, 7153, 7153, 7153, 7187, 7187, 7187, 7215, 7215, 7215, 7247, 7247, 7247, 7260, 7260, 7260, 7272, 7272, 7272, 7285, 7285, 7285,
-    7315, 7315, 7315, 7336, 7336, 7336, 7353, 7353, 7353, 7370, 7370, 7370, 7387, 7387, 7387, 7404, 7404, 7404, 7417, 7417, 7417, 7431, 7431, 7431,
-    7446, 7446, 7446, 7471, 7471, 7471, 7484, 7484, 7484, 7497, 7497, 7497, 7512, 7512, 7512, 7516, 7552, 7552, 7573, 7623, 7623, 7650, 7650, 7650,
-    7667, 7667, 7667, 7686, 7686, 7686, 7690, 7690, 7690, 7724, 7724, 7724, 7741, 7741, 7741, 7763, 7763, 7763, 7774, 7774, 7774, 7801, 7801, 7801,
-    7818, 7818, 7818, 7836, 7836, 7836, 7862, 7862, 7862, 7889, 7889, 7889, 7936, 7936, 7936, 7977, 7977, 7977, 8009, 8009, 8009, 8018, 8018, 8018,
-    2069, 2069, 2069, 8039, 8039, 8039, 8062, 8062, 8062, 8104, 8154, 8154, 8186, 8186, 8186, 8214, 8214, 8214, 8235, 8235, 8235, 8273, 8273, 8273,
-    8303, 8303, 8303, 8322, 8322, 8322, 8353, 8353, 8353, 8382, 8382, 8382, 8405, 8405, 8405, 8436, 8436, 8436, 8465, 8465, 8465, 8488, 8488, 8488,
-    8493, 8493, 8493, 8530, 8530, 8530, 8563, 8563, 8563, 8578, 8578, 8578, 8582, 8582, 8582, 8609, 8646, 8646, 8676, 8716, 8716, 8730, 8730, 8730,
-    8745, 8745, 8745, 8764, 8764, 8764, 8768, 8768, 8768, 8783, 8783, 8783, 8813, 8813, 8813, 8824, 8824, 8824, 8841, 8841, 8841, 8852, 8852, 8852,
-    8859, 8859, 8859, 8891, 8891, 8891, 8902, 8902, 8902, 8917, 8917, 8917, 8928, 8928, 8928, 8946, 8946, 8946, 8961, 8961, 8961, 8984, 8984, 8984,
-    9009, 9009, 9009, 9032, 9032, 9032, 9058, 9058, 9058, 9073, 9073, 9073, 9093, 9093, 9093, 9132, 9132, 9132, 9158, 9158, 9158, 9195, 9242, 9242,
-    3491, 3491, 3491, 9279, 9279, 9279, 9309, 9309, 9309, 9336, 9336, 9336, 9347, 9347, 9347, 9367, 9367, 9367, 9397, 9397, 9397, 9412, 9412, 9412,
-    9425, 9425, 9425, 9430, 9430, 9430, 9443, 9443, 9443, 9473, 9473, 9473, 9497, 9497, 9497, 9519, 9519, 9519, 9534, 9534, 9534, 9562, 9562, 9562,
-    9577, 9577, 9577, 9590, 9590, 9590, 9611, 9611, 9611, 9641, 9641, 9641, 9656, 9656, 9656, 9670, 9670, 9670, 9696, 9738, 9738, 9765, 9765, 9765,
-    9780, 9780, 9780, 9848, 9848, 9848, 9913, 9913, 9913, 9972, 9972, 9972, 10025, 10025, 10025, 10081, 10081, 10081, 10131, 10131, 10131, 10169, 10169, 10169,
-    10209, 10209, 10209, 10261, 10261, 10261, 10319, 10319, 10319, 10383, 10383, 10383, 10433, 10433, 10433, 10483, 10483, 10483, 10510, 10510, 10510, 10549, 10549, 10549,
-    10594, 10594, 10594, 10639, 10639, 10639, 10676, 10676, 10676, 10707, 10707, 10707, 10758, 10758, 10758, 10795, 10795, 10795, 10842, 10842, 10842, 10893, 10893, 10893,
-    1932, 1932, 1932, 10939, 10939, 10939, 10956, 10956, 10956, 10973, 10973, 10973, 11001, 11001, 11001, 11014, 11014, 11014, 11029, 11029, 11029, 11044, 11044, 11044,
-    11051, 11051, 11051, 11060, 11060, 11060, 11069, 11069, 11069, 11089, 11089, 11089, 11102, 11102, 11102, 11125, 11125, 11125, 11141, 11141, 11141, 11155, 11155, 11155,
-    11222, 11222, 11222, 11299, 11299, 11299, 11318, 11318, 11318, 11390, 11390, 11390, 11469, 11469, 11469, 11530, 11530, 11530, 11590, 11590, 11590, 11613, 11613, 11613,
-    11652, 11652, 11652, 11713, 11713, 11713, 11732, 11732, 11732, 11750, 11750, 11750, 11778, 11778, 11778, 11801, 11801, 11801, 11850, 11850, 11850, 11882, 11882, 11882,
-    11950, 11950, 11950, 11993, 11993, 11993, 12009, 12009, 12009, 12090, 12090, 12090, 12162, 12162, 12162, 12247, 12247, 12247, 12305, 12305, 12305, 12361, 12361, 12361,
-    12417, 12417, 12417, 12438, 12438, 12438, 7690, 7690, 7690, 12462, 12462, 12462, 12484, 12484, 12484, 12515, 12515, 12515, 12547, 12547, 12547, 12566, 12566, 12566,
-    12547, 12547, 12547, 12592, 12592, 12592, 12622, 12622, 12622, 12639, 12639, 12639, 12659, 12659, 12659, 12679, 12679, 12679, 12688, 12688, 12688, 12726, 12726, 12726,
-    12748, 12748, 12748, 12767, 12767, 12767, 12800, 12800, 12800, 12829, 12829, 12829, 12850, 12850, 12850, 12874, 12874, 12874, 12891, 12891, 12891, 12916, 12916, 12916,
-    12950, 12950, 12950, 12976, 12976, 12976, 13025, 13025, 13025, 13040, 13040, 13040, 13057, 13057, 13057, 13140, 13140, 13140, 13180, 13180, 13180, 13210, 13210, 13210,
-    13228, 13228, 13228, 13252, 13252, 13252, 13275, 13275, 13275, 13303, 13303, 13303, 13346, 13346, 13346, 13427, 13427, 13427, 13470, 13470, 13470, 13532, 13532, 13532,
-    13609, 13609, 13609, 13671, 13671, 13671, 13752, 13752, 13752, 13824, 13824, 13824, 13886, 13886, 13886, 13903, 13903, 13903, 13914, 13914, 13914, 8917, 8917, 8917,
-    13919, 13919, 13919, 13934, 13934, 13934, 13940, 13940, 13940, 13951, 13951, 13951, 13966, 13966, 13966, 13997, 13997, 13997, 14010, 14010, 14010, 14036, 14036, 14036,
-    14052, 14052, 14052, 14079, 14079, 14079, 14089, 14089, 14089, 14110, 14110, 14110, 14125, 14125, 14125, 14155, 14155, 14155, 14173, 14173, 14173, 14188, 14188, 14188,
-    14207, 14207, 14207, 14222, 14222, 14222, 14241, 14241, 14241, 14267, 14267, 14267, 14291, 14291, 14291, 14311, 14311, 14311, 14337, 14337, 14337, 14373, 14373, 14373,
-    14397, 14397, 14397, 14427, 14427, 14427, 14446, 14446, 14446, 14476, 14476, 14476, 14495, 14538, 14538, 14562, 14562, 14562, 14571, 14571, 14571, 14588, 201, 201,
-    14622, 14622, 14622, 14639, 14639, 14639, 14654, 14654, 14654, 14686, 14686, 14686, 14701, 14701, 14701, 14710, 14710, 14710, 14776, 14776, 14776, 14811, 14811, 14811,
-    1096, 1096, 1096, 14831, 14831, 14831, 14851, 14882, 14882, 14896, 14896, 14896, 14915, 14915, 14915, 14919, 14919, 14919, 14924, 14924, 14924, 14945, 14945, 14945,
-    14964, 14964, 14964, 1932, 1932, 1932, 14973, 14973, 14973, 15037, 15037, 15037, 15054, 15054, 15054, 15073, 15073, 15073, 15088, 15088, 15088, 15112, 15112, 15112,
-    15127, 15127, 15127, 15148, 15148, 15148, 15169, 15169, 15169, 15190, 15190, 15190, 15199, 15199, 15199, 15219, 15250, 15250, 15263, 15294, 15294, 15307, 15338, 15338,
-    15351, 15382, 15382, 15395, 15395, 15395, 15404, 15404, 15404, 15423, 15448, 15448, 15460, 15485, 15485, 15497, 15497, 15497, 15552, 15552, 15552, 15589, 15589, 15589,
-    15610, 15610, 15610, 15656, 15656, 15656, 15702, 15702, 15702, 15717, 15717, 15717, 15762, 15762, 15762, 15779, 15779, 15779, 15856, 15856, 15856, 15908, 15908, 15908,
-    15978, 15978, 15978, 16024, 16024, 16024, 16085, 16085, 16085, 16141, 16141, 16141, 16191, 16191, 16191, 16202, 16202, 16202, 16211, 16211, 16211, 16244, 16244, 16244,
-    16303, 16303, 16303, 16349, 16349, 16349, 16381, 16381, 16381, 16428, 16428, 16428, 16439, 16439, 16439, 16460, 16460, 16460, 16499, 16499, 16499, 16508, 16508, 16508,
-    16533, 16533, 16533, 16559, 16559, 16559, 16587, 16587, 16587, 16662, 16662, 16662, 16689, 16689, 16689, 16751, 16751, 16751, 16785, 16785, 16785, 16818, 16818, 16818,
-    16827, 16827, 16827, 16844, 16844, 16844, 16863, 16863, 16863, 16897, 16897, 16897, 16922, 16922, 16922, 16964, 16964, 16964, 16987, 16987, 16987, 17014, 17014, 17014,
-    17065, 17065, 17065, 17176, 17176, 17176, 17255, 17255, 17255, 17329, 17329, 17329, 17339, 201, 201, 17385, 17415, 17415, 17432, 17432, 17432, 17440, 17440, 17440,
-    17472, 17472, 17472, 17484, 17484, 17484, 17500, 17500, 17500, 17528, 17528, 17528, 17540, 17540, 17540, 17557, 17557, 17557, 17593, 17593, 17593, 17616, 17616, 17616,
-    17644, 17644, 17644, 17672, 17672, 17672, 17758, 17758, 17758, 17786, 17869, 17869, 17924, 17983, 17983, 18010, 18066, 18066, 18095, 18163, 18163, 18191, 18274, 18274,
-    18324, 18398, 18398, 18431, 18431, 18431, 18448, 18448, 18448, 18472, 18472, 18472, 18500, 18500, 18500, 18523, 18523, 18523, 18580, 18580, 18580, 18631, 18631, 18631,
-    18685, 18685, 18685, 18748, 18748, 18748, 18780, 18780, 18780, 18785, 18785, 18785, 18806, 18806, 18806, 18842, 18842, 18842, 18780, 18780, 18780, 18874, 18874, 18874,
-    18894, 18894, 18894, 18915, 18915, 18915, 18935, 18935, 18935, 18975, 18975, 18975, 18999, 19043, 19043, 19072, 19072, 19072, 19129, 19129, 19129, 19204, 19204, 19204,
-    19283, 19283, 19283, 19365, 19365, 19365, 19454, 19454, 19454, 19528, 19528, 19528, 19599, 19599, 19599, 19625, 19625, 19625, 19718, 19718, 19718, 19734, 19734, 19734,
-    19749, 19749, 19749, 19776, 19776, 19776, 19797, 19797, 19797, 19808, 19808, 19808, 19829, 19829, 19829, 19846, 19846, 19846, 19861, 19861, 19861, 19883, 19883, 19883,
-    19908, 19908, 19908, 4097, 4097, 4097, 19925, 19925, 19925, 19932, 19932, 19932, 19944, 19944, 19944, 201, 201, 201, 16818, 16818, 16818, 11001, 11001, 11001,
-    19963, 19963, 19963, 19972, 19972, 19972, 19996, 19996, 19996, 20047, 20047, 20047, 20062, 20062, 20062, 20077, 20077, 20077, 20092, 20092, 20092, 20146, 20225, 20225,
-    20272, 20272, 20272, 20282, 20282, 20282, 20296, 20296, 20296, 20317, 20317, 20317, 20343, 20343, 20343, 20358, 20358, 20358, 20371, 20371, 20371, 20395, 20395, 20395,
-    20416, 20416, 20416, 20435, 20479, 20479, 20501, 20501, 20501, 20514, 20514, 20514, 20525, 20525, 20525, 20547, 20547, 20547, 20547, 20547, 20547, 20564, 20564, 20564,
-    20624, 20624, 20624, 20694, 20694, 20694, 20765, 20765, 20765, 20773, 20773, 20773, 20785, 20785, 20785, 20810, 20810, 20810, 20842, 20842, 20842, 20876, 20876, 20876,
-    20901, 20901, 20901, 20925, 20925, 20925, 20953, 20953, 20953, 20971, 20971, 20971, 21014, 21014, 21014, 21039, 21039, 21039, 21051, 21051, 21051, 21064, 21064, 21064,
-    21142, 21142, 21142, 21161, 21161, 21161, 21199, 21199, 21199, 21225, 21225, 21225, 21250, 21250, 21250, 21316, 21316, 21316, 21381, 21381, 21381, 21440, 21440, 21440,
-    21457, 21457, 21457, 21485, 21485, 21485, 21570, 21570, 21570, 21612, 21612, 21612, 21634, 21634, 21634, 21651, 21651, 21651, 21679, 21679, 21679, 21705, 21705, 21705,
-    21750, 21750, 21750, 21763, 21763, 21763, 21791, 21791, 21791, 21816, 21816, 21816, 21873, 21873, 21873, 21957, 21957, 21957, 22032, 22032, 22032, 22071, 22071, 22071,
-    22123, 22123, 22123, 22144, 22144, 22144, 22170, 22170, 22170, 22241, 22241, 22241, 22303, 22303, 22303, 22320, 22320, 22320, 22330, 22330, 22330, 22371, 22371, 22371,
-    22395, 22395, 22395, 22434, 22476, 22476, 1932, 1932, 1932, 22500, 22500, 22500, 22517, 22517, 22517, 22532, 22532, 22532, 22547, 22573, 22573, 22586, 22586, 22586,
-    22599, 22599, 22599, 22612, 22612, 22612, 22644, 22644, 22644, 22651, 22651, 22651, 22677, 22677, 22677, 22677, 22677, 22677, 22700, 22700, 22700, 22726, 22726, 22726,
-    22747, 22791, 22791, 22808, 22808, 22808, 22834, 22834, 22834, 22862, 22862, 22862, 22886, 22886, 22886, 22901, 22901, 22901, 22926, 22969, 22969, 22995, 22995, 22995,
-    23007, 23007, 23007, 1947, 1947, 1947, 23029, 23029, 23029, 23057, 23057, 23057, 23086, 23086, 23086, 23103, 23103, 23103, 23116, 23116, 23116, 23125, 23125, 23125,
-    23151, 23151, 23151, 23170, 23170, 23170, 23203, 23203, 23203, 23220, 23220, 23220, 23256, 23256, 23256, 23272, 23272, 23272, 23298, 23298, 23298, 23317, 23317, 23317,
-    23338, 23376, 23376, 23405, 23405, 23405, 23431, 23431, 23431, 23442, 23442, 23442, 23463, 23463, 23463, 23521, 23521, 23521, 23594, 23594, 23594, 23668, 23668, 23668,
-    23690, 23690, 23690, 23701, 23701, 23701, 23714, 23714, 23714, 23806, 23806, 23806, 23847, 23847, 23847, 23854, 23854, 23854, 23921, 23921, 23921, 24008, 24008, 24008,
-    24058, 24058, 24058, 24110, 24110, 24110, 24183, 24183, 24183, 24284, 24284, 24284, 24320, 24320, 24320, 24389, 24389, 24389, 24425, 24425, 24425, 24477, 24477, 24477,
-    24530, 24530, 24530, 24579, 24579, 24579, 24696, 24696, 24696, 24811, 24811, 24811, 24897, 24897, 24897, 25000, 25000, 25000, 25009, 25009, 25009, 25051, 25051, 25051,
-    25095, 25095, 25095, 25164, 25164, 25164, 25231, 25231, 25231, 25247, 25247, 25247, 25301, 25301, 25301, 25408, 25408, 25408, 25472, 25472, 25472, 25518, 25518, 25518,
-    25576, 25676, 25676, 25712, 25824, 25824, 25864, 25864, 25864, 25934, 25934, 25934, 26017, 26017, 26017, 26132, 26132, 26132, 26170, 26170, 26170, 26264, 26264, 26264,
-    26332, 26332, 26332, 26389, 26389, 26389, 26476, 26476, 26476, 26554, 26554, 26554, 26615, 26615, 26615, 26702, 26702, 26702, 26763, 26763, 26763, 26822, 26822, 26822,
-    26906, 26906, 26906, 26975, 26975, 26975, 4490, 4490, 4490, 27053, 27053, 27053, 27098, 27098, 27098, 27149, 27149, 27149, 27230, 27230, 27230, 27305, 27305, 27305,
-    27368, 27368, 27368, 27431, 27431, 27431, 27487, 27487, 27487, 27553, 27553, 27553, 27603, 27603, 27603, 27662, 27662, 27662, 27729, 27729, 27729, 27777, 27777, 27777,
-    27827, 27827, 27827, 27900, 27900, 27900, 27946, 27946, 27946, 28004, 28004, 28004, 28052, 28052, 28052, 28111, 28111, 28111, 28198, 28198, 28198, 28269, 28269, 28269,
-    28321, 28321, 28321, 28388, 28388, 28388, 28447, 28447, 28447, 28500, 28500, 28500, 28563, 28563, 28563, 28657, 28657, 28657, 28716, 28716, 28716, 28783, 28783, 28783,
-    28856, 28856, 28856, 28921, 28921, 28921, 28995, 28995, 28995, 29043, 29043, 29043, 29087, 29087, 29087, 29164, 29164, 29164, 29220, 29220, 29220, 9696, 9696, 9696,
-    29299, 29299, 29299, 29378, 29378, 29378, 29436, 29436, 29436, 29497, 29497, 29497, 29537, 29537, 29537, 29577, 29577, 29577, 29633, 29633, 29633, 29697, 29697, 29697,
-    29759, 29759, 29759, 29818, 29818, 29818, 29849, 29849, 29849, 29890, 29890, 29890, 29949, 29949, 29949, 30036, 30036, 30036, 30109, 30109, 30109, 30133, 30133, 30133,
-    30185, 30185, 30185, 30275, 30275, 30275, 30324, 30324, 30324, 30356, 30356, 30356, 30440, 30440, 30440, 30489, 30489, 30489, 30519, 30519, 30519, 30582, 30582, 30582,
-    30646, 30646, 30646, 30715, 30715, 30715, 30747, 30747, 30747, 30810, 30810, 30810, 30827, 30827, 30827, 30877, 30877, 30877, 30924, 30924, 30924, 30977, 30977, 30977,
-    31022, 31022, 31022, 31077, 31077, 31077, 31116, 31116, 31116, 31145, 31145, 31145, 31186, 31186, 31186, 31279, 31279, 31279, 31352, 31352, 31352, 31464, 31464, 31464,
-    31534, 31534, 31534, 31594, 31594, 31594, 31659, 31659, 31659, 31692, 31692, 31692, 31778, 31778, 31778, 31830, 31830, 31830, 31903, 31903, 31903, 31990, 31990, 31990,
-    32010, 32010, 32010, 32081, 32081, 32081, 32174, 32174, 32174, 6159, 6159, 6159, 32229, 32229, 32229, 32285, 32285, 32285, 32346, 32346, 32346, 32411, 32411, 32411,
-    32531, 32531, 32531, 32608, 32608, 32608, 32721, 32721, 32721, 32797, 32797, 32797, 32864, 32864, 32864, 32900, 32900, 32900, 32941, 32941, 32941, 33005, 33005, 33005,
-    33071, 33071, 33071, 33152, 33152, 33152, 33216, 33216, 33216, 33278, 33278, 33278, 33335, 33335, 33335, 33415, 33415, 33415, 33448, 33448, 33448, 33463, 33463, 33463,
-    33528, 33528, 33528, 33541, 33541, 33541, 33630, 33630, 33630, 33697, 33697, 33697, 33786, 33786, 33786, 33884, 33884, 33884, 33949, 33949, 33949, 34030, 34030, 34030,
-    34170, 34170, 34170, 34265, 34265, 34265, 34363, 34363, 34363, 34442, 34442, 34442, 34478, 34478, 34478, 34572, 34572, 34572, 34616, 34616, 34616, 34640, 34640, 34640,
-    34678, 34678, 34678, 34769, 34769, 34769, 34869, 34869, 34869, 34912, 34912, 34912, 34960, 34960, 34960, 35019, 35019, 35019, 35076, 35076, 35076, 35139, 35139, 35139,
-    35196, 35196, 35196, 35210, 35210, 35210, 35255, 35255, 35255, 35307, 35307, 35307, 35358, 35358, 35358, 35438, 35438, 35438, 35452, 35452, 35452, 35520, 35520, 35520,
-    35551, 35551, 35551, 35616, 35616, 35616, 35683, 35683, 35683, 35714, 35714, 35714, 35771, 35771, 35771, 35818, 35818, 35818, 35883, 35883, 35883, 35940, 35940, 35940,
-    35955, 35955, 35955, 36055, 36055, 36055, 36068, 36068, 36068, 36091, 36091, 36091, 36140, 36140, 36140, 36192, 36192, 36192, 36265, 36265, 36265, 36282, 36282, 36282,
-    36322, 36322, 36322, 36377, 36377, 36377, 36401, 36401, 36401, 36454, 36454, 36454, 36518, 36518, 36518, 36583, 36583, 36583, 36621, 36621, 36621, 36696, 36696, 36696,
-    36796, 36796, 36796, 36870, 36870, 36870, 36920, 36920, 36920, 36963, 36963, 36963, 36991, 36991, 36991, 37040, 37040, 37040, 37071, 37071, 37071, 37100, 37100, 37100,
-    37158, 37158, 37158, 37199, 37199, 37199, 37273, 37273, 37273, 37348, 37348, 37348, 37406, 37406, 37406, 37448, 37448, 37448, 37506, 37506, 37506, 37532, 37532, 37532,
-    37622, 37622, 37622, 37665, 37665, 37665, 37697, 37697, 37697, 37729, 37729, 37729, 37757, 37757, 37757, 37843, 37843, 37843, 37943, 37943, 37943, 38048, 38048, 38048,
-    38113, 38113, 38113, 38184, 38184, 38184, 38257, 38257, 38257, 38336, 38336, 38336, 38434, 38434, 38434, 38517, 38517, 38517, 38561, 38561, 38561, 38578, 38578, 38578,
-    38633, 38633, 38633, 38645, 38645, 38645, 38683, 38683, 38683, 38755, 38755, 38755, 38823, 38823, 38823, 38868, 38868, 38868, 38962, 38962, 38962, 38979, 38979, 38979,
-    39029, 39029, 39029, 39140, 39140, 39140, 39207, 39207, 39207, 39257, 39257, 39257, 39339, 39339, 39339, 39408, 39408, 39408, 39477, 39477, 39477, 39556, 39556, 39556,
-    39614, 39614, 39614, 39690, 39690, 39690, 39749, 39749, 39749, 39854, 39854, 39854, 39968, 39968, 39968, 40092, 40092, 40092, 40225, 40225, 40225, 40270, 40270, 40270,
-    40311, 40311, 40311, 40320, 40320, 40320, 40355, 40355, 40355, 40399, 40399, 40399, 40480, 40480, 40480, 40581, 40581, 40581, 40660, 40660, 40660, 40692, 40692, 40692,
-    40741, 40741, 40741, 40820, 40820, 40820, 40900, 40900, 40900, 40964, 40964, 40964, 41032, 41032, 41032, 41069, 41069, 41069, 41116, 41116, 41116, 41140, 41140, 41140,
-    41154, 41154, 41154, 41201, 41201, 41201, 41233, 41233, 41233, 41282, 41282, 41282, 41327, 41327, 41327, 41401, 41401, 41401, 41458, 41458, 41458, 41513, 41513, 41513,
-    41585, 41585, 41585, 41643, 41643, 41643, 41699, 41699, 41699, 41740, 41740, 41740, 41770, 41770, 41770, 41846, 41846, 41846, 41897, 41897, 41897, 41985, 41985, 41985,
-    42038, 42038, 42038, 42092, 42092, 42092, 42159, 42159, 42159, 42230, 42230, 42230, 42285, 42285, 42285, 42371, 42371, 42371, 42440, 42440, 42440, 42519, 42519, 42519,
-    42533, 42533, 42533, 42612, 42612, 42612, 4108, 4108, 4108, 42692, 42692, 42692, 42734, 42734, 42734, 42770, 42770, 42770, 42836, 42836, 42836, 42941, 42941, 42941,
-    10893, 10893, 10893, 43039, 43039, 43039, 43134, 43134, 43134, 43212, 43212, 43212, 43262, 43262, 43262, 43305, 43305, 43305, 43314, 43314, 43314, 43329, 43329, 43329,
-    43391, 43391, 43391, 43423, 43423, 43423, 43501, 43501, 43501, 43583, 43583, 43583, 43650, 43650, 43650, 43725, 43725, 43725, 43837, 43837, 43837, 43891, 43891, 43891,
-    43943, 43943, 43943, 43974, 43974, 43974, 44062, 44062, 44062, 44131, 44131, 44131, 44182, 44182, 44182, 44197, 44197, 44197, 44263, 44263, 44263, 44329, 44329, 44329,
-    44386, 44386, 44386, 44447, 44447, 44447, 44518, 44518, 44518, 44594, 44594, 44594, 44649, 44649, 44649, 44682, 44682, 44682, 44724, 44724, 44724, 44764, 44764, 44764,
-    44843, 44843, 44843, 44894, 44894, 44894, 44934, 44934, 44934, 44994, 44994, 44994, 45035, 45035, 45035, 45066, 45066, 45066, 9577, 9577, 9577, 45099, 45099, 45099,
-    45173, 45173, 45173, 45209, 45209, 45209, 45220, 45220, 45220, 45260, 45260, 45260, 45279, 45279, 45279, 45298, 45298, 45298, 45334, 45334, 45334, 45407, 45407, 45407,
-    45469, 45469, 45469, 45546, 45546, 45546, 45630, 45630, 45630, 9641, 9641, 9641, 45697, 45697, 45697, 45767, 45767, 45767, 45843, 45843, 45843, 45885, 45885, 45885,
-    45898, 45898, 45898, 45945, 45945, 45945, 45967, 45967, 45967, 45989, 45989, 45989, 8917, 8917, 8917, 46028, 46028, 46028, 46049, 46049, 46049, 46071, 46071, 46071,
-    46081, 46081, 46081, 11299, 11299, 11299, 20343, 20343, 20343, 46093, 46093, 46093, 46154, 46154, 46154, 46173, 46173, 46173, 46189, 46189, 46189, 46199, 46199, 46199,
-    46211, 46211, 46211, 46231, 46231, 46231, 46252, 46252, 46252, 46265, 46265, 46265, 46276, 46276, 46276, 46296, 46296, 46296, 46317, 46317, 46317, 46355, 46355, 46355,
-    46384, 46384, 46384, 46401, 46449, 46449, 46474, 46512, 46512, 46527, 46527, 46527, 46552, 46552, 46552, 46575, 46575, 46575, 46592, 46592, 46592, 46613, 46613, 46613,
-    46624, 46624, 46624, 46641, 46641, 46641, 46665, 46701, 46701, 46727, 46727, 46727, 46746, 46786, 46786, 46811, 46811, 46811, 46822, 46822, 46822, 46859, 46859, 46859,
-    46950, 46950, 46950, 46963, 46963, 46963, 46976, 46976, 46976, 46996, 46996, 46996, 47024, 47024, 47024, 47050, 47050, 47050, 47088, 47088, 47088, 47115, 47115, 47115,
-    47122, 47122, 47122, 47131, 47131, 47131, 47140, 47140, 47140, 47152, 47152, 47152, 47167, 47167, 47167, 2490, 2490, 2490, 47186, 47212, 47212, 47225, 47249, 47249,
-    47258, 47286, 47286, 47301, 47301, 47301, 47320, 47320, 47320, 47336, 47336, 47336, 47370, 47412, 47412, 47442, 47442, 47442, 47468, 47500, 47500, 47521, 47521, 47521,
-    47530, 47530, 47530, 47536, 47536, 47536, 47541, 47541, 47541, 47562, 47562, 47562, 47586, 47586, 47586, 47593, 47593, 47593, 47623, 47623, 47623, 47647, 47647, 47647,
-    47686, 47686, 47686, 47710, 47710, 47710, 47734, 47734, 47734, 47738, 47738, 47738, 47742, 47742, 47742, 47762, 47762, 47762, 47788, 47788, 47788, 47812, 47812, 47812,
-    47837, 47837, 47837, 47858, 47858, 47858, 47884, 47884, 47884, 47908, 47908, 47908, 47923, 47923, 47923, 47936, 47936, 47936, 47951, 47951, 47951, 47971, 47971, 47971,
-    47984, 47984, 47984, 48006, 48006, 48006, 48027, 48027, 48027, 48061, 48061, 48061, 48080, 48080, 48080, 48112, 48112, 48112, 48134, 48134, 48134, 44182, 44182, 44182,
-    48145, 48172, 48172, 48191, 48191, 48191, 48260, 48260, 48260, 48273, 48273, 48273, 48293, 48293, 48293, 48318, 48318, 48318, 48342, 48384, 48384, 6278, 48411, 48411,
-    48426, 48426, 48426, 19846, 19846, 19846, 48450, 48450, 48450, 48461, 201, 201, 48509, 48509, 48509, 48546, 48546, 48546, 48586, 48586, 48586, 48625, 48625, 48625,
-    48668, 48668, 48668, 48694, 48694, 48694, 48711, 48711, 48711, 48759, 48759, 48759, 48813, 48813, 48813, 2192, 2192, 2192, 48839, 48839, 48839, 48855, 48855, 48855,
-    48875, 48875, 48875, 48890, 48890, 48890, 48925, 48925, 48925, 20435, 20479, 20479, 48965, 48965, 48965, 48994, 48994, 48994, 49030, 49030, 49030, 49050, 49050, 49050,
-    49078, 49139, 49139, 49175, 49175, 49175, 49200, 49200, 49200, 49221, 49221, 49221, 49241, 49286, 49286, 49308, 49308, 49308, 49335, 49378, 49378, 49410, 49410, 49410,
-    49425, 49461, 49461, 49486, 49486, 49486, 49518, 49518, 49518, 6411, 6411, 6411, 49539, 49582, 49582, 49612, 49612, 49612, 49652, 49703, 49703, 49733, 49733, 49733,
-    49754, 49796, 49796, 49813, 49813, 49813, 376, 376, 376, 49826, 49826, 49826, 49865, 49899, 49899, 49922, 49922, 49922, 49944, 49944, 49944, 49966, 49966, 49966,
-    50006, 50006, 50006, 2944, 2944, 2944, 50026, 50058, 50058, 50083, 50130, 50130, 50169, 50215, 50215, 50254, 50254, 50254, 50288, 50288, 50288, 50325, 50370, 50370,
-    50404, 50404, 50404, 50415, 50415, 50415, 50440, 50494, 50494, 50530, 50530, 50530, 50568, 50626, 50626, 50661, 50661, 50661, 50695, 50695, 50695, 50715, 50757, 50757,
-    50780, 50830, 50830, 50861, 50861, 50861, 50887, 50887, 50887, 50904, 50904, 50904, 50932, 50932, 50932, 50957, 50957, 50957, 7353, 7353, 7353, 50986, 51031, 51031,
-    47115, 47115, 47115, 51060, 51060, 51060, 51086, 51123, 51123, 51145, 51145, 51145, 51173, 51173, 51173, 51210, 51210, 51210, 51237, 51237, 51237, 51261, 51312, 51312,
-    51347, 51396, 51396, 51431, 51431, 51431, 51466, 51507, 51507, 51533, 51573, 51573, 51594, 51594, 51594, 51634, 51666, 51666, 51687, 51687, 51687, 51704, 51704, 51704,
-    51723, 51723, 51723, 51747, 6045, 6045, 51795, 51846, 51846, 51884, 51884, 51884, 51910, 51910, 51910, 51940, 51940, 51940, 51976, 51976, 51976, 51999, 51999, 51999,
-    52024, 52024, 52024, 52041, 52085, 52085, 52115, 52115, 52115, 52144, 52144, 52144, 52167, 52201, 52201, 52228, 52228, 52228, 52256, 49966, 49966, 52319, 52319, 52319,
-    52349, 52349, 52349, 52358, 52411, 52411, 52434, 52434, 52434, 52457, 52493, 52493, 52522, 52522, 52522, 52539, 52539, 52539, 52556, 52556, 52556, 52584, 52584, 52584,
-    52593, 52593, 52593, 52604, 52604, 52604, 52617, 52617, 52617, 52636, 52636, 52636, 52666, 52666, 52666, 52686, 52728, 52728, 1947, 1947, 1947, 52759, 52759, 52759,
-    52847, 52847, 52847, 52877, 52877, 52877, 52903, 52903, 52903, 52910, 52910, 52910, 52919, 52919, 52919, 52926, 52959, 52959, 46449, 46449, 46449, 52981, 52981, 52981,
-    53021, 53021, 53021, 53049, 53087, 53087, 53112, 53112, 53112, 53141, 53194, 53194, 53223, 53223, 53223, 53243, 53243, 53243, 53275, 53275, 53275, 53301, 53301, 53301,
-    53323, 53323, 53323, 53370, 53370, 53370, 53412, 53412, 53412, 53470, 53470, 53470, 53516, 53516, 53516, 53546, 53546, 53546, 53588, 53588, 53588, 53601, 53601, 53601,
-    53614, 53614, 53614, 53637, 53637, 53637, 53666, 53666, 53666, 53690, 53690, 53690, 53706, 53706, 53706, 53734, 53734, 53734, 53770, 53770, 53770, 53806, 53806, 53806,
-    53823, 53823, 53823, 53844, 53844, 53844, 53869, 53869, 53869, 53891, 53891, 53891, 53947, 53947, 53947, 53975, 53975, 53975, 53986, 53986, 53986, 23170, 23170, 23170,
-    23203, 23203, 23203, 54031, 54031, 54031, 54083, 54083, 54083, 54099, 54099, 54099, 54114, 54114, 54114, 54127, 54127, 54127, 43943, 43943, 43943, 21, 21, 21,
-    54134, 54134, 54134, 54145, 54145, 54145, 54154, 54154, 54154, 54169, 54169, 54169, 54197, 54197, 54197, 54208, 54208, 54208, 54234, 54234, 54234, 54254, 54254, 54254,
-    54267, 54267, 54267, 54284, 54284, 54284, 47167, 47167, 47167, 54313, 54313, 54313, 54322, 54322, 54322, 54343, 54343, 54343, 54358, 54358, 54358, 54381, 54419, 54419,
-    54446, 54446, 54446, 54463, 54463, 54463, 54484, 54484, 54484, 54507, 54539, 54539, 54548, 54548, 54548, 54571, 54571, 54571, 54586, 54586, 54586, 11044, 11044, 11044,
-    54601, 54601, 54601, 54614, 54614, 54614, 54646, 54646, 54646, 54653, 54653, 54653, 54675, 54675, 54675, 54686, 54686, 54686, 54711, 54711, 54711, 54740, 54740, 54740,
-    54757, 54757, 54757, 54768, 54768, 54768, 54779, 54779, 54779, 54790, 54790, 54790, 54795, 54795, 54795, 54805, 54805, 54805, 54822, 54822, 54822, 54839, 54839, 54839,
-    54897, 54897, 54914, 54918, 54918, 54918, 54946, 54984, 54984, 55015, 55015, 55015, 55041, 55041, 55041, 55065, 55065, 55065, 55079, 55079, 55079, 55109, 55109, 55109,
-    55123, 55123, 55123, 55183, 55183, 55183, 55219, 55219, 55219, 55255, 55255, 55255, 55268, 55268, 55268, 55289, 55289, 55289, 45209, 45209, 45209, 55310, 55310, 55310,
-    55409, 55409, 55409, 55515, 55515, 55515, 55588, 55588, 55588, 55695, 55695, 55695, 55788, 55788, 55788, 55878, 55878, 55878, 55960, 55986, 55986, 55997, 55997, 55997,
-    56044, 56044, 56044, 56104, 56104, 56104, 56153, 56153, 56153, 56202, 56202, 56202, 56225, 56225, 56225, 56264, 56264, 56264, 56289, 56289, 56289, 56370, 56370, 56370,
-    56456, 56456, 56456, 56478, 56478, 56478, 56562, 56562, 56562, 56585, 56585, 56585, 56610, 56610, 56610, 56625, 56625, 56625, 56650, 56650, 56650, 56659, 56659, 56659,
-    56666, 56666, 56666, 56694, 56694, 56694, 56722, 56722, 56722,
+    226, 256, 279, 294, 294, 294, 310, 310, 310, 344, 344, 344, 359, 359, 359, 374, 374, 374, 389, 414, 414, 425, 425, 425,
+    450, 450, 450, 492, 492, 492, 516, 563, 563, 587, 634, 634, 658, 658, 658, 675, 675, 675, 704, 704, 704, 717, 717, 717,
+    739, 739, 739, 798, 798, 798, 811, 811, 811, 826, 826, 826, 878, 878, 878, 889, 889, 889, 911, 911, 911, 941, 941, 941,
+    952, 952, 952, 963, 963, 963, 979, 979, 979, 1018, 1018, 1018, 1036, 1036, 1036, 1092, 1092, 1092, 1113, 1113, 1113, 1134, 1134, 1134,
+    1141, 1141, 1141, 1150, 1150, 1150, 1159, 1159, 1196, 1213, 1213, 1248, 1261, 1261, 1261, 1284, 1284, 1284, 1316, 1316, 1316, 1340, 1340, 1340,
+    1365, 1365, 1365, 1378, 1378, 1378, 1395, 1395, 1395, 1431, 1431, 1431, 1446, 1446, 1446, 1466, 1466, 1466, 1494, 1494, 1494, 1537, 1537, 1537,
+    1569, 1569, 1569, 1610, 1610, 1610, 1639, 1639, 1639, 1667, 1667, 1667, 1711, 1711, 1711, 1730, 1730, 1730, 1763, 1763, 1763, 1796, 1796, 1796,
+    1822, 1822, 1822, 1833, 1875, 1875, 1897, 1948, 1948, 1974, 1974, 1974, 1981, 1981, 1981, 1994, 1994, 1994, 2011, 2011, 2011, 2024, 2024, 2024,
+    2037, 2037, 2037, 2048, 2048, 2048, 2063, 2063, 2063, 2086, 2086, 2086, 2103, 2103, 2103, 2114, 2114, 2114, 2137, 2137, 2165, 2176, 2176, 2176,
+    2185, 2185, 2185, 2208, 2242, 2242, 2253, 2253, 2253, 2279, 2279, 2279, 2308, 2308, 2308, 2316, 2316, 2337, 2349, 2349, 2370, 2382, 2382, 2382,
+    2429, 2429, 2429, 2471, 2471, 2471, 2508, 2508, 2508, 2539, 2539, 2539, 2568, 2568, 2568, 2588, 2588, 2588, 2606, 2606, 2606, 2619, 2619, 2619,
+    2638, 2638, 2638, 2698, 2698, 2698, 2707, 2707, 2707, 2767, 2767, 2767, 2816, 2816, 2816, 2893, 2893, 2893, 2925, 2925, 2925, 2961, 2961, 2961,
+    2970, 2970, 3000, 3017, 3017, 3017, 3049, 3049, 3049, 3060, 3060, 3060, 3081, 3120, 3152, 3177, 3177, 3177, 3194, 3194, 3194, 3207, 3207, 3235,
+    3252, 3252, 3252, 3285, 3285, 3285, 3304, 3304, 3304, 3351, 3351, 3375, 3390, 3390, 3390, 3425, 3425, 3457, 3474, 3474, 3474, 3515, 3515, 3515,
+    3535, 3535, 3535, 3548, 3548, 3548, 3576, 3576, 3576, 3589, 3589, 3589, 3607, 3607, 3607, 3614, 3614, 3614, 3621, 3621, 3621, 3630, 3630, 3630,
+    3657, 3657, 3657, 3670, 3670, 3670, 3709, 3709, 3709, 3763, 3763, 3763, 3792, 3792, 3792, 3813, 3813, 3813, 3878, 3878, 3878, 3970, 3970, 3970,
+    4048, 4048, 4048, 4062, 4062, 4062, 4115, 4115, 4115, 4143, 4143, 4143, 4164, 4164, 4164, 4183, 4183, 4183, 4213, 4213, 4213, 4224, 4224, 4224,
+    4224, 4224, 4224, 4233, 4233, 4233, 4250, 4250, 4250, 4267, 4267, 4267, 4280, 4280, 4308, 4323, 4323, 4323, 4397, 4397, 4397, 4494, 4494, 4494,
+    4606, 4606, 4606, 4663, 4663, 4663, 4753, 4753, 4753, 4852, 4852, 4852, 4942, 4942, 4942, 5020, 5020, 5020, 5085, 5085, 5085, 5159, 5159, 5159,
+    5224, 5224, 5224, 5300, 5300, 5300, 5363, 5363, 5363, 5435, 5435, 5435, 5498, 5498, 5498, 5572, 5572, 5572, 5652, 5652, 5652, 5739, 5739, 5739,
+    5819, 5819, 5819, 5878, 5878, 5878, 5929, 5929, 5929, 5988, 5988, 5988, 6035, 6035, 6035, 6103, 6103, 6103, 6161, 6186, 6186, 6204, 6204, 6204,
+    6213, 6213, 6213, 6232, 6232, 6232, 6249, 6249, 6249, 6262, 6262, 6262, 6275, 6275, 6275, 6286, 6286, 6286, 6298, 6298, 6298, 6317, 6317, 6317,
+    6337, 6337, 6337, 6341, 6341, 6341, 6362, 6362, 6362, 6381, 6381, 6381, 6394, 6394, 6394, 6413, 6413, 6413, 6470, 6470, 6470, 6527, 6527, 6527,
+    6538, 6538, 6538, 6554, 6554, 6554, 6583, 6583, 6583, 6608, 6608, 6608, 6629, 6629, 6629, 6646, 6646, 6646, 6663, 6663, 6663, 6674, 6674, 6674,
+    6704, 6704, 6704, 6715, 6715, 6715, 6738, 6738, 6738, 6751, 6751, 6751, 6751, 6751, 6751, 6762, 6762, 6762, 6777, 6777, 6777, 6794, 6794, 6794,
+    6813, 6813, 6813, 6834, 6834, 6834, 6762, 6762, 6762, 6845, 6845, 6845, 6867, 6867, 6867, 6892, 6892, 6892, 6777, 6777, 6777, 6911, 6911, 6911,
+    6932, 6932, 6932, 6951, 6951, 6951, 6972, 6972, 6972, 6983, 6983, 6983, 6996, 6996, 6996, 7011, 7011, 7011, 7037, 7037, 7037, 7063, 7063, 7063,
+    7081, 7120, 7120, 7136, 7136, 7136, 7164, 7164, 7164, 7172, 7172, 7172, 7181, 7181, 7181, 7194, 7194, 7194, 7207, 7207, 7207, 7221, 7221, 7221,
+    7246, 7246, 7246, 7269, 7269, 7269, 7303, 7303, 7303, 7331, 7331, 7331, 7363, 7363, 7363, 7376, 7376, 7376, 7388, 7388, 7388, 7401, 7401, 7401,
+    7431, 7431, 7431, 7452, 7452, 7452, 7469, 7469, 7469, 7486, 7486, 7486, 7503, 7503, 7503, 7520, 7520, 7520, 7533, 7533, 7533, 7547, 7547, 7547,
+    7562, 7562, 7562, 7587, 7587, 7587, 7600, 7600, 7600, 7613, 7613, 7613, 7628, 7628, 7628, 7632, 7668, 7668, 7689, 7739, 7739, 7766, 7766, 7766,
+    7783, 7783, 7783, 7802, 7802, 7802, 7806, 7806, 7806, 7840, 7840, 7840, 7857, 7857, 7857, 7879, 7879, 7879, 7890, 7890, 7890, 7917, 7917, 7917,
+    7934, 7934, 7934, 7952, 7952, 7952, 7978, 7978, 7978, 8005, 8005, 8005, 8052, 8052, 8052, 8093, 8093, 8093, 8125, 8125, 8125, 8134, 8134, 8134,
+    2185, 2185, 2185, 8155, 8155, 8155, 8178, 8178, 8178, 8220, 8270, 8270, 8302, 8302, 8302, 8330, 8330, 8330, 8351, 8351, 8351, 8389, 8389, 8389,
+    8419, 8419, 8419, 8438, 8438, 8438, 8469, 8469, 8469, 8498, 8498, 8498, 8521, 8521, 8521, 8552, 8552, 8552, 8581, 8581, 8581, 8604, 8604, 8604,
+    8609, 8609, 8609, 8646, 8646, 8646, 8679, 8679, 8679, 8694, 8694, 8694, 8698, 8698, 8698, 8725, 8762, 8762, 8792, 8832, 8832, 8846, 8846, 8846,
+    8861, 8861, 8861, 8880, 8880, 8880, 8884, 8884, 8884, 8899, 8899, 8899, 8929, 8929, 8929, 8940, 8940, 8940, 8957, 8957, 8957, 8968, 8968, 8968,
+    8975, 8975, 8975, 9007, 9007, 9007, 9018, 9018, 9018, 9033, 9033, 9033, 9044, 9044, 9044, 9062, 9062, 9062, 9077, 9077, 9077, 9100, 9100, 9100,
+    9125, 9125, 9125, 9148, 9148, 9148, 9174, 9174, 9174, 9189, 9189, 9189, 9209, 9209, 9209, 9248, 9248, 9248, 9274, 9274, 9274, 9311, 9358, 9358,
+    3607, 3607, 3607, 9395, 9395, 9395, 9425, 9425, 9425, 9452, 9452, 9452, 9463, 9463, 9463, 9483, 9483, 9483, 9513, 9513, 9513, 9528, 9528, 9528,
+    9541, 9541, 9541, 9546, 9546, 9546, 9559, 9559, 9559, 9589, 9589, 9589, 9613, 9613, 9613, 9635, 9635, 9635, 9650, 9650, 9650, 9678, 9678, 9678,
+    9693, 9693, 9693, 9706, 9706, 9706, 9727, 9727, 9727, 9757, 9757, 9757, 9772, 9772, 9772, 9786, 9786, 9786, 9812, 9854, 9854, 9881, 9881, 9881,
+    9896, 9896, 9896, 9964, 9964, 9964, 10029, 10029, 10029, 10088, 10088, 10088, 10141, 10141, 10141, 10197, 10197, 10197, 10247, 10247, 10247, 10285, 10285, 10285,
+    10325, 10325, 10325, 10377, 10377, 10377, 10435, 10435, 10435, 10499, 10499, 10499, 10549, 10549, 10549, 10599, 10599, 10599, 10626, 10626, 10626, 10665, 10665, 10665,
+    10710, 10710, 10710, 10755, 10755, 10755, 10792, 10792, 10792, 10823, 10823, 10823, 10874, 10874, 10874, 10911, 10911, 10911, 10958, 10958, 10958, 11009, 11009, 11009,
+    2048, 2048, 2048, 11055, 11055, 11055, 11072, 11072, 11072, 11089, 11089, 11089, 11117, 11117, 11117, 11130, 11130, 11130, 11145, 11145, 11145, 11160, 11160, 11160,
+    11167, 11167, 11167, 11176, 11176, 11176, 11185, 11185, 11185, 11205, 11205, 11205, 11218, 11218, 11218, 11241, 11241, 11241, 11257, 11257, 11257, 11271, 11271, 11271,
+    11338, 11338, 11338, 11415, 11415, 11415, 11434, 11434, 11434, 11506, 11506, 11506, 11585, 11585, 11585, 11646, 11646, 11646, 11706, 11706, 11706, 11729, 11729, 11729,
+    11768, 11768, 11768, 11787, 11787, 11787, 11806, 11806, 11806, 11843, 11843, 11843, 11861, 11861, 11861, 11889, 11889, 11889, 11912, 11912, 11912, 11961, 11961, 11961,
+    11993, 11993, 11993, 12061, 12061, 12061, 12104, 12104, 12104, 12120, 12120, 12120, 12201, 12201, 12201, 12273, 12273, 12273, 12358, 12358, 12358, 12416, 12416, 12416,
+    12472, 12472, 12472, 12528, 12528, 12528, 12549, 12549, 12549, 7806, 7806, 7806, 12573, 12573, 12573, 12595, 12595, 12595, 12626, 12626, 12626, 12658, 12658, 12658,
+    12677, 12677, 12677, 12658, 12658, 12658, 12703, 12703, 12703, 12733, 12733, 12733, 12750, 12750, 12750, 12770, 12770, 12770, 12790, 12790, 12790, 12799, 12799, 12799,
+    12837, 12837, 12837, 12859, 12859, 12859, 12878, 12878, 12878, 12911, 12911, 12911, 12940, 12940, 12940, 12961, 12961, 12961, 12985, 12985, 12985, 13002, 13002, 13002,
+    13027, 13027, 13027, 13061, 13061, 13061, 13087, 13087, 13087, 13136, 13136, 13136, 13151, 13151, 13151, 13168, 13168, 13168, 13251, 13251, 13251, 13291, 13291, 13291,
+    13321, 13321, 13321, 13339, 13339, 13339, 13363, 13363, 13363, 13386, 13386, 13386, 13414, 13414, 13414, 13457, 13457, 13457, 13538, 13538, 13538, 13581, 13581, 13581,
+    13643, 13643, 13643, 13720, 13720, 13720, 13782, 13782, 13782, 13863, 13863, 13863, 13935, 13935, 13935, 13997, 13997, 13997, 14014, 14014, 14014, 14025, 14025, 14025,
+    9033, 9033, 9033, 14030, 14030, 14030, 14045, 14045, 14045, 14051, 14051, 14051, 14062, 14062, 14062, 14077, 14077, 14077, 14108, 14108, 14108, 14121, 14121, 14121,
+    14147, 14147, 14147, 14163, 14163, 14163, 14190, 14190, 14190, 14200, 14200, 14200, 14221, 14221, 14221, 14236, 14236, 14236, 14266, 14266, 14266, 14284, 14284, 14284,
+    14299, 14299, 14299, 14318, 14318, 14318, 14333, 14333, 14333, 14352, 14352, 14352, 14378, 14378, 14378, 14402, 14402, 14402, 14422, 14422, 14422, 14448, 14448, 14448,
+    14484, 14484, 14484, 14508, 14508, 14508, 14538, 14538, 14538, 14557, 14557, 14557, 14587, 14587, 14587, 14606, 14649, 14649, 14673, 14673, 14673, 14682, 14682, 14682,
+    14699, 201, 201, 14733, 14733, 14733, 14750, 14750, 14750, 14765, 14765, 14765, 14797, 14797, 14797, 14812, 14812, 14812, 14821, 14821, 14821, 14887, 14887, 14887,
+    14922, 14922, 14922, 1134, 1134, 1134, 14942, 14942, 14942, 14962, 14993, 14993, 15007, 15007, 15007, 15026, 15026, 15026, 15030, 15030, 15030, 15035, 15035, 15035,
+    15056, 15056, 15056, 15075, 15075, 15075, 2048, 2048, 2048, 15084, 15084, 15084, 15148, 15148, 15148, 15167, 15167, 15167, 15182, 15182, 15182, 15206, 15206, 15206,
+    15221, 15221, 15221, 15242, 15242, 15242, 15263, 15263, 15263, 15284, 15284, 15284, 15293, 15293, 15293, 15313, 15344, 15344, 15357, 15388, 15388, 15401, 15432, 15432,
+    15445, 15476, 15476, 15489, 15489, 15489, 15498, 15498, 15498, 15517, 15542, 15542, 15554, 15579, 15579, 15591, 15591, 15591, 15646, 15646, 15646, 15683, 15683, 15683,
+    15704, 15704, 15704, 15750, 15750, 15750, 15796, 15796, 15796, 15811, 15811, 15811, 15856, 15856, 15856, 15873, 15873, 15873, 15950, 15950, 15950, 16002, 16002, 16002,
+    16072, 16072, 16072, 16118, 16118, 16118, 16179, 16179, 16179, 16235, 16235, 16235, 16285, 16285, 16285, 16296, 16296, 16296, 16305, 16305, 16305, 16338, 16338, 16338,
+    16397, 16397, 16397, 16443, 16443, 16443, 16475, 16475, 16475, 16522, 16522, 16522, 16533, 16533, 16533, 16554, 16554, 16554, 16593, 16593, 16593, 16602, 16602, 16602,
+    16627, 16627, 16627, 16653, 16653, 16653, 16681, 16681, 16681, 16756, 16756, 16756, 16783, 16783, 16783, 16845, 16845, 16845, 16879, 16879, 16879, 16912, 16912, 16912,
+    16921, 16921, 16921, 16938, 16938, 16938, 16957, 16957, 16957, 16991, 16991, 16991, 17016, 17016, 17016, 17058, 17058, 17058, 17081, 17081, 17081, 17132, 17132, 17132,
+    17243, 17243, 17243, 17322, 17322, 17322, 17396, 17396, 17396, 17406, 17432, 17432, 17447, 17489, 17489, 17510, 201, 201, 17556, 17622, 17663, 17691, 17744, 17772,
+    17795, 17825, 17825, 17842, 17842, 17842, 17850, 17850, 17850, 17882, 17882, 17882, 17894, 17894, 17894, 17910, 17910, 17910, 17938, 17958, 17958, 17967, 17989, 17989,
+    18000, 18000, 18000, 18012, 18012, 18012, 18035, 18035, 18035, 18039, 18039, 18039, 18067, 18067, 18067, 18153, 18153, 18153, 18181, 18264, 18264, 18319, 18378, 18378,
+    18405, 18461, 18461, 18490, 18558, 18558, 18586, 18669, 18669, 18719, 18793, 18793, 18826, 18855, 18855, 18870, 1150, 1150, 18887, 18906, 18906, 18855, 18855, 18855,
+    18916, 18855, 18855, 18959, 18959, 18959, 18970, 18970, 18970, 18983, 18983, 18983, 18992, 19031, 19031, 19046, 19046, 19046, 19055, 19079, 19079, 19092, 19114, 19114,
+    19127, 19152, 19152, 19168, 19168, 19168, 19185, 19185, 19185, 19198, 19198, 19198, 19209, 19228, 19228, 19238, 19238, 19238, 19247, 19247, 19247, 19264, 19294, 19294,
+    19309, 19309, 19309, 19324, 19324, 19324, 19335, 19335, 19335, 19344, 19344, 19344, 19353, 19353, 19353, 19362, 19390, 19390, 19405, 19405, 19405, 19416, 19416, 19416,
+    19433, 19433, 19433, 19168, 19168, 19168, 19448, 19448, 19448, 19462, 19462, 19462, 19479, 19497, 19497, 19512, 19512, 19512, 19521, 19521, 19521, 19537, 19537, 19537,
+    19548, 19548, 19548, 19563, 19353, 19353, 19589, 19589, 19589, 19606, 19606, 19606, 19630, 19630, 19630, 19658, 19658, 19658, 19681, 19681, 19681, 19738, 19738, 19738,
+    19789, 19789, 19789, 19843, 19843, 19843, 19906, 19906, 19906, 19938, 19938, 19938, 19943, 19943, 19943, 19964, 19964, 19964, 20000, 20000, 20000, 19938, 19938, 19938,
+    20032, 20032, 20032, 20052, 20052, 20052, 20073, 20073, 20073, 20092, 20092, 20092, 20112, 20112, 20112, 20152, 20152, 20152, 20176, 20220, 20220, 20249, 20249, 20249,
+    20306, 20306, 20306, 20381, 20381, 20381, 20460, 20460, 20460, 20542, 20542, 20542, 20631, 20631, 20631, 20705, 20705, 20705, 20776, 20776, 20776, 20802, 20802, 20802,
+    20895, 20895, 20895, 20911, 20911, 20911, 20926, 20926, 20926, 20953, 20953, 20953, 20974, 20974, 20974, 20985, 20985, 20985, 21006, 21006, 21006, 21023, 21023, 21023,
+    21038, 21038, 21038, 21060, 21060, 21060, 21085, 21085, 21085, 4213, 4213, 4213, 21102, 21102, 21102, 21109, 21109, 21109, 21121, 21176, 21176, 21207, 21240, 21240,
+    21262, 21277, 21277, 798, 798, 798, 21287, 21287, 21287, 21300, 21300, 21300, 21315, 21315, 21315, 21326, 21326, 21326, 21335, 21335, 21335, 21350, 21350, 21350,
+    21365, 21365, 21365, 21388, 21388, 21388, 21403, 21403, 21403, 21416, 21416, 21416, 21431, 21431, 21431, 21456, 21456, 21456, 21477, 21477, 21477, 21498, 21546, 21546,
+    21579, 21579, 21579, 21600, 21643, 21643, 21669, 21669, 21669, 21688, 21688, 21688, 21714, 21714, 21714, 21727, 21727, 21727, 16912, 16912, 16912, 21744, 21744, 21744,
+    21757, 21775, 21775, 21786, 21786, 21786, 21803, 21830, 21830, 21854, 21854, 21854, 201, 201, 201, 16912, 16912, 16912, 11117, 11117, 11117, 21873, 21873, 21873,
+    21882, 21882, 21882, 21906, 21906, 21906, 21921, 21921, 21921, 21936, 21936, 21936, 21951, 22031, 22088, 22136, 22223, 22223, 22254, 22334, 22400, 22457, 22457, 22457,
+    22467, 22467, 22467, 22481, 22481, 22481, 22502, 22502, 22502, 19031, 19031, 19031, 22528, 22528, 22528, 22541, 22541, 22541, 22565, 22565, 22565, 22586, 22586, 22586,
+    22605, 22649, 22649, 22671, 22671, 22671, 22684, 22684, 22684, 22695, 22695, 22695, 22717, 22717, 22717, 22717, 22717, 22717, 22734, 22734, 22734, 22794, 22794, 22794,
+    22864, 22864, 22864, 22935, 22935, 22935, 22943, 22943, 22943, 22955, 22955, 22955, 22980, 22980, 22980, 23012, 23012, 23012, 23046, 23046, 23046, 23071, 23071, 23071,
+    23095, 23095, 23095, 23123, 23123, 23123, 23141, 23141, 23141, 23184, 23184, 23184, 23209, 23209, 23209, 23221, 23221, 23221, 23234, 23234, 23234, 23312, 23312, 23312,
+    23331, 23331, 23331, 23369, 23369, 23369, 23395, 23395, 23395, 23420, 23420, 23420, 23486, 23486, 23486, 23551, 23551, 23551, 23610, 23610, 23610, 23627, 23627, 23627,
+    23655, 23655, 23655, 23740, 23740, 23740, 23782, 23782, 23782, 23804, 23804, 23804, 23821, 23821, 23821, 23849, 23849, 23849, 23875, 23875, 23875, 23920, 23920, 23920,
+    23933, 23933, 23933, 23961, 23961, 23961, 23986, 23986, 23986, 24043, 24043, 24043, 24127, 24127, 24127, 24202, 24202, 24202, 24241, 24241, 24241, 24293, 24293, 24293,
+    24314, 24314, 24314, 24340, 24340, 24340, 24411, 24411, 24411, 24473, 24473, 24473, 24490, 24490, 24490, 24500, 59, 59, 24541, 24541, 24541, 24565, 24604, 24604,
+    24624, 24666, 24666, 2048, 2048, 2048, 24690, 24690, 24690, 24707, 24707, 24707, 24722, 24722, 24722, 24737, 24763, 24763, 24776, 24776, 24776, 24789, 24789, 24789,
+    24802, 24802, 24802, 24834, 24834, 24834, 24841, 24841, 24841, 24867, 24867, 24867, 24867, 24867, 24867, 24890, 24890, 24890, 24916, 24916, 24916, 24937, 24981, 24981,
+    24998, 24998, 24998, 25024, 25024, 25024, 25052, 25052, 25052, 25076, 25076, 25076, 25091, 25091, 25091, 25116, 25159, 25159, 25185, 25185, 25185, 25200, 25200, 25200,
+    25214, 25214, 25214, 25227, 25252, 25269, 2011, 2011, 2011, 25274, 25274, 25274, 25355, 25355, 25355, 25367, 25367, 25367, 2063, 2063, 2063, 25389, 25389, 25389,
+    25433, 25433, 25433, 25461, 25461, 25461, 25490, 25490, 25490, 25507, 25507, 25507, 19344, 19344, 19344, 25520, 25520, 25520, 25546, 25561, 25561, 25568, 25568, 25568,
+    25587, 25587, 25587, 25620, 25620, 25620, 25637, 25637, 25637, 25673, 25673, 25673, 25689, 25689, 25689, 25715, 25715, 25715, 25734, 25734, 25734, 25755, 25793, 25793,
+    25822, 25822, 25822, 25848, 25848, 25848, 25859, 25859, 25859, 25880, 25880, 25880, 25938, 25938, 25938, 26011, 26011, 26011, 26085, 26085, 26085, 26107, 26107, 26107,
+    26118, 26118, 26118, 26210, 26210, 26210, 26251, 26251, 26251, 26258, 26258, 26258, 26325, 26325, 26325, 26412, 26412, 26412, 26462, 26462, 26462, 26514, 26514, 26514,
+    26587, 26587, 26587, 26688, 26688, 26688, 26724, 26724, 26724, 26793, 26793, 26793, 26829, 26829, 26829, 26881, 26881, 26881, 26934, 26934, 26934, 26983, 26983, 26983,
+    27100, 27100, 27100, 27215, 27215, 27215, 27301, 27301, 27301, 27404, 27404, 27404, 27413, 27413, 27413, 27455, 27455, 27455, 27499, 27499, 27499, 27568, 27568, 27568,
+    27635, 27635, 27635, 27651, 27651, 27651, 27705, 27705, 27705, 27812, 27812, 27812, 27876, 27876, 27876, 27922, 27922, 27922, 27980, 28080, 28080, 28116, 28228, 28228,
+    28268, 28268, 28268, 28338, 28338, 28338, 28421, 28421, 28421, 28536, 28536, 28536, 28574, 28574, 28574, 28668, 28668, 28668, 28736, 28736, 28736, 28793, 28793, 28793,
+    28880, 28880, 28880, 28958, 28958, 28958, 29019, 29019, 29019, 29106, 29106, 29106, 29167, 29167, 29167, 29226, 29226, 29226, 29310, 29310, 29310, 29379, 29379, 29379,
+    4606, 4606, 4606, 29457, 29457, 29457, 29502, 29502, 29502, 29553, 29553, 29553, 29634, 29634, 29634, 29709, 29709, 29709, 29772, 29772, 29772, 29835, 29835, 29835,
+    29891, 29891, 29891, 29957, 29957, 29957, 30007, 30007, 30007, 30066, 30066, 30066, 30133, 30133, 30133, 30181, 30181, 30181, 30231, 30231, 30231, 30304, 30304, 30304,
+    30350, 30350, 30350, 30408, 30408, 30408, 30456, 30456, 30456, 30515, 30515, 30515, 30602, 30602, 30602, 30673, 30673, 30673, 30725, 30725, 30725, 30792, 30792, 30792,
+    30851, 30851, 30851, 30904, 30904, 30904, 30967, 30967, 30967, 31061, 31061, 31061, 31120, 31120, 31120, 31187, 31187, 31187, 31260, 31260, 31260, 31325, 31325, 31325,
+    31399, 31399, 31399, 31447, 31447, 31447, 31491, 31491, 31491, 31568, 31568, 31568, 31624, 31624, 31624, 9812, 9812, 9812, 31703, 31703, 31703, 31782, 31782, 31782,
+    31840, 31840, 31840, 31901, 31901, 31901, 31941, 31941, 31941, 31981, 31981, 31981, 32037, 32037, 32037, 32101, 32101, 32101, 32163, 32163, 32163, 32222, 32222, 32222,
+    32253, 32253, 32253, 32294, 32294, 32294, 32353, 32353, 32353, 32440, 32440, 32440, 32513, 32513, 32513, 32537, 32537, 32537, 32589, 32589, 32589, 32679, 32679, 32679,
+    32728, 32728, 32728, 32760, 32760, 32760, 32844, 32844, 32844, 32893, 32893, 32893, 32923, 32923, 32923, 32986, 32986, 32986, 33050, 33050, 33050, 33119, 33119, 33119,
+    33151, 33151, 33151, 33214, 33214, 33214, 33231, 33231, 33231, 33281, 33281, 33281, 33328, 33328, 33328, 33381, 33381, 33381, 33426, 33426, 33426, 33481, 33481, 33481,
+    33520, 33520, 33520, 33549, 33549, 33549, 33590, 33590, 33590, 33683, 33683, 33683, 33756, 33756, 33756, 33868, 33868, 33868, 33938, 33938, 33938, 33998, 33998, 33998,
+    34063, 34063, 34063, 34096, 34096, 34096, 34182, 34182, 34182, 34234, 34234, 34234, 34307, 34307, 34307, 34394, 34394, 34394, 34414, 34414, 34414, 34485, 34485, 34485,
+    34578, 34578, 34578, 6275, 6275, 6275, 34633, 34633, 34633, 34689, 34689, 34689, 34750, 34750, 34750, 34815, 34815, 34815, 34935, 34935, 34935, 35012, 35012, 35012,
+    35125, 35125, 35125, 35201, 35201, 35201, 35268, 35268, 35268, 35304, 35304, 35304, 35345, 35345, 35345, 35409, 35409, 35409, 35475, 35475, 35475, 35556, 35556, 35556,
+    35620, 35620, 35620, 35682, 35682, 35682, 35739, 35739, 35739, 35819, 35819, 35819, 35852, 35852, 35852, 35867, 35867, 35867, 35932, 35932, 35932, 35945, 35945, 35945,
+    36034, 36034, 36034, 36101, 36101, 36101, 36190, 36190, 36190, 36288, 36288, 36288, 36353, 36353, 36353, 36434, 36434, 36434, 36574, 36574, 36574, 36669, 36669, 36669,
+    36767, 36767, 36767, 36846, 36846, 36846, 36882, 36882, 36882, 36976, 36976, 36976, 37020, 37020, 37020, 37044, 37044, 37044, 37082, 37082, 37082, 37173, 37173, 37173,
+    37273, 37273, 37273, 37316, 37316, 37316, 37364, 37364, 37364, 37423, 37423, 37423, 37480, 37480, 37480, 37543, 37543, 37543, 37600, 37600, 37600, 37614, 37614, 37614,
+    37659, 37659, 37659, 37711, 37711, 37711, 37762, 37762, 37762, 37842, 37842, 37842, 37856, 37856, 37856, 37924, 37924, 37924, 37955, 37955, 37955, 38020, 38020, 38020,
+    38087, 38087, 38087, 38118, 38118, 38118, 38175, 38175, 38175, 38222, 38222, 38222, 38287, 38287, 38287, 38344, 38344, 38344, 38359, 38359, 38359, 38459, 38459, 38459,
+    38472, 38472, 38472, 38495, 38495, 38495, 38544, 38544, 38544, 38596, 38596, 38596, 38669, 38669, 38669, 38686, 38686, 38686, 38726, 38726, 38726, 38781, 38781, 38781,
+    38805, 38805, 38805, 38858, 38858, 38858, 38922, 38922, 38922, 38987, 38987, 38987, 39025, 39025, 39025, 39100, 39100, 39100, 39200, 39200, 39200, 39274, 39274, 39274,
+    39324, 39324, 39324, 39367, 39367, 39367, 39395, 39395, 39395, 39444, 39444, 39444, 39475, 39475, 39475, 39504, 39504, 39504, 39562, 39562, 39562, 39603, 39603, 39603,
+    39677, 39677, 39677, 39752, 39752, 39752, 39810, 39810, 39810, 39852, 39852, 39852, 39910, 39910, 39910, 39936, 39936, 39936, 40026, 40026, 40026, 40069, 40069, 40069,
+    40101, 40101, 40101, 40133, 40133, 40133, 40161, 40161, 40161, 40247, 40247, 40247, 40347, 40347, 40347, 40452, 40452, 40452, 40517, 40517, 40517, 40588, 40588, 40588,
+    40661, 40661, 40661, 40740, 40740, 40740, 40838, 40838, 40838, 40921, 40921, 40921, 40965, 40965, 40965, 40982, 40982, 40982, 41037, 41037, 41037, 41049, 41049, 41049,
+    41087, 41087, 41087, 41159, 41159, 41159, 41227, 41227, 41227, 41272, 41272, 41272, 41366, 41366, 41366, 41383, 41383, 41383, 41433, 41433, 41433, 41544, 41544, 41544,
+    41611, 41611, 41611, 41661, 41661, 41661, 41743, 41743, 41743, 41812, 41812, 41812, 41881, 41881, 41881, 41960, 41960, 41960, 42018, 42018, 42018, 42094, 42094, 42094,
+    42153, 42153, 42153, 42258, 42258, 42258, 42372, 42372, 42372, 42496, 42496, 42496, 42629, 42629, 42629, 42674, 42674, 42674, 42715, 42715, 42715, 42724, 42724, 42724,
+    42759, 42759, 42759, 42803, 42803, 42803, 42884, 42884, 42884, 42985, 42985, 42985, 43064, 43064, 43064, 43096, 43096, 43096, 43145, 43145, 43145, 43224, 43224, 43224,
+    43304, 43304, 43304, 43368, 43368, 43368, 43436, 43436, 43436, 43473, 43473, 43473, 43520, 43520, 43520, 43544, 43544, 43544, 43558, 43558, 43558, 43605, 43605, 43605,
+    43637, 43637, 43637, 43686, 43686, 43686, 43731, 43731, 43731, 43805, 43805, 43805, 43862, 43862, 43862, 43917, 43917, 43917, 43989, 43989, 43989, 44047, 44047, 44047,
+    44103, 44103, 44103, 44144, 44144, 44144, 44174, 44174, 44174, 44250, 44250, 44250, 44301, 44301, 44301, 44389, 44389, 44389, 44442, 44442, 44442, 44496, 44496, 44496,
+    44563, 44563, 44563, 44634, 44634, 44634, 44689, 44689, 44689, 44775, 44775, 44775, 44844, 44844, 44844, 44923, 44923, 44923, 44937, 44937, 44937, 45016, 45016, 45016,
+    4224, 4224, 4224, 45096, 45096, 45096, 45138, 45138, 45138, 45174, 45174, 45174, 45240, 45240, 45240, 45345, 45345, 45345, 11009, 11009, 11009, 45443, 45443, 45443,
+    45538, 45538, 45538, 45616, 45616, 45616, 45666, 45666, 45666, 45709, 45709, 45709, 45718, 45718, 45718, 45733, 45733, 45733, 45795, 45795, 45795, 45827, 45827, 45827,
+    45905, 45905, 45905, 45987, 45987, 45987, 46054, 46054, 46054, 46129, 46129, 46129, 46241, 46241, 46241, 46295, 46295, 46295, 46347, 46347, 46347, 46378, 46378, 46378,
+    46466, 46466, 46466, 46535, 46535, 46535, 46586, 46586, 46586, 46601, 46601, 46601, 46667, 46667, 46667, 46733, 46733, 46733, 46790, 46790, 46790, 46851, 46851, 46851,
+    46922, 46922, 46922, 46998, 46998, 46998, 47053, 47053, 47053, 47086, 47086, 47086, 47128, 47128, 47128, 47168, 47168, 47168, 47247, 47247, 47247, 47298, 47298, 47298,
+    47338, 47338, 47338, 47398, 47398, 47398, 47439, 47439, 47439, 47470, 47470, 47470, 9693, 9693, 9693, 47503, 47503, 47503, 47577, 47577, 47577, 47613, 47613, 47613,
+    47624, 47624, 47624, 47664, 47664, 47664, 47683, 47683, 47683, 47702, 47702, 47702, 47738, 47738, 47738, 47811, 47811, 47811, 47873, 47873, 47873, 47950, 47950, 47950,
+    48034, 48034, 48034, 9757, 9757, 9757, 48101, 48101, 48101, 48171, 48171, 48171, 48247, 48247, 48247, 48289, 48289, 48289, 48302, 48302, 48302, 48349, 48349, 48349,
+    48371, 48371, 48371, 48393, 48393, 48393, 9033, 9033, 9033, 48432, 48432, 48432, 48453, 48453, 48453, 48475, 48475, 48475, 48488, 48488, 48488, 48501, 48501, 48501,
+    48511, 48511, 48511, 11415, 11415, 11415, 19031, 19031, 19031, 48523, 48523, 48523, 48584, 48584, 48584, 48603, 48603, 48603, 48619, 48619, 48619, 48629, 48629, 48629,
+    48641, 48641, 48641, 48661, 48661, 48661, 48682, 48682, 48682, 48695, 48695, 48695, 48706, 48706, 48706, 48726, 48726, 48726, 48747, 48747, 48747, 48785, 48785, 48785,
+    48814, 48814, 48814, 48831, 48879, 48879, 48904, 21335, 21335, 48942, 48942, 48942, 48967, 48967, 48967, 48990, 48990, 48990, 49007, 49007, 49007, 49028, 49028, 49028,
+    49039, 49039, 49039, 49056, 49056, 49056, 49080, 49116, 49116, 49142, 49185, 49185, 49217, 49217, 49217, 49236, 49236, 49236, 49245, 49272, 49288, 49300, 49340, 49340,
+    49365, 49365, 49365, 49376, 49376, 49376, 49413, 49413, 49413, 49504, 49504, 49504, 49517, 49517, 49517, 49530, 49530, 49530, 49550, 49550, 49550, 49578, 49578, 49578,
+    49604, 49604, 49604, 49642, 49642, 49642, 49669, 49669, 49669, 49676, 49676, 49676, 49685, 49685, 49685, 49694, 49694, 49694, 49706, 49706, 49706, 49721, 49721, 49721,
+    2606, 2606, 2606, 49740, 49766, 49766, 49779, 49803, 49803, 49812, 49840, 49840, 49855, 49855, 49855, 49874, 49874, 49874, 49890, 49890, 49890, 49924, 49966, 49966,
+    49996, 49996, 49996, 50022, 50054, 50054, 50075, 50075, 50075, 50084, 50084, 50084, 50090, 50090, 50090, 50095, 50095, 50095, 50116, 50116, 50116, 50140, 50140, 50140,
+    50147, 50147, 50147, 50177, 50177, 50177, 50201, 50201, 50201, 50237, 50237, 50237, 50269, 50269, 50269, 50293, 50293, 50293, 50297, 50297, 50297, 50301, 50301, 50301,
+    50321, 50321, 50321, 50347, 50347, 50347, 50371, 50371, 50371, 50396, 50396, 50396, 50417, 50417, 50417, 50443, 50443, 50443, 50467, 50467, 50467, 50482, 50482, 50482,
+    50495, 50495, 50495, 50510, 50510, 50510, 50530, 50530, 50530, 50543, 50543, 50543, 50565, 50565, 50565, 50586, 50586, 50586, 50620, 50620, 50620, 50639, 50639, 50639,
+    50671, 50671, 50671, 50693, 50693, 50693, 46586, 46586, 46586, 50704, 50731, 50731, 50750, 50750, 50750, 50819, 50819, 50819, 50832, 50832, 50832, 50852, 50852, 50852,
+    50877, 50877, 50877, 50901, 50943, 50943, 6394, 50970, 50970, 50985, 9757, 9757, 21023, 21023, 21023, 51009, 51009, 51009, 51020, 201, 201, 51068, 51068, 51068,
+    51105, 51105, 51105, 51145, 51145, 51145, 51184, 51184, 51184, 51227, 51227, 51227, 51253, 51253, 51253, 51270, 51270, 51270, 51318, 51318, 51318, 51372, 51372, 51372,
+    2308, 2308, 2308, 51398, 51398, 51398, 51414, 51414, 51414, 51434, 51434, 51434, 51449, 51449, 51449, 51484, 51484, 51484, 22605, 22649, 22649, 51524, 51524, 51524,
+    51553, 51553, 51553, 51589, 51589, 51589, 51609, 51609, 51609, 51637, 51698, 51698, 51734, 51734, 51734, 51759, 51759, 51759, 51780, 51780, 51780, 51800, 51845, 51845,
+    51867, 51867, 51867, 51894, 51937, 51937, 51969, 51969, 51969, 51984, 52020, 52020, 52045, 52045, 52045, 52077, 52077, 52077, 6527, 6527, 6527, 52098, 52141, 52141,
+    52171, 52171, 52171, 52211, 52262, 52262, 52292, 52292, 52292, 52313, 52355, 52355, 52372, 52372, 52372, 414, 414, 414, 52385, 52385, 52385, 52424, 52458, 52458,
+    52481, 52481, 52481, 52503, 52503, 52503, 52525, 52525, 52525, 52565, 52565, 52565, 3060, 3060, 3060, 52585, 52617, 52617, 52642, 52689, 52689, 52728, 52774, 52774,
+    52813, 52813, 52813, 52847, 52847, 52847, 52884, 52929, 52929, 52963, 52963, 52963, 52974, 52974, 52974, 52999, 53053, 53053, 53089, 53089, 53089, 53127, 53185, 53185,
+    53220, 53220, 53220, 53254, 21416, 21416, 53285, 21416, 21416, 53318, 53318, 53318, 53338, 53380, 53380, 53403, 53453, 53453, 53484, 53484, 53484, 53510, 53510, 53510,
+    53527, 53527, 53527, 53555, 53555, 53555, 53580, 53580, 53580, 7469, 7469, 7469, 53609, 53654, 53654, 49669, 49669, 49669, 53683, 53683, 53683, 53709, 53746, 53746,
+    53768, 53768, 53768, 53796, 53796, 53796, 53833, 53833, 53833, 53860, 53911, 53911, 53946, 53995, 53995, 54030, 54030, 54030, 54065, 54106, 54106, 54132, 54172, 54172,
+    54193, 54193, 54193, 54233, 54265, 54265, 54286, 54286, 54286, 54303, 54303, 54303, 54322, 54322, 54322, 54346, 6161, 6161, 54394, 54420, 54420, 54433, 54433, 54433,
+    54463, 54463, 54463, 54499, 54499, 54499, 54522, 54522, 54522, 54547, 54547, 54547, 54564, 54608, 54608, 54638, 54638, 54638, 54657, 54657, 54657, 54686, 54686, 54686,
+    54709, 54743, 54743, 54770, 54770, 54770, 54798, 52525, 52525, 54861, 54861, 54861, 19512, 19512, 19512, 54891, 54944, 54944, 54967, 54967, 54967, 54990, 55026, 55026,
+    55055, 55055, 55055, 55072, 55072, 55072, 55089, 55089, 55089, 55117, 55117, 55117, 55126, 55126, 55126, 55137, 55137, 55137, 55150, 55150, 55150, 55169, 55169, 55169,
+    55199, 55199, 55199, 55219, 55261, 55261, 2063, 2063, 2063, 55292, 55292, 55292, 55380, 55380, 55380, 55410, 55410, 55410, 55436, 55436, 55436, 55443, 55443, 55443,
+    55452, 55452, 55452, 55459, 55492, 55492, 48879, 48879, 48879, 55514, 55514, 55514, 55554, 55554, 55554, 55582, 55620, 55620, 55645, 55645, 55645, 55674, 55727, 55727,
+    55756, 55756, 55756, 55776, 55776, 55776, 55808, 55808, 55808, 55834, 55834, 55834, 55856, 55856, 55856, 55903, 55903, 55903, 55945, 55945, 55945, 56003, 56003, 56003,
+    56049, 56049, 56049, 56079, 56079, 56079, 56121, 56121, 56121, 56134, 56134, 56134, 56147, 56147, 56147, 56178, 56178, 56178, 56193, 56193, 56193, 56216, 56216, 56216,
+    56245, 56245, 56245, 56269, 56269, 56269, 56285, 56285, 56285, 56313, 52077, 52077, 56349, 56349, 56349, 56385, 56385, 56385, 56402, 56402, 56402, 56423, 56423, 56423,
+    56440, 56440, 56440, 56462, 56462, 56462, 56475, 56475, 56475, 56486, 56486, 56486, 56511, 56511, 56511, 56533, 56533, 56533, 56589, 56589, 56589, 56617, 56617, 56617,
+    56628, 56628, 56628, 56673, 56673, 56673, 22935, 22935, 22935, 25587, 25587, 25587, 25620, 25620, 25620, 56682, 56682, 56682, 56734, 56734, 56734, 56750, 56750, 56750,
+    56765, 56765, 56765, 56778, 56778, 56778, 46347, 46347, 46347, 21, 21, 21, 56785, 56785, 56785, 56796, 56796, 56796, 56796, 56796, 56796, 56805, 56805, 56805,
+    56833, 56833, 56833, 56844, 56844, 56844, 56870, 56870, 56870, 56890, 56890, 56890, 56903, 56903, 56903, 56920, 56920, 56920, 49721, 49721, 49721, 56949, 56949, 56949,
+    56958, 56958, 56958, 56979, 56979, 56979, 56994, 56994, 56994, 57017, 57055, 57055, 57082, 57082, 57082, 57099, 57099, 57099, 57099, 57099, 57099, 57120, 57152, 57152,
+    57161, 57161, 57161, 57184, 57184, 57184, 57199, 57199, 57199, 11160, 11160, 11160, 57214, 57214, 57214, 57227, 57227, 57227, 57259, 57259, 57259, 57266, 57266, 57266,
+    57288, 57288, 57288, 57299, 57299, 57299, 57324, 57324, 57324, 57353, 57353, 57353, 57370, 57370, 57370, 57381, 57381, 57381, 21775, 21775, 21775, 57392, 57392, 57392,
+    57397, 57397, 57397, 57407, 57407, 57407, 57424, 57424, 57424, 57441, 57441, 57441, 57499, 57499, 57516, 57520, 57520, 57520, 57548, 57586, 57586, 57617, 57617, 57617,
+    57643, 57643, 57643, 57667, 57667, 57667, 57681, 57681, 57681, 57711, 57711, 57711, 57725, 57725, 57725, 57785, 57785, 57785, 57821, 57821, 57821, 57857, 57857, 57857,
+    57870, 57870, 57870, 57891, 57891, 57891, 47613, 47613, 47613, 57912, 57912, 57912, 58011, 58011, 58011, 58117, 58117, 58117, 58190, 58190, 58190, 58297, 58297, 58297,
+    58390, 58390, 58390, 58480, 58480, 58480, 58562, 58588, 58588, 58599, 58599, 58599, 58646, 58646, 58646, 58706, 58706, 58706, 58755, 58755, 58755, 58804, 58804, 58804,
+    58827, 58827, 58827, 58866, 58866, 58866, 58891, 58891, 58891, 58972, 58972, 58972, 59058, 59058, 59058, 59080, 59080, 59080, 59164, 59164, 59164, 59187, 59187, 59187,
+    59212, 59212, 59212, 59227, 59227, 59227, 59252, 59252, 59252, 59261, 59261, 59261, 59268, 59268, 59268, 59296, 59296, 59296, 59324, 59324, 59324,
 };
-// French: 32202 bytes of text.
+// French: 33925 bytes of text.
 constexpr char Text_fr[] =
     "\000ACQUISITION\000{0} codes\000{0} pour RUN\000Toujours actif\000Amplitude\000"
     "Amplitude limit\303\251e au maximum de la forme\000{0} V (max {1}) nom.\000"
-    "DISPOSITION ANALOG.\000Z\303\251ro analogique\000Bode (FRA)\000Centrer canaux\000Couleurs\000"
-    "Curseurs\000D\303\251codeur\000Affichage\000Disposition\000R\303\251armer en mode unique\000"
-    "R\303\251init. position\000Sauver onde CSV.gz\000Sauver onde RAW.gz\000Spectre FFT\000"
-    "R\303\251glages FFT\000ANALYSE\000D\303\251clench. 50%\000"
+    "DISPOSITION ANALOG.\000Z\303\251ro analogique\000Z\303\251ro analog.\000Bode (FRA)\000"
+    "Centrer canaux\000Couleurs\000Curseurs\000D\303\251codeur\000Affichage\000Disposition\000"
+    "R\303\251armer en mode unique\000R\303\251init. position\000Sauver onde CSV.gz\000"
+    "Sauver onde RAW.gz\000Spectre FFT\000R\303\251glages FFT\000ANALYSE\000D\303\251clench. 50%\000"
     "Tous les \303\251l\303\251ments r\303\251initialis\303\251s\000Par d\303\251faut\000"
     "\303\211l\303\251ment\000\303\211l\303\251ment r\303\251initialis\303\251\000Police\000"
     "Tout r\303\251init.\000R\303\251init. \303\251l\303\251ment\000Palette\000Style\000Codes DAC\000"
     "AWG : codes DAC 0-4095 de l'onde\000Codes 8 bits\000"
     "AWG : codes 0-4095 envoy\303\251s en octets module 0-255\000gain\000entrelacement\000PWM\000"
-    "z\303\251ro\000Auto\000Classique : r\303\251gl. long\000Rapide : r\303\251gl. bref\000"
-    "Conserver 0 V\000code sup\303\251rieur \303\240 4095\000moins de 2 codes\000"
-    "moins de 20 codes\000Fichier AWG\000{0}, {1} pts\000fichier sup\303\251rieur \303\240 64 KiB\000"
-    "FICHIERS AWG\000Ligne {0} : {1}\000ligne trop longue\000{0} charg\303\251 : {1} points\000"
-    "Chargement {0}...\000m\303\251moire d'onde occup\303\251e\000plus de 1024 codes\000"
-    "plus de 255 codes\000Aucun : MENU pour charger\000pas un code 0-4095\000"
-    "Non charg\303\251 : {0}\000pas un fichier texte\000Donn\303\251es USB, {0} pts\000Retour\000"
-    "Acquisition enti\303\250re (chaque point)\000\303\211cran (fen\303\252tre visible, rapide)\000"
-    "CHG\000Ic\303\264ne\000Pourcentage\000Volts\000Boutons\000Cadran\000Fr\303\251quence\000"
-    "Mesures\000Aper\303\247u\000Mesure\000Forme d'onde\000au-del\303\240 de Nyquist\000> Nyquist\000"
-    "repli\000\303\240 {0}\000Moyennes\000Bande passante\000gain {0}\000gain f0 {0}\000{0} {1}\000"
+    "z\303\251ro\000Auto\000Classique : r\303\251gl. long\000Classique\000"
+    "Rapide : r\303\251gl. bref\000Rapide\000Conserver 0 V\000code sup\303\251rieur \303\240 4095\000"
+    "moins de 2 codes\000moins de 20 codes\000Fichier AWG\000{0}, {1} pts\000"
+    "fichier sup\303\251rieur \303\240 64 KiB\000FICHIERS AWG\000Ligne {0} : {1}\000"
+    "ligne trop longue\000{0} charg\303\251 : {1} points\000Chargement {0}...\000"
+    "m\303\251moire d'onde occup\303\251e\000plus de 1024 codes\000plus de 255 codes\000"
+    "Aucun : MENU pour charger\000pas un code 0-4095\000Non charg\303\251 : {0}\000"
+    "pas un fichier texte\000Donn\303\251es USB, {0} pts\000Retour\000"
+    "Acquisition enti\303\250re (chaque point)\000Acquisition enti\303\250re\000"
+    "\303\211cran (fen\303\252tre visible, rapide)\000\303\211cran (rapide)\000CHG\000"
+    "Ic\303\264ne\000Pourcentage\000Volts\000Boutons\000Cadran\000Fr\303\251quence\000Mesures\000"
+    "Aper\303\247u\000Mesure\000Forme d'onde\000au-del\303\240 de Nyquist\000> Nyquist\000repli\000"
+    "\303\240 {0}\000Moyennes\000Bande passante\000gain {0}\000gain f0 {0}\000{0} {1}\000"
     "CH1 \303\251cr\303\252t\303\251\000CH1 \303\251cr\303\252t\000"
     "CH2 \303\251cr\303\252t\303\251\000CH2 \303\251cr\303\252t\000"
     "CSV FRA ANNUL\303\211 : EXTINCTION\000CSV Bode non sauv\303\251 : {0}\000"
@@ -6750,8 +7158,8 @@ constexpr char Text_fr[] =
     "Source coupl\303\251e AC : r\303\251gler CH1 et CH2 sur DC\000"
     "CSV d\303\251cod\303\251 occup\303\251 : export en cours\000"
     "CSV DECODE ANNUL\303\211 : EXTINCTION\000d\303\251codage\000"
-    "D\303\251codage de l'acquisition...\000D\303\211TAIL  Up/Down d\303\251filer  MENU/F4 retour\000"
-    "{0} \303\251v #{1}\000HOLD d'abord\000mesure {0}%\000MENU : mesurer\000"
+    "D\303\251codage de l'acquisition...\000d\303\251filer\000{0} \303\251v #{1}\000"
+    "{0} trames, {1} erreurs\000HOLD d'abord\000mesure {0}%\000MENU : mesurer\000"
     "Aucun \303\251v\303\251nement dans cette acquis.\000aucun r\303\251sultat\000"
     "Source non \303\251talonn\303\251e : aucun seuil\000d\303\251bit incertain\000aucun : {0}\000"
     "Aucun d\303\251codage complet \303\240 sauver\012{0}\000"
@@ -6761,7 +7169,7 @@ constexpr char Text_fr[] =
     "Non d\303\251cod\303\251 par ce micrologiciel\000Partag\303\251\000Onde+Ann\000"
     "Attente d'une acquisition\000Apr\303\250s une pause\000Auto ({0} %, min {1} V)\000"
     "Auto ({0} % de l'excursion)\000D\303\251bit\000Ordre bits\000D\303\251bit binaire\000"
-    "Somme contr\303\264le\000Classique\000Complet\000Bits donn\303\251es\000Donn\303\251es\000"
+    "Somme contr\303\264le\000Complet\000Bits donn\303\251es\000Donn\303\251es\000"
     "D\303\251tecter d\303\251bit\000Data+ CH1 - Data- CH2\000Am\303\251lior\303\251\000"
     "D\303\251bit donn\303\251es FD\000Pt \303\251ch. donn\303\251es FD\000"
     "Hyst\303\251r\303\251sis\000Hyst\303\251r\303\251sis mV\000ID {0} octets\000Longueur ID\000"
@@ -6788,10 +7196,10 @@ constexpr char Text_fr[] =
     "touche groupe\000touche\000calibre\000Commande {0} du multim\303\250tre non confirm\303\251e\000"
     "Usine : DAC <1kHz\000{0}, actuel {1}\000Toujours PWM\000Rapport cycl.\000Activ\303\251\000"
     "IBM\000Segments\000Usine\000Champ\000Fr\303\251quence limit\303\251e au maximum de la forme\000"
-    "Provisoire\000{0} (max {1})\000FR\303\211QUENCE\000Du fr\303\251quencem\303\250tre\000"
-    "Capacit\303\251\000Continuit\303\251\000Courant AC\000Courant DC\000Diode\000Diode + Bip\000"
+    "{0} (max {1})\000FR\303\211QUENCE\000Du fr\303\251quencem\303\250tre\000Capacit\303\251\000"
+    "Continuit\303\251\000Courant AC\000Courant DC\000Diode\000Diode + Bip\000"
     "Milliamp\303\250res AC\000Milliamp\303\250res DC\000Millivolts AC\000Millivolts DC\000"
-    "R\303\251sistance\000Thermocouple\000Tension AC\000Tension DC\000"
+    "R\303\251sistance\000Thermocouple\000Thermo.\000Tension AC\000Tension DC\000"
     "Appliquer la r\303\251f\303\251rence \303\240 la pointe\000"
     "Appliquer {0} \303\240 la pointe CH{1}\000\303\200 la limite ADC\000\303\211talonnage gain\000"
     "\303\211TALONNAGE GAIN\000Case\000POINTE CH{0} SUR GND\000Correction\000"
@@ -6810,27 +7218,40 @@ constexpr char Text_fr[] =
     "Sauver ou annuler le r\303\251sultat\000{0} codes (plus de 110)\000{0} codes (moins de 40)\000"
     "\303\211tape\000CH{0} masse\000CH{0} r\303\251f\303\251rence\000CH{0} refaire masse\000"
     "CH{0} v\303\251rifier\000CH{0} attente r\303\251f\303\251rence\000Instable\000"
-    "Appliqu\303\251 {0}\000Appliqu\303\251 {0}, {1} pts \303\240 {2}\000"
+    "Appliqu\303\251 {0}, {1} pts \303\240 {2}\000"
     "G\303\251n\303\251rateur inactif : fr\303\251quence au-del\303\240 de la limite DAC de cette horloge\000"
     "G\303\251n\303\251rateur arr\303\252t\303\251 : erreur transfert DMA\000"
     "G\303\251n\303\251rateur arr\303\252t\303\251 : tampon DAC vide\000Fixe\000"
-    "DISPOSITION G\303\211N\303\211RATEUR\000SANS ACK\000GEN {0}\000GEN {0} {1}, ADC max /2\000"
-    "GEN {0} {1}\000GEN actif\000ERREUR SORTIE\000{0} pts\000APER\303\207U\000"
-    "FR\303\211Q. R\303\211P\303\211TITION\000ENVOI\000R\303\211GLER FR\303\211QUENCE\000"
-    "Z\303\251ro mat\303\251riel\000Garder les deux entr\303\251es oscillo \303\240 la masse\000"
-    "Z\303\211RO MAT\303\211RIEL\000"
+    "ZT703S, sortie DAC\000ZT703S, DAC\000ZT706S, module g\303\251n\303\251rateur\000"
+    "ZT706S, module\000DISPOSITION G\303\211N\303\211RATEUR\000"
+    "{0} jusqu'\303\240 {1} sur ce mod\303\250le, appliqu\303\251 {2}\000"
+    "{0} jusqu'\303\240 {1}, appliqu\303\251 {2}\000{0} max. {1}, appl. {2}\000"
+    "{0} jusqu'\303\240 {1} sur ce mod\303\250le, \303\240 la limite\000"
+    "{0} jusqu'\303\240 {1}, \303\240 la limite\000{0} max. {1}, limite\000SANS ACK\000GEN {0}\000"
+    "GEN {0} {1}, ADC max /2\000GEN {0} {1}\000GEN actif\000ERREUR SORTIE\000SORTIE OFF\000OFF\000"
+    "SORTIE ON\000ON\000{0} pts\000ENVOI\000GEN\000Z\303\251ro mat\303\251riel\000"
+    "Garder les deux entr\303\251es oscillo \303\240 la masse\000Z\303\211RO MAT\303\211RIEL\000"
     "Z\303\251ro : entr\303\251es \303\240 la masse. Gain : r\303\251f. DC\000"
     "Volts en pointe de sonde, rapport une fois\000"
     "D\303\251calage ADC HIGH, nouvelles acquis. CH1\000"
     "Donn\303\251es USB \303\240 200 MHz seul, sans red\303\251marrage\000"
     "USB / sortie active emp\303\252chent l'arr\303\252t auto\000"
-    "Appuis longs AUTO et F2/F4 sur \303\251cran oscillo\000D\303\251lai\000Diff\303\251r\303\251\000"
+    "Appuis longs AUTO et F2/F4 sur \303\251cran oscillo\000r\303\251gler, imm\303\251diat\000"
+    "r\303\251gler\000Calibre auto\000annuler\000changer\000modifier ce raccourci\000modifier\000"
+    "choisir\000chiffre\000Saisie\000erreur pr\303\251c. / suiv.\000erreur\000trame\000"
+    "d\303\251tail de trame\000d\303\251tail\000liste compl\303\250te\000liste\000Appui long {0}\000"
+    "Long {0}\000garder\000journal\000Suivant\000suivant\000ouvrir\000ouvre la s\303\251lection\000"
+    "ouvre\000option\000sortie\000D\303\251calage\000Calibre\000Z\303\251ro\000R\303\251init. vue\000"
+    "R\303\251init.\000ligne\000ex\303\251cuter\000valider\000Temps/div\000valeur\000"
+    "vue {0} sur {1}\000vue {0}/{1}\000V/div\000Apr\303\250s 1 s\000Fen\303\252tre\000"
+    "fen\303\252tre {0}\000Ligne z\303\251ro\000D\303\251lai\000Diff\303\251r\303\251\000"
     "{0} points\000Mesures min\000Auto HOLD ignore V/A/F proches de z\303\251ro\000"
     "HOLD : d\303\251compte, puis une mesure\000HOLD : mesure \303\240 l'appui touche\000"
     "HOLD : attend une mesure stable\000Seuil r\303\251armement\000Maintien\000Stable\000"
     "Bande stabilit\303\251\000Dur\303\251e stabilit\303\251\000HOLD\000Seuil z\303\251ro\000"
-    "IMAGE\000{0}, actif\000{0}, actif non \303\251tal.\000Auto : CH1, 10/25 ns\000"
-    "Auto : r\303\250gles usine\000D\303\251calage entrelacement annul\303\251\000"
+    "IMAGE\000G\303\251n\303\251rateur\000{0}, actif\000{0}, actif non \303\251tal.\000"
+    "Auto : CH1, 10/25 ns\000Auto : r\303\250gles usine\000"
+    "D\303\251calage entrelacement annul\303\251\000"
     "\303\211chec sauv. d\303\251calage entrelacement\000"
     "Entr\303\251e \303\240 la limite ADC : CH1 \303\240 la masse, non sauv\303\251\000"
     "D\303\251calage entrelacement interrompu : non sauv\303\251\000"
@@ -6840,10 +7261,19 @@ constexpr char Text_fr[] =
     "D\303\251calage entrelacement hors plage : non sauv\303\251\000CH2 actif\000GEN DAC\000Roll\000"
     "mode fonctionnement\000essai\000{0}, attente : {1}\000Inverser\000MCU en direct\000"
     "MCU au d\303\251marrage\000R\303\251gler \302\260C\000{0} --\000{0} {1} \302\260C\000"
-    "Position {0}\000DISPOSITION\000Pas\000Perso\000DAC perso {0}-{1}\000"
-    "DAC {0}-{1}, indication usine {2}V\000D\303\251di\303\251\000Haut\000Bas\000"
-    "Amplitude {0} V, nominale module\000Niveau logique PWM, indication usine {0}V\000"
-    "Verrouill\303\251\000{0} erron\303\251s\000Dur\303\251e\000dur\303\251e\000erreur\000manuel\000"
+    "R\303\251gler la carte choisie\000R\303\251gler la carte\000R\303\251glage auto\000Fermer\000"
+    "D\303\251faut\000\303\211dition\000Exporter\000Fichiers\000Vers {0}\000TOUCHES\000Aide\000"
+    "MAINTIEN {0}\000Instruments\000TOUCHE\000Touches\000fonction suivante\000ligne suivante\000"
+    "mode suivant\000Page de mesures suivante\000Mesures suiv.\000trace suivante\000"
+    "Panneau de la carte choisie\000Panneau de carte\000R\303\251tablir\000Capture d'\303\251cran\000"
+    "Raccourcis\000Voir pour\000Pas\000APPUI\000Cette ligne\000Ligne\000Valeur\000Zoom & position\000"
+    "Position {0}\000DISPOSITION\000Perso\000DAC perso {0}-{1}\000D\303\251di\303\251\000Haut\000"
+    "Bas\000Niveau : codes DAC {0}-{1}, volts non \303\251talonn\303\251s\000"
+    "DAC {0}-{1}, volts non \303\251talonn\303\251s\000DAC {0}-{1}, non \303\251talonn\303\251\000"
+    "Pas de {0} V. Niveaux de sortie nominaux sur ce mod\303\250le.\000Pas de {0} V, nominal\000"
+    "Niveau logique PWM, volts non \303\251talonn\303\251s\000"
+    "PWM logique, volts non \303\251talonn\303\251s\000PWM logique, non \303\251talonn\303\251\000"
+    "Verrouill\303\251\000{0} erron\303\251s\000Dur\303\251e\000dur\303\251e\000manuel\000"
     "changmt mode\000termin\303\251\000extinction\000stockage plein\000Estimation\000"
     "\303\211v\303\251nement\000Bande d'\303\251v\303\251nmt\000Intervalle\000"
     "Un enreg. \303\240 chaque sortie de la bande de mesure\000"
@@ -6867,20 +7297,23 @@ constexpr char Text_fr[] =
     "Moins de 60 codes : r\303\251duire V/div\000Amplitude CH1/CH2\000Permuter sondes\000"
     "Permutation exige m\303\252mes rapports de sonde\000"
     "Permuter les sondes, les deux sur la source\000CH{0} vers CH{1}\000AC RMS\000"
-    "Amplitude (Haut - Bas)\000Bas (estimation robuste)\000"
-    "Fr\303\251quence mat\303\251rielle / FCNT\000Rapport cyclique\000Maximum\000Minimum\000"
-    "Mesurer sur\000Cr\303\252te \303\240 cr\303\252te\000P\303\251riode\000"
-    "Impulsions (fronts montants)\000RMS\000Haut (estimation robuste)\000MESURE\000MESURES\000"
-    "Mesure...\000Analogique\000Bargraphe\000Unit\303\251 du bargraphe\000Couleurs de base\000"
-    "Chiffres de base\000Enregistrement CSV\000INVALIDE\000Source jonction\000EN DIRECT\000"
-    "Jonction manuelle\000AUCUNE VALEUR\000D\303\211PASSEMENT\000Principal\000Calibre {0}\000"
-    "Calibre\000Calibre indisponible\000Relatif\000REL r\303\251f : contr\303\264leur\000"
-    "REL r\303\251f {0}\000R\303\251init. statistiques\000S\303\251rie 115200\000Journal session\000"
-    "P\303\211RIM\303\211\000Statistiques\000Unit\303\251s temp.\000Type thermocouple\000Tendance\000"
-    "Attente\000Niveau d\303\251clench. et pr\303\251d\303\251clench. \303\240 50%\000"
+    "Amplitude (Haut - Bas)\000Bas (estimation robuste)\000Bas (robuste)\000"
+    "Fr\303\251quence mat\303\251rielle / FCNT\000Fr\303\251quence FCNT\000Rapport cyclique\000"
+    "Maximum\000Minimum\000Mesurer sur\000Cr\303\252te \303\240 cr\303\252te\000P\303\251riode\000"
+    "Impulsions (fronts montants)\000Impulsions\000RMS\000Haut (estimation robuste)\000"
+    "Haut (robuste)\000MESURE\000MESURES\000Mesure...\000Analogique\000Bargraphe\000"
+    "Unit\303\251 du bargraphe\000Couleurs de base\000Chiffres de base\000Enregistrement CSV\000"
+    "INVALIDE\000Source jonction\000Amp. 10A\000Amp. mA\000mV Temp.\000\316\251 Cont Cap\000"
+    "\316\251 C\000Ne branchez jamais la borne {0} sur une source de tension.\000EN DIRECT\000"
+    "Jonction manuelle\000Cordon rouge sur la borne {0}\000AUCUNE VALEUR\000D\303\211PASSEMENT\000"
+    "Principal\000Calibre {0}\000Calibre indisponible\000{0} mesures/s\000{0}/s\000Relatif\000"
+    "REL r\303\251f : contr\303\264leur\000REL r\303\251f {0}\000R\303\251init. statistiques\000"
+    "S\303\251rie 115200\000Journal session\000P\303\211RIM\303\211\000Statistiques\000"
+    "Unit\303\251s temp.\000Type thermocouple\000Tendance\000Attente\000"
+    "Niveau d\303\251clench. et pr\303\251d\303\251clench. \303\240 50%\000"
     "50% exige une capture compl\303\250te du canal\000"
     "Pr\303\251d\303\251clench. 50% ; niveau exige une capture\000{0} min (ancien)\000Mode\000"
-    "Suite \342\206\223\000360 MHz non lanc\303\251 : protection d\303\251marrage indisponible\000"
+    "360 MHz non lanc\303\251 : protection d\303\251marrage indisponible\000"
     "Un fichier est ouvert via USB\000Tout\000Les quatre emplacements de profil sont pris\000"
     "Toute tension DC en entr\303\251e devient un d\303\251calage\000"
     "Appliquer la sinuso\303\257de demand\303\251e \303\240 CH1\000Auto annul\303\251\000"
@@ -7110,13 +7543,15 @@ constexpr char Text_fr[] =
     "Choix z\303\251ro indisponible / occup\303\251\000Zoom & position exigent une acquis. Y-T\000"
     "Zoom & position : hors Roll\000Zoom et position r\303\251init.\000Suiv. {0}\000"
     "Aucune capture compl\303\250te\000SANS DONN\303\211ES\000Aucune donn\303\251e\000"
-    "Aucune capture \303\251cran\000Aucun\000Indisponible\000Non mesur\303\251\000Inactif\000"
-    "Actif\000\303\251chec\000\303\251chec sauvegarde ; pr\303\251c\303\251dent gard\303\251\000"
-    "sauv\303\251\000d\303\251lai d\303\251pass\303\251\000INACTIF\000ACTIF\000\303\200 PROPOS\000"
-    "APPARENCE\000APPAREIL\000AFFICHAGE\000FICHIERS & USB\000GAIN\000"
-    "D\303\211CALAGE ENTRELACEMENT\000PERFORMANCES\000ALIMENTATION\000\303\211TALONNAGE OSCILLO\000"
-    "RACCOURCIS OSCILLO\000R\303\211GLAGES\000STOCKAGE\000INFOBULLES\000Sombre\000"
-    "D\303\251placer vue\000D\303\251placer signal\000PARAM\303\210TRES\000"
+    "Aucune capture \303\251cran\000Aucun\000Indisponible\000Non mesur\303\251\000pas {0}\000"
+    "avant {0}\000Inactif\000Actif\000\303\251chec\000"
+    "\303\251chec sauvegarde ; pr\303\251c\303\251dent gard\303\251\000sauv\303\251\000"
+    "d\303\251lai d\303\251pass\303\251\000INACTIF\000ACTIF\000\303\200 PROPOS\000APPARENCE\000"
+    "APPAREIL\000AFFICHAGE\000FICHIERS & USB\000GAIN\000D\303\211CALAGE ENTRELACEMENT\000"
+    "PERFORMANCES\000ALIMENTATION\000\303\211TALONNAGE OSCILLO\000RACCOURCIS OSCILLO\000"
+    "R\303\211GLAGES\000STOCKAGE\000INFOBULLES\000Sombre\000D\303\251placer vue\000"
+    "D\303\251placer signal\000Direct, {0} div centrales sur {1}\000Direct, {0}/{1} div\000"
+    "PARAM\303\210TRES\000bip\000Groupe {0}, {1} sur {2}\000{0}, {1} sur {2}\000{0} {1}/{2}\000"
     "SOURCE FFT INDISPONIBLE\000FFT INDISPONIBLE\000MATH N/A\000XY EXIGE CH1 + CH2\000"
     "Mode {0} ; Oscillo {1} ; GEN {2} ; DMM {3}\000Pr\303\251r\303\251glage\000Hybride\000"
     "R\303\251f\303\251rence 1kHz\000Pr\303\251d\303\251clench. \303\240 100%\000"
@@ -7126,8 +7561,8 @@ constexpr char Text_fr[] =
     "D\303\211BUT ACQUISITION\000D\303\211BUT\000refus\303\251\000Distant\000Vue initiale\000"
     "R\303\251init. zoom & position\000Restaurer dernier\000Restaurer dernier ({0})\000"
     "\303\211CHEC\000N/A\000OK\000en attente\000Valeur Moy\000Arri\303\250re-plan\000"
-    "Barre / tendance\000Cadre carte\000Symbole carte actif\000Symboles carte\000Texte carte\000"
-    "CH1\000CH2\000Arc cadran\000Graduations cadran\000Symbole fonction\000Ligne info\000Math\000"
+    "Barre / tendance\000Cadre carte\000Titre carte actif\000Titres carte\000Texte carte\000CH1\000"
+    "CH2\000Arc cadran\000Graduations cadran\000Symbole fonction\000Ligne info\000Math\000"
     "Valeur MAX\000Valeur MIN\000Aiguille\000Panneaux\000Calibre / REL\000AUTO / MANUEL\000"
     "Chiffres \303\251chelle\000Secondaire\000Texte secondaire\000S\303\251lection\000Noms stats\000"
     "Texte \303\251tiquette\000Texte\000D\303\251filement\000"
@@ -7151,23 +7586,21 @@ constexpr char Text_fr[] =
     "R\303\251f\303\251rence 1 kHz\000Z\303\251ro mat\303\251riel (PWM)\000"
     "R\303\251tro\303\251cl. en veille\000Appliqu\303\251\000Entrelacement CH1\000"
     "Gain & d\303\251lai entrelacement\000D\303\251calage entrelacement\000"
-    "Inverser touches \303\251chelle\000Garder zoom\000Langue / Language\000Touche gauche menus\000"
-    "Aligner sur autre canal\000Contraste menu\000D\303\251calage\000Sens d\303\251placement\000"
+    "Inverser touches \303\251chelle\000Garder zoom\000Guide des touches\000Langue / Language\000"
+    "Touche gauche menus\000Aligner sur autre canal\000Contraste menu\000Sens d\303\251placement\000"
     "R\303\251glages\000Performances\000Appui long arr\303\252t\000Progression\000"
     "Taille des chiffres\000M\303\251moire acquisition\000"
     "R\303\251cup\303\251ration / fichiers USB\000R\303\251f\303\251rence en pointe\000"
-    "\303\211chelon r\303\251f\303\251rence\000Recharger \303\251talonnage JSON\000"
-    "Recharger r\303\251glages JSON\000Recharger th\303\250me JSON\000R\303\251tablir usine\000"
-    "Red\303\251marrer appareil\000Restaurer r\303\251glages\000Mode fonctionnement\000Sauver\000"
-    "Enregistr\303\251\000Enregistr\303\251 : {0}\000\303\211talonnage oscillo\000"
-    "Raccourcis oscillo\000Captures d'\303\251cran\000Z\303\251ro logiciel\000"
-    "D\303\251marrer mesure\000Stockage\000Permuter CH1/CH2\000Infobulles\000Compteur barre sup.\000"
-    "Conseils d'usage\000Contr\303\264leur USB\000Commande USB\000"
-    "Utiliser th\303\250me int\303\251gr\303\251\000Utiliser gain usine\000"
-    "Utiliser z\303\251ro usine\000V/div\000R\303\251veil sur mesure\000Formes d'onde\000"
-    "Module sans fil\000Arbitraire\000Demi-sinus\000Sinus positif\000Dent de scie\000Sinus\000"
-    "Carr\303\251\000Triangle\000Fen\303\252tre courte f/T\000Acquisition\000"
-    "R\303\251glages curseurs\000"
+    "Recharger \303\251talonnage JSON\000Recharger r\303\251glages JSON\000"
+    "Recharger th\303\250me JSON\000R\303\251tablir usine\000Red\303\251marrer appareil\000"
+    "Restaurer r\303\251glages\000Mode fonctionnement\000Sauver\000Enregistr\303\251\000"
+    "Enregistr\303\251 : {0}\000\303\211talonnage oscillo\000Captures d'\303\251cran\000Captures\000"
+    "Z\303\251ro logiciel\000D\303\251marrer mesure\000Stockage\000Permuter CH1/CH2\000Infobulles\000"
+    "Compteur barre sup.\000Non enreg.\000Conseils d'usage\000Contr\303\264leur USB\000"
+    "Commande USB\000Utiliser th\303\250me int\303\251gr\303\251\000Utiliser gain usine\000"
+    "Utiliser z\303\251ro usine\000R\303\251veil sur mesure\000Formes d'onde\000Module sans fil\000"
+    "Arbitraire\000Demi-sinus\000Sinus positif\000Dent de scie\000Sinus\000Carr\303\251\000"
+    "Triangle\000Fen\303\252tre courte f/T\000Acquisition\000R\303\251glages curseurs\000"
     "Garder les deux entr\303\251es oscillo d\303\251connect\303\251es\000Z\303\211RO LOGICIEL\000"
     "Sortie carr\303\251e\000Moy\000MAX\000MIN\000R\303\211GLAGE AUTO\000\303\211TALONNAGE\000"
     "ERREUR \303\211TALONNAGE\000ERREUR CAPTURE\000D\303\211PASSEMENT CAPTURE\000"
@@ -7175,25 +7608,27 @@ constexpr char Text_fr[] =
     "ATTENTE DONN\303\211ES\000FAT : mont\303\251\000Libre : {0} KiB\000"
     "Lecture espace libre impossible ({0})\000Stockage plein\000"
     "Cr\303\251ation dossiers impossible ({0})\000\303\211chec montage FAT ({0})\000"
-    "NOR externe : {0} MiB\000NOR externe indisponible\000Gras\000Temp\303\251rature\000"
+    "NOR externe : {0} MiB\000NOR externe indisponible\000Gras\000"
+    "\303\211cran {0}, arr\303\252t {1}\000INSTRUMENTS\000Temp\303\251rature\000"
     "Th\303\250me : int\303\251gr\303\251\000Th\303\250me : JSON perso\000Temps / div\000"
     "{0} points au total\000Luminosit\303\251 trac\303\251\000{0} .. {1} / \303\211CHELLE AUTO\000"
-    "{0}  moy {1}\000{0}  moy {1}  OL\000min {0}  max {1}\000aucune donn\303\251e\000"
-    "Aucun \303\251chantillon valide\000aucune valeur\000Actuel\000"
-    "1 \303\251chant. / historique session\000REL r\303\251f\303\251rence : contr\303\264leur\000"
-    "REL r\303\251f\303\251rence {0}\000{0} \303\251chant. / historique session\000Tous\000"
-    "{0} (max)\000{0} (min)\000Entre\000Centrer d\303\251clench.\000Front\000Descente\000"
-    "Descendant\000Niveau haut\000Inf\303\251rieur \303\240\000Niveau bas\000Limite basse\000"
-    "Sup\303\251rieur \303\240\000N\303\251gative\000Rejet du bruit\000Normal\000Hors\000"
-    "Polarit\303\251\000Positive\000Pr\303\251d\303\251clench.\000Largeur impulsion\000{0} (brut)\000"
-    "Mont\303\251e\000Montant\000Impulsion incompl\303\250te\000Unique\000Pente\000Source\000"
-    "D\303\211CLENCHEMENT\000Temps mont\303\251e/desc.\000Type\000Limite haute\000Vid\303\251o\000"
-    "Toute trame\000Toute ligne\000Synchro sur\000Trame 1\000Trame 2\000Ligne\000NTSC\000"
-    "PAL/SECAM\000Norme\000Inconnu\000Changmts non sauv\303\251s annul\303\251s. {0}\000Actif {0}\000"
-    "{0}\000Auto ({0} MHz seul)\000Activ\303\251 ({0} MHz uniquement)\000"
-    "{0}, inactif \303\240 {1}\000{0}, inactif sur HSI\000Seuil AC\000Couleur de la mesure\000"
-    "Seuil DC\000Symbole de danger d\303\250s le seuil atteint\000Alerte de tension\000"
-    "ALERTE DE TENSION\000Les deux\000DMM\000Oscillo\000Onde\000"
+    "{0}  moy {1}\000{0}  moy {1}  OL\000{0} lignes\000{0}, {1} lignes\000max {0}\000min {0}\000"
+    "min {0}  max {1}\000aucune donn\303\251e\000Aucun \303\251chantillon valide\000aucune valeur\000"
+    "Actuel\0001 \303\251chant. / historique session\000{0}, {1}\000"
+    "REL r\303\251f\303\251rence : contr\303\264leur\000REL r\303\251f\303\251rence {0}\000"
+    "{0} \303\251chant. / historique session\000Tous\000{0} (max)\000{0} (min)\000Entre\000"
+    "Centrer d\303\251clench.\000Front\000Descente\000Descendant\000Niveau haut\000"
+    "Inf\303\251rieur \303\240\000Niveau bas\000Limite basse\000Sup\303\251rieur \303\240\000"
+    "N\303\251gative\000Rejet du bruit\000Normal\000Hors\000Polarit\303\251\000Positive\000"
+    "Pr\303\251d\303\251clench.\000Largeur impulsion\000{0} (brut)\000Mont\303\251e\000Montant\000"
+    "Impulsion incompl\303\250te\000Unique\000Pente\000Source\000D\303\211CLENCHEMENT\000"
+    "Temps mont\303\251e/desc.\000Type\000Limite haute\000Vid\303\251o\000Toute trame\000"
+    "Toute ligne\000Synchro sur\000Trame 1\000Trame 2\000NTSC\000PAL/SECAM\000Norme\000Inconnu\000"
+    "Changmts non sauv\303\251s annul\303\251s. {0}\000Actif {0}\000{0}\000Auto ({0} MHz seul)\000"
+    "Activ\303\251 ({0} MHz uniquement)\000{0}, inactif \303\240 {1}\000{0}, inactif sur HSI\000"
+    "Seuil AC\000Couleur de la mesure\000Seuil DC\000"
+    "Symbole de danger d\303\250s le seuil atteint\000Alerte de tension\000ALERTE DE TENSION\000"
+    "Les deux\000DMM\000Oscillo\000Onde\000"
     "Onde {0} : {1} KiB requis, {2} KiB libres\012Essayer CSV.gz ou RAW.gz.\000"
     "Onde {0} : {1} KiB requis, {2} KiB libres\012Essayer une acquis. plus courte.\000"
     "Espace libre insuffisant pour cette onde\000"
@@ -7212,195 +7647,206 @@ constexpr char Text_fr[] =
     "apr\303\250s/avant\000ZOOM {0}  Up/Dn zoom  L/R {1}\000";
 constexpr uint16_t Offsets_fr[TextCount * VariantCount] = {
     1, 1, 1, 13, 13, 13, 23, 23, 23, 36, 36, 36, 51, 51, 51, 61, 61, 61, 103, 103, 103, 124, 124, 124,
-    144, 144, 144, 161, 161, 161, 172, 172, 172, 187, 187, 187, 196, 196, 196, 205, 205, 205, 215, 215, 215, 225, 225, 225,
-    237, 237, 237, 261, 261, 261, 279, 279, 279, 298, 298, 298, 317, 317, 317, 329, 329, 329, 343, 343, 343, 351, 351, 351,
-    366, 366, 366, 402, 402, 402, 414, 414, 414, 424, 424, 424, 449, 449, 449, 456, 456, 456, 470, 470, 470, 489, 489, 489,
-    497, 497, 497, 503, 503, 503, 513, 513, 513, 546, 546, 546, 559, 559, 559, 610, 610, 610, 615, 615, 615, 629, 629, 629,
-    633, 633, 633, 639, 639, 639, 644, 644, 644, 668, 668, 668, 689, 689, 689, 703, 703, 703, 727, 727, 727, 744, 744, 744,
-    762, 762, 762, 774, 774, 774, 787, 787, 787, 816, 816, 816, 829, 829, 829, 845, 845, 845, 863, 863, 863, 888, 888, 888,
-    906, 906, 906, 931, 931, 931, 950, 950, 950, 968, 968, 968, 994, 994, 994, 1013, 1013, 1013, 1031, 1031, 1031, 1052, 1052, 1052,
-    1074, 1074, 1074, 1081, 1081, 1081, 1117, 1117, 1117, 1151, 1151, 1151, 1155, 1155, 1155, 1162, 1162, 1162, 1174, 1174, 1174, 1180, 1180, 1180,
-    1188, 1188, 1188, 1195, 1195, 1195, 1206, 1206, 1206, 1214, 1214, 1214, 1222, 1222, 1222, 1229, 1229, 1229, 1242, 1262, 1272, 1278, 1278, 1278,
-    1285, 1285, 1285, 1294, 1294, 1294, 1309, 1309, 1309, 1318, 1318, 1318, 1330, 1330, 1330, 1338, 1338, 1352, 1364, 1364, 1378, 1390, 1390, 1390,
-    1419, 1419, 1419, 1445, 1445, 1445, 1467, 1467, 1467, 1483, 1483, 1483, 1498, 1498, 1498, 1509, 1509, 1509, 1519, 1519, 1519, 1528, 1528, 1528,
-    1539, 1539, 1539, 1581, 1581, 1581, 1591, 1591, 1591, 1626, 1626, 1626, 1657, 1657, 1657, 1702, 1702, 1702, 1724, 1724, 1724, 1749, 1749, 1749,
-    1756, 1756, 1775, 1783, 1783, 1783, 1801, 1801, 1801, 1812, 1812, 1812, 1817, 1817, 1817, 1831, 1831, 1831, 1839, 1839, 1839, 1849, 1849, 1869,
-    1880, 1880, 1880, 1900, 1900, 1900, 1911, 1911, 1911, 1935, 1950, 1963, 1972, 1972, 1972, 1996, 2017, 2031, 2041, 2041, 2041, 2068, 2068, 2068,
-    2079, 2079, 2079, 2090, 2090, 2090, 2109, 2109, 2109, 2120, 2120, 2120, 2129, 2129, 2129, 2133, 2133, 2133, 2137, 2137, 2137, 2143, 2143, 2143,
-    2158, 2158, 2158, 2165, 2165, 2165, 2191, 2191, 2191, 2232, 2232, 2232, 2247, 2247, 2247, 2258, 2258, 2258, 2304, 2304, 2304, 2361, 2361, 2361,
-    2407, 2407, 2407, 2417, 2417, 2417, 2460, 2460, 2460, 2476, 2476, 2476, 2487, 2487, 2487, 2501, 2501, 2501, 2517, 2517, 2517, 2524, 2524, 2524,
-    2528, 2528, 2528, 2535, 2535, 2535, 2552, 2552, 2552, 2560, 2560, 2560, 2570, 2570, 2585, 2595, 2595, 2595, 2644, 2644, 2644, 2703, 2703, 2703,
-    2775, 2775, 2775, 2809, 2809, 2809, 2852, 2852, 2852, 2906, 2906, 2906, 2958, 2958, 2958, 3002, 3002, 3002, 3031, 3031, 3031, 3071, 3071, 3071,
-    3109, 3109, 3109, 3147, 3147, 3147, 3175, 3175, 3175, 3218, 3218, 3218, 3250, 3250, 3250, 3291, 3291, 3291, 3334, 3334, 3334, 3388, 3388, 3388,
-    3440, 3440, 3440, 3465, 3465, 3465, 3490, 3490, 3490, 3523, 3523, 3523, 3549, 3549, 3549, 3593, 3593, 3593, 3632, 3632, 3632, 1330, 1330, 1330,
-    3644, 3644, 3644, 3652, 3652, 3652, 3659, 3659, 3659, 3667, 3667, 3667, 3675, 3675, 3675, 3682, 3682, 3682, 3689, 3689, 3689, 3698, 3698, 3698,
-    3712, 3712, 3712, 3716, 3716, 3716, 3725, 3725, 3725, 3735, 3735, 3735, 3746, 3746, 3746, 3755, 3755, 3755, 3786, 3786, 3786, 3817, 3817, 3817,
-    3823, 3823, 3823, 3837, 3837, 3837, 3860, 3860, 3860, 3875, 3875, 3875, 3892, 3892, 3892, 3908, 3908, 3908, 3924, 3924, 3924, 3930, 3930, 3930,
-    3954, 3954, 3954, 3962, 3962, 3962, 3968, 3968, 3968, 3973, 3973, 3973, 3973, 3973, 3973, 3978, 3978, 3978, 3983, 3983, 3983, 3989, 3989, 3989,
-    3994, 3994, 3994, 4003, 4003, 4003, 3978, 3978, 3978, 4008, 4008, 4008, 4015, 4015, 4015, 4022, 4022, 4022, 3983, 3983, 3983, 4029, 4029, 4029,
-    4036, 4036, 4036, 4041, 4041, 4041, 4048, 4048, 4048, 4054, 4054, 4054, 4060, 4060, 4060, 4069, 4069, 4069, 4084, 4084, 4084, 4103, 4103, 4103,
-    4116, 4116, 4116, 4132, 4132, 4132, 4149, 4149, 4149, 4157, 4157, 4157, 4166, 4166, 4166, 4179, 4179, 4179, 4190, 4190, 4190, 4199, 4199, 4199,
-    4209, 4209, 4209, 4219, 4219, 4219, 4235, 4235, 4235, 4255, 4255, 4255, 4279, 4279, 4279, 4287, 4287, 4287, 4299, 4299, 4299, 4306, 4306, 4306,
-    4320, 4320, 4320, 4331, 4331, 4331, 4338, 4338, 4338, 4351, 4351, 4351, 4362, 4362, 4362, 4368, 4368, 4368, 4372, 4372, 4372, 4386, 4386, 4386,
-    4393, 4393, 4393, 4411, 4411, 4411, 4422, 4422, 4422, 2528, 2528, 2528, 4430, 4430, 4430, 4434, 4434, 4434, 4453, 4453, 4453, 4472, 4472, 4472,
-    4489, 4489, 4489, 4508, 4508, 4508, 4512, 4512, 4512, 4532, 4532, 4532, 4543, 4543, 4543, 4554, 4554, 4554, 4565, 4565, 4565, 4578, 4578, 4578,
-    4588, 4588, 4588, 4600, 4600, 4600, 4616, 4616, 4616, 4634, 4634, 4634, 4656, 4656, 4656, 4679, 4679, 4679, 4697, 4697, 4697, 4704, 4704, 4704,
-    4721, 4721, 4721, 4729, 4729, 4729, 4746, 4746, 4746, 4774, 4774, 4774, 4808, 4808, 4808, 4827, 4827, 4827, 4844, 4844, 4844, 4863, 4863, 4863,
-    4827, 4827, 4827, 4874, 4874, 4874, 4890, 4890, 4890, 4907, 4907, 4907, 4923, 4923, 4923, 4939, 4939, 4939, 4956, 4956, 4956, 4972, 4972, 4972,
-    4977, 4977, 4977, 4999, 4999, 4999, 5026, 5026, 5026, 5036, 5036, 5036, 5040, 5040, 5040, 5053, 5053, 5053, 5072, 5072, 5072, 5087, 5087, 5087,
-    5100, 5100, 5100, 5111, 5111, 5111, 5115, 5115, 5115, 5128, 5128, 5128, 5148, 5148, 5148, 5154, 5154, 5154, 5160, 5160, 5160, 5167, 5167, 5167,
-    5172, 5172, 5172, 5191, 5191, 5191, 5201, 5201, 5201, 5212, 5212, 5212, 5219, 5219, 5219, 5226, 5226, 5226, 5237, 5237, 5237, 5245, 5245, 5245,
-    5259, 5259, 5259, 5274, 5274, 5274, 5290, 5290, 5290, 5300, 5300, 5300, 5314, 5314, 5314, 5334, 5334, 5334, 5347, 5347, 5347, 5372, 5372, 5372,
-    5393, 5393, 5393, 5400, 5400, 5400, 5416, 5416, 5416, 5428, 5428, 5428, 5435, 5435, 5435, 5446, 5446, 5446, 5464, 5464, 5464, 5478, 5478, 5478,
-    5486, 5486, 5486, 5491, 5491, 5491, 5498, 5498, 5498, 5513, 5513, 5513, 5528, 5528, 5528, 2158, 2158, 2158, 5550, 5550, 5550, 5563, 5563, 5563,
-    5572, 5572, 5572, 5576, 5576, 5576, 5590, 5590, 5590, 5607, 5607, 5607, 5612, 5612, 5612, 5616, 5616, 5616, 5629, 5629, 5629, 5648, 5648, 5648,
-    5657, 5657, 5657, 5701, 5701, 5701, 5732, 5732, 5732, 5768, 5768, 5768, 5804, 5804, 5804, 5837, 5837, 5837, 5870, 5870, 5870, 5889, 5889, 5889,
-    5908, 5908, 5908, 5932, 5932, 5932, 5963, 5963, 5963, 5989, 5989, 5989, 6017, 6017, 6017, 6054, 6054, 6054, 6070, 6070, 6070, 6091, 6091, 6091,
-    6119, 6119, 6119, 6142, 6142, 6142, 6168, 6168, 6168, 6190, 6190, 6190, 6213, 6213, 6213, 6238, 6238, 6238, 6272, 6272, 6272, 6297, 6297, 6297,
-    1195, 1195, 1195, 6319, 6319, 6319, 6327, 6327, 6327, 6335, 6335, 6335, 6353, 6353, 6353, 6360, 6360, 6360, 6369, 6369, 6369, 6378, 6378, 6378,
-    6384, 6384, 6384, 6392, 6392, 6392, 6400, 6400, 6400, 6413, 6413, 6413, 6423, 6423, 6423, 6440, 6440, 6440, 6448, 6448, 6448, 6456, 6456, 6456,
-    6495, 6495, 6495, 6529, 6529, 6529, 6537, 6537, 6537, 6579, 6579, 6579, 6626, 6626, 6626, 6665, 6665, 6665, 6697, 6697, 6697, 6707, 6707, 6707,
-    6737, 6737, 6737, 6779, 6779, 6779, 6792, 6792, 6792, 6805, 6805, 6805, 6817, 6817, 6817, 6832, 6832, 6832, 6869, 6869, 6869, 6885, 6885, 6885,
-    6922, 6922, 6922, 6939, 6939, 6939, 6951, 6951, 6951, 6989, 6989, 6989, 7035, 7035, 7035, 7077, 7077, 7077, 7119, 7119, 7119, 7149, 7149, 7149,
-    7183, 7183, 7183, 7192, 7192, 7192, 7201, 7201, 7201, 7227, 7227, 7227, 7244, 7244, 7244, 7268, 7268, 7268, 7296, 7296, 7296, 7303, 7303, 7303,
-    7314, 7314, 7314, 7329, 7329, 7329, 7345, 7345, 7345, 7355, 7355, 7355, 7363, 7363, 7363, 7377, 7377, 7377, 7386, 7386, 7386, 7403, 7403, 7403,
-    7425, 7425, 7425, 7436, 7436, 7436, 7455, 7455, 7455, 7476, 7476, 7476, 7489, 7489, 7489, 7505, 7505, 7505, 7519, 7519, 7519, 7531, 7531, 7531,
-    7546, 7546, 7546, 7559, 7559, 7559, 7580, 7580, 7580, 7590, 7590, 7590, 7600, 7600, 7600, 7642, 7642, 7642, 7667, 7667, 7667, 7679, 7679, 7679,
-    7691, 7691, 7691, 7705, 7705, 7705, 7719, 7719, 7719, 7731, 7731, 7731, 7751, 7751, 7751, 7818, 7818, 7818, 7862, 7862, 7862, 7900, 7900, 7900,
-    7949, 7949, 7949, 8005, 8005, 8005, 8064, 8064, 8064, 8123, 8123, 8123, 8161, 8161, 8161, 8169, 8169, 8169, 8175, 8175, 8175, 5212, 5212, 5212,
-    8188, 8188, 8188, 8196, 8196, 8196, 8209, 8209, 8209, 8215, 8215, 8215, 8225, 8225, 8225, 8251, 8251, 8251, 8263, 8263, 8263, 8281, 8281, 8281,
-    8297, 8297, 8297, 8324, 8324, 8324, 8334, 8334, 8334, 8355, 8355, 8355, 8364, 8364, 8364, 8378, 8378, 8378, 8388, 8388, 8388, 8398, 8398, 8398,
-    8412, 8412, 8412, 8422, 8422, 8422, 8436, 8436, 8436, 8455, 8455, 8455, 8470, 8470, 8470, 8483, 8483, 8483, 8494, 8494, 8494, 8520, 8520, 8520,
-    8540, 8540, 8540, 8558, 8558, 8558, 8567, 8567, 8567, 187, 187, 187, 8584, 8584, 8584, 8600, 8600, 8600, 8605, 8605, 8605, 8618, 8618, 8618,
-    8638, 8638, 8638, 8650, 8650, 8650, 8659, 8659, 8659, 8673, 8673, 8673, 8680, 8680, 8680, 8688, 8688, 8688, 8731, 8731, 8731, 8749, 8749, 8749,
-    629, 629, 629, 8765, 8765, 8765, 8778, 8778, 8778, 8792, 8792, 8792, 8800, 8800, 8800, 8600, 8600, 8600, 8804, 8804, 8804, 8813, 8813, 8813,
-    8819, 8819, 8819, 1195, 1195, 1195, 8825, 8825, 8825, 8868, 8868, 8868, 8879, 8879, 8879, 8893, 8893, 8893, 8904, 8904, 8904, 8924, 8924, 8924,
-    8934, 8934, 8934, 8946, 8946, 8946, 8957, 8957, 8957, 8968, 8968, 8968, 8974, 8974, 8974, 8986, 8986, 8986, 9003, 9003, 9003, 9020, 9020, 9020,
-    9034, 9034, 9034, 9048, 9048, 9048, 9060, 9060, 9060, 9073, 9073, 9073, 9084, 9084, 9084, 9095, 9095, 9095, 9133, 9133, 9133, 9166, 9166, 9166,
-    9183, 9183, 9183, 9200, 9200, 9200, 9217, 9217, 9217, 9222, 9222, 9222, 9243, 9243, 9243, 9254, 9254, 9254, 9294, 9294, 9294, 9329, 9329, 9329,
-    9379, 9379, 9379, 9413, 9413, 9413, 9450, 9450, 9450, 9493, 9493, 9493, 9519, 9519, 9519, 9525, 9525, 9525, 9533, 9533, 9533, 9567, 9567, 9567,
-    9603, 9603, 9603, 9624, 9624, 9624, 9643, 9643, 9643, 9663, 9663, 9663, 9669, 9669, 9669, 9686, 9686, 9686, 9703, 9703, 9703, 9712, 9712, 9712,
-    9736, 9736, 9736, 9759, 9759, 9759, 9782, 9782, 9782, 9825, 9825, 9825, 9839, 9839, 9839, 9870, 9870, 9870, 9894, 9894, 9894, 9918, 9918, 9918,
-    9925, 9925, 9925, 9937, 9937, 9937, 9955, 9955, 9955, 9975, 9975, 9975, 9991, 9991, 9991, 10017, 10017, 10017, 10026, 10026, 10026, 10040, 10040, 10040,
-    10070, 10070, 10070, 10147, 10147, 10147, 10192, 10192, 10192, 10232, 10232, 10232, 10237, 10237, 10237, 10262, 10262, 10262, 10271, 10271, 10271, 10279, 10279, 10279,
-    10303, 10303, 10303, 10315, 10315, 10315, 10325, 10325, 10325, 10339, 10339, 10339, 10347, 10347, 10347, 10355, 10355, 10355, 10375, 10375, 10375, 10381, 10381, 10381,
-    10400, 10400, 10400, 10416, 10416, 10416, 10461, 10461, 10461, 10477, 10477, 10477, 10523, 10523, 10523, 10566, 10566, 10566, 10608, 10608, 10608, 10656, 10656, 10656,
-    10701, 10701, 10701, 10747, 10747, 10747, 10754, 10754, 10754, 10764, 10764, 10764, 10775, 10775, 10775, 10787, 10787, 10787, 10827, 10827, 10827, 10861, 10861, 10861,
-    10893, 10893, 10893, 10925, 10925, 10925, 10943, 10943, 10943, 10952, 10952, 10952, 10959, 10959, 10959, 10976, 10976, 10976, 10994, 10994, 10994, 10999, 10999, 10999,
-    11011, 11011, 11011, 11017, 11017, 11017, 11028, 11028, 11028, 11050, 11050, 11050, 11071, 11071, 11071, 11092, 11092, 11092, 11124, 11124, 11124, 11161, 11161, 11161,
-    11216, 11216, 11216, 11264, 11264, 11264, 11316, 11316, 11316, 11363, 11363, 11363, 11408, 11408, 11408, 11425, 11425, 11425, 11473, 11473, 11473, 11483, 11483, 11483,
-    11491, 11491, 11491, 11496, 11496, 11496, 11516, 11516, 11516, 11522, 11522, 11522, 11541, 11541, 11541, 7590, 7590, 7590, 11550, 11550, 11550, 11564, 11564, 11564,
-    11582, 11582, 11582, 4411, 4411, 4411, 11594, 11594, 11594, 11601, 11601, 11601, 11613, 11613, 11613, 11626, 11626, 11626, 11638, 11638, 11638, 6353, 6353, 6353,
-    11642, 11642, 11642, 11648, 11648, 11648, 11666, 11666, 11666, 11701, 11701, 11701, 11709, 11709, 11709, 11714, 11714, 11714, 11718, 11718, 11718, 11751, 11751, 11751,
-    11793, 11793, 11793, 11805, 11805, 11805, 11818, 11818, 11818, 11825, 11825, 11825, 11832, 11832, 11832, 11839, 11839, 11839, 11846, 11846, 11846, 11859, 11859, 11859,
-    11868, 11868, 11868, 11879, 11879, 11879, 11894, 11894, 11894, 11905, 11905, 11905, 11917, 11917, 11917, 11934, 11934, 11934, 11934, 11934, 11934, 11945, 11945, 11945,
-    11994, 11994, 11994, 12035, 12035, 12035, 12088, 12088, 12088, 12096, 12096, 12096, 12106, 12106, 12106, 12125, 12125, 12125, 12143, 12143, 12143, 12162, 12162, 12162,
-    12177, 12177, 12177, 12195, 12195, 12195, 12212, 12212, 12212, 12230, 12230, 12230, 12257, 12257, 12257, 12267, 12267, 12267, 12283, 12283, 12283, 12290, 12290, 12290,
-    12330, 12330, 12330, 12339, 12339, 12339, 12361, 12361, 12361, 12377, 12377, 12377, 12392, 12392, 12392, 12434, 12434, 12434, 12479, 12479, 12479, 12517, 12517, 12517,
-    12525, 12525, 12525, 12535, 12535, 12535, 12590, 12590, 12590, 12620, 12620, 12620, 12635, 12635, 12635, 12650, 12650, 12650, 12670, 12670, 12670, 12688, 12688, 12688,
-    12714, 12714, 12714, 12726, 12726, 12726, 12752, 12752, 12752, 12764, 12764, 12764, 12807, 12807, 12807, 12859, 12859, 12859, 12891, 12891, 12891, 12913, 12913, 12913,
-    12948, 12948, 12948, 12966, 12966, 12966, 12982, 12982, 12982, 13025, 13025, 13025, 13069, 13069, 13069, 13086, 13086, 13086, 13093, 13093, 13093, 13116, 13116, 13116,
-    13141, 13141, 13141, 13171, 13171, 13171, 1195, 1195, 1195, 13188, 13188, 13188, 4721, 4721, 4721, 13196, 13196, 13196, 13204, 13204, 13204, 13216, 13216, 13216,
-    13233, 13233, 13233, 13242, 13242, 13242, 13271, 13271, 13271, 13275, 13275, 13275, 13301, 13301, 13301, 13308, 13308, 13308, 13316, 13316, 13316, 13326, 13326, 13326,
-    13337, 13337, 13337, 13347, 13347, 13347, 13367, 13367, 13367, 13384, 13384, 13384, 13401, 13401, 13401, 13420, 13420, 13420, 13429, 13429, 13429, 13445, 13445, 13445,
-    13455, 13455, 13455, 1222, 1222, 1222, 13473, 13473, 13473, 13487, 13487, 13487, 13500, 13500, 13500, 13510, 13510, 13510, 13522, 13522, 13522, 13530, 13530, 13530,
-    13551, 13551, 13551, 13559, 13559, 13559, 13582, 13582, 13582, 13595, 13595, 13595, 13617, 13617, 13617, 13631, 13631, 13631, 13647, 13647, 13647, 13656, 13656, 13656,
-    13669, 13669, 13669, 13683, 13683, 13683, 13701, 13701, 13701, 13710, 13710, 13710, 13718, 13718, 13718, 13761, 13761, 13761, 13802, 13802, 13802, 13848, 13848, 13848,
-    13865, 13865, 13865, 13870, 13870, 13870, 13880, 13880, 13880, 13936, 13936, 13936, 13966, 13966, 13966, 13971, 13971, 13971, 14015, 14015, 14015, 14064, 14064, 14064,
-    14105, 14105, 14105, 14118, 14118, 14118, 14160, 14160, 14160, 14191, 14191, 14191, 14211, 14211, 14211, 14259, 14259, 14259, 14276, 14276, 14276, 14299, 14299, 14299,
-    14326, 14326, 14326, 14357, 14357, 14357, 14405, 14405, 14405, 14453, 14453, 14453, 14499, 14499, 14499, 14555, 14555, 14555, 14560, 14560, 14560, 14591, 14591, 14591,
-    14616, 14616, 14616, 14647, 14647, 14647, 14678, 14678, 14678, 14689, 14689, 14689, 14717, 14717, 14717, 14772, 14772, 14772, 14812, 14812, 14812, 14841, 14841, 14841,
-    14881, 14881, 14881, 14939, 14939, 14939, 14983, 14983, 14983, 15022, 15022, 15022, 15056, 15056, 15056, 15112, 15112, 15112, 15137, 15137, 15137, 15183, 15183, 15183,
-    15227, 15227, 15227, 15264, 15264, 15264, 15326, 15326, 15326, 15382, 15382, 15382, 15411, 15411, 15411, 15459, 15459, 15459, 15512, 15512, 15512, 15548, 15548, 15548,
-    15599, 15599, 15599, 15635, 15635, 15635, 2775, 2775, 2775, 15681, 15681, 15681, 15700, 15700, 15700, 15726, 15726, 15726, 15770, 15770, 15770, 15805, 15805, 15805,
-    15842, 15842, 15842, 15876, 15876, 15876, 15903, 15903, 15903, 15948, 15948, 15948, 15982, 15982, 15982, 16026, 16026, 16026, 16071, 16071, 16071, 16102, 16102, 16102,
-    16131, 16131, 16131, 16170, 16170, 16170, 16195, 16195, 16195, 16218, 16218, 16218, 16243, 16243, 16243, 16276, 16276, 16276, 16320, 16320, 16320, 16360, 16360, 16360,
-    16392, 16392, 16392, 16426, 16426, 16426, 16458, 16458, 16458, 16489, 16489, 16489, 16526, 16526, 16526, 16575, 16575, 16575, 16621, 16621, 16621, 16649, 16649, 16649,
-    16682, 16682, 16682, 16719, 16719, 16719, 16765, 16765, 16765, 16794, 16794, 16794, 16824, 16824, 16824, 16856, 16856, 16856, 16887, 16887, 16887, 16933, 16933, 16933,
-    16952, 16952, 16952, 16998, 16998, 16998, 17028, 17028, 17028, 17071, 17071, 17071, 17095, 17095, 17095, 17119, 17119, 17119, 17154, 17154, 17154, 17197, 17197, 17197,
-    17236, 17236, 17236, 17273, 17273, 17273, 17299, 17299, 17299, 17323, 17323, 17323, 17367, 17367, 17367, 17421, 17421, 17421, 17471, 17471, 17471, 17493, 17493, 17493,
-    17534, 17534, 17534, 17593, 17593, 17593, 17636, 17636, 17636, 17659, 17659, 17659, 17705, 17705, 17705, 17735, 17735, 17735, 17755, 17755, 17755, 17793, 17793, 17793,
-    17833, 17833, 17833, 17880, 17880, 17880, 17906, 17906, 17906, 17940, 17940, 17940, 17950, 17950, 17950, 17981, 17981, 17981, 18006, 18006, 18006, 18032, 18032, 18032,
-    18061, 18061, 18061, 18086, 18086, 18086, 18110, 18110, 18110, 18136, 18136, 18136, 18159, 18159, 18159, 18208, 18208, 18208, 18246, 18246, 18246, 18300, 18300, 18300,
-    18352, 18352, 18352, 18385, 18385, 18385, 18409, 18409, 18409, 18443, 18443, 18443, 18488, 18488, 18488, 18521, 18521, 18521, 18552, 18552, 18552, 18584, 18584, 18584,
-    18594, 18594, 18594, 18641, 18641, 18641, 18690, 18690, 18690, 18725, 18725, 18725, 18733, 18733, 18733, 18768, 18768, 18768, 18793, 18793, 18793, 18824, 18824, 18824,
-    18908, 18908, 18908, 18952, 18952, 18952, 19009, 19009, 19009, 19046, 19046, 19046, 19091, 19091, 19091, 19120, 19120, 19120, 19143, 19143, 19143, 19185, 19185, 19185,
-    19215, 19215, 19215, 19260, 19260, 19260, 19299, 19299, 19299, 19334, 19334, 19334, 19365, 19365, 19365, 19398, 19398, 19398, 19423, 19423, 19423, 19431, 19431, 19431,
-    7355, 7355, 7355, 19470, 19470, 19470, 19510, 19510, 19510, 19543, 19543, 19543, 19583, 19583, 19583, 19626, 19626, 19626, 19650, 19650, 19650, 19697, 19697, 19697,
-    19759, 19759, 19759, 19814, 19814, 19814, 19870, 19870, 19870, 19917, 19917, 19917, 19939, 19939, 19939, 19998, 19998, 19998, 20029, 20029, 20029, 20047, 20047, 20047,
-    20073, 20073, 20073, 20119, 20119, 20119, 20179, 20179, 20179, 20212, 20212, 20212, 20247, 20247, 20247, 20274, 20274, 20274, 20297, 20297, 20297, 20326, 20326, 20326,
-    20344, 20344, 20344, 20354, 20354, 20354, 20380, 20380, 20380, 20418, 20418, 20418, 20439, 20439, 20439, 20477, 20477, 20477, 20483, 20483, 20483, 20517, 20517, 20517,
-    20536, 20536, 20536, 20570, 20570, 20570, 20612, 20612, 20612, 20633, 20633, 20633, 20664, 20664, 20664, 20695, 20695, 20695, 20723, 20723, 20723, 20750, 20750, 20750,
-    20759, 20759, 20759, 20833, 20833, 20833, 20839, 20839, 20839, 20847, 20847, 20847, 20867, 20867, 20867, 20895, 20895, 20895, 13500, 13500, 13500, 20937, 20937, 20937,
-    20950, 20950, 20950, 20982, 20982, 20982, 20996, 20996, 20996, 21021, 21021, 21021, 21060, 21060, 21060, 21110, 21110, 21110, 21123, 21123, 21123, 21168, 21168, 21168,
-    21210, 21210, 21210, 21255, 21255, 21255, 21285, 21285, 21285, 21310, 21310, 21310, 21328, 21328, 21328, 21347, 21347, 21347, 21368, 21368, 21368, 21389, 21389, 21389,
-    21426, 21426, 21426, 21447, 21447, 21447, 21495, 21495, 21495, 21540, 21540, 21540, 21572, 21572, 21572, 21600, 21600, 21600, 21625, 21625, 21625, 21638, 21638, 21638,
-    21681, 21681, 21681, 21708, 21708, 21708, 21728, 21728, 21728, 21751, 21751, 21751, 21765, 21765, 21765, 21819, 21819, 21819, 21874, 21874, 21874, 21933, 21933, 21933,
-    21977, 21977, 21977, 22026, 22026, 22026, 22075, 22075, 22075, 22121, 22121, 22121, 22175, 22175, 22175, 22230, 22230, 22230, 22256, 22256, 22256, 22263, 22263, 22263,
-    22304, 22304, 22304, 22313, 22313, 22313, 22333, 22333, 22333, 22360, 22360, 22360, 22399, 22399, 22399, 22423, 22423, 22423, 22466, 22466, 22466, 22476, 22476, 22476,
-    22502, 22502, 22502, 22563, 22563, 22563, 22607, 22607, 22607, 22643, 22643, 22643, 22689, 22689, 22689, 22730, 22730, 22730, 22772, 22772, 22772, 22809, 22809, 22809,
-    22847, 22847, 22847, 22882, 22882, 22882, 22927, 22927, 22927, 22998, 22998, 22998, 23060, 23060, 23060, 23129, 23129, 23129, 23195, 23195, 23195, 23220, 23220, 23220,
-    23242, 23242, 23242, 23249, 23249, 23249, 23267, 23267, 23267, 23282, 23282, 23282, 23322, 23322, 23322, 23374, 23374, 23374, 23428, 23428, 23428, 23442, 23442, 23442,
-    23465, 23465, 23465, 23510, 23510, 23510, 23544, 23544, 23544, 23585, 23585, 23585, 23620, 23620, 23620, 23642, 23642, 23642, 23666, 23666, 23666, 23685, 23685, 23685,
-    23698, 23698, 23698, 23736, 23736, 23736, 23760, 23760, 23760, 23795, 23795, 23795, 23832, 23832, 23832, 23879, 23879, 23879, 23918, 23918, 23918, 23948, 23948, 23948,
-    23995, 23995, 23995, 24025, 24025, 24025, 24055, 24055, 24055, 24087, 24087, 24087, 24106, 24106, 24106, 24142, 24142, 24142, 24166, 24166, 24166, 24202, 24202, 24202,
-    24223, 24223, 24223, 24254, 24254, 24254, 24286, 24286, 24286, 24326, 24326, 24326, 24356, 24356, 24356, 24399, 24399, 24399, 24434, 24434, 24434, 24477, 24477, 24477,
-    24486, 24486, 24486, 24537, 24537, 24537, 24574, 24574, 24574, 24583, 24583, 24583, 24609, 24609, 24609, 24631, 24631, 24631, 24668, 24668, 24668, 24718, 24718, 24718,
-    24762, 24762, 24762, 24784, 24784, 24784, 24824, 24824, 24824, 24856, 24856, 24856, 24888, 24888, 24888, 24919, 24919, 24919, 24927, 24927, 24927, 24935, 24935, 24935,
-    24981, 24981, 24981, 24996, 24996, 24996, 25041, 25041, 25041, 25093, 25093, 25093, 25139, 25139, 25139, 25190, 25190, 25190, 25246, 25246, 25246, 25268, 25268, 25268,
-    25290, 25290, 25290, 25313, 25313, 25313, 25362, 25362, 25362, 25402, 25402, 25402, 25435, 25435, 25435, 25442, 25442, 25442, 25479, 25479, 25479, 25516, 25516, 25516,
-    25557, 25557, 25557, 25593, 25593, 25593, 25625, 25625, 25625, 25677, 25677, 25677, 25715, 25715, 25715, 25736, 25736, 25736, 25760, 25760, 25760, 25784, 25784, 25784,
-    25827, 25827, 25827, 25853, 25853, 25853, 25885, 25885, 25885, 25930, 25930, 25930, 25952, 25952, 25952, 25975, 25975, 25975, 5572, 5572, 5572, 25992, 25992, 25992,
-    26028, 26028, 26028, 1229, 1229, 1229, 26048, 26048, 26048, 26072, 26072, 26072, 26087, 26087, 26087, 26106, 26106, 26106, 26122, 26122, 26122, 26160, 26160, 26160,
-    26191, 26191, 26191, 26232, 26232, 26232, 26284, 26284, 26284, 5607, 5607, 5607, 26319, 26319, 26319, 26359, 26359, 26359, 26387, 26387, 26387, 26413, 26413, 26413,
-    26423, 26423, 26423, 26448, 26448, 26448, 26462, 26462, 26462, 26477, 26477, 26477, 26499, 26499, 26499, 26505, 26505, 26505, 26518, 26518, 26518, 26530, 26530, 26530,
-    26538, 26538, 26538, 6529, 6529, 6529, 26544, 26544, 26544, 26551, 26551, 26551, 26590, 26590, 26590, 26597, 26597, 26597, 26614, 26614, 26614, 26622, 26622, 26622,
-    26628, 26628, 26628, 26638, 26638, 26638, 26648, 26648, 26648, 26657, 26657, 26657, 26667, 26667, 26667, 26682, 26682, 26682, 26687, 26687, 26687, 26711, 26711, 26711,
-    26724, 26724, 26724, 26737, 26737, 26737, 26757, 26757, 26757, 26776, 26776, 26776, 26786, 26786, 26786, 26795, 26795, 26795, 3962, 3962, 3962, 26806, 26806, 26806,
-    4022, 4022, 4022, 26813, 26813, 26813, 26827, 26827, 26827, 26844, 26844, 26844, 26856, 26880, 26880, 26897, 26897, 26897, 26906, 26906, 26906, 26925, 26925, 26925,
-    26968, 26968, 26968, 26981, 26981, 26981, 26989, 26989, 26989, 27006, 27006, 27006, 27029, 27029, 27029, 27050, 27050, 27050, 27078, 27078, 27078, 27097, 27097, 27097,
-    27103, 27103, 27103, 27108, 27108, 27108, 27115, 27115, 27115, 27123, 27123, 27123, 27130, 27130, 27130, 27138, 27138, 27138, 27144, 27160, 27160, 27164, 27181, 27181,
-    27194, 27213, 27213, 27220, 27220, 27220, 27228, 27228, 27228, 27236, 27236, 27236, 27249, 27249, 27249, 27274, 27274, 27274, 27292, 27292, 27292, 27316, 27316, 27316,
-    27323, 27323, 27323, 27327, 27327, 27327, 27330, 27330, 27330, 27341, 27341, 27341, 27352, 27352, 27352, 27366, 27366, 27366, 27383, 27383, 27383, 27395, 27395, 27395,
-    27415, 27415, 27415, 27430, 27430, 27430, 27442, 27442, 27442, 27446, 27446, 27446, 27450, 27450, 27450, 27461, 27461, 27461, 27480, 27480, 27480, 27497, 27497, 27497,
-    27508, 27508, 27508, 27513, 27513, 27513, 27524, 27524, 27524, 27535, 27535, 27535, 27544, 27544, 27544, 27553, 27553, 27553, 27567, 27567, 27567, 1206, 1206, 1206,
-    27581, 27581, 27581, 27599, 27599, 27599, 27610, 27610, 27610, 27627, 27627, 27627, 27638, 27638, 27638, 27649, 27649, 27649, 27666, 27666, 27666, 25435, 25435, 25435,
-    27672, 27672, 27672, 27684, 27684, 27684, 27718, 27718, 27718, 27732, 27732, 27732, 27749, 27749, 27749, 27770, 27770, 27770, 27791, 27791, 27791, 27810, 27810, 27810,
-    27823, 27823, 27823, 27838, 27838, 27838, 27847, 27847, 27847, 27858, 27858, 27858, 27878, 27878, 27878, 27901, 27901, 27901, 27934, 27934, 27934, 27970, 27970, 27970,
-    27999, 27999, 27999, 28017, 28017, 28017, 28022, 28022, 28022, 28051, 28051, 28051, 28078, 28078, 28078, 1330, 1330, 1330, 28094, 28094, 28094, 28110, 28110, 28110,
-    28123, 28123, 28123, 28142, 28142, 28142, 28164, 28164, 28164, 11879, 11879, 11879, 28180, 28180, 28180, 28194, 28194, 28194, 28207, 28207, 28207, 28217, 28217, 28217,
-    28237, 28237, 28237, 28257, 28257, 28257, 28272, 28272, 28272, 28282, 28282, 28282, 28294, 28318, 28318, 28333, 28333, 28333, 28349, 28349, 28349, 28373, 28373, 28373,
-    28382, 28382, 28382, 28396, 28396, 28396, 28415, 28415, 28415, 3817, 3817, 3817, 28427, 28427, 28427, 28453, 28453, 28453, 28475, 28475, 28475, 28494, 28494, 28494,
-    28517, 28517, 28517, 28535, 28535, 28535, 215, 215, 215, 28544, 28544, 28544, 28570, 28570, 28570, 28589, 28589, 28589, 28603, 28603, 28603, 28617, 28617, 28617,
-    28628, 28628, 28628, 1812, 1812, 1812, 28643, 28643, 28643, 28658, 28658, 28658, 28685, 28685, 28685, 28710, 28710, 28710, 28728, 28728, 28728, 28750, 28750, 28750,
-    28772, 28772, 28772, 28782, 28782, 28782, 28800, 28800, 28800, 28828, 28828, 28828, 28852, 28852, 28852, 28878, 28878, 28878, 28890, 28890, 28890, 28908, 28908, 28908,
-    28928, 28928, 28928, 28952, 28952, 28952, 28967, 28967, 28967, 28977, 28977, 28977, 28995, 28995, 28995, 29005, 29005, 29005, 4338, 4338, 4338, 29018, 29018, 29018,
-    27097, 27097, 27097, 29036, 29036, 29036, 29048, 29048, 29048, 29068, 29068, 29068, 29089, 29089, 29089, 29119, 29119, 29119, 29141, 29141, 29141, 29162, 29162, 29162,
-    29189, 29189, 29189, 29214, 29214, 29214, 29236, 29236, 29236, 29252, 29252, 29252, 29273, 29273, 29273, 29293, 29293, 29293, 29313, 29313, 29313, 29320, 29320, 29320,
-    29332, 29332, 29332, 29350, 29350, 29350, 29370, 29370, 29370, 29389, 29389, 29389, 29407, 29407, 29407, 29422, 29422, 29422, 29439, 29439, 29439, 29448, 29448, 29448,
-    29465, 29465, 29465, 29476, 29476, 29476, 29496, 29496, 29496, 29513, 29513, 29513, 29529, 29529, 29529, 29542, 29542, 29542, 29568, 29568, 29568, 29588, 29588, 29588,
-    29609, 29609, 29609, 29615, 29615, 29615, 29634, 29634, 29634, 29648, 29648, 29648, 29664, 29664, 29664, 29675, 29675, 29675, 29686, 29686, 29686, 29700, 29700, 29700,
-    29713, 29713, 29713, 29719, 29719, 29719, 29726, 29726, 29726, 29735, 29735, 29735, 29755, 29755, 29755, 29767, 29767, 29767, 1206, 1206, 1206, 29786, 29786, 29786,
-    29834, 29834, 29834, 29849, 29849, 29849, 29864, 29864, 29864, 29868, 29868, 29868, 29872, 29872, 29872, 29876, 29876, 29876, 29890, 29890, 29890, 29902, 29902, 29902,
-    29921, 29921, 29921, 29936, 29936, 29936, 29957, 29957, 29957, 29982, 29982, 29982, 30004, 30004, 30004, 30018, 30018, 30018, 30035, 30035, 30035, 30048, 30048, 30048,
-    30064, 30064, 30064, 30102, 30102, 30102, 30117, 30117, 30117, 30153, 30153, 30153, 30178, 30178, 30178, 30200, 30200, 30200, 30225, 30225, 30225, 2524, 2524, 2524,
-    30230, 30230, 30230, 30243, 30243, 30243, 30262, 30262, 30262, 30282, 30282, 30282, 30294, 30294, 30294, 30314, 30314, 30314, 30333, 30333, 30333, 30360, 30360, 30360,
-    30373, 30373, 30373, 30390, 30390, 30390, 30407, 30407, 30407, 30422, 30422, 30422, 30448, 30448, 30448, 30462, 30462, 30462, 30469, 30469, 30469, 30501, 30501, 30501,
-    30531, 30531, 30531, 30551, 30551, 30551, 30585, 30585, 30585, 30590, 30590, 30590, 30600, 30600, 30600, 30610, 30610, 30610, 30616, 30616, 30616, 10339, 10339, 10339,
-    30635, 30635, 30635, 30641, 30641, 30641, 30650, 30650, 30650, 30661, 30661, 30661, 30673, 30673, 30673, 30687, 30687, 30687, 30698, 30698, 30698, 30711, 30711, 30711,
-    30725, 30725, 30725, 30735, 30735, 30735, 30750, 30750, 30750, 30757, 30757, 30757, 30762, 30762, 30762, 30772, 30772, 30772, 30781, 30781, 30781, 30796, 30796, 30796,
-    30814, 30814, 30814, 30825, 30825, 30825, 30833, 30833, 30833, 30841, 30841, 30841, 30863, 30863, 30863, 30870, 30870, 30870, 30876, 30876, 30876, 6378, 6378, 6378,
-    30883, 30883, 30883, 30898, 30898, 30898, 30918, 30918, 30918, 30923, 30923, 30923, 30936, 30936, 30936, 30943, 30943, 30943, 30955, 30955, 30955, 30967, 30967, 30967,
-    30979, 30979, 30979, 30987, 30987, 30987, 30995, 30995, 30995, 31001, 31001, 31001, 31006, 31006, 31006, 31016, 31016, 31016, 31022, 31022, 31022, 31030, 31030, 31030,
-    31065, 31065, 31075, 31079, 31079, 31079, 31099, 31099, 31099, 31128, 31128, 31128, 31148, 31148, 31148, 31169, 31169, 31169, 31178, 31178, 31178, 31199, 31199, 31199,
-    31208, 31208, 31208, 31248, 31248, 31248, 31266, 31266, 31266, 31284, 31284, 31284, 31293, 31293, 31293, 31297, 31297, 31297, 31305, 31305, 31305, 31310, 31310, 31310,
-    31378, 31378, 31378, 31453, 31453, 31453, 31494, 31494, 31494, 31571, 31571, 31571, 31638, 31638, 31638, 31688, 31688, 31688, 31729, 31729, 31729, 31742, 31742, 31742,
-    31766, 31766, 31766, 31813, 31813, 31813, 31847, 31847, 31847, 31875, 31875, 31875, 31889, 31889, 31889, 31917, 31917, 31917, 31929, 31929, 31929, 31969, 31969, 31969,
-    32018, 32018, 32018, 32035, 32035, 32035, 32091, 32091, 32091, 32104, 32104, 32104, 32118, 32118, 32118, 2487, 2487, 2487, 32135, 32135, 32135, 32141, 32141, 32141,
-    32146, 32146, 32146, 32159, 32159, 32159, 32172, 32172, 32172,
+    144, 161, 161, 175, 175, 175, 186, 186, 186, 201, 201, 201, 210, 210, 210, 219, 219, 219, 229, 229, 229, 239, 239, 239,
+    251, 251, 251, 275, 275, 275, 293, 293, 293, 312, 312, 312, 331, 331, 331, 343, 343, 343, 357, 357, 357, 365, 365, 365,
+    380, 380, 380, 416, 416, 416, 428, 428, 428, 438, 438, 438, 463, 463, 463, 470, 470, 470, 484, 484, 484, 503, 503, 503,
+    511, 511, 511, 517, 517, 517, 527, 527, 527, 560, 560, 560, 573, 573, 573, 624, 624, 624, 629, 629, 629, 643, 643, 643,
+    647, 647, 647, 653, 653, 653, 658, 658, 682, 692, 692, 713, 720, 720, 720, 734, 734, 734, 758, 758, 758, 775, 775, 775,
+    793, 793, 793, 805, 805, 805, 818, 818, 818, 847, 847, 847, 860, 860, 860, 876, 876, 876, 894, 894, 894, 919, 919, 919,
+    937, 937, 937, 962, 962, 962, 981, 981, 981, 999, 999, 999, 1025, 1025, 1025, 1044, 1044, 1044, 1062, 1062, 1062, 1083, 1083, 1083,
+    1105, 1105, 1105, 1112, 1148, 1148, 1169, 1203, 1203, 1219, 1219, 1219, 1223, 1223, 1223, 1230, 1230, 1230, 1242, 1242, 1242, 1248, 1248, 1248,
+    1256, 1256, 1256, 1263, 1263, 1263, 1274, 1274, 1274, 1282, 1282, 1282, 1290, 1290, 1290, 1297, 1297, 1297, 1310, 1330, 1340, 1346, 1346, 1346,
+    1353, 1353, 1353, 1362, 1362, 1362, 1377, 1377, 1377, 1386, 1386, 1386, 1398, 1398, 1398, 1406, 1406, 1420, 1432, 1432, 1446, 1458, 1458, 1458,
+    1487, 1487, 1487, 1513, 1513, 1513, 1535, 1535, 1535, 1551, 1551, 1551, 1566, 1566, 1566, 1577, 1577, 1577, 1587, 1587, 1587, 1596, 1596, 1596,
+    1607, 1607, 1607, 1649, 1649, 1649, 1659, 1659, 1659, 1694, 1694, 1694, 1725, 1725, 1725, 1770, 1770, 1770, 1792, 1792, 1792, 1817, 1817, 1817,
+    1824, 1824, 1843, 1851, 1851, 1851, 1869, 1869, 1869, 1880, 1880, 1880, 1885, 1885, 1885, 1899, 1899, 1899, 1907, 1907, 1907, 1917, 1917, 1937,
+    1948, 1948, 1948, 1968, 1968, 1968, 1979, 1979, 1979, 2003, 2018, 2031, 2040, 2040, 2040, 2064, 2085, 2099, 2109, 2109, 2109, 2136, 2136, 2136,
+    2147, 2147, 2147, 2158, 2158, 2158, 2177, 2177, 2177, 2188, 2188, 2188, 2197, 2197, 2197, 2201, 2201, 2201, 2205, 2205, 2205, 2211, 2211, 2211,
+    2226, 2226, 2226, 2233, 2233, 2233, 2259, 2259, 2259, 2300, 2300, 2300, 2315, 2315, 2315, 2326, 2326, 2326, 2372, 2372, 2372, 2429, 2429, 2429,
+    2475, 2475, 2475, 2485, 2485, 2485, 2528, 2528, 2528, 2544, 2544, 2544, 2555, 2555, 2555, 2569, 2569, 2569, 2585, 2585, 2585, 2592, 2592, 2592,
+    2596, 2596, 2596, 2603, 2603, 2603, 2620, 2620, 2620, 2628, 2628, 2628, 2638, 2638, 2653, 2663, 2663, 2663, 2712, 2712, 2712, 2771, 2771, 2771,
+    2843, 2843, 2843, 2877, 2877, 2877, 2920, 2920, 2920, 2974, 2974, 2974, 3026, 3026, 3026, 3070, 3070, 3070, 3099, 3099, 3099, 3139, 3139, 3139,
+    3177, 3177, 3177, 3215, 3215, 3215, 3243, 3243, 3243, 3286, 3286, 3286, 3318, 3318, 3318, 3359, 3359, 3359, 3402, 3402, 3402, 3456, 3456, 3456,
+    3508, 3508, 3508, 3533, 3533, 3533, 3558, 3558, 3558, 3591, 3591, 3591, 3617, 3617, 3617, 3661, 3661, 3661, 3700, 3700, 3700, 1398, 1398, 1398,
+    3712, 3712, 3712, 3720, 3720, 3720, 3727, 3727, 3727, 3735, 3735, 3735, 3743, 3743, 3743, 3750, 3750, 3750, 3757, 3757, 3757, 3766, 3766, 3766,
+    3780, 3780, 3780, 3784, 3784, 3784, 3793, 3793, 3793, 3803, 3803, 3803, 3814, 3814, 3814, 3823, 3823, 3823, 3854, 3854, 3854, 3885, 3885, 3885,
+    3891, 3891, 3891, 3905, 3905, 3905, 3928, 3928, 3928, 3943, 3943, 3943, 3960, 3960, 3960, 3976, 3976, 3976, 3992, 3992, 3992, 3998, 3998, 3998,
+    4022, 4022, 4022, 4030, 4030, 4030, 4036, 4036, 4036, 4041, 4041, 4041, 4041, 4041, 4041, 4046, 4046, 4046, 4051, 4051, 4051, 4057, 4057, 4057,
+    4062, 4062, 4062, 4071, 4071, 4071, 4046, 4046, 4046, 4076, 4076, 4076, 4083, 4083, 4083, 4090, 4090, 4090, 4051, 4051, 4051, 4097, 4097, 4097,
+    4104, 4104, 4104, 4109, 4109, 4109, 4116, 4116, 4116, 4122, 4122, 4122, 4128, 4128, 4128, 4137, 4137, 4137, 4152, 4152, 4152, 4171, 4171, 4171,
+    4184, 4184, 4184, 4200, 4200, 4200, 4217, 4217, 4217, 4225, 4225, 4225, 4234, 4234, 4234, 4247, 4247, 4247, 4258, 4258, 4258, 4267, 4267, 4267,
+    4277, 4277, 4277, 4287, 4287, 4287, 4303, 4303, 4303, 4323, 4323, 4323, 4347, 4347, 4347, 4355, 4355, 4355, 4367, 4367, 4367, 4374, 4374, 4374,
+    4388, 4388, 4388, 4399, 4399, 4399, 4406, 4406, 4406, 4419, 4419, 4419, 4430, 4430, 4430, 4436, 4436, 4436, 4440, 4440, 4440, 4454, 4454, 4454,
+    4461, 4461, 4461, 4479, 4479, 4479, 4490, 4490, 4490, 2596, 2596, 2596, 4498, 4498, 4498, 4502, 4502, 4502, 4521, 4521, 4521, 4540, 4540, 4540,
+    4557, 4557, 4557, 4576, 4576, 4576, 4580, 4580, 4580, 4600, 4600, 4600, 4611, 4611, 4611, 4622, 4622, 4622, 4633, 4633, 4633, 4646, 4646, 4646,
+    4656, 4656, 4656, 4668, 4668, 4668, 4684, 4684, 4684, 4702, 4702, 4702, 4724, 4724, 4724, 4747, 4747, 4747, 4765, 4765, 4765, 4772, 4772, 4772,
+    4789, 4789, 4789, 4797, 4797, 4797, 4814, 4814, 4814, 4842, 4842, 4842, 4876, 4876, 4876, 4895, 4895, 4895, 4912, 4912, 4912, 4931, 4931, 4931,
+    4895, 4895, 4895, 4942, 4942, 4942, 4958, 4958, 4958, 4975, 4975, 4975, 4991, 4991, 4991, 5007, 5007, 5007, 5024, 5024, 5024, 5040, 5040, 5040,
+    5045, 5045, 5045, 5067, 5067, 5067, 5094, 5094, 5094, 5104, 5104, 5104, 5108, 5108, 5108, 5121, 5121, 5121, 5140, 5140, 5140, 5155, 5155, 5155,
+    5168, 5168, 5168, 5179, 5179, 5179, 5183, 5183, 5183, 5196, 5196, 5196, 5216, 5216, 5216, 5222, 5222, 5222, 5228, 5228, 5228, 5235, 5235, 5235,
+    5240, 5240, 5240, 5259, 5259, 5259, 5269, 5269, 5269, 5280, 5280, 5280, 5287, 5287, 5287, 5294, 5294, 5294, 5305, 5305, 5305, 5313, 5313, 5313,
+    5327, 5327, 5327, 5342, 5342, 5342, 5358, 5358, 5358, 5368, 5368, 5368, 5382, 5382, 5382, 5402, 5402, 5402, 5415, 5415, 5415, 5440, 5440, 5440,
+    5461, 5461, 5461, 5468, 5468, 5468, 5484, 5484, 5484, 5496, 5496, 5496, 5503, 5503, 5503, 5514, 5514, 5514, 5532, 5532, 5532, 5546, 5546, 5546,
+    5554, 5554, 5554, 5559, 5559, 5559, 5566, 5566, 5566, 5581, 5581, 5581, 5596, 5596, 5596, 2226, 2226, 2226, 5618, 5618, 5618, 5631, 5631, 5631,
+    5640, 5640, 5640, 5644, 5644, 5644, 5658, 5658, 5658, 5675, 5675, 5675, 5680, 5680, 5680, 5684, 5684, 5684, 5697, 5697, 5697, 5716, 5716, 5716,
+    5725, 5725, 5725, 5769, 5769, 5769, 5800, 5800, 5800, 5836, 5836, 5836, 5872, 5872, 5872, 5905, 5905, 5905, 5938, 5938, 5938, 5957, 5957, 5957,
+    5976, 5976, 5976, 6000, 6000, 6000, 6031, 6031, 6031, 6057, 6057, 6057, 6085, 6085, 6085, 6122, 6122, 6122, 6138, 6138, 6138, 6159, 6159, 6159,
+    6187, 6187, 6187, 6210, 6210, 6210, 6236, 6236, 6236, 6258, 6258, 6258, 6281, 6281, 6281, 6306, 6306, 6306, 6340, 6340, 6340, 6365, 6365, 6365,
+    1263, 1263, 1263, 6387, 6387, 6387, 6395, 6395, 6395, 6403, 6403, 6403, 6421, 6421, 6421, 6428, 6428, 6428, 6437, 6437, 6437, 6446, 6446, 6446,
+    6452, 6452, 6452, 6460, 6460, 6460, 6468, 6468, 6468, 6481, 6481, 6481, 6491, 6491, 6491, 6508, 6508, 6508, 6516, 6516, 6516, 6524, 6524, 6524,
+    6563, 6563, 6563, 6597, 6597, 6597, 6605, 6605, 6605, 6647, 6647, 6647, 6694, 6694, 6694, 6733, 6733, 6733, 6765, 6765, 6765, 6775, 6775, 6775,
+    6805, 6805, 6805, 6814, 6814, 6814, 6827, 6827, 6827, 6851, 6851, 6851, 6864, 6864, 6864, 6876, 6876, 6876, 6891, 6891, 6891, 6928, 6928, 6928,
+    6944, 6944, 6944, 6981, 6981, 6981, 6998, 6998, 6998, 7010, 7010, 7010, 7048, 7048, 7048, 7094, 7094, 7094, 7136, 7136, 7136, 7178, 7178, 7178,
+    7208, 7208, 7208, 7242, 7242, 7242, 7251, 7251, 7251, 7260, 7260, 7260, 7286, 7286, 7286, 7303, 7303, 7303, 7327, 7327, 7327, 7355, 7355, 7355,
+    7362, 7362, 7362, 7373, 7373, 7373, 7388, 7388, 7388, 682, 682, 682, 7404, 7404, 7404, 7412, 7412, 7412, 7426, 7426, 7426, 7435, 7435, 7435,
+    7452, 7452, 7452, 7474, 7474, 7474, 7485, 7485, 7485, 7504, 7504, 7504, 7525, 7525, 7525, 7538, 7538, 7538, 7554, 7554, 7554, 7568, 7568, 7568,
+    7580, 7580, 7580, 7595, 7595, 7595, 7608, 7608, 7608, 7629, 7629, 7629, 7639, 7639, 7639, 7649, 7649, 7649, 7691, 7691, 7691, 7716, 7716, 7716,
+    7728, 7728, 7728, 7740, 7740, 7740, 7754, 7754, 7754, 7768, 7768, 7768, 7780, 7780, 7780, 7800, 7800, 7800, 7867, 7867, 7867, 7911, 7911, 7911,
+    7949, 7949, 7949, 7998, 7998, 7998, 8054, 8054, 8054, 8113, 8113, 8113, 8172, 8172, 8172, 8210, 8210, 8210, 8218, 8218, 8218, 8224, 8224, 8224,
+    5280, 5280, 5280, 8237, 8237, 8237, 8245, 8245, 8245, 8258, 8258, 8258, 8264, 8264, 8264, 8274, 8274, 8274, 8300, 8300, 8300, 8312, 8312, 8312,
+    8330, 8330, 8330, 8346, 8346, 8346, 8373, 8373, 8373, 8383, 8383, 8383, 8404, 8404, 8404, 8413, 8413, 8413, 8427, 8427, 8427, 8437, 8437, 8437,
+    8447, 8447, 8447, 8461, 8461, 8461, 8471, 8471, 8471, 8485, 8485, 8485, 8504, 8504, 8504, 8519, 8519, 8519, 8532, 8532, 8532, 8543, 8543, 8543,
+    8569, 8569, 8569, 8589, 8589, 8589, 8607, 8607, 8607, 8616, 8616, 8616, 201, 201, 201, 8633, 8633, 8633, 8649, 8649, 8649, 8654, 8654, 8654,
+    8667, 8667, 8667, 8687, 8687, 8687, 8699, 8699, 8699, 8708, 8708, 8708, 8722, 8722, 8722, 8729, 8729, 8729, 8737, 8737, 8737, 8780, 8780, 8780,
+    8798, 8798, 8798, 643, 643, 643, 8814, 8814, 8814, 8827, 8827, 8827, 8841, 8841, 8841, 8849, 8849, 8849, 8649, 8649, 8649, 8853, 8853, 8853,
+    8862, 8862, 8862, 8868, 8868, 8868, 1263, 1263, 1263, 8874, 8874, 8874, 8917, 8917, 8917, 8931, 8931, 8931, 8942, 8942, 8942, 8962, 8962, 8962,
+    8972, 8972, 8972, 8984, 8984, 8984, 8995, 8995, 8995, 9006, 9006, 9006, 9012, 9012, 9012, 9024, 9024, 9024, 9041, 9041, 9041, 9058, 9058, 9058,
+    9072, 9072, 9072, 9086, 9086, 9086, 9098, 9111, 9111, 9119, 9119, 9119, 9130, 9130, 9130, 9141, 9141, 9141, 9179, 9179, 9179, 9212, 9212, 9212,
+    9229, 9229, 9229, 9246, 9246, 9246, 9263, 9263, 9263, 9268, 9268, 9268, 9289, 9289, 9289, 9300, 9300, 9300, 9340, 9340, 9340, 9375, 9375, 9375,
+    9425, 9425, 9425, 9459, 9459, 9459, 9496, 9496, 9496, 9539, 9539, 9539, 9565, 9565, 9565, 9571, 9571, 9571, 9579, 9579, 9579, 9613, 9613, 9613,
+    9649, 9649, 9649, 9670, 9670, 9670, 9689, 9689, 9689, 9709, 9709, 9709, 9715, 9715, 9715, 9732, 9732, 9732, 9749, 9749, 9749, 9758, 9758, 9758,
+    9782, 9782, 9782, 9805, 9805, 9805, 9828, 9828, 9828, 9871, 9871, 9871, 9885, 9885, 9885, 9916, 9916, 9916, 9940, 9940, 9940, 9964, 9964, 9964,
+    9971, 9971, 9971, 9983, 9983, 9983, 10001, 10001, 10001, 10021, 10021, 10021, 10037, 10037, 10037, 10063, 10063, 10063, 10072, 10072, 10072, 10102, 10102, 10102,
+    10179, 10179, 10179, 10224, 10224, 10224, 10264, 10264, 10264, 10269, 10288, 10288, 10300, 10328, 10328, 10343, 10343, 10343, 10368, 10415, 10447, 10471, 10517, 10548,
+    10569, 10569, 10569, 10578, 10578, 10578, 10586, 10586, 10586, 10610, 10610, 10610, 10622, 10622, 10622, 10632, 10632, 10632, 10646, 10657, 10657, 10661, 10671, 10671,
+    10674, 10674, 10674, 10682, 10682, 10682, 10688, 10688, 10688, 10692, 10692, 10692, 10708, 10708, 10708, 10753, 10753, 10753, 10769, 10769, 10769, 10815, 10815, 10815,
+    10858, 10858, 10858, 10900, 10900, 10900, 10948, 10948, 10948, 10993, 10993, 10993, 11039, 11058, 11058, 11066, 653, 653, 11079, 11079, 11079, 11087, 11087, 11087,
+    11095, 11117, 11117, 11126, 11126, 11126, 11134, 11134, 11134, 11142, 11142, 11142, 11149, 11171, 11171, 11178, 11178, 11178, 11184, 11201, 11201, 11209, 11225, 11225,
+    11231, 11246, 11246, 11255, 11255, 11255, 8722, 8722, 8722, 11262, 11262, 11262, 11270, 11270, 11270, 11278, 11278, 11278, 11286, 11286, 11286, 11293, 11313, 11313,
+    11319, 11319, 11319, 11326, 11326, 11326, 11333, 11333, 11333, 11343, 11343, 11343, 11351, 11351, 11351, 11357, 11370, 11370, 11379, 11379, 11379, 11385, 11385, 11385,
+    11126, 11126, 11126, 11395, 11395, 11395, 11403, 11403, 11403, 11413, 11413, 11413, 11420, 11436, 11436, 11448, 11448, 11448, 11454, 11454, 11454, 11465, 11465, 11465,
+    11474, 11474, 11474, 11487, 11351, 11351, 11499, 11499, 11499, 11506, 11506, 11506, 11516, 11516, 11516, 11527, 11527, 11527, 11539, 11539, 11539, 11579, 11579, 11579,
+    11613, 11613, 11613, 11645, 11645, 11645, 11677, 11677, 11677, 11695, 11695, 11695, 11704, 11704, 11704, 11711, 11711, 11711, 11728, 11728, 11728, 11746, 11746, 11746,
+    11751, 11751, 11751, 11763, 11763, 11763, 11769, 11769, 11769, 11782, 11782, 11782, 11793, 11793, 11793, 11815, 11815, 11815, 11836, 11836, 11836, 11857, 11857, 11857,
+    11889, 11889, 11889, 11926, 11926, 11926, 11981, 11981, 11981, 12029, 12029, 12029, 12081, 12081, 12081, 12128, 12128, 12128, 12173, 12173, 12173, 12190, 12190, 12190,
+    12238, 12238, 12238, 12248, 12248, 12248, 12256, 12256, 12256, 12261, 12261, 12261, 12281, 12281, 12281, 12287, 12287, 12287, 12306, 12306, 12306, 7639, 7639, 7639,
+    12315, 12315, 12315, 12329, 12329, 12329, 12347, 12347, 12347, 4479, 4479, 4479, 12359, 12359, 12359, 12366, 12366, 12366, 12378, 12403, 12403, 12420, 12420, 12420,
+    12434, 12434, 12434, 12441, 12441, 12441, 12449, 12449, 12449, 12458, 12458, 12458, 12467, 12467, 12467, 12476, 12476, 12476, 12485, 12485, 12485, 12493, 12493, 12493,
+    12498, 12498, 12498, 12511, 12511, 12511, 12523, 12523, 12523, 12530, 12530, 12530, 12538, 12538, 12538, 12556, 12556, 12556, 12571, 12571, 12571, 12584, 12609, 12609,
+    12623, 12623, 12623, 12638, 12666, 12666, 12683, 12683, 12683, 12693, 12693, 12693, 12710, 12710, 12710, 12721, 12721, 12721, 12731, 12731, 12731, 12735, 12735, 12735,
+    12741, 12753, 12753, 12759, 12759, 12759, 12766, 12766, 12766, 12782, 12782, 12782, 12795, 12795, 12795, 12731, 12731, 12731, 6421, 6421, 6421, 12807, 12807, 12807,
+    12813, 12813, 12813, 12831, 12831, 12831, 12839, 12839, 12839, 12844, 12844, 12844, 12848, 12898, 12933, 12961, 13018, 13018, 13040, 13082, 13117, 13145, 13145, 13145,
+    13157, 13157, 13157, 13170, 13170, 13170, 13177, 13177, 13177, 11171, 11171, 11171, 13184, 13184, 13184, 13191, 13191, 13191, 13204, 13204, 13204, 13213, 13213, 13213,
+    13224, 13224, 13224, 13239, 13239, 13239, 13250, 13250, 13250, 13262, 13262, 13262, 13279, 13279, 13279, 13279, 13279, 13279, 13290, 13290, 13290, 13339, 13339, 13339,
+    13380, 13380, 13380, 13433, 13433, 13433, 13441, 13441, 13441, 13451, 13451, 13451, 13470, 13470, 13470, 13488, 13488, 13488, 13507, 13507, 13507, 13522, 13522, 13522,
+    13540, 13540, 13540, 13557, 13557, 13557, 13575, 13575, 13575, 13602, 13602, 13602, 13612, 13612, 13612, 13628, 13628, 13628, 13635, 13635, 13635, 13675, 13675, 13675,
+    13684, 13684, 13684, 13706, 13706, 13706, 13722, 13722, 13722, 13737, 13737, 13737, 13779, 13779, 13779, 13824, 13824, 13824, 13862, 13862, 13862, 13870, 13870, 13870,
+    13880, 13880, 13880, 13935, 13935, 13935, 13965, 13965, 13965, 13980, 13980, 13980, 13995, 13995, 13995, 14015, 14015, 14015, 14033, 14033, 14033, 14059, 14059, 14059,
+    14071, 14071, 14071, 14097, 14097, 14097, 14109, 14109, 14109, 14152, 14152, 14152, 14204, 14204, 14204, 14236, 14236, 14236, 14258, 14258, 14258, 14293, 14293, 14293,
+    14311, 14311, 14311, 14327, 14327, 14327, 14370, 14370, 14370, 14414, 14414, 14414, 14431, 14431, 14431, 14438, 51, 51, 14461, 14486, 14486, 14500, 14530, 14530,
+    14546, 14546, 14546, 1263, 1263, 1263, 14563, 14563, 14563, 4789, 4789, 4789, 14571, 14571, 14571, 14579, 14579, 14579, 14591, 14591, 14591, 14608, 14608, 14608,
+    14617, 14646, 14646, 14657, 14657, 14657, 14661, 14687, 14687, 14702, 14702, 14702, 14709, 14709, 14709, 14717, 14717, 14717, 14727, 14727, 14727, 14738, 14738, 14738,
+    14748, 14748, 14748, 14768, 14768, 14768, 14785, 14785, 14785, 14802, 14802, 14802, 14821, 14821, 14821, 14830, 14830, 14830, 14846, 14846, 14846, 14855, 14855, 14855,
+    14863, 14863, 14863, 14872, 14872, 14884, 1242, 1242, 1242, 14889, 14889, 14889, 14948, 14948, 14948, 14958, 14958, 14958, 1290, 1290, 1290, 14976, 14976, 14976,
+    15006, 15006, 15006, 15020, 15020, 15020, 15033, 15033, 15033, 15043, 15043, 15043, 11343, 11343, 11343, 15055, 15055, 15055, 15076, 15090, 15090, 15096, 15096, 15096,
+    15104, 15104, 15104, 15127, 15127, 15127, 15140, 15140, 15140, 15162, 15162, 15162, 15176, 15176, 15176, 15192, 15192, 15192, 15201, 15201, 15201, 15214, 15214, 15214,
+    15228, 15228, 15228, 15246, 15246, 15246, 15255, 15255, 15255, 15263, 15263, 15263, 15306, 15306, 15306, 15347, 15347, 15347, 15393, 15393, 15393, 15410, 15410, 15410,
+    15415, 15415, 15415, 15471, 15471, 15471, 15501, 15501, 15501, 15506, 15506, 15506, 15550, 15550, 15550, 15599, 15599, 15599, 15640, 15640, 15640, 15653, 15653, 15653,
+    15695, 15695, 15695, 15726, 15726, 15726, 15746, 15746, 15746, 15794, 15794, 15794, 15811, 15811, 15811, 15834, 15834, 15834, 15861, 15861, 15861, 15892, 15892, 15892,
+    15940, 15940, 15940, 15988, 15988, 15988, 16034, 16034, 16034, 16090, 16090, 16090, 16095, 16095, 16095, 16126, 16126, 16126, 16151, 16151, 16151, 16182, 16182, 16182,
+    16213, 16213, 16213, 16224, 16224, 16224, 16252, 16252, 16252, 16307, 16307, 16307, 16347, 16347, 16347, 16376, 16376, 16376, 16416, 16416, 16416, 16474, 16474, 16474,
+    16518, 16518, 16518, 16557, 16557, 16557, 16591, 16591, 16591, 16647, 16647, 16647, 16672, 16672, 16672, 16718, 16718, 16718, 16762, 16762, 16762, 16799, 16799, 16799,
+    16861, 16861, 16861, 16917, 16917, 16917, 16946, 16946, 16946, 16994, 16994, 16994, 17047, 17047, 17047, 17083, 17083, 17083, 17134, 17134, 17134, 17170, 17170, 17170,
+    2843, 2843, 2843, 17216, 17216, 17216, 17235, 17235, 17235, 17261, 17261, 17261, 17305, 17305, 17305, 17340, 17340, 17340, 17377, 17377, 17377, 17411, 17411, 17411,
+    17438, 17438, 17438, 17483, 17483, 17483, 17517, 17517, 17517, 17561, 17561, 17561, 17606, 17606, 17606, 17637, 17637, 17637, 17666, 17666, 17666, 17705, 17705, 17705,
+    17730, 17730, 17730, 17753, 17753, 17753, 17778, 17778, 17778, 17811, 17811, 17811, 17855, 17855, 17855, 17895, 17895, 17895, 17927, 17927, 17927, 17961, 17961, 17961,
+    17993, 17993, 17993, 18024, 18024, 18024, 18061, 18061, 18061, 18110, 18110, 18110, 18156, 18156, 18156, 18184, 18184, 18184, 18217, 18217, 18217, 18254, 18254, 18254,
+    18300, 18300, 18300, 18329, 18329, 18329, 18359, 18359, 18359, 18391, 18391, 18391, 18422, 18422, 18422, 18468, 18468, 18468, 18487, 18487, 18487, 18533, 18533, 18533,
+    18563, 18563, 18563, 18606, 18606, 18606, 18630, 18630, 18630, 18654, 18654, 18654, 18689, 18689, 18689, 18732, 18732, 18732, 18771, 18771, 18771, 18808, 18808, 18808,
+    18834, 18834, 18834, 18858, 18858, 18858, 18902, 18902, 18902, 18956, 18956, 18956, 19006, 19006, 19006, 19028, 19028, 19028, 19069, 19069, 19069, 19128, 19128, 19128,
+    19171, 19171, 19171, 19194, 19194, 19194, 19240, 19240, 19240, 19270, 19270, 19270, 19290, 19290, 19290, 19328, 19328, 19328, 19368, 19368, 19368, 19415, 19415, 19415,
+    19441, 19441, 19441, 19475, 19475, 19475, 19485, 19485, 19485, 19516, 19516, 19516, 19541, 19541, 19541, 19567, 19567, 19567, 19596, 19596, 19596, 19621, 19621, 19621,
+    19645, 19645, 19645, 19671, 19671, 19671, 19694, 19694, 19694, 19743, 19743, 19743, 19781, 19781, 19781, 19835, 19835, 19835, 19887, 19887, 19887, 19920, 19920, 19920,
+    19944, 19944, 19944, 19978, 19978, 19978, 20023, 20023, 20023, 20056, 20056, 20056, 20087, 20087, 20087, 20119, 20119, 20119, 20129, 20129, 20129, 20176, 20176, 20176,
+    20225, 20225, 20225, 20260, 20260, 20260, 20268, 20268, 20268, 20303, 20303, 20303, 20328, 20328, 20328, 20359, 20359, 20359, 20443, 20443, 20443, 20487, 20487, 20487,
+    20544, 20544, 20544, 20581, 20581, 20581, 20626, 20626, 20626, 20655, 20655, 20655, 20678, 20678, 20678, 20720, 20720, 20720, 20750, 20750, 20750, 20795, 20795, 20795,
+    20834, 20834, 20834, 20869, 20869, 20869, 20900, 20900, 20900, 20933, 20933, 20933, 20958, 20958, 20958, 20966, 20966, 20966, 7404, 7404, 7404, 21005, 21005, 21005,
+    21045, 21045, 21045, 21078, 21078, 21078, 21118, 21118, 21118, 21161, 21161, 21161, 21185, 21185, 21185, 21232, 21232, 21232, 21294, 21294, 21294, 21349, 21349, 21349,
+    21405, 21405, 21405, 21452, 21452, 21452, 21474, 21474, 21474, 21533, 21533, 21533, 21564, 21564, 21564, 21582, 21582, 21582, 21608, 21608, 21608, 21654, 21654, 21654,
+    21714, 21714, 21714, 21747, 21747, 21747, 21782, 21782, 21782, 21809, 21809, 21809, 21832, 21832, 21832, 21861, 21861, 21861, 21879, 21879, 21879, 21889, 21889, 21889,
+    21915, 21915, 21915, 21953, 21953, 21953, 21974, 21974, 21974, 22012, 22012, 22012, 22018, 22018, 22018, 22052, 22052, 22052, 22071, 22071, 22071, 22105, 22105, 22105,
+    22147, 22147, 22147, 22168, 22168, 22168, 22199, 22199, 22199, 22230, 22230, 22230, 22258, 22258, 22258, 22285, 22285, 22285, 22294, 22294, 22294, 22368, 22368, 22368,
+    22374, 22374, 22374, 22382, 22382, 22382, 22402, 22402, 22402, 22430, 22430, 22430, 15033, 15033, 15033, 22472, 22472, 22472, 22485, 22485, 22485, 22517, 22517, 22517,
+    22531, 22531, 22531, 22556, 22556, 22556, 22595, 22595, 22595, 22645, 22645, 22645, 22658, 22658, 22658, 22703, 22703, 22703, 22745, 22745, 22745, 22790, 22790, 22790,
+    22820, 22820, 22820, 22845, 22845, 22845, 22863, 22863, 22863, 22882, 22882, 22882, 22903, 22903, 22903, 22924, 22924, 22924, 22961, 22961, 22961, 22982, 22982, 22982,
+    23030, 23030, 23030, 23075, 23075, 23075, 23107, 23107, 23107, 23135, 23135, 23135, 23160, 23160, 23160, 23173, 23173, 23173, 23216, 23216, 23216, 23243, 23243, 23243,
+    23263, 23263, 23263, 23286, 23286, 23286, 23300, 23300, 23300, 23354, 23354, 23354, 23409, 23409, 23409, 23468, 23468, 23468, 23512, 23512, 23512, 23561, 23561, 23561,
+    23610, 23610, 23610, 23656, 23656, 23656, 23710, 23710, 23710, 23765, 23765, 23765, 23791, 23791, 23791, 23798, 23798, 23798, 23839, 23839, 23839, 23848, 23848, 23848,
+    23868, 23868, 23868, 23895, 23895, 23895, 23934, 23934, 23934, 23958, 23958, 23958, 24001, 24001, 24001, 24011, 24011, 24011, 24037, 24037, 24037, 24098, 24098, 24098,
+    24142, 24142, 24142, 24178, 24178, 24178, 24224, 24224, 24224, 24265, 24265, 24265, 24307, 24307, 24307, 24344, 24344, 24344, 24382, 24382, 24382, 24417, 24417, 24417,
+    24462, 24462, 24462, 24533, 24533, 24533, 24595, 24595, 24595, 24664, 24664, 24664, 24730, 24730, 24730, 24755, 24755, 24755, 24777, 24777, 24777, 24784, 24784, 24784,
+    24802, 24802, 24802, 24817, 24817, 24817, 24857, 24857, 24857, 24909, 24909, 24909, 24963, 24963, 24963, 24977, 24977, 24977, 25000, 25000, 25000, 25045, 25045, 25045,
+    25079, 25079, 25079, 25120, 25120, 25120, 25155, 25155, 25155, 25177, 25177, 25177, 25201, 25201, 25201, 25220, 25220, 25220, 25233, 25233, 25233, 25271, 25271, 25271,
+    25295, 25295, 25295, 25330, 25330, 25330, 25367, 25367, 25367, 25414, 25414, 25414, 25453, 25453, 25453, 25483, 25483, 25483, 25530, 25530, 25530, 25560, 25560, 25560,
+    25590, 25590, 25590, 25622, 25622, 25622, 25641, 25641, 25641, 25677, 25677, 25677, 25701, 25701, 25701, 25737, 25737, 25737, 25758, 25758, 25758, 25789, 25789, 25789,
+    25821, 25821, 25821, 25861, 25861, 25861, 25891, 25891, 25891, 25934, 25934, 25934, 25969, 25969, 25969, 26012, 26012, 26012, 26021, 26021, 26021, 26072, 26072, 26072,
+    26109, 26109, 26109, 26118, 26118, 26118, 26144, 26144, 26144, 26166, 26166, 26166, 26203, 26203, 26203, 26253, 26253, 26253, 26297, 26297, 26297, 26319, 26319, 26319,
+    26359, 26359, 26359, 26391, 26391, 26391, 26423, 26423, 26423, 26454, 26454, 26454, 26462, 26462, 26462, 26470, 26470, 26470, 26516, 26516, 26516, 26531, 26531, 26531,
+    26576, 26576, 26576, 26628, 26628, 26628, 26674, 26674, 26674, 26725, 26725, 26725, 26781, 26781, 26781, 26803, 26803, 26803, 26825, 26825, 26825, 26848, 26848, 26848,
+    26897, 26897, 26897, 26937, 26937, 26937, 26970, 26970, 26970, 26977, 26977, 26977, 27014, 27014, 27014, 27051, 27051, 27051, 27092, 27092, 27092, 27128, 27128, 27128,
+    27160, 27160, 27160, 27212, 27212, 27212, 27250, 27250, 27250, 27271, 27271, 27271, 27295, 27295, 27295, 27319, 27319, 27319, 27362, 27362, 27362, 27388, 27388, 27388,
+    27420, 27420, 27420, 27465, 27465, 27465, 27487, 27487, 27487, 27510, 27510, 27510, 5640, 5640, 5640, 27527, 27527, 27527, 27563, 27563, 27563, 1297, 1297, 1297,
+    27583, 27583, 27583, 27607, 27607, 27607, 27622, 27622, 27622, 27641, 27641, 27641, 27657, 27657, 27657, 27695, 27695, 27695, 27726, 27726, 27726, 27767, 27767, 27767,
+    27819, 27819, 27819, 5675, 5675, 5675, 27854, 27854, 27854, 27894, 27894, 27894, 27922, 27922, 27922, 27948, 27948, 27948, 27958, 27958, 27958, 27983, 27983, 27983,
+    27997, 27997, 27997, 28012, 28012, 28012, 28034, 28034, 28034, 28040, 28040, 28040, 28053, 28053, 28053, 28065, 28065, 28065, 28073, 28073, 28073, 28083, 28083, 28083,
+    28091, 28091, 28091, 6597, 6597, 6597, 28097, 28097, 28097, 28104, 28104, 28104, 28143, 28143, 28143, 28150, 28150, 28150, 28167, 28167, 28167, 28175, 28175, 28175,
+    28181, 28181, 28181, 28191, 28191, 28191, 28201, 28201, 28201, 28210, 28210, 28210, 28220, 28220, 28220, 28235, 28235, 28235, 28240, 28240, 28240, 28264, 28264, 28264,
+    28277, 28277, 28277, 28290, 28290, 28290, 28310, 28310, 28310, 28329, 28329, 28329, 28339, 28339, 28339, 28348, 28348, 28348, 4030, 4030, 4030, 28359, 28359, 28359,
+    4090, 4090, 4090, 28366, 28366, 28366, 28380, 28380, 28380, 28397, 28431, 28431, 28451, 28451, 28451, 28463, 28463, 28463, 28467, 28491, 28508, 28520, 28544, 28544,
+    28561, 28561, 28561, 28570, 28570, 28570, 28589, 28589, 28589, 28632, 28632, 28632, 28645, 28645, 28645, 28653, 28653, 28653, 28670, 28670, 28670, 28693, 28693, 28693,
+    28714, 28714, 28714, 28742, 28742, 28742, 28761, 28761, 28761, 28767, 28767, 28767, 28772, 28772, 28772, 28779, 28779, 28779, 28787, 28787, 28787, 28794, 28794, 28794,
+    28802, 28802, 28802, 28808, 28824, 28824, 28828, 28845, 28845, 28858, 28877, 28877, 28884, 28884, 28884, 28892, 28892, 28892, 28900, 28900, 28900, 28913, 28913, 28913,
+    28938, 28938, 28938, 28956, 28956, 28956, 28980, 28980, 28980, 28987, 28987, 28987, 28991, 28991, 28991, 28994, 28994, 28994, 29005, 29005, 29005, 29016, 29016, 29016,
+    29030, 29030, 29030, 29047, 29047, 29047, 29059, 29059, 29059, 29077, 29077, 29077, 29090, 29090, 29090, 29102, 29102, 29102, 29106, 29106, 29106, 29110, 29110, 29110,
+    29121, 29121, 29121, 29140, 29140, 29140, 29157, 29157, 29157, 29168, 29168, 29168, 29173, 29173, 29173, 29184, 29184, 29184, 29195, 29195, 29195, 29204, 29204, 29204,
+    29213, 29213, 29213, 29227, 29227, 29227, 1274, 1274, 1274, 29241, 29241, 29241, 29259, 29259, 29259, 29270, 29270, 29270, 29287, 29287, 29287, 29298, 29298, 29298,
+    29309, 29309, 29309, 29326, 29326, 29326, 26970, 26970, 26970, 29332, 29332, 29332, 29344, 29344, 29344, 29378, 29378, 29378, 29392, 29392, 29392, 29409, 29409, 29409,
+    29430, 29430, 29430, 29451, 29451, 29451, 29470, 29470, 29470, 29483, 29483, 29483, 29498, 29498, 29498, 29507, 29507, 29507, 29518, 29518, 29518, 29538, 29538, 29538,
+    29561, 29561, 29561, 29594, 29594, 29594, 29630, 29630, 29630, 29659, 29659, 29659, 29677, 29677, 29677, 29682, 29682, 29682, 29711, 29711, 29711, 29738, 29738, 29738,
+    1398, 1398, 1398, 29754, 29754, 29754, 29770, 29770, 29770, 29783, 29783, 29783, 29802, 29802, 29802, 29824, 29824, 29824, 13224, 13224, 13224, 29840, 29840, 29840,
+    29854, 29854, 29854, 29867, 29867, 29867, 29877, 29877, 29877, 29897, 29897, 29897, 29917, 29917, 29917, 29932, 29932, 29932, 29942, 29942, 29942, 29954, 29978, 29978,
+    29993, 29993, 29993, 30009, 30009, 30009, 30033, 30033, 30033, 30042, 30042, 30042, 30056, 30056, 30056, 30075, 30075, 30075, 3885, 3885, 3885, 30087, 30087, 30087,
+    30113, 30113, 30113, 30135, 30135, 30135, 30154, 30154, 30154, 30177, 30177, 30177, 30195, 30195, 30195, 229, 229, 229, 30204, 30204, 30204, 30230, 30230, 30230,
+    30249, 30249, 30249, 30263, 30263, 30263, 30277, 30277, 30277, 30288, 30288, 30288, 1880, 1880, 1880, 30303, 30303, 30303, 30318, 30318, 30318, 30345, 30345, 30345,
+    30370, 30370, 30370, 30388, 30388, 30388, 30410, 30410, 30410, 30432, 30432, 30432, 30442, 30442, 30442, 30460, 30460, 30460, 30488, 30488, 30488, 30512, 30512, 30512,
+    30538, 30538, 30538, 30550, 30550, 30550, 12530, 12530, 12530, 30568, 30568, 30568, 30586, 30586, 30586, 30606, 30606, 30606, 30630, 30630, 30630, 11333, 11333, 11333,
+    30645, 30645, 30645, 30663, 30663, 30663, 30673, 30673, 30673, 4406, 4406, 4406, 30686, 30686, 30686, 28761, 28761, 28761, 30704, 30704, 30704, 30716, 30716, 30716,
+    30736, 30736, 30736, 30757, 30757, 30757, 30787, 30787, 30787, 30809, 30809, 30809, 30836, 30836, 30836, 30861, 30861, 30861, 30883, 30883, 30883, 30899, 30899, 30899,
+    30920, 30920, 30920, 30940, 30940, 30940, 30960, 30960, 30960, 30967, 30967, 30967, 30979, 30979, 30979, 30997, 30997, 30997, 31017, 31035, 31035, 31044, 31044, 31044,
+    31059, 31059, 31059, 31076, 31076, 31076, 31085, 31085, 31085, 31102, 31102, 31102, 31113, 31113, 31113, 31133, 31133, 31133, 31144, 31144, 31144, 31161, 31161, 31161,
+    31177, 31177, 31177, 31190, 31190, 31190, 31216, 31216, 31216, 31236, 31236, 31236, 11448, 11448, 11448, 31257, 31257, 31257, 31276, 31276, 31276, 31290, 31290, 31290,
+    31306, 31306, 31306, 31317, 31317, 31317, 31328, 31328, 31328, 31342, 31342, 31342, 31355, 31355, 31355, 31361, 31361, 31361, 31368, 31368, 31368, 31377, 31377, 31377,
+    31397, 31397, 31397, 31409, 31409, 31409, 1274, 1274, 1274, 31428, 31428, 31428, 31476, 31476, 31476, 31491, 31491, 31491, 31506, 31506, 31506, 31510, 31510, 31510,
+    31514, 31514, 31514, 31518, 31518, 31518, 31532, 31532, 31532, 31544, 31544, 31544, 31563, 31563, 31563, 31578, 31578, 31578, 31599, 31599, 31599, 31624, 31624, 31624,
+    31646, 31646, 31646, 31660, 31660, 31660, 31677, 31677, 31677, 31690, 31690, 31690, 31706, 31706, 31706, 31744, 31744, 31744, 31759, 31759, 31759, 31795, 31795, 31795,
+    31820, 31820, 31820, 31842, 31842, 31842, 31867, 31867, 31867, 2592, 2592, 2592, 31872, 31872, 31872, 31895, 31895, 31895, 31907, 31907, 31907, 31920, 31920, 31920,
+    31939, 31939, 31939, 31959, 31959, 31959, 31971, 31971, 31971, 31991, 30075, 30075, 32010, 32010, 32010, 32037, 32037, 32037, 32050, 32050, 32050, 32067, 32067, 32067,
+    32078, 32078, 32078, 32094, 32094, 32094, 32102, 32102, 32102, 32110, 32110, 32110, 32127, 32127, 32127, 32142, 32142, 32142, 32168, 32168, 32168, 32182, 32182, 32182,
+    32189, 32189, 32189, 32221, 32221, 32221, 13433, 13433, 13433, 32230, 32230, 32230, 32260, 32260, 32260, 32280, 32280, 32280, 32314, 32314, 32314, 32319, 32319, 32319,
+    32329, 32329, 32329, 32339, 32339, 32339, 32345, 32345, 32345, 10674, 10674, 10674, 32364, 32364, 32364, 32370, 32370, 32370, 32379, 32379, 32379, 32390, 32390, 32390,
+    32402, 32402, 32402, 32416, 32416, 32416, 32427, 32427, 32427, 32440, 32440, 32440, 32454, 32454, 32454, 32464, 32464, 32464, 32479, 32479, 32479, 32486, 32486, 32486,
+    32491, 32491, 32491, 32501, 32501, 32501, 32510, 32510, 32510, 32525, 32525, 32525, 32543, 32543, 32543, 32554, 32554, 32554, 32562, 32562, 32562, 32570, 32570, 32570,
+    32592, 32592, 32592, 32599, 32599, 32599, 32605, 32605, 32605, 6446, 6446, 6446, 32612, 32612, 32612, 32627, 32627, 32627, 32647, 32647, 32647, 32652, 32652, 32652,
+    32665, 32665, 32665, 32672, 32672, 32672, 32684, 32684, 32684, 32696, 32696, 32696, 32708, 32708, 32708, 32716, 32716, 32716, 12753, 12753, 12753, 32724, 32724, 32724,
+    32729, 32729, 32729, 32739, 32739, 32739, 32745, 32745, 32745, 32753, 32753, 32753, 32788, 32788, 32798, 32802, 32802, 32802, 32822, 32822, 32822, 32851, 32851, 32851,
+    32871, 32871, 32871, 32892, 32892, 32892, 32901, 32901, 32901, 32922, 32922, 32922, 32931, 32931, 32931, 32971, 32971, 32971, 32989, 32989, 32989, 33007, 33007, 33007,
+    33016, 33016, 33016, 33020, 33020, 33020, 33028, 33028, 33028, 33033, 33033, 33033, 33101, 33101, 33101, 33176, 33176, 33176, 33217, 33217, 33217, 33294, 33294, 33294,
+    33361, 33361, 33361, 33411, 33411, 33411, 33452, 33452, 33452, 33465, 33465, 33465, 33489, 33489, 33489, 33536, 33536, 33536, 33570, 33570, 33570, 33598, 33598, 33598,
+    33612, 33612, 33612, 33640, 33640, 33640, 33652, 33652, 33652, 33692, 33692, 33692, 33741, 33741, 33741, 33758, 33758, 33758, 33814, 33814, 33814, 33827, 33827, 33827,
+    33841, 33841, 33841, 2555, 2555, 2555, 33858, 33858, 33858, 33864, 33864, 33864, 33869, 33869, 33869, 33882, 33882, 33882, 33895, 33895, 33895,
 };
 #if defined(OPENOSC_I18N_PSEUDO)
-// Pseudo-localization: 67312 bytes of text.
+// Pseudo-localization: 71238 bytes of text.
 constexpr char Text_en_XA[] =
     "\000"
     "[\320\220\320\241QUISI\320\242I\320\236N\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
@@ -7445,7 +7891,9 @@ constexpr char Text_en_XA[] =
     "[\320\240W\320\234\346\265\213\350\257\225]\000[z\320\265r\320\276\346\265\213\350\257\225]\000"
     "[\320\220ut\320\276\346\265\213\350\257\225]\000"
     "[\320\241l\320\260ssi\321\201: h\320\276ld s\320\265tu\321\200\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
+    "[\320\241l\320\260ssi\321\201\346\265\213\350\257\225\346\265\213]\000"
     "[Qui\321\201k: t\320\260\321\200 s\320\265tu\321\200\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[Qui\321\201k\346\265\213\350\257\225]\000"
     "[\320\232\320\265\320\265\321\200 0 V\346\265\213\350\257\225]\000"
     "[\321\201\320\276d\320\265 \320\260b\320\276v\320\265 4095\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[f\320\265w\320\265r th\320\260n 2 \321\201\320\276d\320\265s\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
@@ -7468,7 +7916,9 @@ constexpr char Text_en_XA[] =
     "[US\320\222 d\320\260t\320\260, {0} \321\200ts\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
     "[\320\222\320\260\321\201k\346\265\213\350\257\225]\000"
     "[Full r\320\265\321\201\320\276rd (\320\265v\320\265r\321\203 \321\200\320\276int)\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[Full r\320\265\321\201\320\276rd\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[S\321\201r\320\265\320\265n (visibl\320\265 wind\320\276w, f\320\260st)\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[S\321\201r\320\265\320\265n (f\320\260st)\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[\320\241\320\235G\346\265\213\350\257\225]\000[I\321\201\320\276n\346\265\213\350\257\225]\000"
     "[\320\240\320\265r\321\201\320\265nt\346\265\213\350\257\225\346\265\213]\000"
     "[V\320\276lts\346\265\213\350\257\225]\000"
@@ -7784,8 +8234,9 @@ constexpr char Text_en_XA[] =
     "[D\320\225\320\241\320\236D\320\225 \320\241SV \320\241\320\220N\320\241\320\225LL\320\225D: S\320\235U\320\242D\320\236WN\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
     "[d\320\265\321\201\320\276ding\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[D\320\265\321\201\320\276ding th\320\265 r\320\265\321\201\320\276rd...\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
-    "[D\320\225\320\242\320\220IL  U\321\200/D\320\276wn s\321\201r\320\276ll  \320\234\320\225NU/F4 b\320\260\321\201k\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
+    "[s\321\201r\320\276ll\346\265\213\350\257\225\346\265\213]\000"
     "[{0} \320\265v #{1}\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[{0} fr\320\260m\320\265s, {1} \320\265rr\320\276rs\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[\320\235\320\236LD first\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[m\320\265\320\260suring {0}%\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
     "[\320\234\320\225NU: m\320\265\320\260sur\320\265\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
@@ -7810,7 +8261,6 @@ constexpr char Text_en_XA[] =
     "[\320\222it \320\276rd\320\265r\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[\320\222it r\320\260t\320\265\346\265\213\350\257\225\346\265\213]\000"
     "[\320\241h\320\265\321\201ksum\346\265\213\350\257\225\346\265\213\350\257\225]\000"
-    "[\320\241l\320\260ssi\321\201\346\265\213\350\257\225\346\265\213]\000"
     "[\320\241\320\276m\321\200l\320\265t\320\265\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[D\320\260t\320\260 bits\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[D\320\260t\320\260\346\265\213\350\257\225]\000"
@@ -7892,11 +8342,11 @@ constexpr char Text_en_XA[] =
     "[F\320\260\321\201t\320\276r\321\203\346\265\213\350\257\225\346\265\213]\000"
     "[Fi\320\265ld\346\265\213\350\257\225]\000"
     "[Fr\320\265qu\320\265n\321\201\321\203 \321\201l\320\260m\321\200\320\265d t\320\276 sh\320\260\321\200\320\265 m\320\260\321\205imum\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
-    "[Dr\320\260ft\346\265\213\350\257\225]\000"
     "[{0} (m\320\260\321\205 {1})\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[FR\320\225QU\320\225N\320\241Y\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[Fr\320\276m th\320\265 \321\201\320\276unt\320\265r\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[\320\241\320\260\321\200\320\260\321\201it\320\260n\321\201\320\265\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
+    "[\320\241\320\260\321\200\320\260\321\201it.\346\265\213\350\257\225\346\265\213]\000"
     "[\320\241\320\276ntinuit\321\203\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[\320\220\320\241 \321\201urr\320\265nt\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[D\320\241 \321\201urr\320\265nt\346\265\213\350\257\225\346\265\213\350\257\225]\000"
@@ -7908,6 +8358,7 @@ constexpr char Text_en_XA[] =
     "[D\320\241 milliv\320\276lts\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
     "[R\320\265sist\320\260n\321\201\320\265\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[\320\242h\320\265rm\320\276\321\201\320\276u\321\200l\320\265\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
+    "[\320\242h\320\265rm\320\276.\346\265\213\350\257\225\346\265\213]\000"
     "[\320\220\320\241 v\320\276lt\320\260g\320\265\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[D\320\241 v\320\276lt\320\260g\320\265\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[\320\220\321\200\321\200l\321\203 th\320\265 r\320\265f\320\265r\320\265n\321\201\320\265 t\320\276 th\320\265 ti\321\200\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
@@ -7951,24 +8402,33 @@ constexpr char Text_en_XA[] =
     "[\320\241\320\235{0} r\320\265vi\320\265w\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[\320\241\320\235{0} w\320\260it r\320\265f\320\265r\320\265n\321\201\320\265\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
     "[Unst\320\260bl\320\265\346\265\213\350\257\225\346\265\213\350\257\225]\000"
-    "[\320\220\321\200\321\200li\320\265d {0}\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
     "[\320\220\321\200\321\200li\320\265d {0}, {1} \321\200ts \320\260t {2}\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
     "[G\320\265n\320\265r\320\260t\320\276r \320\276ff: fr\320\265qu\320\265n\321\201\321\203 \320\260b\320\276v\320\265 this \321\201l\320\276\321\201k's D\320\220\320\241 limit\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[G\320\265n\320\265r\320\260t\320\276r st\320\276\321\200\321\200\320\265d: D\320\234\320\220 tr\320\260nsf\320\265r \320\265rr\320\276r\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
     "[G\320\265n\320\265r\320\260t\320\276r st\320\276\321\200\321\200\320\265d: D\320\220\320\241 und\320\265rrun\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
     "[Fi\321\205\320\265d\346\265\213\350\257\225]\000"
+    "[Z\320\242703S, D\320\220\320\241 \320\276ut\321\200ut\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
+    "[Z\320\242703S, D\320\220\320\241\346\265\213\350\257\225\346\265\213]\000"
+    "[Z\320\242706S, g\320\265n\320\265r\320\260t\320\276r m\320\276dul\320\265\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[Z\320\242706S, m\320\276dul\320\265\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[G\320\225N\320\225R\320\220\320\242\320\236R L\320\220Y\320\236U\320\242\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[{0} u\321\200 t\320\276 {1} \320\276n this m\320\276d\320\265l, \320\260\321\200\321\200li\320\265d {2}\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[{0} u\321\200 t\320\276 {1}, \320\260\321\200\321\200li\320\265d {2}\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
+    "[{0} m\320\260\321\205 {1}, \320\260\321\200\321\200l. {2}\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[{0} u\321\200 t\320\276 {1} \320\276n this m\320\276d\320\265l, \320\260t th\320\265 limit\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
+    "[{0} u\321\200 t\320\276 {1}, \320\260t th\320\265 limit\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
+    "[{0} m\320\260\321\205 {1}, \320\260t limit\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
     "[N\320\236 \320\220\320\241\320\232\346\265\213\350\257\225]\000"
     "[G\320\225N {0}\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
     "[G\320\225N {0} {1}, \320\220D\320\241 m\320\260\321\205 /2\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[G\320\225N {0} {1}\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
     "[G\320\225N \320\276n\346\265\213\350\257\225]\000"
     "[\320\236U\320\242\320\240U\320\242 \320\225RR\320\236R\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
-    "[{0} \321\200ts\346\265\213\350\257\225\346\265\213\350\257\225]\000"
-    "[\320\240R\320\225VI\320\225W\346\265\213\350\257\225\346\265\213]\000"
-    "[R\320\225\320\240\320\225\320\242I\320\242I\320\236N R\320\220\320\242\320\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
-    "[S\320\225NDING\346\265\213\350\257\225\346\265\213]\000"
-    "[S\320\225\320\242 FR\320\225QU\320\225N\320\241Y\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
+    "[\320\236U\320\242\320\240U\320\242 \320\236FF\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[\320\236FF\346\265\213\350\257\225]\000"
+    "[\320\236U\320\242\320\240U\320\242 \320\236N\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[\320\236N\346\265\213]\000[{0} \321\200ts\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[S\320\225NDING\346\265\213\350\257\225\346\265\213]\000[G\320\225N\346\265\213\350\257\225]\000"
     "[\320\235\320\260rdw\320\260r\320\265 z\320\265r\320\276\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
     "[\320\232\320\265\320\265\321\200 b\320\276th S\321\201\320\276\321\200\320\265 in\321\200uts gr\320\276und\320\265d\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
     "[\320\235\320\220RDW\320\220R\320\225 Z\320\225R\320\236\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
@@ -7978,6 +8438,46 @@ constexpr char Text_en_XA[] =
     "[US\320\222 d\320\260t\320\260 \320\276nl\321\203 \320\260t 200 \320\234\320\235z, n\320\276 r\320\265st\320\260rt\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[US\320\222 / \320\260\321\201tiv\320\265 \320\276ut\321\200ut inhibit \320\260ut\320\276 \320\276ff\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[\320\220U\320\242\320\236 \320\260nd F2/F4 h\320\276lds \320\276n th\320\265 S\321\201\320\276\321\200\320\265 s\321\201r\320\265\320\265n\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[\320\260djust, \320\260\321\200\321\200li\320\265s n\320\276w\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
+    "[\320\260djust\346\265\213\350\257\225\346\265\213]\000"
+    "[\320\220ut\320\276 r\320\260ng\320\265\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[\321\201\320\260n\321\201\320\265l\346\265\213\350\257\225\346\265\213]\000"
+    "[\321\201h\320\260ng\320\265\346\265\213\350\257\225\346\265\213]\000"
+    "[\321\201h\320\260ng\320\265 th\320\265 highlight\320\265d sh\320\276rt\321\201ut\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[\321\201h\320\260ng\320\265 sh\320\276rt\321\201ut\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[\321\201h\320\276\320\276s\320\265\346\265\213\350\257\225\346\265\213]\000"
+    "[digit\346\265\213\350\257\225]\000[\320\225dit\346\265\213\350\257\225]\000"
+    "[\321\200r\320\265vi\320\276us / n\320\265\321\205t \320\265rr\320\276r\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
+    "[\320\265rr\320\276r\346\265\213\350\257\225]\000"
+    "[fr\320\260m\320\265\346\265\213\350\257\225]\000"
+    "[fr\320\260m\320\265 d\320\265t\320\260il\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
+    "[d\320\265t\320\260il\346\265\213\350\257\225\346\265\213]\000"
+    "[full list\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[list\346\265\213\350\257\225]\000"
+    "[\320\235\320\276ld {0}\346\265\213\350\257\225\346\265\213]\000"
+    "[k\320\265\320\265\321\200\346\265\213\350\257\225]\000"
+    "[l\320\276gging\346\265\213\350\257\225\346\265\213]\000"
+    "[N\320\265\321\205t\346\265\213\350\257\225]\000[n\320\265\321\205t\346\265\213\350\257\225]\000"
+    "[\320\276\321\200\320\265n\346\265\213\350\257\225]\000"
+    "[\320\276\321\200\320\265ns highlight\320\265d\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
+    "[\320\276\321\200\320\265ns\346\265\213\350\257\225]\000"
+    "[\320\276\321\200ti\320\276n\346\265\213\350\257\225\346\265\213]\000"
+    "[\320\276ut\321\200ut\346\265\213\350\257\225\346\265\213]\000"
+    "[\320\240\320\260n\346\265\213\350\257\225]\000[R\320\260ng\320\265\346\265\213\350\257\225]\000"
+    "[Z\320\265r\320\276\346\265\213\350\257\225]\000"
+    "[R\320\265s\320\265t vi\320\265w\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[R\320\265s\320\265t\346\265\213\350\257\225]\000[r\320\276w\346\265\213\350\257\225]\000"
+    "[run\346\265\213\350\257\225]\000"
+    "[s\320\265l\320\265\321\201t\346\265\213\350\257\225\346\265\213]\000"
+    "[t\320\260k\320\265 n\320\276w\346\265\213\350\257\225\346\265\213]\000"
+    "[tim\320\265/div\346\265\213\350\257\225\346\265\213]\000"
+    "[v\320\260lu\320\265\346\265\213\350\257\225]\000"
+    "[vi\320\265w {0} \320\276f {1}\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
+    "[vi\320\265w {0}/{1}\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[V/div\346\265\213\350\257\225]\000[W\320\260it 1 s\346\265\213\350\257\225]\000"
+    "[Wind\320\276w\346\265\213\350\257\225\346\265\213]\000"
+    "[wind\320\276w {0}\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[Z\320\265r\320\276 lin\320\265\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[D\320\265l\320\260\321\203\346\265\213\350\257\225]\000"
     "[D\320\265l\320\260\321\203\320\265d\346\265\213\350\257\225\346\265\213]\000"
     "[{0} digits\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
@@ -7994,6 +8494,7 @@ constexpr char Text_en_XA[] =
     "[\320\235\320\236LD\346\265\213\350\257\225]\000"
     "[Z\320\265r\320\276 thr\320\265sh\320\276ld\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[I\320\234\320\220G\320\225\346\265\213\350\257\225]\000"
+    "[G\320\265n\320\265r\320\260t\320\276r\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[{0}, \320\260\321\201tiv\320\265\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[{0}, \320\260\321\201tiv\320\265 un\321\201\320\260l.\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[\320\220ut\320\276: \320\241\320\2351, 10/25 ns\346\265\213\350\257\225\346\265\213\350\257\225]\000"
@@ -8020,20 +8521,54 @@ constexpr char Text_en_XA[] =
     "[St\320\260rtu\321\200\346\265\213\350\257\225\346\265\213]\000"
     "[{0} --\346\265\213\350\257\225\346\265\213]\000"
     "[{0} {1} \302\260\320\241\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
+    "[\320\220djust th\320\265 s\320\265l\320\265\321\201t\320\265d \321\201\320\260rd\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
+    "[\320\220djust \321\201\320\260rd\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[\320\220ut\320\276 S\320\265tu\321\200\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[\320\241l\320\276s\320\265\346\265\213\350\257\225]\000"
+    "[\320\225diting\346\265\213\350\257\225\346\265\213]\000"
+    "[\320\225\321\205\321\200\320\276rt\346\265\213\350\257\225\346\265\213]\000"
+    "[Fil\320\265s\346\265\213\350\257\225]\000"
+    "[G\320\276 t\320\276 {0}\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[\320\232\320\225YS\346\265\213\350\257\225]\000"
+    "[\320\235\320\265l\321\200\346\265\213\350\257\225]\000"
+    "[\320\235\320\236LD {0}\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[Instrum\320\265nts\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
+    "[\320\232\320\225Y\346\265\213\350\257\225]\000"
+    "[\320\232\320\265\321\203s\346\265\213\350\257\225]\000"
+    "[n\320\265\321\205t fun\321\201ti\320\276n\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
+    "[n\320\265\321\205t lin\320\265\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[n\320\265\321\205t m\320\276d\320\265\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[N\320\265\321\205t r\320\265\320\260d\320\276ut \321\200\320\260g\320\265\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[N\320\265\321\205t r\320\265\320\260d\320\276uts\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
+    "[n\320\265\321\205t tr\320\260\321\201\320\265\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[\320\240\320\260n\320\265l \320\276f th\320\265 s\320\265l\320\265\321\201t\320\265d \321\201\320\260rd\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
+    "[\320\241\320\260rd's \321\200\320\260n\320\265l\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[R\320\265st\320\276r\320\265\346\265\213\350\257\225\346\265\213]\000"
+    "[S\321\201r\320\265\320\265nsh\320\276t\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[Sh\320\276rt\321\201uts\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[Sh\320\276w f\320\276r\346\265\213\350\257\225\346\265\213]\000"
+    "[\320\242\320\220\320\240\346\265\213\350\257\225]\000"
+    "[\320\242his r\320\276w\346\265\213\350\257\225\346\265\213]\000"
+    "[R\320\276w\346\265\213\350\257\225]\000[V\320\260lu\320\265\346\265\213\350\257\225]\000"
+    "[Z\320\276\320\276m & \320\240\320\260n\346\265\213\350\257\225\346\265\213]\000"
     "[\320\240\320\276siti\320\276n {0}\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
     "[L\320\220Y\320\236U\320\242\346\265\213\350\257\225\346\265\213]\000"
     "[\320\241ust\320\276m\346\265\213\350\257\225\346\265\213]\000"
     "[\320\241ust\320\276m D\320\220\320\241 {0}-{1}\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
-    "[D\320\220\320\241 {0}-{1}, f\320\260\321\201t\320\276r\321\203 l\320\260b\320\265l {2}V\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[D\320\265di\321\201\320\260t\320\265d\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[\320\235igh\346\265\213\350\257\225]\000[L\320\276w\346\265\213\350\257\225]\000"
-    "[\320\220m\321\200litud\320\265 {0} V, m\320\276dul\320\265 n\320\276min\320\260l\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
-    "[\320\240W\320\234 l\320\276gi\321\201 l\320\265v\320\265l, f\320\260\321\201t\320\276r\321\203 l\320\260b\320\265l {0}V\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
+    "[L\320\265v\320\265l is \320\260 D\320\220\320\241 \321\201\320\276d\320\265 \321\200r\320\276fil\320\265 ({0}-{1}), n\320\276t \321\201\320\260libr\320\260t\320\265d v\320\276lts\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
+    "[D\320\220\320\241 \321\201\320\276d\320\265s {0}-{1}, n\320\276t \321\201\320\260libr\320\260t\320\265d v\320\276lts\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[D\320\220\320\241 {0}-{1}, un\321\201\320\260libr\320\260t\320\265d\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
+    "[{0} V st\320\265\321\200s. \320\236ut\321\200ut l\320\265v\320\265ls \320\260r\320\265 n\320\276min\320\260l \320\276n this m\320\276d\320\265l.\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[{0} V st\320\265\321\200s, n\320\276min\320\260l l\320\265v\320\265ls\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[L\320\265v\320\265l is th\320\265 \320\240W\320\234 l\320\276gi\321\201 l\320\265v\320\265l, n\320\276t \321\201\320\260libr\320\260t\320\265d v\320\276lts\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
+    "[\320\240W\320\234 l\320\276gi\321\201 l\320\265v\320\265l, n\320\276t \321\201\320\260libr\320\260t\320\265d v\320\276lts\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
+    "[\320\240W\320\234 l\320\276gi\321\201, un\321\201\320\260libr\320\260t\320\265d\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[L\320\276\321\201k\320\265d\346\265\213\350\257\225\346\265\213]\000"
     "[{0} b\320\260d\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[Dur\320\260ti\320\276n\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[dur\320\260ti\320\276n\346\265\213\350\257\225\346\265\213\350\257\225]\000"
-    "[\320\265rr\320\276r\346\265\213\350\257\225]\000"
     "[m\320\260nu\320\260l\346\265\213\350\257\225\346\265\213]\000"
     "[m\320\276d\320\265 \321\201h\320\260ng\320\265\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[\320\265nd\320\265d\346\265\213\350\257\225]\000"
@@ -8093,6 +8628,7 @@ constexpr char Text_en_XA[] =
     "[\320\220m\321\200litud\320\265 (\320\242\320\276\321\200 - \320\222\320\276tt\320\276m)\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[\320\222\320\276tt\320\276m (r\320\276bust l\320\276w)\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[\320\235\320\260rdw\320\260r\320\265 fr\320\265qu\320\265n\321\201\321\203 / F\320\241N\320\242\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
+    "[F\320\241N\320\242 fr\320\265qu\320\265n\321\201\321\203\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[\320\234\320\260\321\205imum\346\265\213\350\257\225\346\265\213]\000"
     "[\320\234\320\265\320\260n\346\265\213\350\257\225]\000"
     "[\320\234inimum\346\265\213\350\257\225\346\265\213]\000"
@@ -8113,15 +8649,23 @@ constexpr char Text_en_XA[] =
     "[\320\241SV l\320\276gging\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[INV\320\220LID\346\265\213\350\257\225\346\265\213]\000"
     "[Jun\321\201ti\320\276n s\320\276ur\321\201\320\265\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[\320\220m\321\200s 10\320\220\346\265\213\350\257\225]\000"
+    "[\320\220m\321\200s m\320\220\346\265\213\350\257\225\346\265\213]\000"
+    "[mV \320\242\320\265m\321\200\346\265\213\350\257\225\346\265\213]\000"
+    "[\316\251 \320\241\320\276nt \320\241\320\260\321\200\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[\316\251 \320\241\346\265\213]\000"
+    "[N\320\265v\320\265r \321\201\320\276nn\320\265\321\201t th\320\265 {0} j\320\260\321\201k \320\260\321\201r\320\276ss \320\260 v\320\276lt\320\260g\320\265 s\320\276ur\321\201\320\265.\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[LIV\320\225\346\265\213\350\257\225]\000"
     "[\320\234\320\260nu\320\260l jun\321\201ti\320\276n\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[\320\234\320\265\320\260sur\320\265m\320\265nt\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
+    "[\320\234\320\276v\320\265 th\320\265 r\320\265d l\320\265\320\260d t\320\276 {0}\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[N\320\236 V\320\220LU\320\225\346\265\213\350\257\225\346\265\213]\000"
     "[\320\236V\320\225RL\320\236\320\220D\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[\320\240rim\320\260r\321\203\346\265\213\350\257\225\346\265\213]\000"
     "[R\320\260ng\320\265 {0}\346\265\213\350\257\225\346\265\213\350\257\225]\000"
-    "[R\320\260ng\320\265\346\265\213\350\257\225]\000"
     "[R\320\260ng\320\265 un\320\260v\320\260il\320\260bl\320\265\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
+    "[{0} r\320\265\320\260dings/s\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[{0}/s\346\265\213\350\257\225\346\265\213]\000"
     "[R\320\265l\320\260tiv\320\265\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[R\320\225L r\320\265f: \321\201\320\276ntr\320\276ll\320\265r\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
     "[R\320\225L r\320\265f {0}\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
@@ -8139,7 +8683,6 @@ constexpr char Text_en_XA[] =
     "[\320\240r\320\265trigg\320\265r 50%; l\320\265v\320\265l n\320\265\320\265ds \320\260 \321\201\320\260\321\200tur\320\265\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[{0} min (\320\276ld)\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[\320\234\320\276d\320\265\346\265\213\350\257\225]\000"
-    "[\320\234\320\276r\320\265 \342\206\223\346\265\213\350\257\225]\000"
     "[360 \320\234\320\235z n\320\276t st\320\260rt\320\265d: b\320\276\320\276t gu\320\260rd un\320\260v\320\260il\320\260bl\320\265\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[\320\220 fil\320\265 is \320\276\321\200\320\265n \320\276v\320\265r US\320\222\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[\320\220ll\346\265\213\350\257\225]\000"
@@ -8512,12 +9055,13 @@ constexpr char Text_en_XA[] =
     "[N\320\276 s\321\201r\320\265\320\265nsh\320\276ts\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[N\320\276t \320\260v\320\260il\320\260bl\320\265\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
     "[N\320\276t m\320\265\320\260sur\320\265d\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
+    "[st\320\265\321\200 {0}\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[w\320\260s {0}\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[\320\236ff\346\265\213\350\257\225]\000[\320\236n\346\265\213]\000"
     "[f\320\260il\320\265d\346\265\213\350\257\225\346\265\213]\000"
     "[s\320\260v\320\265 f\320\260il\320\265d; \321\200r\320\265vi\320\276us k\320\265\321\200t\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
     "[s\320\260v\320\265d\346\265\213\350\257\225]\000"
     "[tim\320\265d \320\276ut\346\265\213\350\257\225\346\265\213\350\257\225]\000"
-    "[\320\236FF\346\265\213\350\257\225]\000[\320\236N\346\265\213]\000"
     "[\320\220\320\222\320\236U\320\242\346\265\213\350\257\225]\000"
     "[\320\220\320\240\320\240\320\225\320\220R\320\220N\320\241\320\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[D\320\225VI\320\241\320\225\346\265\213\350\257\225\346\265\213]\000"
@@ -8535,7 +9079,13 @@ constexpr char Text_en_XA[] =
     "[D\320\260rk\346\265\213\350\257\225]\000"
     "[\320\234\320\276v\320\265 vi\320\265w\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[\320\234\320\276v\320\265 w\320\260v\320\265f\320\276rm\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
+    "[Liv\320\265, \321\201\320\265ntr\320\265 {0} \320\276f {1} div\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[Liv\320\265, {0} \320\276f {1} div\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[\320\240\320\220R\320\220\320\234\320\225\320\242\320\225RS\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[b\320\265\320\265\321\200\346\265\213\350\257\225]\000"
+    "[{0} gr\320\276u\321\200, {1} \320\276f {2}\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[{0}, {1} \320\276f {2}\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[{0} {1}/{2}\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[FF\320\242 S\320\236UR\320\241\320\225 UN\320\220V\320\220IL\320\220\320\222L\320\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[FF\320\242 UN\320\220V\320\220IL\320\220\320\222L\320\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[\320\234\320\220\320\242\320\235 N/\320\220\346\265\213\350\257\225\346\265\213]\000"
@@ -8574,8 +9124,8 @@ constexpr char Text_en_XA[] =
     "[\320\222\320\260\321\201kgr\320\276und\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[\320\222\320\260r / tr\320\265nd\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[\320\241\320\260rd fr\320\260m\320\265\346\265\213\350\257\225\346\265\213\350\257\225]\000"
-    "[\320\241\320\260rd sign lit\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
-    "[\320\241\320\260rd signs\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[\320\241\320\260rd titl\320\265 lit\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
+    "[\320\241\320\260rd titl\320\265s\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[\320\241\320\260rd t\320\265\321\205t\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[\320\241\320\2351\346\265\213]\000[\320\241\320\2352\346\265\213]\000"
     "[Di\320\260l \320\260r\321\201\346\265\213\350\257\225\346\265\213]\000"
@@ -8661,6 +9211,8 @@ constexpr char Text_en_XA[] =
     "[Int\320\265rl\320\265\320\260v\320\265 \320\276ffs\320\265t\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
     "[Inv\320\265rt s\321\201\320\260l\320\265 k\320\265\321\203s\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[\320\232\320\265\320\265\321\200 z\320\276\320\276m\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[\320\232\320\265\321\203 guid\320\265\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[\320\232\320\265\321\203s & sh\320\276rt\321\201uts\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[L\320\260ngu\320\260g\320\265\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[L\320\265ft k\320\265\321\203 in m\320\265nus\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[\320\234\320\260t\321\201h t\320\276 \320\276th\320\265r \321\201h\320\260nn\320\265l\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
@@ -8675,7 +9227,6 @@ constexpr char Text_en_XA[] =
     "[R\320\265\321\201\320\276rd m\320\265m\320\276r\321\203\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
     "[R\320\265\321\201\320\276v\320\265r\321\203 / US\320\222 fil\320\265s\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
     "[R\320\265f\320\265r\320\265n\321\201\320\265 \320\260t ti\321\200\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
-    "[R\320\265f\320\265r\320\265n\321\201\320\265 st\320\265\321\200\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[R\320\265l\320\276\320\260d \321\201\320\260libr\320\260ti\320\276n JS\320\236N\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
     "[R\320\265l\320\276\320\260d s\320\265ttings JS\320\236N\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[R\320\265l\320\276\320\260d th\320\265m\320\265 JS\320\236N\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
@@ -8687,7 +9238,6 @@ constexpr char Text_en_XA[] =
     "[S\320\260v\320\265d\346\265\213\350\257\225]\000"
     "[S\320\260v\320\265d: {0}\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[S\321\201\320\276\321\200\320\265 \321\201\320\260libr\320\260ti\320\276n\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
-    "[S\321\201\320\276\321\200\320\265 sh\320\276rt\321\201uts\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[S\321\201r\320\265\320\265nsh\320\276ts\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
     "[S\320\276ftw\320\260r\320\265 z\320\265r\320\276\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
     "[St\320\260rt m\320\265\320\260sur\320\265m\320\265nt\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
@@ -8695,13 +9245,13 @@ constexpr char Text_en_XA[] =
     "[Sw\320\260\321\200 \320\241\320\2351/\320\241\320\2352\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[\320\242\320\276\320\276lti\321\200s\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[\320\242\320\276\321\200 b\320\260r \321\201\320\276unt\320\265r\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[Uns\320\260v\320\265d\346\265\213\350\257\225\346\265\213]\000"
     "[Us\320\260g\320\265 ti\321\200s\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[US\320\222 \321\201\320\276ntr\320\276ll\320\265r\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[US\320\222 R\320\265m\320\276t\320\265\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[Us\320\265 built-in th\320\265m\320\265\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[Us\320\265 f\320\260\321\201t\320\276r\321\203 g\320\260in\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[Us\320\265 f\320\260\321\201t\320\276r\321\203 z\320\265r\320\276\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
-    "[V/div\346\265\213\350\257\225]\000"
     "[W\320\260k\320\265 \320\276n m\320\265\320\260sur\320\265m\320\265nt\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
     "[W\320\260v\320\265f\320\276rms\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[Wir\320\265l\320\265ss \320\234\320\276dul\320\265\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
@@ -8738,6 +9288,8 @@ constexpr char Text_en_XA[] =
     "[\320\225\321\205t\320\265rn\320\260l N\320\236R: {0} \320\234i\320\222\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[\320\225\321\205t\320\265rn\320\260l N\320\236R un\320\260v\320\260il\320\260bl\320\265\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
     "[\320\222\320\276ld\346\265\213\350\257\225]\000[\320\242hin\346\265\213\350\257\225]\000"
+    "[\320\222\320\260\321\201klight {0}, \320\276ff {1}\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[INS\320\242RU\320\234\320\225N\320\242S\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
     "[\320\242\320\265m\321\200\320\265r\320\260tur\320\265\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
     "[\320\242h\320\265m\320\265: \320\222uilt-in\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
     "[\320\242h\320\265m\320\265: \320\241ust\320\276m JS\320\236N\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
@@ -8747,12 +9299,17 @@ constexpr char Text_en_XA[] =
     "[{0} .. {1} / \320\220U\320\242\320\236 S\320\241\320\220L\320\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
     "[{0}  \320\260vg {1}\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
     "[{0}  \320\260vg {1}  \320\236L\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[{0} r\320\276ws\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[{0}, {1} r\320\276ws\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
+    "[m\320\260\321\205 {0}\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[min {0}\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[min {0}  m\320\260\321\205 {1}\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[n\320\276 d\320\260t\320\260\346\265\213\350\257\225\346\265\213]\000"
     "[N\320\276 v\320\260lid s\320\260m\321\200l\320\265s \321\203\320\265t\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
     "[n\320\276 v\320\260lu\320\265\346\265\213\350\257\225\346\265\213]\000"
     "[N\320\276w\346\265\213\350\257\225]\000"
     "[1 s\320\260m\321\200l\320\265 / s\320\265ssi\320\276n hist\320\276r\321\203\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225]\000"
+    "[{0}, {1}\346\265\213\350\257\225\346\265\213\350\257\225]\000"
     "[R\320\225L r\320\265f\320\265r\320\265n\321\201\320\265: \321\201\320\276ntr\320\276ll\320\265r\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
     "[R\320\225L r\320\265f\320\265r\320\265n\321\201\320\265 {0}\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
     "[{0} s\320\260m\321\200l\320\265s / s\320\265ssi\320\276n hist\320\276r\321\203\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213\350\257\225\346\265\213]\000"
@@ -8842,188 +9399,199 @@ constexpr uint32_t Offsets_en_XA[TextCount * VariantCount] = {
     531, 531, 531, 564, 564, 564, 592, 592, 592, 642, 642, 642, 692, 692, 692, 726, 726, 726, 758, 758, 758, 780, 780, 780,
     805, 805, 805, 870, 870, 870, 891, 891, 891, 913, 913, 913, 969, 969, 969, 983, 983, 983, 1010, 1010, 1010, 1046, 1046, 1046,
     1067, 1067, 1067, 1083, 1083, 1083, 1112, 1112, 1112, 1191, 1191, 1191, 1220, 1220, 1220, 1307, 1307, 1307, 1321, 1321, 1321, 1350, 1350, 1350,
-    1364, 1364, 1364, 1379, 1379, 1379, 1394, 1394, 1394, 1443, 1443, 1443, 1485, 1485, 1485, 1506, 1506, 1506, 1542, 1542, 1542, 1587, 1587, 1587,
-    1633, 1633, 1633, 1655, 1655, 1655, 1689, 1689, 1689, 1742, 1742, 1742, 1768, 1768, 1768, 1803, 1803, 1803, 1838, 1838, 1838, 1895, 1895, 1895,
-    1929, 1929, 1929, 1985, 1985, 1985, 2032, 2032, 2032, 2078, 2078, 2078, 2124, 2124, 2124, 2161, 2161, 2161, 2201, 2201, 2201, 2239, 2239, 2239,
-    2284, 2284, 2284, 2300, 2300, 2300, 2360, 2360, 2360, 2428, 2428, 2428, 2442, 2442, 2442, 2457, 2457, 2457, 2480, 2480, 2480, 2495, 2495, 2495,
-    2516, 2516, 2516, 2530, 2530, 2530, 2558, 2558, 2558, 2593, 2593, 2593, 2615, 2615, 2615, 2636, 2636, 2636, 2662, 2662, 2697, 2713, 2713, 2713,
-    2738, 2738, 2738, 2765, 2765, 2765, 2791, 2791, 2791, 2815, 2815, 2815, 2842, 2842, 2842, 2864, 2864, 2896, 2920, 2920, 2952, 2976, 2976, 2976,
-    3046, 3046, 3046, 3106, 3106, 3106, 3155, 3155, 3155, 3197, 3197, 3197, 3239, 3239, 3239, 3262, 3262, 3262, 3282, 3282, 3282, 3297, 3297, 3297,
-    3312, 3312, 3312, 3392, 3392, 3392, 3416, 3416, 3416, 3489, 3489, 3489, 3542, 3542, 3542, 3643, 3643, 3643, 3692, 3692, 3692, 3751, 3751, 3751,
-    3765, 3765, 3804, 3827, 3827, 3827, 3868, 3868, 3868, 3890, 3890, 3890, 3904, 3904, 3904, 3932, 3932, 3932, 3953, 3953, 3953, 3983, 3983, 4032,
-    4059, 4059, 4059, 4104, 4104, 4104, 4123, 4123, 4123, 4184, 4184, 4214, 4232, 4232, 4232, 4270, 4270, 4315, 4332, 4332, 4332, 4371, 4371, 4371,
-    4393, 4393, 4393, 4409, 4409, 4409, 4437, 4437, 4437, 4453, 4453, 4453, 4476, 4476, 4476, 4492, 4492, 4492, 4508, 4508, 4508, 4525, 4525, 4525,
-    4559, 4559, 4559, 4574, 4574, 4574, 4634, 4634, 4634, 4723, 4723, 4723, 4760, 4760, 4760, 4780, 4780, 4780, 4871, 4871, 4871, 4968, 4968, 4968,
-    5053, 5053, 5053, 5078, 5078, 5078, 5165, 5165, 5165, 5192, 5192, 5192, 5215, 5215, 5215, 5235, 5235, 5235, 5262, 5262, 5262, 5277, 5277, 5277,
-    5277, 5277, 5277, 5292, 5292, 5292, 5335, 5335, 5335, 5356, 5356, 5356, 5386, 5386, 5420, 5438, 5438, 5438, 5532, 5532, 5532, 5642, 5642, 5642,
-    5772, 5772, 5772, 5844, 5844, 5844, 5926, 5926, 5926, 6030, 6030, 6030, 6127, 6127, 6127, 6210, 6210, 6210, 6265, 6265, 6265, 6342, 6342, 6342,
-    6412, 6412, 6412, 6484, 6484, 6484, 6539, 6539, 6539, 6616, 6616, 6616, 6686, 6686, 6686, 6758, 6758, 6758, 6836, 6836, 6836, 6937, 6937, 6937,
-    7033, 7033, 7033, 7093, 7093, 7093, 7147, 7147, 7147, 7212, 7212, 7212, 7273, 7273, 7273, 7352, 7352, 7352, 7437, 7437, 7437, 7470, 7470, 7470,
-    7495, 7495, 7495, 7517, 7517, 7517, 7544, 7544, 7544, 7567, 7567, 7567, 7587, 7587, 7587, 7607, 7607, 7607, 7628, 7628, 7628, 7654, 7654, 7654,
-    7680, 7680, 7680, 7693, 7693, 7693, 7713, 7713, 7713, 7736, 7736, 7736, 7757, 7757, 7757, 7782, 7782, 7782, 7843, 7843, 7843, 7904, 7904, 7904,
-    7926, 7926, 7926, 7956, 7956, 7956, 8008, 8008, 8008, 8039, 8039, 8039, 8091, 8091, 8091, 8119, 8119, 8119, 8147, 8147, 8147, 8170, 8170, 8170,
-    8210, 8210, 8210, 8227, 8227, 8227, 8243, 8243, 8243, 8260, 8260, 8260, 8260, 8260, 8260, 8275, 8275, 8275, 8291, 8291, 8291, 8304, 8304, 8304,
-    8320, 8320, 8320, 8346, 8346, 8346, 8275, 8275, 8275, 8361, 8361, 8361, 8376, 8376, 8376, 8397, 8397, 8397, 8291, 8291, 8291, 8415, 8415, 8415,
-    8434, 8434, 8434, 8447, 8447, 8447, 8467, 8467, 8467, 8482, 8482, 8482, 8502, 8502, 8502, 8523, 8523, 8523, 8559, 8559, 8559, 8596, 8596, 8596,
-    8626, 8626, 8626, 8657, 8657, 8657, 8697, 8697, 8697, 8719, 8719, 8719, 8741, 8741, 8741, 8776, 8776, 8776, 8805, 8805, 8805, 8831, 8831, 8831,
-    8854, 8854, 8854, 8883, 8883, 8883, 8913, 8913, 8913, 8958, 8958, 8958, 9003, 9003, 9003, 9024, 9024, 9024, 9060, 9060, 9060, 9076, 9076, 9076,
-    9100, 9100, 9100, 9121, 9121, 9121, 9137, 9137, 9137, 9154, 9154, 9154, 9176, 9176, 9176, 9190, 9190, 9190, 9205, 9205, 9205, 9243, 9243, 9243,
-    9258, 9258, 9258, 9299, 9299, 9299, 9323, 9323, 9323, 9344, 9344, 9344, 9370, 9370, 9370, 9382, 9382, 9382, 9409, 9409, 9409, 9446, 9446, 9446,
-    9472, 9472, 9472, 9502, 9502, 9502, 9516, 9516, 9516, 9565, 9565, 9565, 9592, 9592, 9592, 9619, 9619, 9619, 9644, 9644, 9644, 9676, 9676, 9676,
-    9704, 9704, 9704, 9733, 9733, 9733, 9772, 9772, 9772, 9811, 9811, 9811, 9853, 9853, 9853, 9896, 9896, 9896, 9931, 9931, 9931, 9948, 9948, 9948,
-    9983, 9983, 9983, 10006, 10006, 10006, 10052, 10052, 10052, 10119, 10119, 10119, 10190, 10190, 10190, 10235, 10235, 10235, 10283, 10283, 10283, 10330, 10330, 10330,
-    10356, 10356, 10356, 10378, 10378, 10378, 10413, 10413, 10413, 10450, 10450, 10450, 10485, 10485, 10485, 10520, 10520, 10520, 10556, 10556, 10556, 10591, 10591, 10591,
-    10605, 10605, 10605, 10654, 10654, 10654, 10709, 10709, 10709, 10737, 10737, 10737, 10750, 10750, 10750, 10785, 10785, 10785, 10819, 10819, 10819, 10855, 10855, 10855,
-    10883, 10883, 10883, 10912, 10912, 10912, 10926, 10926, 10926, 10953, 10953, 10953, 11000, 11000, 11000, 11015, 11015, 11015, 11029, 11029, 11029, 11042, 11042, 11042,
-    11058, 11058, 11058, 11095, 11095, 11095, 11108, 11108, 11108, 11125, 11125, 11125, 11140, 11140, 11140, 11162, 11162, 11162, 11184, 11184, 11184, 11208, 11208, 11208,
-    11247, 11247, 11247, 11283, 11283, 11283, 11318, 11318, 11318, 11338, 11338, 11338, 11376, 11376, 11376, 11419, 11419, 11419, 11445, 11445, 11445, 11494, 11494, 11494,
-    4476, 4476, 4476, 11547, 11547, 11547, 11575, 11575, 11575, 11609, 11609, 11609, 11629, 11629, 11629, 11657, 11657, 11657, 11704, 11704, 11704, 11726, 11726, 11726,
-    11748, 11748, 11748, 11762, 11762, 11762, 11782, 11782, 11782, 11810, 11810, 11810, 11844, 11844, 11844, 11874, 11874, 11874, 11892, 11892, 11892, 11919, 11919, 11919,
-    11941, 11941, 11941, 11955, 11955, 11955, 11995, 11995, 11995, 12036, 12036, 12036, 12051, 12051, 12051, 12064, 12064, 12064, 12090, 12090, 12090, 12121, 12121, 12121,
-    12147, 12147, 12147, 12226, 12226, 12226, 12296, 12296, 12296, 12379, 12379, 12379, 12448, 12448, 12448, 12522, 12522, 12522, 12582, 12582, 12582, 12624, 12624, 12624,
-    12681, 12681, 12681, 12731, 12731, 12731, 12799, 12799, 12799, 12856, 12856, 12856, 12915, 12915, 12915, 12996, 12996, 12996, 13041, 13041, 13041, 13082, 13082, 13082,
-    13138, 13138, 13138, 13185, 13185, 13185, 13237, 13237, 13237, 13282, 13282, 13282, 13330, 13330, 13330, 13380, 13380, 13380, 13452, 13452, 13452, 13511, 13511, 13511,
-    2530, 2530, 2530, 13570, 13570, 13570, 13587, 13587, 13587, 13604, 13604, 13604, 13646, 13646, 13646, 13662, 13662, 13662, 13684, 13684, 13684, 13705, 13705, 13705,
-    13720, 13720, 13720, 13738, 13738, 13738, 13756, 13756, 13756, 13785, 13785, 13785, 13813, 13813, 13813, 13849, 13849, 13849, 13872, 13872, 13872, 13893, 13893, 13893,
-    13986, 13986, 13986, 14058, 14058, 14058, 14087, 14087, 14087, 14182, 14182, 14182, 14278, 14278, 14278, 14357, 14357, 14357, 14436, 14436, 14436, 14462, 14462, 14462,
-    14515, 14515, 14515, 14598, 14598, 14598, 14631, 14631, 14631, 14658, 14658, 14658, 14698, 14698, 14698, 14734, 14734, 14734, 14791, 14791, 14791, 14817, 14817, 14817,
-    14902, 14902, 14902, 14933, 14933, 14933, 14959, 14959, 14959, 15041, 15041, 15041, 15117, 15117, 15117, 15207, 15207, 15207, 15295, 15295, 15295, 15384, 15384, 15384,
-    15453, 15453, 15453, 15468, 15468, 15468, 15491, 15491, 15491, 15541, 15541, 15541, 15578, 15578, 15578, 15630, 15630, 15630, 15681, 15681, 15681, 15696, 15696, 15696,
-    15723, 15723, 15723, 15746, 15746, 15746, 15772, 15772, 15772, 15794, 15794, 15794, 15822, 15822, 15822, 15848, 15848, 15848, 15863, 15863, 15863, 15893, 15893, 15893,
-    15940, 15940, 15940, 15967, 15967, 15967, 15998, 15998, 15998, 16026, 16026, 16026, 16055, 16055, 16055, 16090, 16090, 16090, 16119, 16119, 16119, 16148, 16148, 16148,
-    16183, 16183, 16183, 16211, 16211, 16211, 16255, 16255, 16255, 16279, 16279, 16279, 16293, 16293, 16293, 16380, 16380, 16380, 16424, 16424, 16424, 16449, 16449, 16449,
-    16478, 16478, 16478, 16512, 16512, 16512, 16539, 16539, 16539, 16565, 16565, 16565, 16607, 16607, 16607, 16729, 16729, 16729, 16806, 16806, 16806, 16881, 16881, 16881,
-    16987, 16987, 16987, 17083, 17083, 17083, 17201, 17201, 17201, 17304, 17304, 17304, 17385, 17385, 17385, 17406, 17406, 17406, 17421, 17421, 17421, 11125, 11125, 11125,
-    17436, 17436, 17436, 17449, 17449, 17449, 17467, 17467, 17467, 17484, 17484, 17484, 17510, 17510, 17510, 17566, 17566, 17566, 17596, 17596, 17596, 17631, 17631, 17631,
-    17661, 17661, 17661, 17718, 17718, 17718, 17741, 17741, 17741, 17791, 17791, 17791, 17814, 17814, 17814, 17843, 17843, 17843, 17869, 17869, 17869, 17888, 17888, 17888,
-    17920, 17920, 17920, 17943, 17943, 17943, 17964, 17964, 17964, 18009, 18009, 18009, 18045, 18045, 18045, 18070, 18070, 18070, 18097, 18097, 18097, 18146, 18146, 18146,
-    18182, 18182, 18182, 18214, 18214, 18214, 18235, 18235, 18235, 423, 423, 423, 18271, 18271, 18271, 18312, 18312, 18312, 18328, 18328, 18328, 18355, 18355, 18355,
-    18395, 18395, 18395, 18420, 18420, 18420, 18445, 18445, 18445, 18473, 18473, 18473, 18487, 18487, 18487, 18503, 18503, 18503, 18605, 18605, 18605, 18651, 18651, 18651,
-    1350, 1350, 1350, 18682, 18682, 18682, 18712, 18712, 18712, 18726, 18726, 18726, 18748, 18748, 18748, 18312, 18312, 18312, 18762, 18762, 18762, 18783, 18783, 18783,
-    18806, 18806, 18806, 2530, 2530, 2530, 18821, 18821, 18821, 18908, 18908, 18908, 18923, 18923, 18923, 18965, 18965, 18965, 18992, 18992, 18992, 19034, 19034, 19034,
-    19071, 19071, 19071, 19099, 19099, 19099, 19128, 19128, 19128, 19156, 19156, 19156, 19172, 19172, 19172, 19205, 19205, 19205, 19239, 19239, 19239, 19272, 19272, 19272,
-    19306, 19306, 19306, 19339, 19339, 19339, 19368, 19368, 19368, 19405, 19405, 19405, 19435, 19435, 19435, 19464, 19464, 19464, 19540, 19540, 19540, 19611, 19611, 19611,
-    19641, 19641, 19641, 19683, 19683, 19683, 19727, 19727, 19727, 19742, 19742, 19742, 19810, 19810, 19810, 19840, 19840, 19840, 19926, 19926, 19926, 20004, 20004, 20004,
-    20093, 20093, 20093, 20163, 20163, 20163, 20247, 20247, 20247, 20309, 20309, 20309, 20366, 20366, 20366, 20385, 20385, 20385, 20400, 20400, 20400, 20462, 20462, 20462,
-    20537, 20537, 20537, 20589, 20589, 20589, 20626, 20626, 20626, 20671, 20671, 20671, 20686, 20686, 20686, 20721, 20721, 20721, 20769, 20769, 20769, 20795, 20795, 20795,
-    20864, 20864, 20864, 20914, 20914, 20914, 20963, 20963, 20963, 21053, 21053, 21053, 21086, 21086, 21086, 21150, 21150, 21150, 21196, 21196, 21196, 21241, 21241, 21241,
-    21256, 21256, 21256, 21292, 21292, 21292, 21341, 21341, 21341, 21391, 21391, 21391, 21428, 21428, 21428, 21486, 21486, 21486, 21511, 21511, 21511, 21550, 21550, 21550,
-    21625, 21625, 21625, 21752, 21752, 21752, 21845, 21845, 21845, 21923, 21923, 21923, 21939, 21939, 21939, 21984, 21984, 21984, 22003, 22003, 22003, 22029, 22029, 22029,
-    22090, 22090, 22090, 22126, 22126, 22126, 22143, 22143, 22143, 22179, 22179, 22179, 22202, 22202, 22202, 22224, 22224, 22224, 22269, 22269, 22269, 22289, 22289, 22289,
-    22325, 22325, 22325, 22362, 22362, 22362, 22441, 22441, 22441, 22478, 22478, 22478, 22570, 22570, 22570, 22652, 22652, 22652, 22729, 22729, 22729, 22809, 22809, 22809,
-    22893, 22893, 22893, 22986, 22986, 22986, 23003, 23003, 23003, 23026, 23026, 23026, 23054, 23054, 23054, 23087, 23087, 23087, 23161, 23161, 23161, 23240, 23240, 23240,
-    23307, 23307, 23307, 23390, 23390, 23390, 23430, 23430, 23430, 23445, 23445, 23445, 23465, 23465, 23465, 23494, 23494, 23494, 23523, 23523, 23523, 23538, 23538, 23538,
-    23577, 23577, 23577, 23594, 23594, 23594, 23623, 23623, 23623, 23667, 23667, 23667, 23705, 23705, 23705, 23755, 23755, 23755, 23826, 23826, 23826, 23902, 23902, 23902,
-    24003, 24003, 24003, 24100, 24100, 24100, 24197, 24197, 24197, 24287, 24287, 24287, 24379, 24379, 24379, 24413, 24413, 24413, 24512, 24512, 24512, 24530, 24530, 24530,
-    24552, 24552, 24552, 24566, 24566, 24566, 24588, 24588, 24588, 24603, 24603, 24603, 24640, 24640, 24640, 16279, 16279, 16279, 24659, 24659, 24659, 24682, 24682, 24682,
-    24719, 24719, 24719, 24737, 24737, 24737, 24758, 24758, 24758, 24776, 24776, 24776, 24806, 24806, 24806, 24845, 24845, 24845, 21241, 21241, 21241, 13646, 13646, 13646,
-    24866, 24866, 24866, 24886, 24886, 24886, 24932, 24932, 24932, 25010, 25010, 25010, 25038, 25038, 25038, 25052, 25052, 25052, 25065, 25065, 25065, 25142, 25142, 25142,
-    25231, 25231, 25231, 25252, 25252, 25252, 25275, 25275, 25275, 25300, 25300, 25300, 25325, 25325, 25325, 25341, 25341, 25341, 25361, 25361, 25361, 25392, 25392, 25392,
-    25408, 25408, 25408, 25432, 25432, 25432, 25465, 25465, 25465, 25491, 25491, 25491, 25507, 25507, 25507, 25535, 25535, 25535, 25535, 25535, 25535, 25560, 25560, 25560,
-    25672, 25672, 25672, 25749, 25749, 25749, 25857, 25857, 25857, 25878, 25878, 25878, 25902, 25902, 25902, 25942, 25942, 25942, 25981, 25981, 25981, 26019, 26019, 26019,
-    26045, 26045, 26045, 26079, 26079, 26079, 26113, 26113, 26113, 26163, 26163, 26163, 26219, 26219, 26219, 26245, 26245, 26245, 26276, 26276, 26276, 26297, 26297, 26297,
-    26370, 26370, 26370, 26393, 26393, 26393, 26440, 26440, 26440, 26467, 26467, 26467, 26496, 26496, 26496, 26597, 26597, 26597, 26691, 26691, 26691, 26763, 26763, 26763,
-    26786, 26786, 26786, 26823, 26823, 26823, 26923, 26923, 26923, 26974, 26974, 26974, 27010, 27010, 27010, 27046, 27046, 27046, 27081, 27081, 27081, 27123, 27123, 27123,
-    27181, 27181, 27181, 27210, 27210, 27210, 27265, 27265, 27265, 27293, 27293, 27293, 27371, 27371, 27371, 27459, 27459, 27459, 27535, 27535, 27535, 27577, 27577, 27577,
-    27637, 27637, 27637, 27670, 27670, 27670, 27701, 27701, 27701, 27774, 27774, 27774, 27860, 27860, 27860, 27909, 27909, 27909, 27927, 27927, 27927, 27987, 27987, 27987,
-    28032, 28032, 28032, 18712, 18712, 18712, 2530, 2530, 2530, 28097, 28097, 28097, 28119, 28119, 28119, 28135, 28135, 28135, 28155, 28155, 28155, 28191, 28191, 28191,
-    28225, 28225, 28225, 28246, 28246, 28246, 28295, 28295, 28295, 28308, 28308, 28308, 28350, 28350, 28350, 28386, 28386, 28386, 28423, 28423, 28423, 28453, 28453, 28453,
-    28474, 28474, 28474, 28502, 28502, 28502, 28539, 28539, 28539, 28571, 28571, 28571, 28600, 28600, 28600, 28628, 28628, 28628, 28648, 28648, 28648, 28689, 28689, 28689,
-    28703, 28703, 28703, 28744, 28744, 28744, 28778, 28778, 28778, 28801, 28801, 28801, 28828, 28828, 28828, 28850, 28850, 28850, 28876, 28876, 28876, 28892, 28892, 28892,
-    28939, 28939, 28939, 28965, 28965, 28965, 29014, 29014, 29014, 29045, 29045, 29045, 29086, 29086, 29086, 29113, 29113, 29113, 29142, 29142, 29142, 29159, 29159, 29159,
-    29186, 29186, 29186, 29214, 29214, 29214, 29265, 29265, 29265, 29281, 29281, 29281, 29301, 29301, 29301, 29374, 29374, 29374, 29465, 29465, 29465, 29553, 29553, 29553,
-    29588, 29588, 29588, 29604, 29604, 29604, 29624, 29624, 29624, 29724, 29724, 29724, 29782, 29782, 29782, 29795, 29795, 29795, 29871, 29871, 29871, 29958, 29958, 29958,
-    30034, 30034, 30034, 30076, 30076, 30076, 30154, 30154, 30154, 30232, 30232, 30232, 30269, 30269, 30269, 30349, 30349, 30349, 30381, 30381, 30381, 30433, 30433, 30433,
-    30496, 30496, 30496, 30560, 30560, 30560, 30667, 30667, 30667, 30760, 30760, 30760, 30851, 30851, 30851, 30958, 30958, 30958, 30974, 30974, 30974, 31035, 31035, 31035,
-    31081, 31081, 31081, 31146, 31146, 31146, 31219, 31219, 31219, 31245, 31245, 31245, 31305, 31305, 31305, 31418, 31418, 31418, 31493, 31493, 31493, 31559, 31559, 31559,
-    31639, 31639, 31639, 31744, 31744, 31744, 31827, 31827, 31827, 31902, 31902, 31902, 31973, 31973, 31973, 32085, 32085, 32085, 32130, 32130, 32130, 32234, 32234, 32234,
-    32307, 32307, 32307, 32382, 32382, 32382, 32511, 32511, 32511, 32625, 32625, 32625, 32687, 32687, 32687, 32776, 32776, 32776, 32878, 32878, 32878, 32966, 32966, 32966,
-    33065, 33065, 33065, 33139, 33139, 33139, 5772, 5772, 5772, 33221, 33221, 33221, 33269, 33269, 33269, 33336, 33336, 33336, 33426, 33426, 33426, 33490, 33490, 33490,
-    33562, 33562, 33562, 33641, 33641, 33641, 33691, 33691, 33691, 33780, 33780, 33780, 33849, 33849, 33849, 33930, 33930, 33930, 34026, 34026, 34026, 34082, 34082, 34082,
-    34137, 34137, 34137, 34208, 34208, 34208, 34252, 34252, 34252, 34298, 34298, 34298, 34349, 34349, 34349, 34412, 34412, 34412, 34495, 34495, 34495, 34574, 34574, 34574,
-    34636, 34636, 34636, 34701, 34701, 34701, 34778, 34778, 34778, 34839, 34839, 34839, 34914, 34914, 34914, 35028, 35028, 35028, 35101, 35101, 35101, 35164, 35164, 35164,
-    35231, 35231, 35231, 35296, 35296, 35296, 35389, 35389, 35389, 35449, 35449, 35449, 35510, 35510, 35510, 35578, 35578, 35578, 35635, 35635, 35635, 35722, 35722, 35722,
-    35758, 35758, 35758, 35849, 35849, 35849, 35907, 35907, 35907, 35977, 35977, 35977, 36037, 36037, 36037, 36097, 36097, 36097, 36167, 36167, 36167, 36245, 36245, 36245,
-    36323, 36323, 36323, 36399, 36399, 36399, 36450, 36450, 36450, 36494, 36494, 36494, 36577, 36577, 36577, 36678, 36678, 36678, 36767, 36767, 36767, 36813, 36813, 36813,
-    36899, 36899, 36899, 37002, 37002, 37002, 37079, 37079, 37079, 37131, 37131, 37131, 37219, 37219, 37219, 37280, 37280, 37280, 37317, 37317, 37317, 37408, 37408, 37408,
-    37494, 37494, 37494, 37583, 37583, 37583, 37629, 37629, 37629, 37701, 37701, 37701, 37722, 37722, 37722, 37779, 37779, 37779, 37833, 37833, 37833, 37890, 37890, 37890,
-    37952, 37952, 37952, 38016, 38016, 38016, 38064, 38064, 38064, 38116, 38116, 38116, 38174, 38174, 38174, 38270, 38270, 38270, 38334, 38334, 38334, 38444, 38444, 38444,
-    38526, 38526, 38526, 38594, 38594, 38594, 38636, 38636, 38636, 38701, 38701, 38701, 38796, 38796, 38796, 38878, 38878, 38878, 38953, 38953, 38953, 39037, 39037, 39037,
-    39060, 39060, 39060, 39154, 39154, 39154, 39255, 39255, 39255, 39323, 39323, 39323, 39338, 39338, 39338, 39418, 39418, 39418, 39492, 39492, 39492, 39574, 39574, 39574,
-    39754, 39754, 39754, 39847, 39847, 39847, 39960, 39960, 39960, 40042, 40042, 40042, 40136, 40136, 40136, 40189, 40189, 40189, 40231, 40231, 40231, 40305, 40305, 40305,
-    40368, 40368, 40368, 40469, 40469, 40469, 40548, 40548, 40548, 40605, 40605, 40605, 40671, 40671, 40671, 40735, 40735, 40735, 40775, 40775, 40775, 40787, 40787, 40787,
-    11095, 11095, 11095, 40863, 40863, 40863, 40947, 40947, 40947, 41018, 41018, 41018, 41105, 41105, 41105, 41201, 41201, 41201, 41256, 41256, 41256, 41343, 41343, 41343,
-    41457, 41457, 41457, 41554, 41554, 41554, 41664, 41664, 41664, 41749, 41749, 41749, 41791, 41791, 41791, 41901, 41901, 41901, 41967, 41967, 41967, 41996, 41996, 41996,
-    42057, 42057, 42057, 42152, 42152, 42152, 42265, 42265, 42265, 42342, 42342, 42342, 42420, 42420, 42420, 42470, 42470, 42470, 42517, 42517, 42517, 42581, 42581, 42581,
-    42627, 42627, 42627, 42655, 42655, 42655, 42700, 42700, 42700, 42766, 42766, 42766, 42810, 42810, 42810, 42901, 42901, 42901, 42909, 42909, 42909, 42977, 42977, 42977,
-    43019, 43019, 43019, 43103, 43103, 43103, 43192, 43192, 43192, 43232, 43232, 43232, 43293, 43293, 43293, 43354, 43354, 43354, 43414, 43414, 43414, 43469, 43469, 43469,
-    43483, 43483, 43483, 43629, 43629, 43629, 43642, 43642, 43642, 43657, 43657, 43657, 43695, 43695, 43695, 43763, 43763, 43763, 43846, 43846, 43846, 43861, 43861, 43861,
-    43896, 43896, 43896, 43964, 43964, 43964, 44000, 44000, 44000, 44063, 44063, 44063, 44135, 44135, 44135, 44221, 44221, 44221, 44254, 44254, 44254, 44330, 44330, 44330,
-    44414, 44414, 44414, 44512, 44512, 44512, 44570, 44570, 44570, 44627, 44627, 44627, 44657, 44657, 44657, 44698, 44698, 44698, 44730, 44730, 44730, 44773, 44773, 44773,
-    44832, 44832, 44832, 44877, 44877, 44877, 44960, 44960, 44960, 45050, 45050, 45050, 45119, 45119, 45119, 45164, 45164, 45164, 45209, 45209, 45209, 45238, 45238, 45238,
-    45319, 45319, 45319, 45374, 45374, 45374, 45408, 45408, 45408, 45452, 45452, 45452, 45483, 45483, 45483, 45587, 45587, 45587, 45679, 45679, 45679, 45798, 45798, 45798,
-    45890, 45890, 45890, 45973, 45973, 45973, 46063, 46063, 46063, 46158, 46158, 46158, 46273, 46273, 46273, 46374, 46374, 46374, 9121, 9121, 9121, 46433, 46433, 46433,
-    46513, 46513, 46513, 46526, 46526, 46526, 46575, 46575, 46575, 46630, 46630, 46630, 46708, 46708, 46708, 46760, 46760, 46760, 46840, 46840, 46840, 46868, 46868, 46868,
-    46916, 46916, 46916, 47042, 47042, 47042, 47140, 47140, 47140, 47224, 47224, 47224, 47315, 47315, 47315, 47402, 47402, 47402, 47494, 47494, 47494, 47575, 47575, 47575,
-    47654, 47654, 47654, 47733, 47733, 47733, 47805, 47805, 47805, 47933, 47933, 47933, 48058, 48058, 48058, 48197, 48197, 48197, 48339, 48339, 48339, 48388, 48388, 48388,
-    48433, 48433, 48433, 48445, 48445, 48445, 48504, 48504, 48504, 48547, 48547, 48547, 48637, 48637, 48637, 48739, 48739, 48739, 48838, 48838, 48838, 48873, 48873, 48873,
-    48919, 48919, 48919, 49008, 49008, 49008, 49073, 49073, 49073, 49155, 49155, 49155, 49221, 49221, 49221, 49262, 49262, 49262, 49305, 49305, 49305, 49334, 49334, 49334,
-    49362, 49362, 49362, 49431, 49431, 49431, 49489, 49489, 49489, 49558, 49558, 49558, 49639, 49639, 49639, 49742, 49742, 49742, 49831, 49831, 49831, 49889, 49889, 49889,
-    49993, 49993, 49993, 50061, 50061, 50061, 50132, 50132, 50132, 50195, 50195, 50195, 50238, 50238, 50238, 50322, 50322, 50322, 50371, 50371, 50371, 50446, 50446, 50446,
-    50499, 50499, 50499, 50560, 50560, 50560, 50621, 50621, 50621, 50702, 50702, 50702, 50779, 50779, 50779, 50869, 50869, 50869, 50945, 50945, 50945, 51036, 51036, 51036,
-    51052, 51052, 51052, 51144, 51144, 51144, 5277, 5277, 5277, 51215, 51215, 51215, 51266, 51266, 51266, 51311, 51311, 51311, 51371, 51371, 51371, 51457, 51457, 51457,
-    51539, 51539, 51539, 51595, 51595, 51595, 51691, 51691, 51691, 51773, 51773, 51773, 51845, 51845, 51845, 51897, 51897, 51897, 51914, 51914, 51914, 51931, 51931, 51931,
-    52018, 52018, 52018, 52054, 52054, 52054, 52146, 52146, 52146, 52251, 52251, 52251, 52337, 52337, 52337, 52438, 52438, 52438, 52557, 52557, 52557, 52608, 52608, 52608,
-    52660, 52660, 52660, 52703, 52703, 52703, 52804, 52804, 52804, 52895, 52895, 52895, 52966, 52966, 52966, 52979, 52979, 52979, 53049, 53049, 53049, 53117, 53117, 53117,
-    53191, 53191, 53191, 53258, 53258, 53258, 53320, 53320, 53320, 53409, 53409, 53409, 53475, 53475, 53475, 53525, 53525, 53525, 53582, 53582, 53582, 53630, 53630, 53630,
-    53702, 53702, 53702, 53739, 53739, 53739, 53800, 53800, 53800, 53880, 53880, 53880, 53924, 53924, 53924, 53969, 53969, 53969, 11941, 11941, 11941, 54012, 54012, 54012,
-    54094, 54094, 54094, 2636, 2636, 2636, 54148, 54148, 54148, 54191, 54191, 54191, 54227, 54227, 54227, 54262, 54262, 54262, 54303, 54303, 54303, 54392, 54392, 54392,
-    54460, 54460, 54460, 54545, 54545, 54545, 54641, 54641, 54641, 12036, 12036, 12036, 54724, 54724, 54724, 54794, 54794, 54794, 54847, 54847, 54847, 54893, 54893, 54893,
-    54918, 54918, 54918, 54975, 54975, 54975, 54998, 54998, 54998, 55020, 55020, 55020, 11125, 11125, 11125, 55060, 55060, 55060, 55096, 55096, 55096, 55130, 55130, 55130,
-    55143, 55143, 55143, 14058, 14058, 14058, 55152, 55152, 55152, 55172, 55172, 55172, 55237, 55237, 55237, 55253, 55253, 55253, 55279, 55279, 55279, 55292, 55292, 55292,
-    55301, 55301, 55301, 55319, 55319, 55319, 55352, 55352, 55352, 55373, 55373, 55373, 55394, 55394, 55394, 55422, 55422, 55422, 55436, 55436, 55436, 55485, 55485, 55485,
-    55521, 55521, 55521, 55538, 55538, 55538, 55589, 55589, 55589, 55634, 55634, 55634, 55660, 55660, 55660, 55683, 55683, 55683, 8227, 8227, 8227, 55711, 55711, 55711,
-    8397, 8397, 8397, 55725, 55725, 55725, 55753, 55753, 55753, 55790, 55790, 55790, 55822, 55880, 55880, 55922, 55922, 55922, 55947, 55947, 55947, 55990, 55990, 55990,
-    56088, 56088, 56088, 56109, 56109, 56109, 56129, 56129, 56129, 56167, 56167, 56167, 56207, 56207, 56207, 56245, 56245, 56245, 56301, 56301, 56301, 56339, 56339, 56339,
-    56356, 56356, 56356, 56372, 56372, 56372, 56393, 56393, 56393, 56414, 56414, 56414, 56430, 56430, 56430, 56450, 56450, 56450, 56467, 56503, 56503, 56516, 56557, 56557,
-    56579, 56622, 56622, 56639, 56639, 56639, 56660, 56660, 56660, 56681, 56681, 56681, 56709, 56709, 56709, 56749, 56749, 56749, 56783, 56783, 56783, 56829, 56829, 56829,
-    56843, 56843, 56843, 56853, 56853, 56853, 56863, 56863, 56863, 56884, 56884, 56884, 56911, 56911, 56911, 56940, 56940, 56940, 56969, 56969, 56969, 56998, 56998, 56998,
-    57031, 57031, 57031, 57058, 57058, 57058, 57086, 57086, 57086, 57097, 57097, 57097, 57108, 57108, 57108, 57131, 57131, 57131, 57158, 57158, 57158, 57191, 57191, 57191,
-    57217, 57217, 57217, 57232, 57232, 57232, 57261, 57261, 57261, 57288, 57288, 57288, 57309, 57309, 57309, 57330, 57330, 57330, 57359, 57359, 57359, 57393, 57393, 57393,
-    57419, 57419, 57419, 57454, 57454, 57454, 57483, 57483, 57483, 57525, 57525, 57525, 57553, 57553, 57553, 57581, 57581, 57581, 57605, 57605, 57605, 52966, 52966, 52966,
-    57621, 57621, 57621, 57641, 57641, 57641, 57718, 57718, 57718, 57753, 57753, 57753, 57792, 57792, 57792, 57839, 57839, 57839, 57886, 57886, 57886, 57919, 57919, 57919,
-    57949, 57949, 57949, 57978, 57978, 57978, 57999, 57999, 57999, 58024, 58024, 58024, 58061, 58061, 58061, 58108, 58108, 58108, 58169, 58169, 58169, 58241, 58241, 58241,
-    58302, 58302, 58302, 58337, 58337, 58337, 58354, 58354, 58354, 58412, 58412, 58412, 58466, 58466, 58466, 2842, 2842, 2842, 58495, 58495, 58495, 58530, 58530, 58530,
-    58565, 58565, 58565, 58602, 58602, 58602, 58648, 58648, 58648, 25432, 25432, 25432, 58684, 58684, 58684, 58720, 58720, 58720, 58754, 58754, 58754, 58770, 58770, 58770,
-    58819, 58819, 58819, 58867, 58867, 58867, 58912, 58912, 58912, 58945, 58945, 58945, 58970, 58970, 58970, 59025, 59025, 59025, 59063, 59063, 59063, 59109, 59109, 59109,
-    59132, 59132, 59132, 59167, 59167, 59167, 59208, 59208, 59208, 7904, 7904, 7904, 59235, 59235, 59235, 59283, 59283, 59283, 59325, 59325, 59325, 59367, 59367, 59367,
-    59401, 59401, 59401, 59442, 59442, 59442, 488, 488, 488, 59463, 59463, 59463, 59519, 59519, 59519, 59558, 59558, 59558, 59575, 59575, 59575, 59592, 59592, 59592,
-    59627, 59627, 59627, 3890, 3890, 3890, 59655, 59655, 59655, 59690, 59690, 59690, 59744, 59744, 59744, 59788, 59788, 59788, 59827, 59827, 59827, 59875, 59875, 59875,
-    59913, 59913, 59913, 59936, 59936, 59936, 59974, 59974, 59974, 60030, 60030, 60030, 60077, 60077, 60077, 60121, 60121, 60121, 60151, 60151, 60151, 60177, 60177, 60177,
-    60219, 60219, 60219, 60277, 60277, 60277, 60313, 60313, 60313, 60333, 60333, 60333, 60369, 60369, 60369, 60393, 60393, 60393, 9137, 9137, 9137, 60428, 60428, 60428,
-    56339, 56339, 56339, 60465, 60465, 60465, 60491, 60491, 60491, 60537, 60537, 60537, 60574, 60574, 60574, 60625, 60625, 60625, 60669, 60669, 60669, 60711, 60711, 60711,
-    60772, 60772, 60772, 60824, 60824, 60824, 60868, 60868, 60868, 60912, 60912, 60912, 60952, 60952, 60952, 60993, 60993, 60993, 61015, 61015, 61015, 61030, 61030, 61030,
-    61046, 61046, 61046, 61073, 61073, 61073, 61122, 61122, 61122, 61164, 61164, 61164, 61197, 61197, 61197, 61233, 61233, 61233, 61279, 61279, 61279, 61301, 61301, 61301,
-    61334, 61334, 61334, 61361, 61361, 61361, 61404, 61404, 61404, 61432, 61432, 61432, 61472, 61472, 61472, 61501, 61501, 61501, 61543, 61543, 61543, 61586, 61586, 61586,
-    61630, 61630, 61630, 61644, 61644, 61644, 61694, 61694, 61694, 61721, 61721, 61721, 61762, 61762, 61762, 61789, 61789, 61789, 61816, 61816, 61816, 61851, 61851, 61851,
-    61877, 61877, 61877, 61891, 61891, 61891, 61911, 61911, 61911, 61937, 61937, 61937, 61977, 61977, 61977, 62009, 62009, 62009, 2558, 2558, 2558, 62048, 62048, 62048,
-    62140, 62140, 62140, 62177, 62177, 62177, 62205, 62205, 62205, 62218, 62218, 62218, 62233, 62233, 62233, 62246, 62246, 62246, 62277, 62277, 62277, 62311, 62311, 62311,
-    62360, 62360, 62360, 62398, 62398, 62398, 62443, 62443, 62443, 62489, 62489, 62489, 62545, 62545, 62545, 62570, 62570, 62570, 62613, 62613, 62613, 62645, 62645, 62645,
-    62680, 62680, 62680, 62752, 62752, 62752, 62785, 62785, 62785, 62856, 62856, 62856, 62910, 62910, 62910, 62965, 62965, 62965, 63028, 63028, 63028, 63043, 63043, 63043,
-    63057, 63057, 63057, 63092, 63092, 63092, 63129, 63129, 63129, 63174, 63174, 63174, 63198, 63198, 63198, 63242, 63242, 63242, 63284, 63284, 63284, 63337, 63337, 63337,
-    63368, 63368, 63368, 63407, 63407, 63407, 63446, 63446, 63446, 63468, 63468, 63468, 63519, 63519, 63519, 63542, 63542, 63542, 63555, 63555, 63555, 63615, 63615, 63615,
-    63680, 63680, 63680, 63727, 63727, 63727, 63799, 63799, 63799, 63813, 63813, 63813, 63839, 63839, 63839, 63863, 63863, 63863, 63886, 63886, 63886, 63925, 63925, 63925,
-    63948, 63948, 63948, 63963, 63963, 63963, 63977, 63977, 63977, 63997, 63997, 63997, 64025, 64025, 64025, 64051, 64051, 64051, 64078, 64078, 64078, 64106, 64106, 64106,
-    64134, 64134, 64134, 64160, 64160, 64160, 56430, 56430, 56430, 64195, 64195, 64195, 64216, 64216, 64216, 64243, 64243, 64243, 64269, 64269, 64269, 64297, 64297, 64297,
-    64325, 64325, 64325, 64347, 64347, 64347, 64361, 64361, 64361, 64379, 64379, 64379, 64392, 64392, 64392, 64411, 64411, 64411, 64428, 64428, 64428, 13705, 13705, 13705,
-    64449, 64449, 64449, 64470, 64470, 64470, 64505, 64505, 64505, 64522, 64522, 64522, 64551, 64551, 64551, 64567, 64567, 64567, 64594, 64594, 64594, 64617, 64617, 64617,
-    64639, 64639, 64639, 64656, 64656, 64656, 64673, 64673, 64673, 64687, 64687, 64687, 64702, 64702, 64702, 64732, 64732, 64732, 64757, 64757, 64757, 64777, 64777, 64777,
-    64854, 64854, 64873, 64885, 64885, 64885, 64931, 64931, 64931, 64984, 64984, 64984, 65019, 65019, 65019, 65055, 65055, 65055, 65089, 65089, 65089, 65125, 65125, 65125,
-    65158, 65158, 65158, 65242, 65242, 65242, 65282, 65282, 65282, 65323, 65323, 65323, 65338, 65338, 65338, 65352, 65352, 65352, 65370, 65370, 65370, 65385, 65385, 65385,
-    65532, 65532, 65532, 65685, 65685, 65685, 65782, 65782, 65782, 65929, 65929, 65929, 66055, 66055, 66055, 66163, 66163, 66163, 66249, 66249, 66249, 66276, 66276, 66276,
-    66348, 66348, 66348, 66454, 66454, 66454, 66520, 66520, 66520, 66588, 66588, 66588, 66616, 66616, 66616, 66673, 66673, 66673, 66700, 66700, 66700, 66798, 66798, 66798,
-    66898, 66898, 66898, 66929, 66929, 66929, 67035, 67035, 67035, 67061, 67061, 67061, 67088, 67088, 67088, 67113, 67113, 67113, 67137, 67137, 67137, 67153, 67153, 67153,
-    67166, 67166, 67166, 67202, 67202, 67202, 67238, 67238, 67238,
+    1364, 1364, 1364, 1379, 1379, 1379, 1394, 1394, 1443, 1465, 1465, 1507, 1522, 1522, 1522, 1543, 1543, 1543, 1579, 1579, 1579, 1624, 1624, 1624,
+    1670, 1670, 1670, 1692, 1692, 1692, 1726, 1726, 1726, 1779, 1779, 1779, 1805, 1805, 1805, 1840, 1840, 1840, 1875, 1875, 1875, 1932, 1932, 1932,
+    1966, 1966, 1966, 2022, 2022, 2022, 2069, 2069, 2069, 2115, 2115, 2115, 2161, 2161, 2161, 2198, 2198, 2198, 2238, 2238, 2238, 2276, 2276, 2276,
+    2321, 2321, 2321, 2337, 2397, 2397, 2426, 2494, 2494, 2526, 2526, 2526, 2540, 2540, 2540, 2555, 2555, 2555, 2578, 2578, 2578, 2593, 2593, 2593,
+    2614, 2614, 2614, 2628, 2628, 2628, 2656, 2656, 2656, 2691, 2691, 2691, 2713, 2713, 2713, 2734, 2734, 2734, 2760, 2760, 2795, 2811, 2811, 2811,
+    2836, 2836, 2836, 2863, 2863, 2863, 2889, 2889, 2889, 2913, 2913, 2913, 2940, 2940, 2940, 2962, 2962, 2994, 3018, 3018, 3050, 3074, 3074, 3074,
+    3144, 3144, 3144, 3204, 3204, 3204, 3253, 3253, 3253, 3295, 3295, 3295, 3337, 3337, 3337, 3360, 3360, 3360, 3380, 3380, 3380, 3395, 3395, 3395,
+    3410, 3410, 3410, 3490, 3490, 3490, 3514, 3514, 3514, 3587, 3587, 3587, 3640, 3640, 3640, 3741, 3741, 3741, 3790, 3790, 3790, 3849, 3849, 3849,
+    3863, 3863, 3902, 3925, 3925, 3925, 3966, 3966, 3966, 3988, 3988, 3988, 4002, 4002, 4002, 4030, 4030, 4030, 4051, 4051, 4051, 4081, 4081, 4130,
+    4157, 4157, 4157, 4202, 4202, 4202, 4221, 4221, 4221, 4282, 4282, 4312, 4330, 4330, 4330, 4368, 4368, 4413, 4430, 4430, 4430, 4469, 4469, 4469,
+    4491, 4491, 4491, 4507, 4507, 4507, 4535, 4535, 4535, 4551, 4551, 4551, 4574, 4574, 4574, 4590, 4590, 4590, 4606, 4606, 4606, 4623, 4623, 4623,
+    4657, 4657, 4657, 4672, 4672, 4672, 4732, 4732, 4732, 4821, 4821, 4821, 4858, 4858, 4858, 4878, 4878, 4878, 4969, 4969, 4969, 5066, 5066, 5066,
+    5151, 5151, 5151, 5176, 5176, 5176, 5263, 5263, 5263, 5290, 5290, 5290, 5313, 5313, 5313, 5333, 5333, 5333, 5360, 5360, 5360, 5375, 5375, 5375,
+    5375, 5375, 5375, 5390, 5390, 5390, 5433, 5433, 5433, 5454, 5454, 5454, 5484, 5484, 5518, 5536, 5536, 5536, 5630, 5630, 5630, 5740, 5740, 5740,
+    5870, 5870, 5870, 5942, 5942, 5942, 6024, 6024, 6024, 6128, 6128, 6128, 6225, 6225, 6225, 6308, 6308, 6308, 6363, 6363, 6363, 6440, 6440, 6440,
+    6510, 6510, 6510, 6582, 6582, 6582, 6637, 6637, 6637, 6714, 6714, 6714, 6784, 6784, 6784, 6856, 6856, 6856, 6934, 6934, 6934, 7035, 7035, 7035,
+    7131, 7131, 7131, 7191, 7191, 7191, 7245, 7245, 7245, 7310, 7310, 7310, 7371, 7371, 7371, 7450, 7450, 7450, 7535, 7535, 7535, 7568, 7568, 7568,
+    7593, 7593, 7593, 7615, 7615, 7615, 7642, 7642, 7642, 7665, 7665, 7665, 7685, 7685, 7685, 7705, 7705, 7705, 7726, 7726, 7726, 7752, 7752, 7752,
+    7778, 7778, 7778, 7791, 7791, 7791, 7811, 7811, 7811, 7834, 7834, 7834, 7855, 7855, 7855, 7880, 7880, 7880, 7941, 7941, 7941, 8002, 8002, 8002,
+    8024, 8024, 8024, 8054, 8054, 8054, 8106, 8106, 8106, 8137, 8137, 8137, 8189, 8189, 8189, 8217, 8217, 8217, 8245, 8245, 8245, 8268, 8268, 8268,
+    8308, 8308, 8308, 8325, 8325, 8325, 8341, 8341, 8341, 8358, 8358, 8358, 8358, 8358, 8358, 8373, 8373, 8373, 8389, 8389, 8389, 8402, 8402, 8402,
+    8418, 8418, 8418, 8444, 8444, 8444, 8373, 8373, 8373, 8459, 8459, 8459, 8474, 8474, 8474, 8495, 8495, 8495, 8389, 8389, 8389, 8513, 8513, 8513,
+    8532, 8532, 8532, 8545, 8545, 8545, 8565, 8565, 8565, 8580, 8580, 8580, 8600, 8600, 8600, 8621, 8621, 8621, 8657, 8657, 8657, 8694, 8694, 8694,
+    8724, 8724, 8724, 8755, 8755, 8755, 8795, 8795, 8795, 8817, 8817, 8817, 8839, 8839, 8839, 8874, 8874, 8874, 8903, 8903, 8903, 8929, 8929, 8929,
+    8952, 8952, 8952, 8981, 8981, 8981, 9011, 9011, 9011, 9056, 9056, 9056, 9101, 9101, 9101, 9122, 9122, 9122, 9158, 9158, 9158, 9174, 9174, 9174,
+    9198, 9198, 9198, 9219, 9219, 9219, 9235, 9235, 9235, 9252, 9252, 9252, 9274, 9274, 9274, 9288, 9288, 9288, 9303, 9303, 9303, 9341, 9341, 9341,
+    9356, 9356, 9356, 9397, 9397, 9397, 9421, 9421, 9421, 9442, 9442, 9442, 9468, 9468, 9468, 9480, 9480, 9480, 9507, 9507, 9507, 9544, 9544, 9544,
+    9570, 9570, 9570, 9600, 9600, 9600, 9614, 9614, 9614, 9663, 9663, 9663, 9690, 9690, 9690, 9717, 9717, 9717, 9742, 9742, 9742, 9774, 9774, 9774,
+    9802, 9802, 9802, 9831, 9831, 9831, 9870, 9870, 9870, 9909, 9909, 9909, 9951, 9951, 9951, 9994, 9994, 9994, 10029, 10029, 10029, 10046, 10046, 10046,
+    10081, 10081, 10081, 10104, 10104, 10104, 10150, 10150, 10150, 10217, 10217, 10217, 10288, 10288, 10288, 10333, 10333, 10333, 10381, 10381, 10381, 10428, 10428, 10428,
+    10454, 10454, 10454, 10476, 10476, 10476, 10511, 10511, 10511, 10548, 10548, 10548, 10583, 10583, 10583, 10618, 10618, 10618, 10654, 10654, 10654, 10689, 10689, 10689,
+    10703, 10703, 10703, 10752, 10752, 10752, 10807, 10807, 10807, 10835, 10835, 10835, 10848, 10848, 10848, 10883, 10883, 10883, 10917, 10917, 10917, 10953, 10953, 10953,
+    10981, 10981, 10981, 11010, 11010, 11010, 11024, 11024, 11024, 11051, 11051, 11051, 11098, 11098, 11098, 11113, 11113, 11113, 11127, 11127, 11127, 11140, 11140, 11140,
+    11156, 11156, 11156, 11193, 11193, 11193, 11206, 11206, 11206, 11223, 11223, 11223, 11238, 11238, 11238, 11260, 11260, 11260, 11282, 11282, 11282, 11306, 11306, 11306,
+    11345, 11345, 11345, 11381, 11381, 11381, 11416, 11416, 11416, 11436, 11436, 11436, 11474, 11474, 11474, 11517, 11517, 11517, 11543, 11543, 11543, 11592, 11592, 11592,
+    4574, 4574, 4574, 11645, 11645, 11645, 11673, 11673, 11673, 11707, 11707, 11707, 11727, 11727, 11727, 11755, 11755, 11755, 11802, 11802, 11802, 11824, 11824, 11824,
+    11846, 11846, 11846, 11860, 11860, 11860, 11880, 11880, 11880, 11908, 11908, 11908, 11942, 11942, 11942, 11972, 11972, 11972, 11990, 11990, 11990, 12017, 12017, 12017,
+    12039, 12039, 12039, 12053, 12053, 12053, 12093, 12093, 12093, 12134, 12134, 12134, 12149, 12149, 12149, 12162, 12162, 12162, 12188, 12188, 12188, 12219, 12219, 12219,
+    12245, 12245, 12245, 12324, 12324, 12324, 12394, 12394, 12394, 12477, 12477, 12477, 12546, 12546, 12546, 12620, 12620, 12620, 12680, 12680, 12680, 12722, 12722, 12722,
+    12779, 12779, 12779, 12829, 12829, 12829, 12897, 12897, 12897, 12954, 12954, 12954, 13013, 13013, 13013, 13094, 13094, 13094, 13139, 13139, 13139, 13180, 13180, 13180,
+    13236, 13236, 13236, 13283, 13283, 13283, 13335, 13335, 13335, 13380, 13380, 13380, 13428, 13428, 13428, 13478, 13478, 13478, 13550, 13550, 13550, 13609, 13609, 13609,
+    2628, 2628, 2628, 13668, 13668, 13668, 13685, 13685, 13685, 13702, 13702, 13702, 13744, 13744, 13744, 13760, 13760, 13760, 13782, 13782, 13782, 13803, 13803, 13803,
+    13818, 13818, 13818, 13836, 13836, 13836, 13854, 13854, 13854, 13883, 13883, 13883, 13911, 13911, 13911, 13947, 13947, 13947, 13970, 13970, 13970, 13991, 13991, 13991,
+    14084, 14084, 14084, 14156, 14156, 14156, 14185, 14185, 14185, 14280, 14280, 14280, 14376, 14376, 14376, 14455, 14455, 14455, 14534, 14534, 14534, 14560, 14560, 14560,
+    14613, 14613, 14613, 14633, 14633, 14633, 14666, 14666, 14666, 14725, 14725, 14725, 14752, 14752, 14752, 14792, 14792, 14792, 14828, 14828, 14828, 14885, 14885, 14885,
+    14911, 14911, 14911, 14996, 14996, 14996, 15027, 15027, 15027, 15053, 15053, 15053, 15135, 15135, 15135, 15211, 15211, 15211, 15301, 15301, 15301, 15389, 15389, 15389,
+    15478, 15478, 15478, 15547, 15547, 15547, 15562, 15562, 15562, 15585, 15585, 15585, 15635, 15635, 15635, 15672, 15672, 15672, 15724, 15724, 15724, 15775, 15775, 15775,
+    15790, 15790, 15790, 15817, 15817, 15817, 15840, 15840, 15840, 1443, 1443, 1443, 15866, 15866, 15866, 15894, 15894, 15894, 15920, 15920, 15920, 15935, 15935, 15935,
+    15965, 15965, 15965, 16012, 16012, 16012, 16039, 16039, 16039, 16070, 16070, 16070, 16098, 16098, 16098, 16127, 16127, 16127, 16162, 16162, 16162, 16191, 16191, 16191,
+    16220, 16220, 16220, 16255, 16255, 16255, 16283, 16283, 16283, 16327, 16327, 16327, 16351, 16351, 16351, 16365, 16365, 16365, 16452, 16452, 16452, 16496, 16496, 16496,
+    16521, 16521, 16521, 16550, 16550, 16550, 16584, 16584, 16584, 16611, 16611, 16611, 16637, 16637, 16637, 16679, 16679, 16679, 16801, 16801, 16801, 16878, 16878, 16878,
+    16953, 16953, 16953, 17059, 17059, 17059, 17155, 17155, 17155, 17273, 17273, 17273, 17376, 17376, 17376, 17457, 17457, 17457, 17478, 17478, 17478, 17493, 17493, 17493,
+    11223, 11223, 11223, 17508, 17508, 17508, 17521, 17521, 17521, 17539, 17539, 17539, 17556, 17556, 17556, 17582, 17582, 17582, 17638, 17638, 17638, 17668, 17668, 17668,
+    17703, 17703, 17703, 17733, 17733, 17733, 17790, 17790, 17790, 17813, 17813, 17813, 17863, 17863, 17863, 17886, 17886, 17886, 17915, 17915, 17915, 17941, 17941, 17941,
+    17960, 17960, 17960, 17992, 17992, 17992, 18015, 18015, 18015, 18036, 18036, 18036, 18081, 18081, 18081, 18117, 18117, 18117, 18142, 18142, 18142, 18169, 18169, 18169,
+    18218, 18218, 18218, 18254, 18254, 18254, 18286, 18286, 18286, 18307, 18307, 18307, 423, 423, 423, 18343, 18343, 18343, 18384, 18384, 18384, 18400, 18400, 18400,
+    18427, 18427, 18427, 18467, 18467, 18467, 18492, 18492, 18492, 18517, 18517, 18517, 18545, 18545, 18545, 18559, 18559, 18559, 18575, 18575, 18575, 18677, 18677, 18677,
+    18723, 18723, 18723, 1350, 1350, 1350, 18754, 18754, 18754, 18784, 18784, 18784, 18798, 18798, 18798, 18820, 18820, 18820, 18384, 18384, 18384, 18834, 18834, 18834,
+    18855, 18855, 18855, 18878, 18878, 18878, 2628, 2628, 2628, 18893, 18893, 18893, 18980, 18980, 18980, 19022, 19022, 19022, 19049, 19049, 19049, 19091, 19128, 19128,
+    19153, 19153, 19153, 19181, 19181, 19181, 19210, 19210, 19210, 19238, 19238, 19238, 19254, 19254, 19254, 19287, 19287, 19287, 19321, 19321, 19321, 19354, 19354, 19354,
+    19388, 19388, 19388, 19421, 19421, 19421, 19450, 19487, 19487, 19509, 19509, 19509, 19539, 19539, 19539, 19568, 19568, 19568, 19644, 19644, 19644, 19715, 19715, 19715,
+    19745, 19745, 19745, 19787, 19787, 19787, 19831, 19831, 19831, 19846, 19846, 19846, 19914, 19914, 19914, 19944, 19944, 19944, 20030, 20030, 20030, 20108, 20108, 20108,
+    20197, 20197, 20197, 20267, 20267, 20267, 20351, 20351, 20351, 20413, 20413, 20413, 20470, 20470, 20470, 20489, 20489, 20489, 20504, 20504, 20504, 20566, 20566, 20566,
+    20641, 20641, 20641, 20693, 20693, 20693, 20730, 20730, 20730, 20775, 20775, 20775, 20790, 20790, 20790, 20825, 20825, 20825, 20873, 20873, 20873, 20899, 20899, 20899,
+    20968, 20968, 20968, 21018, 21018, 21018, 21067, 21067, 21067, 21157, 21157, 21157, 21190, 21190, 21190, 21254, 21254, 21254, 21300, 21300, 21300, 21345, 21345, 21345,
+    21360, 21360, 21360, 21396, 21396, 21396, 21445, 21445, 21445, 21495, 21495, 21495, 21532, 21532, 21532, 21590, 21590, 21590, 21615, 21615, 21615, 21690, 21690, 21690,
+    21817, 21817, 21817, 21910, 21910, 21910, 21988, 21988, 21988, 22004, 22045, 22045, 22071, 22129, 22129, 22161, 22161, 22161, 22206, 22312, 22386, 22452, 22548, 22615,
+    22669, 22669, 22669, 22688, 22688, 22688, 22714, 22714, 22714, 22775, 22775, 22775, 22811, 22811, 22811, 22828, 22828, 22828, 22864, 22894, 22894, 22907, 22936, 22936,
+    22945, 22945, 22945, 22968, 22968, 22968, 22988, 22988, 22988, 23001, 23001, 23001, 23038, 23038, 23038, 23117, 23117, 23117, 23154, 23154, 23154, 23246, 23246, 23246,
+    23328, 23328, 23328, 23405, 23405, 23405, 23485, 23485, 23485, 23569, 23569, 23569, 23662, 23711, 23711, 23730, 1379, 1379, 23759, 23759, 23759, 23781, 23781, 23781,
+    23802, 23879, 23879, 23920, 23920, 23920, 23942, 23942, 23942, 23956, 23956, 23956, 23970, 24022, 24022, 24038, 24038, 24038, 24054, 24088, 24088, 24108, 24132, 24132,
+    24145, 24145, 24145, 24167, 24167, 24167, 18545, 18545, 18545, 24183, 24183, 24183, 24203, 24203, 24203, 24218, 24218, 24218, 24233, 24233, 24233, 24249, 24294, 24294,
+    24311, 24311, 24311, 24332, 24332, 24332, 24352, 24352, 24352, 24366, 24366, 24366, 24382, 24382, 24382, 24397, 24425, 24425, 24441, 24441, 24441, 24454, 24454, 24454,
+    24466, 24466, 24466, 24487, 24487, 24487, 24510, 24510, 24510, 24531, 24531, 24531, 24547, 24588, 24588, 24622, 24622, 24622, 24636, 24636, 24636, 24654, 24654, 24654,
+    24673, 24673, 24673, 24699, 24699, 24699, 24726, 24726, 24726, 24743, 24743, 24743, 24766, 24766, 24766, 24794, 24794, 24794, 24827, 24827, 24827, 24901, 24901, 24901,
+    24980, 24980, 24980, 25047, 25047, 25047, 25130, 25130, 25130, 25170, 25170, 25170, 25185, 25185, 25185, 25205, 25205, 25205, 25234, 25234, 25234, 25263, 25263, 25263,
+    25278, 25278, 25278, 25317, 25317, 25317, 25334, 25334, 25334, 25362, 25362, 25362, 25391, 25391, 25391, 25435, 25435, 25435, 25473, 25473, 25473, 25523, 25523, 25523,
+    25594, 25594, 25594, 25670, 25670, 25670, 25771, 25771, 25771, 25868, 25868, 25868, 25965, 25965, 25965, 26055, 26055, 26055, 26147, 26147, 26147, 26181, 26181, 26181,
+    26280, 26280, 26280, 26298, 26298, 26298, 26320, 26320, 26320, 26334, 26334, 26334, 26356, 26356, 26356, 26371, 26371, 26371, 26408, 26408, 26408, 16351, 16351, 16351,
+    26427, 26427, 26427, 26450, 26450, 26450, 26487, 26487, 26487, 26505, 26505, 26505, 26526, 26526, 26526, 26544, 26544, 26544, 26574, 26636, 26636, 26665, 26665, 26665,
+    26694, 26694, 26694, 870, 870, 870, 26711, 26711, 26711, 26731, 26731, 26731, 26753, 26753, 26753, 26768, 26768, 26768, 26794, 26794, 26794, 26809, 26809, 26809,
+    26825, 26825, 26825, 26850, 26850, 26850, 26880, 26880, 26880, 26894, 26894, 26894, 26910, 26910, 26910, 26945, 26945, 26945, 26972, 26972, 26972, 27000, 27046, 27046,
+    27082, 27082, 27082, 27112, 27179, 27179, 27211, 27211, 27211, 27233, 27233, 27233, 27262, 27262, 27262, 27288, 27288, 27288, 21345, 21345, 21345, 27310, 27310, 27310,
+    27325, 27347, 27347, 27360, 27360, 27360, 27376, 27376, 27376, 27402, 27402, 27402, 27441, 27441, 27441, 21345, 21345, 21345, 13744, 13744, 13744, 27462, 27462, 27462,
+    27482, 27482, 27482, 27528, 27528, 27528, 27556, 27556, 27556, 27570, 27570, 27570, 27583, 27719, 27814, 27875, 27998, 27998, 28064, 28183, 28274, 28332, 28332, 28332,
+    28353, 28353, 28353, 28376, 28376, 28376, 28401, 28401, 28401, 24022, 24022, 24022, 28426, 28426, 28426, 28446, 28446, 28446, 28477, 28477, 28477, 28493, 28493, 28493,
+    28517, 28517, 28517, 28550, 28550, 28550, 28576, 28576, 28576, 28592, 28592, 28592, 28620, 28620, 28620, 28620, 28620, 28620, 28645, 28645, 28645, 28757, 28757, 28757,
+    28834, 28834, 28834, 28942, 28942, 28942, 28963, 28963, 28963, 28987, 28987, 28987, 29027, 29027, 29027, 29066, 29066, 29066, 29104, 29104, 29104, 29130, 29130, 29130,
+    29164, 29164, 29164, 29198, 29198, 29198, 29248, 29248, 29248, 29304, 29304, 29304, 29330, 29330, 29330, 29361, 29361, 29361, 29382, 29382, 29382, 29455, 29455, 29455,
+    29478, 29478, 29478, 29525, 29525, 29525, 29552, 29552, 29552, 29581, 29581, 29581, 29682, 29682, 29682, 29776, 29776, 29776, 29848, 29848, 29848, 29871, 29871, 29871,
+    29908, 29908, 29908, 30008, 30008, 30008, 30059, 30059, 30059, 30095, 30095, 30095, 30131, 30131, 30131, 30166, 30166, 30166, 30208, 30208, 30208, 30266, 30266, 30266,
+    30295, 30295, 30295, 30350, 30350, 30350, 30378, 30378, 30378, 30456, 30456, 30456, 30544, 30544, 30544, 30620, 30620, 30620, 30662, 30662, 30662, 30722, 30722, 30722,
+    30755, 30755, 30755, 30786, 30786, 30786, 30859, 30859, 30859, 30945, 30945, 30945, 30994, 30994, 30994, 31012, 122, 122, 31072, 31072, 31072, 31117, 31182, 31182,
+    18784, 18784, 18784, 2628, 2628, 2628, 31223, 31223, 31223, 31245, 31245, 31245, 31261, 31261, 31261, 31281, 31281, 31281, 31317, 31317, 31317, 31351, 31351, 31351,
+    31372, 31372, 31372, 31421, 31421, 31421, 31434, 31434, 31434, 31476, 31476, 31476, 31512, 31512, 31512, 31549, 31549, 31549, 31579, 31579, 31579, 31600, 31600, 31600,
+    31628, 31628, 31628, 31665, 31665, 31665, 31697, 31697, 31697, 31726, 31726, 31726, 31754, 31754, 31754, 31774, 31774, 31774, 31815, 31815, 31815, 31835, 31835, 31835,
+    31857, 31857, 31857, 31879, 31879, 31910, 2578, 2578, 2578, 31921, 31921, 31921, 32048, 32048, 32048, 32062, 32062, 32062, 32103, 32103, 32103, 32137, 32137, 32137,
+    32196, 32196, 32196, 32219, 32219, 32219, 32246, 32246, 32246, 32268, 32268, 32268, 24366, 24366, 24366, 32294, 32294, 32294, 32341, 32378, 32378, 32395, 32395, 32395,
+    32421, 32421, 32421, 32470, 32470, 32470, 32501, 32501, 32501, 32542, 32542, 32542, 32569, 32569, 32569, 32598, 32598, 32598, 32615, 32615, 32615, 32642, 32642, 32642,
+    32670, 32670, 32670, 32721, 32721, 32721, 32737, 32737, 32737, 32757, 32757, 32757, 32830, 32830, 32830, 32921, 32921, 32921, 33009, 33009, 33009, 33044, 33044, 33044,
+    33060, 33060, 33060, 33160, 33160, 33160, 33218, 33218, 33218, 33231, 33231, 33231, 33307, 33307, 33307, 33394, 33394, 33394, 33470, 33470, 33470, 33512, 33512, 33512,
+    33590, 33590, 33590, 33668, 33668, 33668, 33705, 33705, 33705, 33785, 33785, 33785, 33817, 33817, 33817, 33869, 33869, 33869, 33932, 33932, 33932, 33996, 33996, 33996,
+    34103, 34103, 34103, 34196, 34196, 34196, 34287, 34287, 34287, 34394, 34394, 34394, 34410, 34410, 34410, 34471, 34471, 34471, 34517, 34517, 34517, 34582, 34582, 34582,
+    34655, 34655, 34655, 34681, 34681, 34681, 34741, 34741, 34741, 34854, 34854, 34854, 34929, 34929, 34929, 34995, 34995, 34995, 35075, 35075, 35075, 35180, 35180, 35180,
+    35263, 35263, 35263, 35338, 35338, 35338, 35409, 35409, 35409, 35521, 35521, 35521, 35566, 35566, 35566, 35670, 35670, 35670, 35743, 35743, 35743, 35818, 35818, 35818,
+    35947, 35947, 35947, 36061, 36061, 36061, 36123, 36123, 36123, 36212, 36212, 36212, 36314, 36314, 36314, 36402, 36402, 36402, 36501, 36501, 36501, 36575, 36575, 36575,
+    5870, 5870, 5870, 36657, 36657, 36657, 36705, 36705, 36705, 36772, 36772, 36772, 36862, 36862, 36862, 36926, 36926, 36926, 36998, 36998, 36998, 37077, 37077, 37077,
+    37127, 37127, 37127, 37216, 37216, 37216, 37285, 37285, 37285, 37366, 37366, 37366, 37462, 37462, 37462, 37518, 37518, 37518, 37573, 37573, 37573, 37644, 37644, 37644,
+    37688, 37688, 37688, 37734, 37734, 37734, 37785, 37785, 37785, 37848, 37848, 37848, 37931, 37931, 37931, 38010, 38010, 38010, 38072, 38072, 38072, 38137, 38137, 38137,
+    38214, 38214, 38214, 38275, 38275, 38275, 38350, 38350, 38350, 38464, 38464, 38464, 38537, 38537, 38537, 38600, 38600, 38600, 38667, 38667, 38667, 38732, 38732, 38732,
+    38825, 38825, 38825, 38885, 38885, 38885, 38946, 38946, 38946, 39014, 39014, 39014, 39071, 39071, 39071, 39158, 39158, 39158, 39194, 39194, 39194, 39285, 39285, 39285,
+    39343, 39343, 39343, 39413, 39413, 39413, 39473, 39473, 39473, 39533, 39533, 39533, 39603, 39603, 39603, 39681, 39681, 39681, 39759, 39759, 39759, 39835, 39835, 39835,
+    39886, 39886, 39886, 39930, 39930, 39930, 40013, 40013, 40013, 40114, 40114, 40114, 40203, 40203, 40203, 40249, 40249, 40249, 40335, 40335, 40335, 40438, 40438, 40438,
+    40515, 40515, 40515, 40567, 40567, 40567, 40655, 40655, 40655, 40716, 40716, 40716, 40753, 40753, 40753, 40844, 40844, 40844, 40930, 40930, 40930, 41019, 41019, 41019,
+    41065, 41065, 41065, 41137, 41137, 41137, 41158, 41158, 41158, 41215, 41215, 41215, 41269, 41269, 41269, 41326, 41326, 41326, 41388, 41388, 41388, 41452, 41452, 41452,
+    41500, 41500, 41500, 41552, 41552, 41552, 41610, 41610, 41610, 41706, 41706, 41706, 41770, 41770, 41770, 41880, 41880, 41880, 41962, 41962, 41962, 42030, 42030, 42030,
+    42072, 42072, 42072, 42137, 42137, 42137, 42232, 42232, 42232, 42314, 42314, 42314, 42389, 42389, 42389, 42473, 42473, 42473, 42496, 42496, 42496, 42590, 42590, 42590,
+    42691, 42691, 42691, 42759, 42759, 42759, 42774, 42774, 42774, 42854, 42854, 42854, 42928, 42928, 42928, 43010, 43010, 43010, 43190, 43190, 43190, 43283, 43283, 43283,
+    43396, 43396, 43396, 43478, 43478, 43478, 43572, 43572, 43572, 43625, 43625, 43625, 43667, 43667, 43667, 43741, 43741, 43741, 43804, 43804, 43804, 43905, 43905, 43905,
+    43984, 43984, 43984, 44041, 44041, 44041, 44107, 44107, 44107, 44171, 44171, 44171, 44211, 44211, 44211, 44223, 44223, 44223, 11193, 11193, 11193, 44299, 44299, 44299,
+    44383, 44383, 44383, 44454, 44454, 44454, 44541, 44541, 44541, 44637, 44637, 44637, 44692, 44692, 44692, 44779, 44779, 44779, 44893, 44893, 44893, 44990, 44990, 44990,
+    45100, 45100, 45100, 45185, 45185, 45185, 45227, 45227, 45227, 45337, 45337, 45337, 45403, 45403, 45403, 45432, 45432, 45432, 45493, 45493, 45493, 45588, 45588, 45588,
+    45701, 45701, 45701, 45778, 45778, 45778, 45856, 45856, 45856, 45906, 45906, 45906, 45953, 45953, 45953, 46017, 46017, 46017, 46063, 46063, 46063, 46091, 46091, 46091,
+    46136, 46136, 46136, 46202, 46202, 46202, 46246, 46246, 46246, 46337, 46337, 46337, 46345, 46345, 46345, 46413, 46413, 46413, 46455, 46455, 46455, 46539, 46539, 46539,
+    46628, 46628, 46628, 46668, 46668, 46668, 46729, 46729, 46729, 46790, 46790, 46790, 46850, 46850, 46850, 46905, 46905, 46905, 46919, 46919, 46919, 47065, 47065, 47065,
+    47078, 47078, 47078, 47093, 47093, 47093, 47131, 47131, 47131, 47199, 47199, 47199, 47282, 47282, 47282, 47297, 47297, 47297, 47332, 47332, 47332, 47400, 47400, 47400,
+    47436, 47436, 47436, 47499, 47499, 47499, 47571, 47571, 47571, 47657, 47657, 47657, 47690, 47690, 47690, 47766, 47766, 47766, 47850, 47850, 47850, 47948, 47948, 47948,
+    48006, 48006, 48006, 48063, 48063, 48063, 48093, 48093, 48093, 48134, 48134, 48134, 48166, 48166, 48166, 48209, 48209, 48209, 48268, 48268, 48268, 48313, 48313, 48313,
+    48396, 48396, 48396, 48486, 48486, 48486, 48555, 48555, 48555, 48600, 48600, 48600, 48645, 48645, 48645, 48674, 48674, 48674, 48755, 48755, 48755, 48810, 48810, 48810,
+    48844, 48844, 48844, 48888, 48888, 48888, 48919, 48919, 48919, 49023, 49023, 49023, 49115, 49115, 49115, 49234, 49234, 49234, 49326, 49326, 49326, 49409, 49409, 49409,
+    49499, 49499, 49499, 49594, 49594, 49594, 49709, 49709, 49709, 49810, 49810, 49810, 9219, 9219, 9219, 49869, 49869, 49869, 49949, 49949, 49949, 49962, 49962, 49962,
+    50011, 50011, 50011, 50066, 50066, 50066, 50144, 50144, 50144, 50196, 50196, 50196, 50276, 50276, 50276, 50304, 50304, 50304, 50352, 50352, 50352, 50478, 50478, 50478,
+    50576, 50576, 50576, 50660, 50660, 50660, 50751, 50751, 50751, 50838, 50838, 50838, 50930, 50930, 50930, 51011, 51011, 51011, 51090, 51090, 51090, 51169, 51169, 51169,
+    51241, 51241, 51241, 51369, 51369, 51369, 51494, 51494, 51494, 51633, 51633, 51633, 51775, 51775, 51775, 51824, 51824, 51824, 51869, 51869, 51869, 51881, 51881, 51881,
+    51940, 51940, 51940, 51983, 51983, 51983, 52073, 52073, 52073, 52175, 52175, 52175, 52274, 52274, 52274, 52309, 52309, 52309, 52355, 52355, 52355, 52444, 52444, 52444,
+    52509, 52509, 52509, 52591, 52591, 52591, 52657, 52657, 52657, 52698, 52698, 52698, 52741, 52741, 52741, 52770, 52770, 52770, 52798, 52798, 52798, 52867, 52867, 52867,
+    52925, 52925, 52925, 52994, 52994, 52994, 53075, 53075, 53075, 53178, 53178, 53178, 53267, 53267, 53267, 53325, 53325, 53325, 53429, 53429, 53429, 53497, 53497, 53497,
+    53568, 53568, 53568, 53631, 53631, 53631, 53674, 53674, 53674, 53758, 53758, 53758, 53807, 53807, 53807, 53882, 53882, 53882, 53935, 53935, 53935, 53996, 53996, 53996,
+    54057, 54057, 54057, 54138, 54138, 54138, 54215, 54215, 54215, 54305, 54305, 54305, 54381, 54381, 54381, 54472, 54472, 54472, 54488, 54488, 54488, 54580, 54580, 54580,
+    5375, 5375, 5375, 54651, 54651, 54651, 54702, 54702, 54702, 54747, 54747, 54747, 54807, 54807, 54807, 54893, 54893, 54893, 54975, 54975, 54975, 55031, 55031, 55031,
+    55127, 55127, 55127, 55209, 55209, 55209, 55281, 55281, 55281, 55333, 55333, 55333, 55350, 55350, 55350, 55367, 55367, 55367, 55454, 55454, 55454, 55490, 55490, 55490,
+    55582, 55582, 55582, 55687, 55687, 55687, 55773, 55773, 55773, 55874, 55874, 55874, 55993, 55993, 55993, 56044, 56044, 56044, 56096, 56096, 56096, 56139, 56139, 56139,
+    56240, 56240, 56240, 56331, 56331, 56331, 56402, 56402, 56402, 56415, 56415, 56415, 56485, 56485, 56485, 56553, 56553, 56553, 56627, 56627, 56627, 56694, 56694, 56694,
+    56756, 56756, 56756, 56845, 56845, 56845, 56911, 56911, 56911, 56961, 56961, 56961, 57018, 57018, 57018, 57066, 57066, 57066, 57138, 57138, 57138, 57175, 57175, 57175,
+    57236, 57236, 57236, 57316, 57316, 57316, 57360, 57360, 57360, 57405, 57405, 57405, 12039, 12039, 12039, 57448, 57448, 57448, 57530, 57530, 57530, 2734, 2734, 2734,
+    57584, 57584, 57584, 57627, 57627, 57627, 57663, 57663, 57663, 57698, 57698, 57698, 57739, 57739, 57739, 57828, 57828, 57828, 57896, 57896, 57896, 57981, 57981, 57981,
+    58077, 58077, 58077, 12134, 12134, 12134, 58160, 58160, 58160, 58230, 58230, 58230, 58283, 58283, 58283, 58329, 58329, 58329, 58354, 58354, 58354, 58411, 58411, 58411,
+    58434, 58434, 58434, 58456, 58456, 58456, 11223, 11223, 11223, 58496, 58496, 58496, 58532, 58532, 58532, 58566, 58566, 58566, 58591, 58591, 58591, 58614, 58614, 58614,
+    58627, 58627, 58627, 14156, 14156, 14156, 58636, 58636, 58636, 58656, 58656, 58656, 58721, 58721, 58721, 58737, 58737, 58737, 22894, 22894, 22894, 22936, 22936, 22936,
+    58763, 58763, 58763, 58781, 58781, 58781, 58814, 58814, 58814, 58835, 58835, 58835, 58856, 58856, 58856, 58884, 58884, 58884, 58898, 58898, 58898, 58947, 58947, 58947,
+    58983, 58983, 58983, 59000, 59000, 59000, 59051, 59051, 59051, 59096, 59096, 59096, 59122, 59122, 59122, 59145, 59145, 59145, 8325, 8325, 8325, 59173, 59173, 59173,
+    8495, 8495, 8495, 59187, 59187, 59187, 59215, 59215, 59215, 59252, 59317, 59317, 59366, 59366, 59366, 59398, 59398, 59398, 59414, 59465, 59502, 59534, 59592, 59592,
+    59634, 59634, 59634, 59659, 59659, 59659, 59702, 59702, 59702, 59800, 59800, 59800, 59821, 59821, 59821, 59841, 59841, 59841, 59879, 59879, 59879, 59919, 59919, 59919,
+    59957, 59957, 59957, 60013, 60013, 60013, 60051, 60051, 60051, 60068, 60068, 60068, 60084, 60084, 60084, 60105, 60105, 60105, 60126, 60126, 60126, 60142, 60142, 60142,
+    60162, 60162, 60162, 60179, 60215, 60215, 60228, 60269, 60269, 60291, 60334, 60334, 60351, 60351, 60351, 60372, 60372, 60372, 60393, 60393, 60393, 60421, 60421, 60421,
+    60461, 60461, 60461, 60495, 60495, 60495, 60541, 60541, 60541, 60555, 60555, 60555, 60565, 60565, 60565, 60575, 60575, 60575, 60596, 60596, 60596, 60623, 60623, 60623,
+    60652, 60652, 60652, 60681, 60681, 60681, 60710, 60710, 60710, 60745, 60745, 60745, 60774, 60774, 60774, 60802, 60802, 60802, 60813, 60813, 60813, 60824, 60824, 60824,
+    60847, 60847, 60847, 60874, 60874, 60874, 60907, 60907, 60907, 60933, 60933, 60933, 60948, 60948, 60948, 60977, 60977, 60977, 61004, 61004, 61004, 61025, 61025, 61025,
+    61046, 61046, 61046, 61075, 61075, 61075, 61109, 61109, 61109, 61135, 61135, 61135, 61170, 61170, 61170, 61199, 61199, 61199, 61241, 61241, 61241, 61269, 61269, 61269,
+    61297, 61297, 61297, 61321, 61321, 61321, 56402, 56402, 56402, 61337, 61337, 61337, 61357, 61357, 61357, 61434, 61434, 61434, 61469, 61469, 61469, 61508, 61508, 61508,
+    61555, 61555, 61555, 61602, 61602, 61602, 61635, 61635, 61635, 61665, 61665, 61665, 61694, 61694, 61694, 61715, 61715, 61715, 61740, 61740, 61740, 61777, 61777, 61777,
+    61824, 61824, 61824, 61885, 61885, 61885, 61957, 61957, 61957, 62018, 62018, 62018, 62053, 62053, 62053, 62070, 62070, 62070, 62128, 62128, 62128, 62182, 62182, 62182,
+    2940, 2940, 2940, 62211, 62211, 62211, 62246, 62246, 62246, 62281, 62281, 62281, 62318, 62318, 62318, 62364, 62364, 62364, 28517, 28517, 28517, 62400, 62400, 62400,
+    62436, 62436, 62436, 62470, 62470, 62470, 62486, 62486, 62486, 62535, 62535, 62535, 62583, 62583, 62583, 62628, 62628, 62628, 62661, 62661, 62661, 62686, 62686, 62686,
+    62741, 62741, 62741, 62779, 62779, 62779, 62825, 62825, 62825, 62848, 62848, 62848, 62883, 62883, 62883, 62924, 62924, 62924, 8002, 8002, 8002, 62951, 62951, 62951,
+    62999, 62999, 62999, 63041, 63041, 63041, 63083, 63083, 63083, 63117, 63117, 63117, 63158, 63158, 63158, 488, 488, 488, 63179, 63179, 63179, 63235, 63235, 63235,
+    63274, 63274, 63274, 63291, 63291, 63291, 63308, 63308, 63308, 63343, 63343, 63343, 3988, 3988, 3988, 63371, 63371, 63371, 63406, 63406, 63406, 63460, 63460, 63460,
+    63504, 63504, 63504, 63543, 63543, 63543, 63591, 63591, 63591, 63629, 63629, 63629, 63652, 63652, 63652, 63690, 63690, 63690, 63746, 63746, 63746, 63793, 63793, 63793,
+    63837, 63837, 63837, 63867, 63867, 63867, 63895, 63895, 63895, 63937, 63937, 63937, 63963, 63963, 63963, 64005, 64005, 64005, 64063, 64063, 64063, 64099, 64099, 64099,
+    64119, 64119, 64119, 64155, 64155, 64155, 64179, 64179, 64179, 9235, 9235, 9235, 64214, 64214, 64214, 60051, 60051, 60051, 64251, 64251, 64251, 64277, 64277, 64277,
+    64323, 64323, 64323, 64360, 64360, 64360, 64411, 64411, 64411, 64455, 64455, 64455, 64516, 64516, 64516, 64568, 64568, 64568, 64612, 64612, 64612, 64656, 64656, 64656,
+    64696, 64696, 64696, 64737, 64737, 64737, 64759, 64759, 64759, 64774, 64774, 64774, 64790, 64790, 64790, 64817, 64817, 64817, 64866, 64866, 64866, 64899, 64899, 64899,
+    64935, 64935, 64935, 64981, 64981, 64981, 65003, 65003, 65003, 65036, 65036, 65036, 65063, 65063, 65063, 65106, 65106, 65106, 65127, 65127, 65127, 65155, 65155, 65155,
+    65195, 65195, 65195, 65224, 65224, 65224, 65266, 65266, 65266, 65309, 65309, 65309, 24622, 24622, 24622, 65353, 65353, 65353, 65403, 65403, 65403, 65430, 65430, 65430,
+    65471, 65471, 65471, 65498, 65498, 65498, 65525, 65525, 65525, 65560, 65560, 65560, 65586, 65586, 65586, 65600, 65600, 65600, 65620, 65620, 65620, 65646, 65646, 65646,
+    65686, 65686, 65686, 65718, 65718, 65718, 2656, 2656, 2656, 65757, 65757, 65757, 65849, 65849, 65849, 65886, 65886, 65886, 65914, 65914, 65914, 65927, 65927, 65927,
+    65942, 65942, 65942, 65955, 65955, 65955, 65986, 65986, 65986, 66020, 66020, 66020, 66069, 66069, 66069, 66107, 66107, 66107, 66152, 66152, 66152, 66198, 66198, 66198,
+    66254, 66254, 66254, 66279, 66279, 66279, 66322, 66322, 66322, 66354, 66354, 66354, 66389, 66389, 66389, 66461, 66461, 66461, 66494, 66494, 66494, 66565, 66565, 66565,
+    66619, 66619, 66619, 66674, 66674, 66674, 66737, 66737, 66737, 66752, 66752, 66752, 66766, 66766, 66766, 66819, 66819, 66819, 66852, 66852, 66852, 66887, 66887, 66887,
+    66924, 66924, 66924, 66969, 66969, 66969, 66993, 66993, 66993, 67037, 62924, 62924, 67079, 67079, 67079, 67132, 67132, 67132, 67163, 67163, 67163, 67202, 67202, 67202,
+    67226, 67226, 67226, 67264, 67264, 67264, 67288, 67288, 67288, 67310, 67310, 67310, 67349, 67349, 67349, 67371, 67371, 67371, 67422, 67422, 67422, 67445, 67445, 67445,
+    67458, 67458, 67458, 67518, 67518, 67518, 28942, 28942, 28942, 67541, 67541, 67541, 67606, 67606, 67606, 67653, 67653, 67653, 67725, 67725, 67725, 67739, 67739, 67739,
+    67765, 67765, 67765, 67789, 67789, 67789, 67812, 67812, 67812, 67851, 67851, 67851, 67874, 67874, 67874, 67889, 67889, 67889, 67903, 67903, 67903, 67923, 67923, 67923,
+    67951, 67951, 67951, 67977, 67977, 67977, 68004, 68004, 68004, 68032, 68032, 68032, 68060, 68060, 68060, 68086, 68086, 68086, 60142, 60142, 60142, 68121, 68121, 68121,
+    68142, 68142, 68142, 68169, 68169, 68169, 68195, 68195, 68195, 68223, 68223, 68223, 68251, 68251, 68251, 68273, 68273, 68273, 68287, 68287, 68287, 68305, 68305, 68305,
+    68318, 68318, 68318, 68337, 68337, 68337, 68354, 68354, 68354, 13803, 13803, 13803, 68375, 68375, 68375, 68396, 68396, 68396, 68431, 68431, 68431, 68448, 68448, 68448,
+    68477, 68477, 68477, 68493, 68493, 68493, 68520, 68520, 68520, 68543, 68543, 68543, 68565, 68565, 68565, 68582, 68582, 68582, 68599, 68599, 68599, 68613, 68613, 68613,
+    68628, 68628, 68628, 68658, 68658, 68658, 68683, 68683, 68683, 68703, 68703, 68703, 68780, 68780, 68799, 68811, 68811, 68811, 68857, 68857, 68857, 68910, 68910, 68910,
+    68945, 68945, 68945, 68981, 68981, 68981, 69015, 69015, 69015, 69051, 69051, 69051, 69084, 69084, 69084, 69168, 69168, 69168, 69208, 69208, 69208, 69249, 69249, 69249,
+    69264, 69264, 69264, 69278, 69278, 69278, 69296, 69296, 69296, 69311, 69311, 69311, 69458, 69458, 69458, 69611, 69611, 69611, 69708, 69708, 69708, 69855, 69855, 69855,
+    69981, 69981, 69981, 70089, 70089, 70089, 70175, 70175, 70175, 70202, 70202, 70202, 70274, 70274, 70274, 70380, 70380, 70380, 70446, 70446, 70446, 70514, 70514, 70514,
+    70542, 70542, 70542, 70599, 70599, 70599, 70626, 70626, 70626, 70724, 70724, 70724, 70824, 70824, 70824, 70855, 70855, 70855, 70961, 70961, 70961, 70987, 70987, 70987,
+    71014, 71014, 71014, 71039, 71039, 71039, 71063, 71063, 71063, 71079, 71079, 71079, 71092, 71092, 71092, 71128, 71128, 71128, 71164, 71164, 71164,
 };
 #endif
 } // namespace

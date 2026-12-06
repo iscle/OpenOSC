@@ -7,6 +7,7 @@
 namespace openosc::ui {
 class ScopeEditor : public PropertyList {
 public:
+    bool side() const override { return true; } // Beside the live trace (ui::SidePanel).
     void begin(const ScopeRequest &request, const plot::Options &plot, unsigned channel) {
         request_ = request; plot_ = plot; channel_ = channel < 2 ? channel : 0; notice_ = nullptr;
     }
@@ -29,6 +30,7 @@ public:
     void channelView(plot::ChannelView view) { view_ = view; }
     const char *title() const override { return tr(TextId::ChannelTitle); }
     int softKey() const override { return 0; } // F1: the channel's card.
+    int tabs() const override { return Channel; } // CH1 CH2 in the panel's title row.
     void value(unsigned row, char *output, size_t capacity) const override;
     unsigned options(unsigned row) const override;
     unsigned option(unsigned row) const override;

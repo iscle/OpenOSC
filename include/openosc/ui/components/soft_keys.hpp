@@ -26,6 +26,18 @@ struct SoftKeys {
         k.keys[3] = editing ? SoftKey{TextId::Cancel, TextId::Field, true} : SoftKey{TextId::Back, "", true};
         return k;
     }
+    // A Number under its digit cursor (PropertyNavigator, NumberBox): F1 and F2 move the cursor to a
+    // finer and a coarser digit (as Right and Left do), F3 sets the row's default where its owner
+    // knows one, F4 gives up the edit: the value as it was.
+    struct Cursor { bool active = false, finer = false, coarser = false; };
+    static SoftKeys number(const Cursor &cursor, bool defaults) {
+        SoftKeys k;
+        k.keys[0] = {TextId::KeyStep, "\xC3\xB7" "10", cursor.finer};
+        k.keys[1] = {TextId::KeyStep, "\xC3\x97" "10", cursor.coarser};
+        k.keys[2] = {TextId::KeyValue, TextId::KeyDefault, defaults};
+        k.keys[3] = {TextId::Cancel, TextId::KeyRestore, true};
+        return k;
+    }
     // A step F4 abandons (a confirmation, a calibration in progress).
     static SoftKeys cancel(TextRef what) {
         SoftKeys k;

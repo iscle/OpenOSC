@@ -14,7 +14,7 @@ void Painter::draw() {
     // One clear of the whole waveform frame: the plot and the marker margins, including a dirty
     // area confined to a margin (the parent may have another background, and old marker pixels
     // must disappear). The plot needs no second fill of its own.
-    const lv_area_t clipped = within(area_), margins = within(frame_);
+    const lv_area_t clipped = within(shown_), margins = within(frame_);
     if (empty(margins)) return;
     layer_->_clip_area = margins;
     fill(frame_, palette_.background);
@@ -32,7 +32,7 @@ void Painter::draw() {
         grid();
         recordEdges(gaps);
         if (!ready)
-            text(tr(TextId::NoData), std::max<int>(2, (lv_area_get_width(&area_) - 60) / 2),
+            text(tr(TextId::NoData), shift_ + std::max<int>(2, (lv_area_get_width(&shown_) - 60) / 2),
                  lv_area_get_height(&area_) / 2 - 6, palette_.readout);
         else if (spectrumOnly) spectrum();
         else traces();
@@ -41,7 +41,7 @@ void Painter::draw() {
         if (mode == Mode::Time) recordGapLabels(gaps);
     }
     if (ready && !spectrumOnly) {
-        // The markers live in the margins around the plot (their dashed guides inside it).
+        // The zero tags live in the left margin; the trigger's markers inside the plot, over the grid.
         if (!empty(margins)) { layer_->_clip_area = margins; markers(); }
         if (plot) {
             layer_->_clip_area = clipped;

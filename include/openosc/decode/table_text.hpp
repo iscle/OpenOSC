@@ -33,6 +33,22 @@ public:
     static Unit unit(const ResultSet &set);
     static void header(const ResultSet *set, const Unit &unit, Line &out);
     static void row(const ResultSet &set, unsigned index, const Unit &unit, bool selected, Line &out);
+    // The same row cell by cell, for a table drawn in columns (ui::DecodeTable: each cell its own
+    // colour and place): the texts as row() writes them, without the padding. The time column is
+    // only as wide as this record needs (timeWidth: the longer of its two ends, so the column
+    // stands still while the list scrolls) and DATA takes what that leaves: `dataWidth` characters
+    // at most (DataCapacity - 1 at most), cut with '~' as in row().
+    static constexpr unsigned DataCapacity = 48;
+    struct Cells {
+        char time[12];           // "-12.34"; "?" without a sample rate or past the unit.
+        char id[12];             // "--" without one.
+        char data[DataCapacity];
+        const char *code;        // code(set, index).
+        bool error;              // error(event).
+    };
+    static void cells(const ResultSet &set, unsigned index, const Unit &unit, unsigned dataWidth, Cells &out);
+    static unsigned timeWidth(const ResultSet &set, const Unit &unit); // Characters: 4 ("0.00") to Time.
+    static unsigned idColumn(const ResultSet *set);                     // Characters of the ID column: 4, or 8 (29-bit CAN IDs).
     // Detail of event `index`, line `line` (false past its last line).
     static bool detail(const ResultSet &set, unsigned index, const Settings &settings, unsigned line, Line &out);
     // The status code of an event (plan §4.3), at most Status characters: from its descriptor alone.

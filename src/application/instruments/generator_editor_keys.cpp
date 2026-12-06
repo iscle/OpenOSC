@@ -13,7 +13,17 @@ void ApplicationController::generatorEditorKeys(uint32_t keys, uint32_t now) {
     refreshSoftKeys();
 }
 void ApplicationController::generatorPanelKeys(uint32_t keys, uint32_t now) {
-    if (switchGeneratorPanel(keys, now)) return;
+    // A number under its digit cursor: F1 and F2 are the cursor's (the navigator's), F3 sets the
+    // value a new instrument has (a draft like any step); the panels' keys wait for the edit's end.
+    const bool cursor = navigator_.mode() == ui::PropertyNavigator::Mode::Number && view_.numberCursor().active;
+    if (cursor && (keys & Keypad::F3)) {
+        ui::GeneratorEditor fresh;
+        fresh.begin(generator::Settings{}, generatorEditor_.wave());
+        navigator_.restoreDefault(generatorEditor_, fresh);
+        view_.properties(generatorEditor_, navigator_);
+        return;
+    }
+    if (!cursor && switchGeneratorPanel(keys, now)) return;
     const auto key = fieldKeys(keys, generatorEditor_, now);
     if (key == FieldKey::Action && generatorEditor_.row(navigator_.row()) == ui::GeneratorEditor::Row::Layout) {
         openGeneratorLayout(false); return;
@@ -32,30 +42,10 @@ void ApplicationController::openGeneratorEditor(bool wave) {
     openPanel(Panel::Generator, generatorEditor_);
     refreshSoftKeys();
 }
-void ApplicationController::openFrequencyEditor() {
-    const auto &settings = data_.generator().settings();
-    view_.focusParameter(1);
-    using Tuning = generator::Tuning;
-    frequencyEditor_.begin(Tuning::value(settings), Tuning::maximum(settings, data_.generator().snapshot().timerHz), Tuning::minimum(settings),
-                           settings.arbitrary());
-    panel_ = Panel::Frequency;
-    view_.frequencyEditor(frequencyEditor_);
-    refreshSoftKeys();
-}
 // The field in progress is applied as on leaving it (MENU): a number's draft, the option a list
-// shows, the frequency being edited. Refused, nothing changes, the draft stays on show and the panel
+// shows. Refused, nothing changes, the draft stays on show and the panel
 // stays open with a notice: nothing is dropped or applied silently.
 bool ApplicationController::finishGeneratorField(uint32_t now) {
-    if (panel_ == Panel::Frequency) {
-        auto settings = data_.generator().settings();
-        const auto before = settings;
-        generator::Tuning::set(settings, frequencyEditor_.value());
-        if (settings.same(before)) return true;
-        if (applyGenerator(settings, now)) return true;
-        view_.notify(Tooltip::Unavailable, settings.arbitrary() ? tr(TextId::MsgNotAppliedUnsupportedSampleRate) : tr(TextId::MsgNotAppliedUnsupportedOutputFrequency), now);
-        view_.frequencyEditor(frequencyEditor_);
-        return false;
-    }
     // The field still open is finished on copies: only an accepted result changes anything. Refused,
     // the panel keeps its list, its open field (Choice cursor or Number draft, F4 still cancels it)
     // and draft exactly as they were, so the same switch can be tried again.
@@ -70,15 +60,15 @@ bool ApplicationController::finishGeneratorField(uint32_t now) {
     view_.notify(Tooltip::Unavailable, tr(TextId::MsgNotAppliedUnsupportedWaveformFrequencyDuty), now);
     return false;
 }
+// F1 Wave and F3 Params open the other panel; F2 Frequency goes back to the generator's screen,
+// where the frequency's digits are edited.
 bool ApplicationController::switchGeneratorPanel(uint32_t keys, uint32_t now) {
-    // In FREQUENCY, F2 is its unit key (Hz/kHz/MHz): only F1 and F3 leave it.
-    const uint32_t switches = keys & (Keypad::F1 | Keypad::F3 | (panel_ == Panel::Frequency ? 0U : uint32_t(Keypad::F2)));
+    const uint32_t switches = keys & (Keypad::F1 | Keypad::F2 | Keypad::F3);
     if (!switches) return false;
     const bool frequency = switches & Keypad::F2, wave = !frequency && (switches & Keypad::F1);
-    const bool there = frequency ? panel_ == Panel::Frequency
-                                 : panel_ == Panel::Generator && generatorEditor_.wave() == wave;
+    const bool there = !frequency && panel_ == Panel::Generator && generatorEditor_.wave() == wave;
     if (there || !finishGeneratorField(now)) return true; // Already there, or refused: stays.
-    if (frequency) openFrequencyEditor();
+    if (frequency) closePanel();
     else openGeneratorEditor(wave);
     return true;
 }

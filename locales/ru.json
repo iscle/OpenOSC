@@ -17,10 +17,8 @@
         "locked": "Блок.",
         "temperature": "Температура",
         "no_data": "НЕТ ДАННЫХ",
-        "more_below": "Далее ↓",
         "battery_charging": "ЗАР",
-        "generator_preview": "ПРОСМОТР",
-        "decode_detail_hint": "ПОДРОБНО  Up/Down прокрутка  MENU/F4 назад",
+        "decode_detail_hint": "прокрутка",
         "function_voltage_dc": {
             "full": "Пост. напряжение",
             "short": "Пост. U"
@@ -29,7 +27,11 @@
             "full": "Перем. напряжение",
             "short": "Перем. U"
         },
-        "function_resistance": "Сопротивление",
+        "function_resistance": {
+            "full": "Сопротивление",
+            "short": "Сопротивл.",
+            "compact": "Сопр."
+        },
         "function_continuity": "Прозвонка",
         "function_diode": "Диод",
         "function_capacitance": "Ёмкость",
@@ -134,10 +136,6 @@
         },
         "settings_swap_ch1_ch2": "Поменять CH1/CH2",
         "settings_adjustment_popups": {"full": "Всплывающие значения настройки", "short": "Всплывающие значения"},
-        "settings_scope_shortcuts": {
-            "full": "Быстрые клавиши осциллографа",
-            "short": "Клавиши осциллографа"
-        },
         "settings_generator_layout": "Компоновка генератора",
         "settings_tooltips": "Подсказки",
         "settings_menu_contrast": "Контраст меню",
@@ -178,7 +176,10 @@
             "full": "Управление по USB",
             "short": "Упр. по USB"
         },
-        "settings_screenshots": "Снимки экрана",
+        "settings_screenshots": {
+            "full": "Снимки экрана",
+            "short": "Снимки"
+        },
         "settings_clear_screenshots": {
             "full": "Удалить снимки экрана",
             "short": "Удалить снимки"
@@ -241,7 +242,6 @@
         "settings_channel": "Канал",
         "settings_v_div": "V/дел",
         "settings_reference_at_tip": "Опорное на щупе",
-        "settings_reference_step": "Шаг опорного",
         "settings_probe": "Щуп",
         "settings_expected_span": {
             "full": "Ожидаемый размах",
@@ -315,8 +315,14 @@
         },
         "interleave_auto_ch1": "Авто: CH1, 10/25 ns",
         "interleave_on_alone": "Вкл: только CH1",
-        "auto_key_quick": "Быстро: нажатие",
-        "auto_key_classic": "Классика: удержание",
+        "auto_key_quick": {
+            "full": "Быстро: нажатие",
+            "compact": "Быстро"
+        },
+        "auto_key_classic": {
+            "full": "Классика: удержание",
+            "compact": "Классика"
+        },
         "reset_home_view": "Исходный вид",
         "reset_zoom_pan": {
             "full": "Сброс масштаба и сдвига",
@@ -842,13 +848,25 @@
             "short": "Заполнение"
         },
         "measure_pulses": "Импульсы (фронты)",
-        "measure_counter_frequency": "Аппаратная частота / FCNT",
-        "measure_amplitude": "Амплитуда (верх − низ)",
+        "measure_counter_frequency": {
+            "full": "Аппаратная частота / FCNT",
+            "short": "Частота FCNT"
+        },
+        "measure_amplitude": {
+            "full": "Амплитуда (верх − низ)",
+            "short": "Амплитуда"
+        },
         "measure_top": "Верх (устойчивый)",
         "measure_bottom": "Низ (устойчивый)",
         "measurements_title": "ИЗМЕРЕНИЯ",
-        "basis_record": "Вся запись (все точки)",
-        "basis_screen": "Экран (видимое окно, быстро)",
+        "basis_record": {
+            "full": "Вся запись (все точки)",
+            "short": "Вся запись"
+        },
+        "basis_screen": {
+            "full": "Экран (видимое окно, быстро)",
+            "short": "Экран (быстро)"
+        },
         "from_counter": "От счётчика",
         "measure_over": {
             "full": "Измерять по",
@@ -861,8 +879,15 @@
         "channel": "Канал",
         "coupling": "Связь",
         "probe": "Щуп",
-        "scale_per_division": "Масштаб / дел",
-        "analog_zero": "Аналоговый ноль",
+        "scale_per_division": {
+            "full": "Масштаб / дел",
+            "short": "Масштаб"
+        },
+        "analog_zero": {
+            "full": "Аналоговый ноль",
+            "short": "Аналог. ноль",
+            "compact": "Ан. ноль"
+        },
         "invert": "Инверсия",
         "trace_brightness": "Яркость луча",
         "density": "Плотность",
@@ -953,8 +978,8 @@
         "trigger_between": "Между",
         "trigger_outside": "Вне",
         "trigger_any": "Любая",
-        "trigger_rising": "Нарастающий",
-        "trigger_falling": "Спадающий",
+        "trigger_rising": "Нарастание",
+        "trigger_falling": "Спад",
         "trigger_rise": "Нарастание",
         "trigger_fall": "Спад",
         "trigger_positive": "Положительная",
@@ -1006,10 +1031,7 @@
         "arbitrary_dac_codes_detail": "AWG: коды ЦАП формы 0-4095",
         "arbitrary_module_codes": "Коды 8 бит",
         "arbitrary_module_codes_detail": "AWG: коды 0-4095 как байты модуля 0-255",
-        "level_module_nominal": "Амплитуда {volts} V, номинал модуля",
         "level_custom_range": "Свой ЦАП {low}-{high}",
-        "level_pwm_label": "Логический ШИМ, заводская метка {label}V",
-        "level_dac_label": "ЦАП {low}-{high}, заводская метка {label}V",
         "awg_not_text": "не текстовый файл",
         "awg_line_too_long": "слишком длинная строка",
         "awg_not_code": "не код 0-4095",
@@ -1339,8 +1361,8 @@
         "role_range_mode": "АВТО / РУЧН",
         "role_info_line": "Инфострока",
         "role_bar": "Шкала / тренд",
-        "role_card_lit": "Знак карты активный",
-        "role_card_signs": "Знаки карт",
+        "role_card_lit": "Заголовок активный",
+        "role_card_signs": "Заголовки карт",
         "role_card_text": "Текст карт",
         "role_card_frame": "Рамка карты",
         "screenshots_title": "СНИМКИ ЭКРАНА",
@@ -1383,6 +1405,25 @@
         "card_zoom": "Масштаб {factor}",
         "card_cursor": "Курсор",
         "card_analyze": "Анализ",
+        "hint_hold": {
+            "full": "Удерживать {key}",
+            "short": "Удерж. {key}"
+        },
+        "hint_volts_div": "V/дел",
+        "hint_time_div": "Время/дел",
+        "hint_zero": {
+            "full": "Нулевая линия",
+            "short": "Ноль"
+        },
+        "hint_pan": "Сдвиг",
+        "hint_reset": {
+            "full": "Сброс вида",
+            "short": "Сброс"
+        },
+        "hint_next": {
+            "full": "Следующий",
+            "short": "След."
+        },
         "cursor_time_a": "Время A",
         "cursor_time_b": "Время B",
         "cursor_frequency_a": "Частота A",
@@ -1496,12 +1537,9 @@
         "card_shape_invalid": "Неверная",
         "card_parameters": "Парам.",
         "card_output": "Выход",
-        "generator_set_frequency": "ЗАДАННАЯ ЧАСТОТА",
-        "generator_repetition_rate": "ЧАСТОТА ПОВТОРЕНИЯ",
         "generator_output_error": "ОШИБКА ВЫХОДА",
         "generator_no_ack": "НЕТ ОТВЕТА",
         "generator_sending": "ПЕРЕДАЧА",
-        "generator_applied": "Применено {frequency}",
         "generator_applied_points": "Применено {frequency}, {points} точ. при {rate}",
         "generator_fixed": "Фикс.",
         "generator_points": "{points} точ.",
@@ -1725,7 +1763,6 @@
             "short": "ДИСКРЕТИЗАЦИЯ"
         },
         "frequency_title": "ЧАСТОТА",
-        "frequency_draft": "Черновик",
         "decoder_data_line": "Данные",
         "cal_calibration_disk_unavailable": "Диск калибровки недоступен",
         "cal_invalid_hardware_zero": "Неверный аппаратный ноль",
@@ -1751,6 +1788,195 @@
         "generator_fault_underrun": "Генератор остановлен: опустошение ЦАП",
         "generator_fault_transfer": "Генератор остановлен: ошибка передачи DMA",
         "generator_fault_limit": "Генератор выключен: частота выше предела ЦАП для этого такта",
-        "msg_language_fonts_missing": "Шрифты языка не найдены; установите прошивку .OSC в Recovery"
+        "meter_key_volts": "Вольты",
+        "meter_key_ohms": {
+            "full": "Ω Прозв. Ёмк.",
+            "short": "Ω Пр. Ёмк.",
+            "compact": "Ω C"
+        },
+        "meter_key_amps": "Ток 10A",
+        "meter_key_millivolts": "mV Темп.",
+        "meter_key_milliamps": "Ток mA",
+        "hint_range": "Предел",
+        "hint_relative": "Ноль",
+        "hint_auto_range": {
+            "full": "Автопредел",
+            "short": "Авто"
+        },
+        "hint_window": "Окно",
+        "meter_move_lead": "Красный щуп в гнездо {jack}",
+        "meter_lead_caution": "Не подключайте гнездо {jack} к источнику напряжения.",
+        "msg_language_fonts_missing": "Шрифты языка не найдены; установите прошивку .OSC в Recovery",
+        "generator_output_on": {
+            "full": "ВЫХОД ВКЛ",
+            "short": "ВКЛ"
+        },
+        "generator_output_off": {
+            "full": "ВЫХОД ВЫКЛ",
+            "short": "ВЫКЛ"
+        },
+        "hint_edit": "Ввод",
+        "number_was": "было {value}",
+        "number_step": "шаг {value}",
+        "settings_key_guide": {
+            "full": "Справка по клавишам",
+            "short": "Клавиши"
+        },
+        "key_guide_title": "КЛАВИШИ",
+        "key_tap": "НАЖАТИЕ",
+        "key_hold": "УДЕРЖАНИЕ {time}",
+        "key_next_trace": "след. канал",
+        "key_next_mode": "след. режим",
+        "key_next_line": "след. линия",
+        "key_next_function": "след. функция",
+        "key_panel": {
+            "full": "Панель выбранной карточки",
+            "short": "Панель карточки"
+        },
+        "key_adjust_card": {
+            "full": "Настройка выбранной карточки",
+            "short": "Настройка карточки"
+        },
+        "key_screenshot": "Снимок экрана",
+        "key_auto_setup": "Автонастройка",
+        "key_zoom_pan": {
+            "full": "Масштаб и сдвиг",
+            "short": "Масштаб/сдвиг"
+        },
+        "key_next_page": {
+            "full": "След. страница измерений",
+            "short": "След. измерения"
+        },
+        "instrument_generator": "Генератор",
+        "switcher_title": "ПРИБОРЫ",
+        "hint_row": "строка",
+        "hint_change": "изменить",
+        "hint_full_list": {
+            "full": "весь список",
+            "short": "список"
+        },
+        "hint_option": "вариант",
+        "hint_take": "выбрать",
+        "hint_keep": "принять",
+        "hint_open": "открыть",
+        "hint_run": "выполнить",
+        "panel_live_note": {
+            "full": "Вживую, центр {shown} из {total} дел",
+            "short": "Вживую, {shown} из {total} дел"
+        },
+        "key_go_to": "К {target}",
+        "key_this_row": {
+            "full": "Эта строка",
+            "short": "Строка"
+        },
+        "key_default": "По умолч.",
+        "key_help": "Справка",
+        "key_keys": "Клавиши",
+        "key_close": {
+            "full": "Закрыть",
+            "short": "Закр."
+        },
+        "meter_rate": {
+            "full": "{count} изм./с",
+            "short": "{count}/с"
+        },
+        "picker_header": {
+            "full": "Группа {key}, {index} из {count}",
+            "short": "{key}, {index} из {count}",
+            "compact": "{key} {index}/{count}"
+        },
+        "picker_beep": "звук",
+        "hint_next_function": "далее",
+        "hint_choose": "выбор",
+        "hint_take_now": "принять",
+        "hint_cancel": "отмена",
+        "hint_window_span": "окно {span}",
+        "hint_view_of": {
+            "full": "вид {index} из {count}",
+            "short": "вид {index}/{count}"
+        },
+        "hint_logging": "запись",
+        "trend_maximum": "макс {value}",
+        "trend_minimum": "мин {value}",
+        "trend_log_rows": "{interval}, {rows} строк",
+        "trend_log_events": "{rows} строк",
+        "trend_recording": "REC {time}",
+        "trend_range_mode": "{range}, {mode}",
+        "generator_limit_applied": {
+            "full": "{shape} до {maximum} на этой модели, применено {frequency}",
+            "short": "{shape} до {maximum}, применено {frequency}",
+            "compact": "{shape} до {maximum}, прим. {frequency}"
+        },
+        "generator_limit_reached": {
+            "full": "{shape} до {maximum} на этой модели, на пределе",
+            "short": "{shape} до {maximum}, на пределе",
+            "compact": "{shape} до {maximum}, предел"
+        },
+        "level_note_dac": {
+            "full": "Уровень: коды ЦАП {low}-{high}, не калиброванные вольты",
+            "short": "ЦАП {low}-{high}, не калиброванные вольты",
+            "compact": "ЦАП {low}-{high}, без калибровки"
+        },
+        "level_note_pwm": {
+            "full": "Уровень: логический ШИМ, не калиброванные вольты",
+            "short": "Логический ШИМ, не калиброванные вольты",
+            "compact": "Логический ШИМ, без калибровки"
+        },
+        "level_note_module": {
+            "full": "Шаг {step} V. Уровни выхода на этой модели номинальные.",
+            "short": "Шаг {step} V, номинал"
+        },
+        "hint_digit": "разряд",
+        "hint_value": "значение",
+        "hint_output": "выход",
+        "key_editing": "Правка",
+        "generator_info_dac": {
+            "full": "ZT703S, выход ЦАП",
+            "short": "ZT703S, ЦАП"
+        },
+        "generator_info_module": {
+            "full": "ZT706S, модуль генератора",
+            "short": "ZT706S, модуль"
+        },
+        "generator_state": "GEN",
+        "key_step": "Шаг",
+        "key_value": "Значение",
+        "key_restore": "Вернуть",
+        "settings_keys_shortcuts": {
+            "full": "Клавиши и ярлыки",
+            "short": "Клавиши"
+        },
+        "summary_power": "Подсв. {light}, выкл. {off}",
+        "hint_adjust_now": {
+            "full": "изменить, сразу",
+            "short": "изменить"
+        },
+        "key_files": "Файлы",
+        "settings_unsaved_mark": "Не сохр.",
+        "key_key": "КНОПКА",
+        "hint_key": "кнопка",
+        "hint_change_shortcut": {
+            "full": "изменить выбранный ярлык",
+            "short": "изменить"
+        },
+        "key_shortcuts": "Ярлыки",
+        "key_show_for": "Показать",
+        "hint_wait": "Через 1 с",
+        "hint_opens_highlighted": {
+            "full": "откроет выбранное",
+            "short": "откроет"
+        },
+        "hint_frame": "кадр",
+        "hint_error_step": {
+            "full": "пред. / след. ошибка",
+            "short": "ошибка"
+        },
+        "hint_frame_detail": {
+            "full": "детали кадра",
+            "short": "детали"
+        },
+        "key_export": "Экспорт",
+        "decode_frames_errors": "кадров {frames}, ошибок {errors}",
+        "key_instruments": "Приборы"
     }
 }

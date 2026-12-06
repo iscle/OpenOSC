@@ -11,7 +11,7 @@ constexpr Theme makeTheme(LayoutPreset preset) {
         auto* e = theme.elements[mode];
         auto element = [e](ElementId id) -> ElementStyle& { return e[static_cast<unsigned>(id)]; };
         element(ElementId::Status) = {10, 8, 300, 20, theme.foreground, 12, true, {}};
-        // The waveform object is its plot (300 columns at x 12) plus the marker margins (PlotFrame).
+        // The waveform object is its plot (300 columns at x 10) plus the zero tags' margin (PlotFrame).
         using Frame = plot::PlotFrame;
         element(ElementId::Waveform) = {Frame::ObjectX, Frame::objectY(38), Frame::ObjectWidth, 152 + Frame::Top,
                                         theme.foreground, 12, mode == 0, {}};
@@ -19,19 +19,19 @@ constexpr Theme makeTheme(LayoutPreset preset) {
         element(ElementId::Reading) = {25, 87, 230, 48, theme.foreground, 32, mode != 0, {}};
         element(ElementId::Unit) = {240, 102, 70, 32, theme.accent, 24, mode != 0, {}};
         element(ElementId::Icon) = {280, 8, 24, 24, theme.foreground, 12, false, {}};
-        element(ElementId::Parameters) = {2, 22, 316, 32, theme.accent, 12, false, {}}; // ScreenLayout: four equal 76 px zones.
+        element(ElementId::Parameters) = {1, 22, 318, 32, theme.accent, 12, false, {}}; // ScreenLayout: four equal 78 px zones.
         if (!mode) element(ElementId::Parameters).color = theme.channel1;
         element(ElementId::Details) = {12, 66, 296, 18, theme.foreground, 14, false, {}};
         element(ElementId::Preview) = {12, 179, 296, 52, theme.accent, 12, false, {}};
         if (preset != LayoutPreset::Legacy) {
             element(ElementId::Status) = {6, 2, 160, 16, theme.foreground, 12, true, {}};
             element(ElementId::Parameters).visible = true;
-            // Scope: the plot reaches the one-row footer (ui::ScopeFooterLayout), as high as the status bar.
+            // Scope: the readouts row over the plot, the hint line and the keys under it. Their rows
+            // are the screen order's (ui::ScreenLayout::scope); these are the default order's.
             using Footer = ui::ScopeFooterLayout;
-            // From the row after the parameter cards (y 22..53) down to the footer.
-            element(ElementId::Waveform) = {Frame::ObjectX, 55, Frame::ObjectWidth, Footer::PlotEnd - 55, theme.foreground, 12, mode == 0, {}};
+            element(ElementId::Waveform) = {Frame::ObjectX, 38, Frame::ObjectWidth, 150, theme.foreground, 12, mode == 0, {}};
             element(ElementId::Measurements) = mode ? ElementStyle{8, 209, 304, 29, theme.foreground, 12, true, {}}
-                                                    : ElementStyle{0, Footer::Y, ui::StatusBarLayout::Width, Footer::Height, theme.foreground, 12, true, {}};
+                                                    : ElementStyle{0, ui::StatusBarLayout::Height, ui::StatusBarLayout::Width, Footer::Height, theme.foreground, 12, true, {}};
             element(ElementId::Reading) = {12, 84, 240, 57, theme.foreground, 40, mode != 0, {}};
             element(ElementId::Unit) = {252, 103, 60, 32, theme.accent, 24, mode != 0, {}};
             element(ElementId::Details).visible = mode != 0;
@@ -49,7 +49,7 @@ constexpr Theme makeTheme(LayoutPreset preset) {
                 element(ElementId::Parameters).visible = false;
                 element(ElementId::Details) = {10, 24, 300, 16, theme.foreground, 12, true, {}};
                 element(ElementId::Waveform).y = 42; // Below the details line (y 24..39).
-                element(ElementId::Waveform).height = Footer::PlotEnd - 42;
+                element(ElementId::Waveform).height = 150;
             }
         }
         if (mode == 1) { // The DMM body, the same in every preset (Legacy differs in the shell only).

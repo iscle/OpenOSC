@@ -71,7 +71,22 @@ void ApplicationController::refreshSoftKeys() {
     using Keys = ui::SoftKeys;
     const bool editing = navigator_.mode() != ui::PropertyNavigator::Mode::Browse;
     Keys keys;
+    const auto &cursor = view_.numberCursor(); // A number under its digit cursor: the same four keys in every list.
     if (remote_) keys = Keys::locked();
+    else if (switching_) { // The switcher's tiles stand over the keys that open them.
+        static constexpr const char *names[] = {"F1", "F2", "F3", "F4"};
+        static constexpr TextId tiles[] = {TextId::WakeScope, TextId::WakeMeter, TextId::InstrumentGenerator, TextId::MsgBode};
+        for (unsigned i = 0; i < Keys::Count; ++i) keys.keys[i] = {names[i], tiles[i], true};
+        keys.selected = switcherPick_;
+    }
+    else if (editing && cursor.active && (state_.settingsOpen || panel_ != Panel::None))
+        keys = Keys::number(cursor, state_.settingsOpen || panel_ == Panel::Generator);
+    else if (state_.settingsOpen && settingsMenu_.page() == ui::SettingsPage::Root && !editing) { // The home page's shortcuts.
+        keys.keys[0] = {TextId::KeyFiles, TextId::SettingsScreenshots, true};
+        keys.keys[1] = {"USB", TextId::Remote, true};
+        keys.keys[2] = {TextId::KeyHelp, TextId::KeyKeys, true};
+        keys.keys[3] = {TextId::KeyClose, TextId::Back, true};
+    }
     else if (state_.settingsOpen) keys = Keys::list(editing && !settingsMenu_.information());
     else if (panel_ == Panel::Confirmation) keys = Keys::cancel("");
     else if (panel_ == Panel::Zero) keys = editing ? Keys::list(true) : Keys::cancel(TextId::CalibrationKey);
@@ -91,21 +106,21 @@ void ApplicationController::refreshSoftKeys() {
     else if (panel_ == Panel::Captures) keys = captureSoftKeys();
     else if (panel_ == Panel::Sessions) keys = sessionSoftKeys();
     else if (panel_ == Panel::AwgFiles) keys = awgSoftKeys();
-    else if (panel_ == Panel::Generator || panel_ == Panel::Frequency) {
+    else if (panel_ == Panel::Generator) {
         using Generator = ui::GeneratorKeys::Panel;
-        ui::GeneratorKeys generator;
-        if (panel_ == Panel::Frequency) generator = {Generator::Frequency, true, frequencyEditor_.unit()};
-        else generator = {generatorEditor_.wave() ? Generator::Wave : Generator::Params, editing, nullptr};
-        view_.softKeys(&view_.generatorKeys(generator));
+        view_.softKeys(&view_.generatorKeys({generatorEditor_.wave() ? Generator::Wave : Generator::Params, editing}));
         return;
-    } else if (panel_ != Panel::None) keys = Keys::list(editing);
+    } else if (panel_ == Panel::KeyGuide) keys = ui::KeyGuide::keys(keyGuide_.instrument);
+    else if (panel_ != Panel::None) keys = view_.sidePanelShown() ? sidePanelSoftKeys(editing) : Keys::list(editing);
     else if (decoderScreen()) { // Plan §4.4: Protocol, View, Jump (HOLD only), back to the Scope or Detail back.
         static constexpr TextId views[] = {TextId::DecodeViewWave, TextId::DecodeViewSplit, TextId::MsgTable};
         const auto &d = prefs_.scope.decoder;
         keys.keys[0] = {TextId::MsgProtocol, ui::DecoderProperties::protocolName(d.protocol), true};
         keys.keys[1] = {TextId::MsgView, views[unsigned(d.view) < 3 ? unsigned(d.view) : 0], true};
         keys.keys[2] = {TextId::MsgJump, data_.scopeHeld() ? ui::TextRef("HOLD") : ui::TextRef(TextId::MsgHoldOnly), data_.scopeHeld()};
-        keys.keys[3] = decoderDetail_ ? ui::SoftKey{TextId::Back, TextId::MsgTable, true} : ui::SoftKey{TextId::WakeScope, "", true};
+        const auto *shown = decoder_.results().published();
+        keys.keys[3] = decoderDetail_ ? ui::SoftKey{TextId::Back, TextId::MsgTable, true} : ui::SoftKey{TextId::KeyExport, "CSV", shown && shown->count() > 0};
+        if (d.view == decoding::View::Table) keys.selected = 1; // The table is the view in front.
     } else { view_.softKeys(nullptr); return; }
     view_.softKeys(&keys);
 }
@@ -127,7 +142,7 @@ void ApplicationController::meterHoldWord(char *output, size_t capacity) const {
 // While the display waits on DMA2D (RenderIdle, no LVGL): the newest frame not yet shown, looked
 // at without being taken, has its columns reduced into the ColumnCache the projection then uses.
 void ApplicationController::prepareColumns() {
-    if (!rendering_ || state_.mode != MeasurementMode::Oscilloscope || panel_ != Panel::None || state_.settingsOpen || !uiReady_ ||
+    if (!rendering_ || state_.mode != MeasurementMode::Oscilloscope || (panel_ != Panel::None && !view_.sidePanelShown()) || state_.settingsOpen || !uiReady_ ||
         data_.scopeHeld() || !view_.traceDrawn()) return;
     const auto &model = view_.waveform().model();
     // Independent readout columns are reduced together with the raster during projection.
@@ -153,6 +168,10 @@ void ApplicationController::nominalNotice(uint32_t now) {
     nominalNoticeDue_ = false;
 }
 void ApplicationController::displayData(uint32_t now) {
+    // The switcher's wait is over: the highlighted instrument opens. Taken away by the view (a
+    // notice's menu, a panel from a host): nothing opens.
+    if (switching_ && !view_.switcherShowing()) switching_ = false;
+    if (switching_ && uint32_t(now - switcherAt_) >= ApplicationView::SwitcherMs) openSwitched(now);
     refreshSoftKeys();
     nominalNotice(now);
     const bool rolled = uint32_t(now-fpsAt_) >= 1000; // FPS over each second, whatever is shown.
@@ -171,7 +190,11 @@ void ApplicationController::displayData(uint32_t now) {
             counterRate_ = shown; counterStale_ = false;
         }
     } else if (rolled || counterStale_) { view_.fps(prefs_.showFps != 0, fps_); counterStale_ = false; }
-    view_.generatorActive(data_.generator().enabled());
+    {
+        const auto &output = data_.generator();
+        const auto &wave = output.settings();
+        view_.generatorActive(output.enabled(), wave.arbitrary() ? 0 : wave.frequencyHz.value());
+    }
     if (ClockControl::changes() != clockChanges_) { clockChanges_ = ClockControl::changes(); clockMode_ = ClockControl::activeMode(); }
     view_.clockProfile(prefs_.clockIndicator != 0, clockMode_); // Redraws only on a change of its own.
     // The DAC stream halves the capture's maximum rate: said once as it starts (output on, PWM to DAC,
@@ -196,7 +219,8 @@ void ApplicationController::displayData(uint32_t now) {
     // The density map can take a new capture just before the ordinary 16 ms UI interval.
     // The display still presents completed buffers at its own refresh rate.
     const unsigned scopeInterval = view_.waveform().options().graded() ? 15 : 16;
-    const unsigned interval = panel_ != Panel::None ? 40 : state_.mode == MeasurementMode::Oscilloscope ? scopeInterval
+    // A side panel keeps the trace live beside it: the Scope's own interval, not a menu's.
+    const unsigned interval = panel_ != Panel::None && !view_.sidePanelShown() ? 40 : state_.mode == MeasurementMode::Oscilloscope ? scopeInterval
                               : state_.mode == MeasurementMode::Multimeter ? 10 : 40;
     if (uint32_t(now - dataAt_) < interval) return;
     // Bode (#72): the sweep's own service takes its records; no readouts, no decoder, no trace meanwhile.
@@ -324,12 +348,26 @@ void ApplicationController::displayData(uint32_t now) {
         const bool warning = meterWarning_.update(prefs_.meter.voltageWarning, meter.latest());
         if (dataRefresh_ || lastMeterSequence_ != reading.sequence || lastMeterGaugeSequence_ != gauge.sequence || lastMeterSelecting_ != selecting ||
             lastMeterHold_ != meter.holding() || lastMeterStatus_ != status || lastMeterCharge_ != charge || lastMeterWarning_ != warning) {
-            const ui::MeterContext context{&meter.statistics(), &meter.history(), &meter.relative(), prefs_.meter.display,
+            // DMM: remember function (GitHub #228): what each other key returns to, for its card (as
+            // meterKeys decides it: the thermocouple only with its junction configured).
+            dmm::Function remembered[sizeof meterGroupLast_ / sizeof *meterGroupLast_];
+            for (unsigned g = 0; g < sizeof remembered / sizeof *remembered; ++g) {
+                const auto last = meterGroupLast_[g];
+                remembered[g] = last != dmm::Function::Temperature || prefs_.meter.temperature.configured() ? last : dmm::Function::Unknown;
+            }
+            ui::MeterContext context{&meter.statistics(), &meter.history(), &meter.relative(), prefs_.meter.display,
                                           bool(prefs_.meter.statistics), prefs_.meter.shownFace(), prefs_.meter.shownPalette(),
                                           &prefs_.meter.shownAppearance(), word, bool(prefs_.meter.bar),
                                           data_.meterLogger().active() || data_.meterSession().recording(),
                                           selecting, &meter.charge(), prefs_.meter.barUnit, prefs_.meter.largeReading, meter.trendTime(data_.nowUs()),
                                           warning, prefs_.meter.voltageWarningColor, &gauge};
+            if (prefs_.meterRememberFunction) context.remembered = remembered;
+            if (data_.meterSession().recording()) { // For the status bar: "REC 00:12:41", "1 s, 761 rows".
+                const auto &log = data_.meterSession().log();
+                const auto &settings = log.settings();
+                context.log = {true, uint32_t(log.elapsedUs(data_.nowUs()) / 1000000), log.summary().records,
+                               settings.mode() == dmm::LogMode::Interval ? settings.intervalS() : 0};
+            }
             view_.multimeter(reading, meter.holding(), status, context);
             lastMeterSelecting_ = selecting;
             lastMeterSequence_ = reading.sequence;
@@ -346,6 +384,7 @@ void ApplicationController::displayData(uint32_t now) {
         const auto output = data_.generator().snapshot();
         if (dataRefresh_ || output.enabled != lastGenerator_.enabled ||
             output.status != lastGenerator_.status) {
+            syncGeneratorFrequency(); // Before the screen: its digits are the editor's.
             view_.generator(output);
             lastGenerator_ = output;
         }

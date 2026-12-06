@@ -43,6 +43,11 @@ bool ApplicationController::dropEdit(uint32_t now) {
     applySettings(rows.preferences(), now);
     return true;
 }
+// Out of line: the default preferences stay out of settingsKeys' frame.
+[[gnu::noinline]] ui::PropertyNavigator::Outcome ApplicationController::settingsDefault(ui::SettingsProperties &rows) {
+    const ui::SettingsProperties defaults(settingsMenu_, Preferences{}, RunModeCount, ui::CalibrationDraft{});
+    return navigator_.restoreDefault(rows, defaults);
+}
 void ApplicationController::settingsKeys(uint32_t keys, uint32_t now) {
     if (!keys) return;
     using Outcome = ui::PropertyNavigator::Outcome;
@@ -57,8 +62,25 @@ void ApplicationController::settingsKeys(uint32_t keys, uint32_t now) {
     }
     auto rows = settingsRows();
     // An edit begins from the draft shown (the interleave offset in force), not from an older one.
-    if (navigator_.mode() == ui::PropertyNavigator::Mode::Browse) calibrationDraft_ = rows.calibration();
-    const auto outcome = navigator_.keys(keys, rows);
+    const bool browsing = navigator_.mode() == ui::PropertyNavigator::Mode::Browse;
+    if (browsing) calibrationDraft_ = rows.calibration();
+    if (browsing && settingsMenu_.page() == ui::SettingsPage::Root) {
+        // The home page's keys: Files, USB Remote and Help; Left and Right change the brightness on
+        // its row at once, by the 5 % its slider always stepped.
+        if (keys & Keypad::F1) { settingsAction(ui::SettingsAction::Images, now); return; }
+        if (keys & Keypad::F2) { settingsAction(ui::SettingsAction::UsbRemote, now); if (state_.settingsOpen) showSettings(); return; }
+        if (keys & Keypad::F3) { openKeyGuide(); return; }
+        if (settingsMenu_.current().action == ui::SettingsAction::Brightness && (keys & (Keypad::Left | Keypad::Right)) && !(keys & Keypad::Menu)) {
+            rows.adjust(navigator_.row(), keys & Keypad::Right ? rows.coarseStep(navigator_.row()) : -rows.coarseStep(navigator_.row()));
+            applySettings(rows.preferences(), now);
+            showSettings();
+            return;
+        }
+    }
+    // A number under its digit cursor: F3 sets the value a new instrument has (still a draft).
+    auto outcome = Outcome::None;
+    if (!browsing && (keys & Keypad::F3) && view_.numberCursor().active) outcome = settingsDefault(rows);
+    else outcome = navigator_.keys(keys, rows);
     settingsMenu_.select(navigator_.row());
     switch (outcome) {
     case Outcome::Back:
@@ -73,6 +95,7 @@ void ApplicationController::settingsKeys(uint32_t keys, uint32_t now) {
     case Outcome::Activate:
         if (settingsMenu_.current().action == ui::SettingsAction::Back) { if (!back()) return; }
         else if (settingsMenu_.current().action == ui::SettingsAction::GeneratorLayout) { openGeneratorLayout(true); return; } // A panel, not an action.
+        else if (settingsMenu_.current().action == ui::SettingsAction::KeyGuide) { openKeyGuide(); return; }
         else settingsAction(settingsMenu_.current().action, now);
         break;
     case Outcome::Changed: // A committed field; the interleave offset's edit puts it in force (not saved).
@@ -153,6 +176,7 @@ void ApplicationController::applySettings(const Preferences &chosen, uint32_t no
     prefs_.swapChannels = chosen.swapChannels; view_.channelView(plot::ChannelView{prefs_.swapChannels != 0});
     prefs_.tooltipsHidden = chosen.tooltipsHidden; view_.tooltips(prefs_.tooltipsHidden); // A notice of a kind hidden goes now.
     prefs_.scope.keys = chosen.scope.keys; // Scope key settings take effect on the next press.
+    view_.scopeShortcuts(prefs_.scope.keys); // And its key hints name the holds chosen.
     if (idle) { idle_.configure(prefs_.idle, now); dimmed_ = false; }
     applyBrightness();
     changed(now);

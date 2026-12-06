@@ -7,6 +7,7 @@ namespace openosc::ui {
 // DISPLAY: the section list, then a section's rows, drafts until committed. fine is true for a fresh press.
 class DisplayProperties final : public PropertyList {
 public:
+    bool side() const override { return true; } // Beside the live trace (ui::SidePanel).
     explicit DisplayProperties(plot::Controls &controls, bool fine = true) : controls_(controls), fine_(fine) {}
     const char *title() const override { return controls_.listing ? tr(TextId::PageDisplay) : controls_.section(); }
     bool listing() const { return controls_.listing; }

@@ -291,6 +291,7 @@ public:
     }
     void adjust(unsigned i, int delta) override { setNumber(i, number(i) + delta); }
     int coarseStep(unsigned) const override { return CodeCoarse; }
+    bool digits(unsigned i) const override { return kind(i) == ui::PropertyKind::Number; }
     TextId nameId(unsigned i) const override {
         using T = TextId;
         static constexpr T Names[] = {T::BodeStart, T::BodeStop, T::BodePointsPerDecade, T::BodeSettle, T::BodeAverages, T::BodeDrive,

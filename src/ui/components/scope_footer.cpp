@@ -9,16 +9,6 @@
 namespace openosc::ui {
 namespace {
 using Layout = ScopeFooterLayout;
-// Shares of a channel's colour over the background: the panel's fill, its frame, a tag.
-constexpr uint8_t Fill = 28, Frame = 96, Tag = 140;
-uint32_t mix(uint32_t color, uint32_t background, uint8_t share) {
-    return lv_color_to_u32(lv_color_mix(lv_color_hex(color), lv_color_hex(background), share)) & 0xffffff;
-}
-// A light background (luma over half): the dimmed tag would wash out to a pale tint there.
-bool light(uint32_t background) {
-    const unsigned r = background >> 16 & 0xff, g = background >> 8 & 0xff, b = background & 0xff;
-    return 299 * r + 587 * g + 114 * b > 127500;
-}
 lv_obj_t *box(lv_obj_t *parent) {
     auto *object = lv_obj_create(parent);
     lv_obj_remove_style_all(object);
@@ -91,9 +81,9 @@ bool ScopeFooter::enabled(unsigned channel) const {
 uint32_t ScopeFooter::channelColor(unsigned channel) const {
     return !enabled(channel) ? theme_->muted : view_.slot(channel) ? theme_->channel2 : theme_->channel1;
 }
+// A chip: the screen's background in a frame of the channel's colour, its square in the same.
 void ScopeFooter::look(unsigned channel, const uint32_t *color) {
-    const uint32_t tint = color ? *color : theme_->grid;
-    panels_[channel].begin(mix(tint, theme_->background, color ? Fill : 0), color ? mix(tint, theme_->background, Frame) : tint);
+    panels_[channel].begin(theme_->background, color ? *color : theme_->grid, color != nullptr);
 }
 void ScopeFooter::describe(char *output, size_t capacity) const {
     if (!capacity) return;
@@ -183,11 +173,11 @@ void ScopeFooter::readoutPanel(unsigned p) {
     for (unsigned k = 0; k < PerChannel; ++k) {
         if (!placed[k].shown) continue;
         const bool counter = items[k].kind == unsigned(scope::Measurement::CounterFrequency);
-        const uint32_t value = indicator_.stale && !counter ? theme_->muted : color;
+        // The chip's frame and square say the channel: a name in the muted colour, its value in the
+        // readouts' own (the appearance's Readout role), muted too once stale.
+        const uint32_t value = indicator_.stale && !counter ? theme_->muted : neutral();
         const auto &parts = placed[k].parts;
-        // A tag is its value's colour dimmed towards a dark background; on a light one it keeps the
-        // full (dark) colour, so the names stay as readable as the values.
-        panels_[p].add(placed[k].x, parts.tag, light(theme_->background) ? value : mix(value, theme_->background, Tag), parts.size);
+        panels_[p].add(placed[k].x, parts.tag, theme_->muted, parts.size);
         panels_[p].add(placed[k].x + parts.tagWidth, parts.value, value, parts.size);
     }
     // Full: the bottom rail, whole (a first pass: as far as it has come); grey with stale values.

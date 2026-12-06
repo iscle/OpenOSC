@@ -7,6 +7,7 @@
 namespace openosc::ui {
 class MeasurementEditor final : public PropertyList {
 public:
+    bool side() const override { return true; } // Beside the live trace (ui::SidePanel).
     void begin(const scope::ReadoutSelection &selection, plot::ChannelView view = {}) { values_ = selection; view_ = view; }
     const scope::ReadoutSelection &selection() const { return values_; }
     const char *title() const override { return tr(TextId::MeasurementsTitle); }
@@ -35,6 +36,11 @@ public:
     PropertyKind kind(unsigned) const override { return PropertyKind::Choice; }
     TextId nameId(unsigned row) const override {
         return row==BasisRow ? TextId::MeasureOver : row==ShortWindowRow ? TextId::ShortWindow : TextId::Count;
+    }
+    TextId valueId(unsigned row) const override {
+        const unsigned index = option(row);
+        return row==BasisRow ? (index ? TextId::BasisRecord : TextId::BasisScreen) : row==ShortWindowRow ? (index ? TextId::FromCounter : TextId::Off)
+             : index<scope::Measurements::Count ? scope::Measurements::Names[index] : TextId::Count;
     }
     void name(unsigned row, char *output, size_t capacity) const override {
         if (row>=BasisRow) PropertyList::name(row, output, capacity);

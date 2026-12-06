@@ -28,12 +28,19 @@ public:
     PropertyKind kind(unsigned row) const override;
     TextId nameId(unsigned row) const override;
     void value(unsigned row, char *output, size_t capacity) const override;
+    // The home page's categories, and the language (its own name).
+    bool summary(unsigned row) const override {
+        return menu_.page() == SettingsPage::Root && (menu_.entry(row).child < SettingsPage::Count || action(row) == SettingsAction::Language);
+    }
     unsigned options(unsigned row) const override;
     unsigned option(unsigned row) const override;
     void optionName(unsigned row, unsigned index, char *output, size_t capacity) const override;
     bool choose(unsigned row, unsigned index) override;
     void adjust(unsigned row, int direction) override;
     int coarseStep(unsigned row) const override;
+    bool digits(unsigned row) const override;
+    void step(unsigned row, int scale, char *output, size_t capacity) const override;
+    void editNote(unsigned row, char *output, size_t capacity) const override;
     int32_t number(unsigned row) const override;
     void setNumber(unsigned row, int32_t value) override;
     bool range(unsigned row, int32_t &minimum, int32_t &maximum) const override;

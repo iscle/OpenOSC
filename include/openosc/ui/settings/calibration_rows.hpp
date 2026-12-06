@@ -9,7 +9,6 @@ namespace openosc::ui {
 struct CalibrationDraft {
     unsigned channel = 0, range = 3; // CH1, 100 mV/div: a 3.3 V reference through a 10:1 probe spans ~88 codes.
     int32_t referenceMillivolts = 3300;
-    unsigned referenceStep = 2; // CalibrationRows::ReferenceSteps: 100 mV (3.3 V -> 5 V in 17 steps).
     int32_t interleaveTenths = 0;
     // The Offset row starts from the offset in force (GitHub #405): taken whenever its edit is not live.
     void followInterleave(float codes) { interleaveTenths = int32_t(std::lround(codes * 10)); }
@@ -26,13 +25,11 @@ struct CalibrationStatus {
     uint16_t factoryGainHundredths[2]{};
 };
 // The Settings rows of those pages (SettingsProperties hands them over): Choice channel and range,
-// Number reference (by the Choice of its step: 1/10/100 mV, 1/10 V; 1 mV resolution, either sign)
-// and interleave offset (0.1 code), both shown as text, Info for the rest.
+// Number reference (1 mV a step, either sign: edited digit by digit, from the 100 mV digit) and
+// interleave offset (0.1 code), both shown as text, Info for the rest.
 class CalibrationRows {
 public:
     static constexpr int32_t ReferenceLimitMillivolts = 400000;
-    static constexpr int32_t ReferenceSteps[] = {1, 10, 100, 1000, 10000}; // mV
-    static constexpr unsigned ReferenceStepCount = sizeof ReferenceSteps / sizeof *ReferenceSteps;
     CalibrationRows(const CalibrationDraft &draft, const CalibrationStatus &status) : draft_(draft), status_(status) {}
     static bool handles(SettingsAction action);
     const CalibrationDraft &draft() const { return draft_; }

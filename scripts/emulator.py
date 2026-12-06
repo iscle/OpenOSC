@@ -9,7 +9,20 @@ The preview does not display or validate the device's external BMP icons.
   python3 scripts/emulator.py --theme my.json           # use my.json, reloaded every time it is saved
   python3 scripts/emulator.py --script m,h --shot a.png # headless: apply keys, write the screen, no window
 
-Keys: m scope/meter, F1-F4 (or 1-4) meter function, Up/Down value (scope: CH1 frequency), o OL,
+Keys: m MODE tap: the instrument switcher (F1-F4 open its tiles, F4 a Bode plot; m again highlights
+the next one; left alone a second the highlighted one opens, in a script by x; another key closes it),
+g MODE hold (generator; from it the meter),
+generator: the frequency is edited in place (Left/Right digit, Up/Down value, F2 unit), F1 (w) shape,
+F3 level, F4 (h) output on/off,
+e Settings (Up/Down row, Right/Return open or edit, Left/F4 back; home: Left/Right brightness, F3 key
+guide; a number: Left/Right digit, Up/Down value, F3 default, F4 restore, Return keep),
+k the key guide (Up/Down key, F1/Return the shortcut's setting, F2/F3 the other instruments),
+F1-F4 (or 1-4) meter function, Up/Down value (scope: CH1 frequency), o OL,
+scope: F1-F4 (or 1-4) and z the card (its key hint line), p Trigger panel (Up/Down row), c decoder
+table (Up/Down frame, Left/Right previous/next error, Return detail),
+meter: F1-F4 open their group's function picker (the same key again or Up/Down choose, Return takes
+now, another F key cancels; the lead notice follows when the red lead must move),
+i current input (F4 becomes mA), n manual range (key hints),
 h HOLD, d meter display, f digits face, b bar graph, a statistics (both off: large reading),
 l language, t reload theme, s screenshot (build/emulator/shots), q quit.
 """

@@ -3,6 +3,8 @@
 #include "openosc/measurement/dmm/temperature_axis.hpp"
 #include "openosc/ui/screens/instrument_screen.hpp"
 #include "openosc/ui/screens/meter_context.hpp"
+#include "openosc/ui/components/jack_diagram.hpp"
+#include "openosc/ui/components/key_hints.hpp"
 #include "openosc/ui/components/meter_style.hpp"
 #include "openosc/ui/screens/screen_layout.hpp"
 
@@ -26,6 +28,9 @@ public:
     // Digital without statistics or without the bar: the free rows split into equal gaps (above the
     // reading, between it and the measurements, below them), each at least MinGap for the larger digits.
     static constexpr int MinGap = 6;
+    static constexpr int TagGap = 5; // Between "RMS" (or "VFC") and the jacks' drawing.
+    // Analog: the jacks' line (VFC, RMS, the drawing) may start here, right of the sign and HOLD.
+    static constexpr int AnalogJacksLeft = 128;
     using InstrumentScreen::InstrumentScreen;
     void activate(const ApplicationState &state) override;
     void update(const dmm::Result &result, bool held, DataStatus status, const MeterContext &context);
@@ -43,9 +48,30 @@ public:
     const BlockSpan &digitalSpan(DigitalBlock block) const { return digitalSpans_[unsigned(block)]; }
     const BlockSpan &analogSpan(AnalogBlock block) const { return analogSpans_[unsigned(block)]; }
 
+    // What the keys beside F1-F4 do on the DMM now (ApplicationView::keyHints): Up/Down the trend's
+    // window, or the range while it is manual; Left/Right the display; REL; AUTO/RANGE (a press
+    // steps the range, held on a manual range it returns to automatic), only where the function
+    // has ranges. hintContext(): the display and whether the range is manual; the hints are shown
+    // again when it changes (not for every function: the keys do the same in most). hintsReady():
+    // a function is known (before that the range keys could not be named).
+    KeyHints keyHints() const;
+    bool hintsReady() const { return !waiting_ && jackFunction_ != dmm::Function::Unknown; }
+    uint8_t hintContext() const { return uint8_t(display_ | (ranged_ && manual_ ? 0x10U : 0U)); }
+    // The jacks' drawing shows (false: the text "COM+V" stands in, where the drawing has no room).
+    bool jacksDrawn() const { return host_.jacks().visible(); }
     const MeterLook &look() const { return look_; } // What is applied (tests).
     unsigned paletteScheme() const { return palette_; }
     const lv_area_t &readingBox() const { return readingBox_; } // The reading row's box (tests).
+    // The status bar's line after the pill: the readings a second (0: not known yet), and the
+    // session log's state while one records (MeterContext::log).
+    unsigned rate() const { return rate_; }
+    bool recording() const { return recording_; }
+    const MeterLog &log() const { return log_; }
+    // The trend's page: its block's x and width, the compact reading (its digits' and unit's face).
+    static constexpr int TrendX = 8, TrendWidth = 304, TrendReadingGap = 2, TrendReadingY = -1, TrendUnitGap = 4;
+    static constexpr int TrendDigits = 32, TrendUnitFont = 14;
+    static constexpr unsigned Displays = 4; // Primary, Statistics, Trend, Analog: "view 3 of 4".
+    static constexpr uint64_t RateWindowUs = 1000000;
 
 private:
     void feed(const dmm::Result &result, DataStatus status, const dmm::RelativeReading *relative); // Bar or dial target.
@@ -57,13 +83,28 @@ private:
     int signBaseline() const;
     void centre(); // Digital: the digits (and the AC frequency) centred under the sign row.
     void meta(); // Digital: the meta group left of the unit above the digits (or at the edge), the jacks clear of it.
-    void cards(dmm::Function function, bool beeper, bool currentInput, unsigned focus, const char *unit);
+    void analogJacks(); // Analog: VFC, RMS and the jacks at the top right.
+    // "VFC", "RMS" (what the sign does not say) joined by `separator`, and with `terminals` the jacks as text.
+    void tags(char *text, size_t size, const char *separator, bool terminals) const;
+    JackDiagram::Colors jackColors() const;
+    // The function the jacks are shown for; Unknown (and before the first reading): none, the drawing hidden.
+    dmm::Function jackFunction_ = dmm::Function::Unknown;
+    bool waiting_ = true, rms_ = false, vfc_ = false; // waiting_: the line says "Waiting for DMM".
+    bool ranged_ = false, manual_ = false;            // Of the function and reading shown (keyHints).
+    unsigned display_ = 0;
+    int jacksY_ = 0; // Analog: the jacks' line's top (screen y).
     unsigned face_ = 0, palette_ = 0;
     MeterAppearance appearance_;
     MeterLook look_;
     bool analog_ = false, held_ = false, styled_ = false;
     bool statistics_ = true; // The measurements block has its statistics' rows (or the trend).
     bool recording_ = false;
+    MeterLog log_;
+    void rate(const dmm::Result &result, bool held, DataStatus status);
+    uint64_t rateFromUs_ = 0;
+    uint32_t rateFrom_ = 0;
+    uint8_t rate_ = 0;
+    char spanHint_[40] = "", viewHint_[40] = ""; // The trend's hints (keyHints): "window 1 min", "view 3 of 4".
     bool bar_ = true, largeReading_ = true, trend_ = false;
     dmm::TemperatureAxis temperatureAxis_;
     DataStatus shownState_ = DataStatus::NoData; // Of the reading shown (its row is placed again on a layout).

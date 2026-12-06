@@ -5,19 +5,22 @@ namespace openosc::ui {
 namespace {
 using Page = SettingsPage;
 using Action = SettingsAction;
+// The home page: the brightness first (Left/Right change it there, at once), then the categories,
+// each with what it stands at. No Back row: F4 closes.
 constexpr SettingsEntry root[] = {
+    {TextId::SettingsBrightness, Action::Brightness},
     {TextId::SettingsDisplay, Action::None, Page::Display},
+    // Each language names this row in itself and in English ("Язык / Language"): found whatever is in force.
+    {TextId::SettingsLanguage, Action::Language},
+    {TextId::SettingsKeysShortcuts, Action::None, Page::ScopeKeys},
     {TextId::SettingsFilesAndUsb, Action::None, Page::Files},
+    {TextId::SettingsPower, Action::None, Page::Power},
     {TextId::SettingsDevice, Action::None, Page::Device},
 #if defined(__arm__)
     {TextId::SettingsWirelessModule, Action::Companion},
 #endif
-    // Each language names this row in itself and in English ("Язык / Language"): found whatever is in force.
-    {TextId::SettingsLanguage, Action::Language},
-    {TextId::Back, Action::Back},
 };
 constexpr SettingsEntry display[] = {
-    {TextId::SettingsBrightness, Action::Brightness},
     {TextId::SettingsTopBarCounter, Action::ShowFps},
     {TextId::SettingsBattery, Action::BatteryDisplay},
     {TextId::SettingsClockIndicator, Action::ClockIndicator}, // The Scope top bar's L/M/H run profile glyph (GitHub #47).
@@ -25,7 +28,6 @@ constexpr SettingsEntry display[] = {
     {TextId::SettingsLeftKeyInMenus, Action::MenuLeftKey},
     {TextId::SettingsSwapCh1Ch2, Action::SwapChannels}, // The Scope view's channel labels, colours and slots (plot::ChannelView).
     {TextId::SettingsAdjustmentPopups, Action::AdjustmentPopups}, // Scope and DMM pop-ups (GitHub #395, #418).
-    {TextId::SettingsScopeShortcuts, Action::None, Page::ScopeKeys},
     {TextId::SettingsGeneratorLayout, Action::GeneratorLayout},
     {TextId::SettingsTooltips, Action::None, Page::Tooltips},
     {TextId::SettingsMenuContrast, Action::MenuContrast}, // Menus black with white text (GitHub #44), next to the theme.
@@ -34,8 +36,10 @@ constexpr SettingsEntry display[] = {
     {TextId::SettingsDmmRememberFunction, Action::MeterRememberFunction},
     {TextId::Back, Action::Back},
 };
-// AUTO and the F2/F4 holds on the Scope waveform screen (ScopeKeys, issue #96).
+// Keys & shortcuts: the key guide, then AUTO and the F2/F4 holds on the Scope waveform screen
+// (ScopeKeys, issue #96).
 constexpr SettingsEntry scopeKeys[] = {
+    {TextId::SettingsKeyGuide, Action::KeyGuide},
     {TextId::SettingsAutoKey, Action::AutoKey},
     {TextId::SettingsAutoOffset, Action::AutoOffset},
     {TextId::SettingsF2Hold, Action::ResetHold},
@@ -74,7 +78,6 @@ constexpr SettingsEntry device[] = {
     {TextId::SettingsAbout, Action::About, Page::About},
     {TextId::SettingsStorage, Action::Storage, Page::Storage},
     {TextId::SettingsPerformance, Action::None, Page::Performance},
-    {TextId::SettingsPower, Action::None, Page::Power},
     {TextId::SettingsRestoreSettings, Action::RestoreSettings},
     {TextId::SettingsScopeCalibration, Action::None,Page::Calibration},
     {TextId::Back, Action::Back},
@@ -129,7 +132,6 @@ constexpr SettingsEntry gain[] = {
     {TextId::SettingsChannel, Action::GainChannel},
     {TextId::SettingsVDiv, Action::GainRange},
     {TextId::SettingsReferenceAtTip, Action::GainReference},
-    {TextId::SettingsReferenceStep, Action::GainReferenceStep},
     {TextId::SettingsProbe, Action::GainProbe},
     {TextId::SettingsExpectedSpan, Action::GainSpan},
     {TextId::SettingsGainInForce, Action::GainInForce},
@@ -165,13 +167,13 @@ constexpr SettingsPageDefinition pages[] = {
     board::Current::Features.interleaveControl()
         ? page(TextId::PagePerformance, Page::Device, selectablePerformance)
         : page(TextId::PagePerformance, Page::Device, performance),
-    page(TextId::PagePower, Page::Device, power),
+    page(TextId::PagePower, Page::Root, power),
     board::Current::Features.adcInterleave
         ? page(TextId::PageScopeCalibration, Page::Device,interleaveCalibration)
         : page(TextId::PageScopeCalibration, Page::Device,calibration),
     page(TextId::PageGain, Page::Calibration,gain),
     page(TextId::PageInterleaveOffset, Page::Calibration,interleave),
-    page(TextId::PageScopeShortcuts, Page::Display, scopeKeys),
+    page(TextId::PageScopeShortcuts, Page::Root, scopeKeys),
     page(TextId::PageTooltips, Page::Display, tooltips),
 };
 static_assert(sizeof pages / sizeof *pages == unsigned(Page::Count));

@@ -32,7 +32,7 @@ SettingsAction SettingsMenu::enter(unsigned row) {
     if (item.child != SettingsPage::Count) page_ = item.child;
     return item.action;
 }
-unsigned SettingsMenu::path(char *output, size_t capacity, unsigned depth) const {
+unsigned SettingsMenu::path(char *output, size_t capacity, unsigned depth, bool bar) const {
     TextId parts[unsigned(SettingsPage::Count) + 1];
     unsigned count = 0;
     for (auto page = page_; page != SettingsPage::Root && page < SettingsPage::Count && count < unsigned(SettingsPage::Count);) {
@@ -43,15 +43,16 @@ unsigned SettingsMenu::path(char *output, size_t capacity, unsigned depth) const
         parts[count++] = name;
         page = parent;
     }
-    parts[count++] = TextId::SettingsPath; // The root, outermost.
+    if (!bar) parts[count++] = TextId::SettingsPath; // The root, outermost.
     const unsigned shown = depth < count ? depth : count;
+    const char *separator = bar ? " > " : " / "; // ASCII is available in every UI font.
     size_t used = 0;
     if (capacity) output[0] = 0;
-    if (shown < count) utf8::append(output, capacity, used, "... / ", 6); // ASCII is available in every UI font.
+    if (shown < count) { utf8::append(output, capacity, used, "...", 3); utf8::append(output, capacity, used, separator, 3); }
     for (unsigned i = shown; i-- > 0;) {
         const char *part = tr(parts[i]);
         utf8::append(output, capacity, used, part, std::strlen(part));
-        if (i) utf8::append(output, capacity, used, " / ", 3);
+        if (i) utf8::append(output, capacity, used, separator, 3);
     }
     return shown;
 }

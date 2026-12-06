@@ -33,7 +33,7 @@ public:
         unsigned form = 0; // ReadoutText's form index.
         bool shown = false, elided = false;
     };
-    static constexpr unsigned Size = 12, NarrowSize = 11; // Elements::font sizes.
+    static constexpr unsigned Size = 11, NarrowSize = 11; // Elements::font sizes: the chips' condensed face.
     // Hysteresis: a cell keeps its last form, and takes a more precise one only with this much room to spare.
     static constexpr int Spare = 6;
     struct Held { unsigned kind = ~0U, form = 0; int prefix = -1; }; // A cell's last (the caller keeps them).

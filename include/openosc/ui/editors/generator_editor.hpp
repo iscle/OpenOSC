@@ -44,6 +44,8 @@ public:
     void optionName(unsigned row, unsigned index, char *output, size_t capacity) const override;
     bool choose(unsigned row, unsigned index) override;
     void adjust(unsigned row, int direction) override;
+    bool digits(unsigned row) const override { return kind(row) == PropertyKind::Number; }
+    void step(unsigned row, int scale, char *output, size_t capacity) const override;
     int32_t number(unsigned row) const override;
     // A number step may also lower the frequency or amplitude and turn the level Custom: F4 brings
     // back the whole draft as it was when the edit began, with its notice; MENU commits whatever of

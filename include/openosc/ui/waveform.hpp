@@ -54,8 +54,15 @@ public:
     void clearReference();
     void clearHistory();
     void inlineScales(bool enabled) { inlineScales_ = enabled; }
-    // The plot inside the object (PlotFrame margins), in screen coordinates.
+    // The plot inside the object (PlotFrame margins), in screen coordinates: the part on show.
     lv_area_t plotArea() const;
+    // A Scope side panel: the object shows only the centre of a plot `columns` wide (the record
+    // stays projected on all of them, so nothing is reduced again and a held record stays); 0: the
+    // object's own columns. Set before the object is made narrower, cleared after it is wide again:
+    // the projection is then never dropped.
+    void window(int columns);
+    int window() const { return window_; }
+    int plotColumns() const; // The columns the record is projected on.
     // Columns reduced ahead of the projection (ColumnCache); used when they match the frame.
     void columnCache(const plot::ColumnCache *cache) { cache_ = cache; }
 
@@ -68,7 +75,9 @@ private:
     static void geometry(lv_event_t *event);
     void placeLabels();
     void sizeNote();
-    void triggerMark(plot::TriggerMark mark); // Repaints the right margin when it changes.
+    void triggerMark(plot::TriggerMark mark); // Repaints the plot's right edge when it changes.
+    int window_ = 0;
+    int projectedWidth_ = 0, projectedHeight_ = 0; // The plot the model was last cleared for (geometry).
     lv_obj_t *object_ = nullptr, *note_ = nullptr, *counter_ = nullptr;
     plot::Model model_;
     plot::Palette palette_;

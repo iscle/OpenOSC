@@ -12,6 +12,7 @@ lv_obj_t *WaveformWidget::create(lv_obj_t *parent) {
     held_ = false;
     fadeAt_ = frozenAt_ = 0;
     pulsing_ = false; triggerMark_ = {};
+    window_ = 0; projectedWidth_ = projectedHeight_ = 0;
     model_.reset();
     object_ = lv_obj_create(parent);
     lv_obj_remove_style_all(object_);
@@ -41,6 +42,7 @@ lv_obj_t *WaveformWidget::create(lv_obj_t *parent) {
 void WaveformWidget::colors(const Theme &theme) {
     palette_.background = theme.background;
     palette_.grid = theme.grid;
+    palette_.gridMajor = lv_color_to_u32(lv_color_mix(lv_color_hex(theme.muted), lv_color_hex(theme.grid), 64)) & 0xffffff;
     palette_.channels[0] = theme.channel1;
     palette_.channels[1] = theme.channel2;
     palette_.math = theme.math;
@@ -102,10 +104,9 @@ void WaveformWidget::triggerMark(plot::TriggerMark mark) {
     if (mark == triggerMark_) return;
     triggerMark_ = mark;
     if (!object_) return;
-    lv_area_t margin; // The trigger level's margin, its whole height: the marker, its pulse and badge only.
-    lv_obj_get_coords(object_, &margin);
-    margin.x1 = plotArea().x2 + 1;
-    lv_obj_invalidate_area(object_, &margin);
+    lv_area_t edge = plotArea(); // The plot's right edge, its whole height: the marker, its pulse and badge only.
+    edge.x1 = edge.x2 - 12;
+    lv_obj_invalidate_area(object_, &edge);
 }
 void WaveformWidget::triggerLimit(int limit) {
     if (!limit) pulsing_ = false;
@@ -163,7 +164,7 @@ void WaveformWidget::setFrame(const scope::FrameView &frame) {
     lv_obj_update_layout(object_);
     const auto before = model_.statistics().projections;
     const bool dirty = model_.needsFrame();
-    model_.project(frame, plot::PlotFrame::plotWidth(lv_obj_get_width(object_)),
+    model_.project(frame, unsigned(plotColumns()),
                    plot::PlotFrame::plotHeight(lv_obj_get_height(object_)),
                    held_ ? frozenAt_ : lv_tick_get(), held_ ? nullptr : cache_);
     if (dirty || model_.needsFrame() || before != model_.statistics().projections)
@@ -204,13 +205,23 @@ void WaveformWidget::clearHistory() {
 lv_area_t WaveformWidget::plotArea() const {
     lv_area_t area{};
     if (object_) lv_obj_get_coords(object_, &area);
-    return plot::Painter::plotArea(area, model_.options());
+    return plot::Painter::shown(area, plot::Painter::plotArea(plot::Painter::whole(area, window_), model_.options()));
+}
+int WaveformWidget::plotColumns() const {
+    const int own = object_ ? plot::PlotFrame::plotWidth(lv_obj_get_width(object_)) : 0;
+    return window_ > own ? window_ : own;
+}
+void WaveformWidget::window(int columns) {
+    if (columns == window_) return;
+    window_ = columns;
+    if (!object_) return;
+    lv_obj_send_event(object_, LV_EVENT_SIZE_CHANGED, nullptr); // The plot may have another size now (geometry).
 }
 void WaveformWidget::placeLabels() {
     if (!object_ || !note_ || !counter_) return;
     lv_area_t frame;
     lv_obj_get_coords(object_, &frame);
-    const auto area = plot::Painter::plotArea(frame, model_.options());
+    const auto area = plotArea();
     const int left = area.x1 - frame.x1 + 1, top = area.y1 - frame.y1 + 1;
     sizeNote();
     if (options().showsSpectrum()) lv_obj_align(note_, LV_ALIGN_TOP_RIGHT, area.x2 - frame.x2, top - 1);
@@ -226,7 +237,7 @@ void WaveformWidget::draw(lv_event_t *event) {
         counterHeight = lv_obj_get_height(self.counter_);
     const int noteHeight = self.note_ && !lv_obj_is_hidden(self.note_) ? lv_obj_get_height(self.note_) : 0;
     plot::Painter(lv_event_get_layer(event), area, self.model_, self.palette_, self.inlineScales_, self.triggerMark_,
-                  counterHeight, noteHeight).draw();
+                  counterHeight, noteHeight, self.window_).draw();
 }
 void WaveformWidget::cover(lv_event_t *event) {
     auto *info = static_cast<lv_cover_check_info_t *>(lv_event_get_param(event));
@@ -249,7 +260,11 @@ void WaveformWidget::geometry(lv_event_t *event) {
     if (lv_event_get_code(event) == LV_EVENT_DELETE)
         self.object_ = self.note_ = self.counter_ = nullptr;
     else {
-        self.model_.clear();
+        // Only another plot (its columns or rows) drops the projection: a side panel shows the
+        // centre of the same columns, so the record on show, a held one too, stays as projected.
+        const int width = self.plotColumns(), height = plot::PlotFrame::plotHeight(lv_obj_get_height(self.object_));
+        if (width != self.projectedWidth_ || height != self.projectedHeight_) self.model_.clear();
+        self.projectedWidth_ = width; self.projectedHeight_ = height;
         self.placeLabels();
         lv_obj_invalidate(self.object_);
     }

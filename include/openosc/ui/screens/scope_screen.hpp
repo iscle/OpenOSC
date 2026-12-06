@@ -4,6 +4,8 @@
 #include "openosc/ui/components/readout_text.hpp"
 #include "openosc/acquisition/counter_window.hpp"
 #include "openosc/generator/waveform.hpp"
+#include "openosc/settings/scope_keys.hpp"
+#include "openosc/ui/components/key_hints.hpp"
 #include "openosc/ui/scope/cursor_control.hpp"
 #include "openosc/ui/screens/instrument_screen.hpp"
 
@@ -18,6 +20,10 @@ public:
     // panReverse: Settings > Display > Pan direction, for Zoom & Pan's Left/Right hint.
     void context(unsigned channel, plot::Focus focus, bool panReverse = false, bool math = false);
     void generator(const generator::Snapshot &output, bool captureHalved);
+    // What the arrows, MENU, the card's key again and its hold do for the context in force, as the
+    // key handlers act (ApplicationController::scopeKeys, scopeHoldKeys); `shortcuts`: the F2 and F4
+    // holds chosen in Settings.
+    KeyHints keyHints(const ScopeKeys &shortcuts) const;
     // Settings > Display > Swap CH1/CH2: the plot, footer and cards relabelled at once (HOLD included).
     void channelView(const plot::ChannelView &view) { host_.channelView(view); cards(); }
     void counters(const scope::CounterSnapshot &snapshot);

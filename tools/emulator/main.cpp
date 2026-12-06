@@ -5,11 +5,39 @@
 //
 //   emulator [--theme FILE]           open the window (3x scale); FILE is reloaded whenever it is saved
 //   emulator --dump-theme FILE        write the stock theme as theme.json, a starting point, and exit
+// Scope keys: F1-F4 (1-4) and z choose the card the arrows act on (its key hint line shows for a few
+// seconds, as on the device), p opens the Trigger panel (Up/Down its rows, with the device's soft keys),
+// c the decoder's table (Up/Down: its row, Left/Right: the error before or after, Return: the detail).
+// DMM keys: F1-F4 (1-4) open the function picker over the key (the same key again: the next function,
+// Up/Down choose, Return takes it now, F4 cancels (F1 in F4's list); left alone it is taken when its
+// bar runs out, in a script only by Return), then the lead notice when the red lead has to move;
+// i the DMM's current input (F4 becomes mA), n a manual range (the key hint line follows), d the display.
+// Instruments: m is a MODE tap: the switcher's tiles over the screen as on the device, the next
+// instrument highlighted; F1-F4 open the Scope, the DMM, the generator and a Bode plot at once, m
+// again highlights the next tile, and the highlighted one opens after a second (in a script, where no
+// time passes, by x); any other key takes the tiles away and acts. g is a MODE hold (the generator;
+// from it the DMM), with no tiles. Generator: its screen edits the frequency (Left/Right the digit,
+// Up/Down its value, F2 the unit), F1 (w) the next shape, F3 the next level, F4 (h) the output.
+// Settings: e opens the home page (Up/Down, Right or Return to open or edit, Left or F4 back; on the
+// home page Left/Right change the brightness on its row and F3 opens the key guide; a number is
+// edited under its digit cursor: Left/Right or F2/F1 the digit, Up/Down its value, F3 the default,
+// F4 the value as it was, Return keeps; a changed setting shows Unsaved in the status bar);
+// k the key guide (Up/Down the key, F1 or Return its shortcut's setting, F2/F3 the other instruments).
 //   emulator [--theme FILE] --script KEYS --shot OUT.png
 //                                     headless: apply comma-separated keys, write the screen, no window
+#include "openosc/decode/protocols/types.hpp"
+#include "openosc/decode/result.hpp"
+#include "openosc/decode/table_text.hpp"
+#include "openosc/generator/capabilities.hpp"
+#include "openosc/application/meter_picker.hpp"
 #include "openosc/i18n/text.hpp"
+#include "openosc/instrument/mode_policy.hpp"
+#include "openosc/measurement/dmm/terminals.hpp"
+#include "openosc/platform/input.hpp"
 #include "openosc/settings/theme_json.hpp"
 #include "openosc/ui/application_view.hpp"
+#include "openosc/ui/editors/trigger_editor.hpp"
+#include "openosc/ui/scope/format.hpp"
 #include "openosc/ui/screens/meter_context.hpp"
 #include <ArduinoJson.h>
 #include <X11/Xlib.h>
@@ -152,11 +180,16 @@ constexpr Mode Modes[] = {
     {"Continuity", dmm::Kind::Continuity, Quantity::Resistance, "Ohm", 12.3, false, false},
     {"Diode", dmm::Kind::Diode, Quantity::Voltage, "V", 0.612, false, false},
     {"Capacitance", dmm::Kind::Capacitance, Quantity::Capacitance, "F", 10e-9, true, false},
-    {"A DC", dmm::Kind::Dc, Quantity::Current, "A", 1.234, true, true},
+    {"A DC", dmm::Kind::Dc, Quantity::Current, "A", 1.234, true, false},
     {"mV DC", dmm::Kind::Dc, Quantity::Voltage, "V", 0.1234, true, false},
+    {"A AC", dmm::Kind::Ac, Quantity::Current, "A", 1.234, true, false},
+    {"mV AC", dmm::Kind::Ac, Quantity::Voltage, "V", 0.1234, true, false},
+    // The DMM's current input (Result::currentInput): F4 is the mA key while it reports it (key i).
+    {"mA DC", dmm::Kind::Dc, Quantity::Current, "A", 0.01234, true, true},
+    {"mA AC", dmm::Kind::Ac, Quantity::Current, "A", 0.01234, true, true},
 };
 constexpr unsigned ModeCount = sizeof Modes / sizeof *Modes;
-enum ModeIndex { VDc, VAc, Ohm, Continuity, Diode, Capacitance, ADc, MvDc };
+enum ModeIndex { VDc, VAc, Ohm, Continuity, Diode, Capacitance, ADc, MvDc, AAc, MvAc, MaDc, MaAc };
 enum class KeyResult { Applied, Unrecognized, Quit };
 
 // ---- The scope: a CH1 sine and a CH2 square, CH1 drifting so the trace moves. ----
@@ -171,6 +204,8 @@ struct Emulator {
     unsigned mode = VDc, display = 0, language = 0, shots = 0;
     double value[ModeCount];
     bool overload = false, held = false, jitter = true, dirty = true;
+    bool manual = false;       // The range: AUTO or MANUAL (key n; the DMM's key hints follow it).
+    bool currentInput = false; // The DMM reports its current input (key i): F4 selects mA.
     unsigned face = 0; // MENU > Digits on the device: IBM, Mono, Segment (MeterStyles::Face).
     // MENU > Bar graph and Statistics on the device. With both off, the digital reading grows to 72/80 px.
     bool bar = true, stats = true;
@@ -181,6 +216,27 @@ struct Emulator {
     uint16_t samples[Samples]{};
     double phase = 0, cycles = 32;
     uint32_t sequence = 0;
+    // The Scope's card (F1-F4, z: its key hint line shows), the Trigger panel (p) and the decoder's
+    // table over a synthetic CAN record (c; Up/Down move its selection).
+    enum class Over { Nothing, Panel, Table, Settings, Keys, Bode } over = Over::Nothing;
+    // The generator (g), Settings (e) and the key guide (k): the device's own models, nothing behind them.
+    generator::Snapshot output;
+    ui::FrequencyEditor frequency;
+    MeterPicker picker; // The DMM's function picker; in a script its countdown stands still (no time passes).
+    bool pickerInput = false, scripted = false;
+    ui::SettingsMenu menu;
+    Preferences preferences;
+    ui::PropertyNavigator navigator;
+    ui::KeyGuide::Model guide;
+    bool unsaved = false; // A setting changed: the status bar says so, as with changes waiting for power-off.
+    bool switching = false; // The switcher's tiles are up: `pick` is highlighted, opened SwitcherMs after `switchAt`.
+    unsigned pick = 0;
+    uint32_t switchAt = 0;
+    unsigned panelRow = 0;  // The Trigger panel's selected row.
+    ui::TriggerEditor trigger;
+    std::unique_ptr<decoding::ResultSets> frames;
+    unsigned frame = 5;
+    bool detail = false; // The selected frame's detail in place of the table (Return).
     // theme.json.
     std::string themePath, shotDirectory = ".";
     int64_t themeTime = 0; // st_mtim in ns: saves within one second count.
@@ -191,6 +247,8 @@ struct Emulator {
     }
     void rebuild() {
         i18n::select(uint8_t(language));
+        if (over == Over::Table) view.decoder(false, decoding::View::Table);
+        over = Over::Nothing; // A new tree: nothing over the screen.
         view.build(theme);
         view.battery({4, true, false, false, false});
         view.measurement(state);
@@ -198,6 +256,190 @@ struct Emulator {
     }
     void restart() { statistics.reset(); history = dmm::History(); dirty = true; lastFrame = 0; }
     bool meter() const { return state.mode == MeasurementMode::Multimeter; }
+    bool generator() const { return state.mode == MeasurementMode::Generator; }
+    void go(MeasurementMode mode) {
+        state.mode = mode;
+        held = false;
+        rebuild();
+        tick();
+    }
+    // The switcher as the device's (ApplicationController::showSwitcher): the tiles over the screen,
+    // F1-F4 named after them, the highlighted one accented.
+    void showTiles() {
+        ui::Switcher::Data tiles;
+        tiles.current = uint8_t(pick);
+        tiles.generatorOn = output.enabled;
+        char hertz[24];
+        plot::Format::quantity(output.requested.frequencyHz.value(), "Hz", hertz, sizeof hertz);
+        std::snprintf(tiles.status[0], sizeof tiles.status[0], "%s", tr(TextId::MsgRun));
+        std::snprintf(tiles.status[1], sizeof tiles.status[1], "%s", Modes[this->mode].name);
+        if (output.enabled) std::snprintf(tiles.status[2], sizeof tiles.status[2], "%s %s", tr(TextId::OutputOn), hertz);
+        else std::snprintf(tiles.status[2], sizeof tiles.status[2], "%s", tr(TextId::OutputOff));
+        std::snprintf(tiles.status[3], sizeof tiles.status[3], "%s", tr(TextId::CardAnalyze));
+        view.switcher(tiles);
+        if (!view.switcherShowing()) { switching = false; return; }
+        static constexpr const char *names[] = {"F1", "F2", "F3", "F4"};
+        static constexpr TextId titles[] = {TextId::WakeScope, TextId::WakeMeter, TextId::InstrumentGenerator, TextId::MsgBode};
+        ui::SoftKeys keys;
+        for (unsigned i = 0; i < ui::SoftKeys::Count; ++i) keys.keys[i] = {names[i], titles[i], true};
+        keys.selected = pick;
+        view.softKeys(&keys);
+    }
+    void closeTiles() {
+        switching = false;
+        view.dismissSwitcher();
+        if (over == Over::Table) showFrames(); else if (over == Over::Panel) showPanel(); else view.softKeys(nullptr);
+    }
+    void openTile() {
+        closeTiles();
+        if (pick == ui::Switcher::Bode) showBode(); else go(MeasurementMode(pick));
+    }
+    // The Trigger panel beside the trace with the soft keys the device gives a side panel
+    // (ApplicationController::sidePanelSoftKeys): Level 50%, This row Default, Help Keys, Close Back.
+    void showPanel() {
+        trigger.calibration(scopeMetadata(sequence));
+        panelRow = std::min(panelRow, trigger.count() - 1);
+        view.properties(trigger, panelRow);
+        auto keys = ui::SoftKeys::list(false);
+        keys.keys[0] = {TextId::Level, "50%", true};
+        keys.keys[1] = {TextId::KeyThisRow, TextId::KeyDefault, true};
+        keys.keys[2] = {TextId::KeyHelp, TextId::KeyKeys, true};
+        keys.keys[3] = {TextId::KeyClose, TextId::Back, true};
+        view.softKeys(&keys);
+    }
+    void showBode() {
+        static scope::BodePoint points[21];
+        for (unsigned i = 0; i < 21; ++i) {
+            points[i].frequencyHz = float(10 * std::pow(10, i / 5.0)); points[i].gainDb = float(-.5 * i); points[i].phaseDeg = float(-4.0 * i);
+            points[i].ch1Vpp = 1; points[i].range[0] = points[i].range[1] = 5; points[i].flags = 0;
+        }
+        ui::BodeViewData bode;
+        bode.points = points; bode.count = bode.measured = 21; bode.cursor.point = 7;
+        bode.markers.total = 21; bode.markers.lower = bode.markers.upper = bode.markers.phase0 = bode.markers.phase180 = 21;
+        bode.status = "--"; bode.startHz = 10; bode.stopHz = 100000;
+        state.mode = MeasurementMode::Oscilloscope;
+        rebuild();
+        over = Over::Bode;
+        view.bodePlot(bode);
+    }
+    // Settings as the device draws it, from a copy of the stock preferences (nothing is applied or saved).
+    void showSettings() {
+        over = Over::Settings;
+        if (menu.information()) { view.information(menu, DeviceInfo{}); return; }
+        ui::SettingsProperties rows(menu, preferences, 2);
+        view.settings(menu, rows, navigator, "", unsaved ? ApplicationView::BarNote::Unsaved : ApplicationView::BarNote::Saved);
+        // The keys as the device's (ApplicationController::refreshSoftKeys).
+        const bool editing = navigator.mode() != ui::PropertyNavigator::Mode::Browse;
+        ui::SoftKeys keys = ui::SoftKeys::list(editing);
+        if (editing && view.numberCursor().active) keys = ui::SoftKeys::number(view.numberCursor(), true);
+        else if (menu.page() == ui::SettingsPage::Root && !editing) {
+            keys.keys[0] = {TextId::KeyFiles, TextId::SettingsScreenshots, true};
+            keys.keys[1] = {"USB", TextId::Remote, true};
+            keys.keys[2] = {TextId::KeyHelp, TextId::KeyKeys, true};
+            keys.keys[3] = {TextId::KeyClose, TextId::Back, true};
+        }
+        view.softKeys(&keys);
+    }
+    void showGuide() {
+        over = Over::Keys;
+        guide.scope = preferences.scope.keys;
+        guide.powerHoldMs = uint16_t(preferences.holdMs());
+        guide.currentInput = currentInput;
+        view.keyGuide(guide);
+        const auto keys = ui::KeyGuide::keys(guide.instrument);
+        view.softKeys(&keys);
+    }
+    void closeOver() { over = Over::Nothing; view.softKeys(nullptr); view.measurement(state); dirty = true; }
+    static uint32_t keypad(const std::string &k) {
+        return k == "Up" ? uint32_t(Keypad::Up) : k == "Down" ? uint32_t(Keypad::Down) : k == "Left" ? uint32_t(Keypad::Left)
+             : k == "Right" ? uint32_t(Keypad::Right) : k == "Return" ? uint32_t(Keypad::Menu)
+             : k == "F4" || k == "4" || k == "BackSpace" ? uint32_t(Keypad::F4) : k == "F1" || k == "1" ? uint32_t(Keypad::F1)
+             : k == "F2" || k == "2" ? uint32_t(Keypad::F2) : k == "F3" || k == "3" ? uint32_t(Keypad::F3) : 0;
+    }
+    bool settingsKey(const std::string &k) {
+        const uint32_t key = keypad(k);
+        if (!key) return false;
+        const auto back = [&] {
+            if (!menu.back()) { closeOver(); return false; }
+            navigator.reset(menu.selected());
+            return true;
+        };
+        if (menu.information()) { if (back()) showSettings(); return true; }
+        using Outcome = ui::PropertyNavigator::Outcome;
+        ui::SettingsProperties rows(menu, preferences, 2);
+        const bool browsing = navigator.mode() == ui::PropertyNavigator::Mode::Browse;
+        if (browsing && menu.page() == ui::SettingsPage::Root) { // The home page's keys, as the device's settingsKeys.
+            if (key & (Keypad::F1 | Keypad::F2)) { view.notify(Tooltip::Unavailable, "Not in the emulator", lv_tick_get()); return true; }
+            if (key & Keypad::F3) { guide = {}; guide.instrument = state.mode; showGuide(); return true; }
+            if (menu.current().action == ui::SettingsAction::Brightness && (key & (Keypad::Left | Keypad::Right))) {
+                rows.adjust(navigator.row(), key & Keypad::Right ? rows.coarseStep(navigator.row()) : -rows.coarseStep(navigator.row()));
+                preferences = rows.preferences();
+                unsaved = true;
+                showSettings();
+                return true;
+            }
+        }
+        Outcome outcome{}; // None (X11 takes the word).
+        if (!browsing && (key & Keypad::F3) && view.numberCursor().active) {
+            const ui::SettingsProperties defaults(menu, Preferences{}, 2);
+            outcome = navigator.restoreDefault(rows, defaults);
+        } else outcome = navigator.keys(key, rows);
+        menu.select(navigator.row());
+        const auto action = menu.current().action;
+        if (outcome == Outcome::Back || (outcome == Outcome::Activate && action == ui::SettingsAction::Back)) { if (!back()) return true; }
+        else if (outcome == Outcome::Open) { menu.enter(navigator.row()); navigator.reset(menu.selected()); }
+        else if (outcome == Outcome::Activate && action == ui::SettingsAction::KeyGuide) { guide = {}; guide.instrument = state.mode; showGuide(); return true; }
+        else if (outcome == Outcome::Activate) view.notify(Tooltip::Unavailable, "Not in the emulator", lv_tick_get());
+        else if (outcome == Outcome::Changed) unsaved = true;
+        preferences = rows.preferences(); // The draft too: the next key edits it further.
+        if (preferences.language != language) { language = preferences.language; rebuild(); }
+        showSettings();
+        return true;
+    }
+    // As the device's keyGuideKeys: F1 (or MENU on a key with a shortcut to set) opens that setting,
+    // F2 and F3 show the other instruments, F4 or Left go back to Settings.
+    bool guideKey(const std::string &k) {
+        using Guide = ui::KeyGuide;
+        const bool first = k == "F1" || k == "1";
+        if (first || (k == "Return" && Guide::configurable(guide, guide.selected))) {
+            using Action = ui::SettingsAction;
+            const unsigned row = first ? unsigned(Guide::Auto) : guide.selected;
+            if (row == Guide::Rel) menu.open(ui::SettingsPage::Power, Action::HoldTime);
+            else menu.open(ui::SettingsPage::ScopeKeys, row == Guide::F2 ? Action::ResetHold : row == Guide::F4 ? Action::ShortcutHold : Action::AutoKey);
+            navigator.reset(menu.selected());
+            showSettings();
+            return true;
+        }
+        if (k == "F4" || k == "4" || k == "Left") { navigator.reset(menu.selected()); showSettings(); return true; }
+        if (k == "F2" || k == "2" || k == "F3" || k == "3") {
+            const auto other = Guide::other(guide.instrument, k == "F2" || k == "2" ? 0 : 1);
+            guide = {}; guide.instrument = other;
+        }
+        else if (k == "Up") Guide::move(guide, -1);
+        else if (k == "Down") Guide::move(guide, 1);
+        else return false;
+        showGuide();
+        return true;
+    }
+    // The generator's screen is its frequency editor (as the device's generatorKeys): Left/Right the
+    // digit, Up/Down its value, F2 the unit; F1 the next shape and F3 the next level here (the device
+    // opens their panels), F4 the output.
+    bool generatorKey(const std::string &k) {
+        using Tuning = generator::Tuning;
+        auto &s = output.requested;
+        if (k == "F1" || k == "1" || k == "w") s.shape = generator::Shape((unsigned(s.shape) + 1) % (generator::ShapeCount - 1)); // Not Arbitrary: no waveform loaded.
+        else if (k == "F3" || k == "3") s.level = generator::Level((unsigned(s.level) + 1) % 3);
+        else if (k == "F4" || k == "4" || k == "h") output.enabled = !output.enabled;
+        else if (k != "F2" && k != "2" && k != "Left" && k != "Right" && k != "Up" && k != "Down") return false;
+        frequency.sync(Tuning::value(s), Tuning::maximum(s, output.timerHz), Tuning::minimum(s), s.arbitrary());
+        if (k == "F2" || k == "2") frequency.nextUnit();
+        else if (k == "Left" || k == "Right") frequency.move(k == "Left" ? -1 : 1);
+        else if (k == "Up" || k == "Down") frequency.adjust(k == "Up" ? 1 : -1);
+        Tuning::set(s, frequency.value());
+        view.generatorFrequency(frequency);
+        dirty = true;
+        return true;
+    }
 
     // theme.json: parsed by the firmware's ThemeParser; a rejected file keeps the theme on screen.
     bool loadTheme(bool announce) {
@@ -259,12 +501,12 @@ struct Emulator {
         dmm::Result r;
         r.sequence = 1;
         r.kind = m.kind;
-        r.range = m.ranged ? dmm::RangeMode::Auto : dmm::RangeMode::Unknown;
-        r.currentInput = m.current;
+        r.range = !m.ranged ? dmm::RangeMode::Unknown : manual ? dmm::RangeMode::Manual : dmm::RangeMode::Auto;
+        r.currentInput = m.current || currentInput;
         struct Prefix { double factor; const char *text; };
         static constexpr Prefix prefixes[] = {{1e6, "M"}, {1e3, "k"}, {1, ""}, {1e-3, "m"}, {1e-6, "u"}, {1e-9, "n"}};
         Prefix chosen = {1, ""};
-        if (mode == MvDc) chosen = {1e-3, "m"};
+        if (mode == MvDc || mode == MvAc || mode == MaDc || mode == MaAc) chosen = {1e-3, "m"};
         else if (m.quantity == Quantity::Resistance) chosen = std::fabs(si) >= 1e6 ? prefixes[0] : std::fabs(si) >= 1e3 ? prefixes[1] : prefixes[2];
         else if (m.quantity == Quantity::Capacitance)
             for (const auto &p : prefixes) { chosen = p; if (std::fabs(si) >= p.factor) break; }
@@ -312,6 +554,68 @@ struct Emulator {
         view.multimeterStatus(shown, held, DataStatus::Ok);
     }
 
+    static scope::FrameMetadata scopeMetadata(uint32_t sequence) {
+        scope::FrameMetadata metadata;
+        metadata.samples = metadata.ring = Samples;
+        metadata.samplesPerSecond = {2048000, 1};
+        metadata.timebaseNs = 200000;
+        metadata.sequence = sequence;
+        metadata.triggered = true;
+        metadata.layout = scope::Layout::Linear;
+        for (auto &channel : metadata.channels) {
+            channel.enabled = channel.calibrated = true;
+            channel.voltsPerCode = .01;
+            channel.millivoltsPerDivision = 500;
+        }
+        return metadata;
+    }
+    // Twenty CAN frames with 29-bit IDs and 8 data bytes, three of them in error.
+    void decodeFrames() {
+        if (frames) return;
+        frames = std::make_unique<decoding::ResultSets>();
+        auto &can = frames->building();
+        can.reset({}, 1, decoding::Protocol::Can);
+        can.samplesPerSecond = {1000000, 1}; can.samples = can.processed = 1200000; can.status = decoding::DecodeStatus::Done;
+        can.triggered = true; can.triggerIndex = 200000;
+        for (unsigned i = 0; i < 20; ++i) {
+            decoding::DecodeEvent e; e.first = 20000 + i * 58000; e.last = e.first + 1300; e.kind = decoding::protocols::CanFrame;
+            e.format = uint8_t(decoding::DecodeEvent::Bytes | 8u << 3); e.payload = can.reserve(8); e.count = 8;
+            for (unsigned k = 0; k < 8; ++k) can.pool(e.payload)[k] = uint8_t(0x11 * (k + 1) + i);
+            e.field = (0x18FEF100u + i) | 1u << 29; e.aux = 0x1234u | 0x1234u << 15;
+            if (i == 2) { e.flags |= decoding::protocols::CheckFailed; e.aux = 0x1234u | 0x4321u << 15; }
+            if (i == 5) e.flags |= decoding::protocols::NoAck;
+            if (i == 9) e.flags |= decoding::DecodeEvent::Cut;
+            can.append(e);
+        }
+        frames->publish();
+    }
+    void showFrames() {
+        ui::DecodeTable::Content table;
+        table.set = frames->published(); table.sets = frames.get(); table.revision = frames->revision(); table.selected = frame;
+        static const decoding::Settings settings = [] { decoding::Settings s; s.protocol = decoding::Protocol::Can; return s; }();
+        table.settings = &settings; table.detail = detail;
+        view.decoderResults(table, "CAN 500 kbit/s, 20 frames, 3 errors", nullptr);
+        // The keys as the device's decoder screen: Protocol, View (the table in front), Jump, Export.
+        ui::SoftKeys keys;
+        keys.keys[0] = {TextId::MsgProtocol, "CAN", true};
+        keys.keys[1] = {TextId::MsgView, TextId::MsgTable, true};
+        keys.keys[2] = {TextId::MsgJump, held ? ui::TextRef("HOLD") : ui::TextRef(TextId::MsgHoldOnly), held};
+        keys.keys[3] = detail ? ui::SoftKey{TextId::Back, TextId::MsgTable, true} : ui::SoftKey{TextId::KeyExport, "CSV", true};
+        keys.selected = 1;
+        view.softKeys(&keys);
+    }
+    // p and c: the panel or the table over the Scope; the same key again (or the other one) closes it.
+    void cover(Over next) {
+        const Over was = over;
+        if (was == Over::Table) view.decoder(false, decoding::View::Table);
+        if (was == Over::Panel) rebuild(); // No device menu to close it through: the screen anew.
+        over = was == next ? Over::Nothing : next;
+        detail = false;
+        if (over == Over::Panel) { panelRow = 0; showPanel(); }
+        else if (over == Over::Table) { decodeFrames(); view.decoder(true, decoding::View::Table); showFrames(); }
+        else view.softKeys(nullptr);
+        dirty = true;
+    }
     void scopeTick() {
         // About 20 records a second; HOLD freezes the record on screen.
         const uint64_t now = nowUs();
@@ -328,33 +632,82 @@ struct Emulator {
             }
             ++sequence;
         }
-        scope::FrameMetadata metadata;
-        metadata.samples = metadata.ring = Samples;
-        metadata.samplesPerSecond = {2048000, 1};
-        metadata.timebaseNs = 200000;
-        metadata.sequence = sequence;
-        metadata.triggered = true;
-        metadata.layout = scope::Layout::Linear;
-        for (auto &channel : metadata.channels) {
-            channel.enabled = channel.calibrated = true;
-            channel.voltsPerCode = .01;
-            channel.millivoltsPerDivision = 500;
-        }
+        const auto metadata = scopeMetadata(sequence);
         const uint16_t *banks[] = {samples, nullptr, nullptr, nullptr};
         view.capture(scope::FrameView(metadata, banks, Samples), held, 0, DataStatus::Ok);
     }
 
     void tick() {
+        if (over == Over::Bode) return; // The plot is the screen.
+        if (switching && !scripted && uint32_t(lv_tick_get() - switchAt) >= ApplicationView::SwitcherMs) openTile(); // Left alone: the highlighted tile.
+        if (generator()) { // The output as the driver would report it: what was asked, applied.
+            if (!dirty) return;
+            dirty = false;
+            output.status = DataStatus::Ok;
+            const uint64_t millihertz = generator::Frequency::millihertz(output.requested.frequencyHz);
+            output.applied.actualHz = {decltype(output.applied.actualHz.numerator)(millihertz), 1000};
+            view.generator(output);
+            return;
+        }
         if (!meter()) { scopeTick(); return; }
+        if (picker.shown() && !view.meterPickerShown()) picker.close();
+        if (picker.shown() && !scripted && picker.due(lv_tick_get())) takePicker();
         meterTick();
         // The device's fast path (DataDisplay, every 8 ms or so): the bar and the analog needle's motion.
         view.multimeterBar(shown, DataStatus::Ok, nullptr, lv_tick_get());
     }
 
+    // The function picker as the device's (MeterPicker; ApplicationController::meterKeys).
+    void showPicker() {
+        if (!view.meterPicker(picker.key(), picker.index(), pickerInput, false, picker.since(), MeterPicker::TakeMs)) picker.close();
+    }
+    void openPicker(unsigned key) {
+        ui::MeterGroups::Entry entries[ui::MeterGroups::Maximum];
+        pickerInput = shown.currentInput;
+        const unsigned count = ui::MeterGroups::functions(key, pickerInput, entries);
+        const auto current = dmm::Functions::identify(shown);
+        unsigned highlighted = 0;
+        for (unsigned i = 0; i < count; ++i) if (entries[i].function == current) highlighted = (i + 1) % count;
+        picker.open(key, count, highlighted, lv_tick_get());
+        showPicker();
+    }
+    void takePicker() {
+        using F = dmm::Function;
+        ui::MeterGroups::Entry entries[ui::MeterGroups::Maximum];
+        const unsigned index = picker.index(), count = ui::MeterGroups::functions(picker.key(), pickerInput, entries);
+        picker.close();
+        view.dismissMeterPicker();
+        static constexpr struct { F function; unsigned mode; } modes[] = {
+            {F::VoltageDc, VDc}, {F::VoltageAc, VAc}, {F::Resistance, Ohm}, {F::Continuity, Continuity}, {F::Diode, Diode},
+            {F::Capacitance, Capacitance}, {F::CurrentDc, ADc}, {F::CurrentAc, AAc}, {F::MillivoltsDc, MvDc}, {F::MillivoltsAc, MvAc},
+            {F::MilliampsDc, MaDc}, {F::MilliampsAc, MaAc}};
+        if (index >= count || entries[index].vfc) return;
+        for (const auto &m : modes) if (m.function == entries[index].function && m.mode != mode) select(m.mode); // No thermocouple here.
+    }
+    // A function taken, as the device answers it once the DMM reports the new function: the reading
+    // and the cards, then the lead notice where the red lead has to move to another jack.
     void select(unsigned next) {
+        const auto before = dmm::Functions::identify(shown);
         mode = next;
         overload = held = false;
         restart();
+        meterTick();
+        const auto now = dmm::Functions::identify(shown);
+        const bool there = shown.currentInput && dmm::Terminals::live(now) == dmm::Jack::Milliamps; // As the controller: no move asked.
+        if (!there) view.leadNotice(before, now, lv_tick_get());
+    }
+    // The picker's keys while it shows; any other key closes it and then acts.
+    bool pickerKey(const std::string &k) {
+        if (!picker.shown()) return false;
+        static constexpr const char *names[][2] = {{"F1", "1"}, {"F2", "2"}, {"F3", "3"}, {"F4", "4"}};
+        const auto is = [&](unsigned key) { return k == names[key][0] || k == names[key][1]; };
+        const unsigned key = picker.key();
+        if (is(MeterPicker::cancelKey(key))) { picker.close(); view.dismissMeterPicker(); }
+        else if (is(key)) { picker.next(lv_tick_get()); showPicker(); }
+        else if (k == "Up" || k == "Down") { picker.move(k == "Up" ? -1 : 1, lv_tick_get()); showPicker(); }
+        else if (k == "Return") takePicker();
+        else { picker.close(); view.dismissMeterPicker(); return false; }
+        return true;
     }
     bool screenshot() {
         std::string path;
@@ -379,22 +732,81 @@ struct Emulator {
     }
     KeyResult key(const std::string &k) {
         if (k == "q" || k == "Escape") return KeyResult::Quit;
-        if (k == "m") { state.mode = meter() ? MeasurementMode::Oscilloscope : MeasurementMode::Multimeter; held = false; rebuild(); }
+        view.dismissLeadNotice(); // Any key, as on the device; the key then does what it does.
+        if (switching) { // As the device's switcherKeys.
+            static constexpr const char *jump[][2] = {{"F1", "1"}, {"F2", "2"}, {"F3", "3"}, {"F4", "4"}};
+            for (unsigned i = 0; i < 4; ++i)
+                if (k == jump[i][0] || k == jump[i][1]) { pick = i; openTile(); return KeyResult::Applied; }
+            if (k == "m") { pick = (pick + 1) % ui::Switcher::Tiles; switchAt = lv_tick_get(); showTiles(); return KeyResult::Applied; }
+            if (k == "x") { openTile(); return KeyResult::Applied; } // The wait is over (a script: no time passes).
+            closeTiles(); // Any other key: the tiles go, and the key does what it does.
+        }
+        if (k == "x") {}
+        else if (k == "m" && over != Over::Settings && over != Over::Keys && over != Over::Panel) { // MODE tapped: the tiles.
+            switching = true; pick = unsigned(nextMode(state.mode)); switchAt = lv_tick_get();
+            showTiles();
+        }
+        else if (k == "m") {}
+        else if (k == "g") go(heldMode(state.mode)); // MODE held: the instrument at once.
         else if (k == "s") screenshot();
+        else if (over == Over::Settings && settingsKey(k)) {}
+        else if (over == Over::Keys && guideKey(k)) {}
+        else if (k == "e") { if (over == Over::Settings) closeOver(); else { if (over != Over::Nothing) rebuild(); menu.open(); navigator.reset(); showSettings(); } }
+        else if (k == "k") { if (over == Over::Keys) closeOver(); else { if (over != Over::Nothing) rebuild(); menu.open(); guide = {}; guide.instrument = state.mode; showGuide(); } }
+        else if (over == Over::Settings || over == Over::Keys || over == Over::Bode) return KeyResult::Unrecognized;
+        else if (generator() && generatorKey(k)) {}
+        else if (generator() && k != "l" && k != "t" && k != "j") return KeyResult::Unrecognized;
         else if (k == "l") { language = (language + 1) % i18n::languageCount(); rebuild(); }
         else if (k == "t" && !themePath.empty()) loadTheme(true);
         else if (k == "h") { held = !held; dirty = true; }
         else if (k == "j") jitter = !jitter;
         else if (!meter()) {
-            if (k == "Up") cycles = std::min(512.0, cycles * 1.25);
+            static constexpr struct { const char *key, *digit; plot::Focus focus; } cards[] = {
+                {"F1", "1", plot::Focus::Scale}, {"F2", "2", plot::Focus::Position}, {"F3", "3", plot::Focus::Trigger},
+                {"F4", "4", plot::Focus::Cursor}, {"z", "z", plot::Focus::Zoom}};
+            for (const auto &card : cards)
+                if (k == card.key || k == card.digit) { // The card the arrows act on: its key hint line shows.
+                    if (over != Over::Nothing) cover(over);
+                    auto cursors = view.waveform().options().cursors;
+                    cursors.time = cursors.voltage = card.focus == plot::Focus::Cursor;
+                    view.waveform().cursorLines(cursors);
+                    view.waveform().cursorFocus(card.focus == plot::Focus::Cursor ? plot::CursorLine::TimeA : plot::CursorLine(0));
+                    view.scopeContext(0, card.focus);
+                    dirty = true;
+                    return KeyResult::Applied;
+                }
+            if (k == "p") cover(Over::Panel);
+            else if (k == "c") cover(Over::Table);
+            else if (over == Over::Table && k == "Return") { detail = !detail; showFrames(); }
+            else if (over == Over::Table && (k == "Up" || k == "Down" || k == "Left" || k == "Right")) {
+                const bool back = k == "Up" || k == "Left";
+                const bool errors = !detail && (k == "Left" || k == "Right"); // The table: the error before or after.
+                if (!detail || k == "Left" || k == "Right") {
+                    unsigned next = frame;
+                    do {
+                        if (back ? !next : next >= 19u) { next = errors ? frame : next; break; }
+                        next = back ? next - 1 : next + 1;
+                    } while (errors && !decoding::TableText::error(frames->published()->event(next)));
+                    frame = next;
+                }
+                showFrames();
+            }
+            else if (over == Over::Panel && (k == "Up" || k == "Down")) {
+                panelRow = k == "Up" ? (panelRow ? panelRow - 1 : 0) : std::min(panelRow + 1, trigger.count() - 1);
+                showPanel();
+            }
+            else if (k == "Up") cycles = std::min(512.0, cycles * 1.25);
             else if (k == "Down") cycles = std::max(2.0, cycles / 1.25);
             else return KeyResult::Unrecognized;
             dirty = true;
         }
-        else if (k == "F1" || k == "1") select(mode == VDc ? VAc : VDc);
-        else if (k == "F2" || k == "2") select(mode == Ohm ? Continuity : mode == Continuity ? Diode : mode == Diode ? Capacitance : Ohm);
-        else if (k == "F3" || k == "3") select(ADc);
-        else if (k == "F4" || k == "4") select(MvDc);
+        else if (pickerKey(k)) {}
+        else if (k == "F1" || k == "1") openPicker(0);
+        else if (k == "F2" || k == "2") openPicker(1);
+        else if (k == "F3" || k == "3") openPicker(2);
+        else if (k == "F4" || k == "4") openPicker(3);
+        else if (k == "i") { currentInput = !currentInput; dirty = true; }
+        else if (k == "n") { manual = !manual; dirty = true; }
         else if (k == "Up") { value[mode] *= 1.25; dirty = true; }
         else if (k == "Down") { value[mode] /= 1.25; dirty = true; }
         else if (k == "o") { overload = !overload; dirty = true; }
@@ -416,6 +828,10 @@ std::string keyName(KeySym sym) {
     case XK_F4: return "F4";
     case XK_Up: return "Up";
     case XK_Down: return "Down";
+    case XK_Left: return "Left";
+    case XK_Right: return "Right";
+    case XK_Return: return "Return";
+    case XK_BackSpace: return "BackSpace";
     case XK_Escape: return "Escape";
     default: break;
     }
@@ -487,6 +903,7 @@ int window(Emulator &emulator, lv_display_t *display) {
 }
 
 int headless(Emulator &emulator, lv_display_t *display, const std::string &script, const char *shot) {
+    emulator.scripted = true;
     size_t start = 0;
     while (start <= script.size()) {
         const size_t end = script.find(',', start);

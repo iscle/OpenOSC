@@ -51,6 +51,7 @@ public:
     bool choose(unsigned row, unsigned index) override;
     void adjust(unsigned row, int step) override;
     int coarseStep(unsigned) const override { return 10; }
+    bool digits(unsigned row) const override { return kind(row) == PropertyKind::Number; }
     int32_t number(unsigned row) const override;
     void setNumber(unsigned row, int32_t value) override;
     void beginEdit(unsigned row) override;

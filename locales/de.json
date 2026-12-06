@@ -20,9 +20,7 @@
     "locked": "Gesperrt",
     "temperature": "Temperatur",
     "no_data": "KEINE DATEN",
-    "more_below": "Mehr ↓",
-    "generator_preview": "VORSCHAU",
-    "decode_detail_hint": "DETAIL  Auf/Ab blättern  MENU/F4 zurück",
+        "decode_detail_hint": "blättern",
     "function_voltage_dc": "Gleichspannung",
     "function_voltage_ac": "Wechselspannung",
     "function_resistance": "Widerstand",
@@ -35,7 +33,10 @@
     "function_millivolts_ac": "Millivolt AC",
     "function_milliamps_dc": "Milliampere DC",
     "function_milliamps_ac": "Milliampere AC",
-    "function_thermocouple": "Thermoelement",
+    "function_thermocouple": {
+        "full": "Thermoelement",
+        "short": "Thermoel."
+    },
     "dial_thousand_counts": "x1000 Counts",
     "face_ibm": "IBM",
     "face_mono": "Mono",
@@ -105,7 +106,6 @@
     "settings_left_key_in_menus": "Linke Taste in Menüs",
     "settings_swap_ch1_ch2": "CH1/CH2 tauschen",
     "settings_adjustment_popups": {"full": "Einblendungen beim Einstellen", "short": "Einblendungen"},
-    "settings_scope_shortcuts": "Oszilloskop-Kurzbefehle",
     "settings_generator_layout": "Generator-Layout",
     "settings_tooltips": "Meldungen",
     "settings_menu_contrast": "Menükontrast",
@@ -164,7 +164,6 @@
     "settings_channel": "Kanal",
     "settings_v_div": "V/div",
     "settings_reference_at_tip": "Referenz an der Tastkopfspitze",
-    "settings_reference_step": "Referenzschritt",
     "settings_probe": "Tastkopf",
     "settings_expected_span": "Erwarteter Bereich",
     "settings_gain_in_force": "Aktive Verstärkung",
@@ -218,10 +217,19 @@
     "interleave_auto_factory": "Auto: wie ab Werk",
     "interleave_auto_ch1": "Auto: CH1, 10/25 ns",
     "interleave_on_alone": "Ein: nur CH1",
-    "auto_key_quick": "Schnell: Setup kurz drücken",
-    "auto_key_classic": "Klassisch: Setup halten",
+        "auto_key_quick": {
+            "full": "Schnell: Setup kurz drücken",
+            "compact": "Schnell"
+        },
+        "auto_key_classic": {
+            "full": "Klassisch: Setup halten",
+            "compact": "Klassisch"
+        },
     "reset_home_view": "Standardansicht",
-    "reset_zoom_pan": "Zoom und Verschiebung zurücksetzen",
+    "reset_zoom_pan": {
+      "full": "Zoom und Verschiebung zurücksetzen",
+      "short": "Zoom/Pos. zurücks."
+    },
     "shortcut_cursor_settings": "Cursor-Einstellungen",
     "shortcut_measurements": "Messungen",
     "shortcut_acquisition": "Erfassung",
@@ -268,9 +276,15 @@
     "coupling": "Kopplung",
     "probe": "Tastkopf",
     "scale_per_division": "Skala / Div",
-    "analog_zero": "Analog-Nullpunkt",
+    "analog_zero": {
+      "full": "Analog-Nullpunkt",
+      "short": "Nullpunkt"
+    },
     "invert": "Invertieren",
-    "trace_brightness": "Kurvenhelligkeit",
+    "trace_brightness": {
+      "full": "Kurvenhelligkeit",
+      "short": "Helligkeit"
+    },
     "density": "Dichte",
     "density_color": "Dichtefarbe",
     "density_colors": "Farben",
@@ -287,7 +301,10 @@
     "dac_maximum": "DAC-Maximum",
     "preset": "Voreinstellung",
     "frequency": "Frequenz",
-    "square_out": "Rechteckausgang",
+        "square_out": {
+            "full": "Rechteckausgang",
+            "short": "Rechteckausg."
+        },
     "awg_file": "AWG-Datei",
     "shape_sine": "Sinus",
     "shape_square": "Rechteck",
@@ -419,8 +436,8 @@
     "role_range_mode": "AUTO / MANUELL",
     "role_info_line": "Infozeile",
     "role_bar": "Balken / Trend",
-    "role_card_lit": "Aktives Kartensymbol",
-    "role_card_signs": "Kartensymbole",
+    "role_card_lit": "Aktiver Kartentitel",
+    "role_card_signs": "Kartentitel",
     "role_card_text": "Kartentext",
     "role_card_frame": "Kartenrahmen",
     "screenshots_title": "SCREENSHOTS",
@@ -451,6 +468,16 @@
     "card_zoom": "Zoom {factor}",
     "card_cursor": "Cursor",
     "card_analyze": "Analysieren",
+    "hint_hold": "{key} halten",
+    "hint_volts_div": "V/div",
+    "hint_time_div": "Zeit/div",
+    "hint_zero": "Nulllinie",
+    "hint_pan": "Verschieben",
+    "hint_next": "Nächster",
+    "hint_reset": {
+        "full": "Ansicht zurücksetzen",
+        "short": "Reset"
+    },
     "cursor_time_a": "Zeit A",
     "cursor_time_b": "Zeit B",
     "cursor_frequency_a": "Frequenz A",
@@ -552,12 +579,9 @@
     "card_shape_invalid": "Ungültig",
     "card_parameters": "Parameter",
     "card_output": "Ausgang",
-    "generator_set_frequency": "FREQUENZ EINSTELLEN",
-    "generator_repetition_rate": "WIEDERHOLRATE",
     "generator_output_error": "AUSGANGSFEHLER",
     "generator_no_ack": "KEINE BESTÄTIGUNG",
     "generator_sending": "SENDET",
-    "generator_applied": "Übernommen {frequency}",
     "generator_applied_points": "Übernommen {frequency}, {points} Pkt. bei {rate}",
     "generator_fixed": "Fest",
     "generator_points": "{points} Pkt.",
@@ -639,7 +663,10 @@
     "bode_no_run": "Noch kein Durchlauf: F1 Start",
     "decoder_title": "DECODER",
     "decode_view_wave": "Kurve + Mark.",
-    "decode_view_split": "Geteilte Ansicht",
+        "decode_view_split": {
+            "full": "Geteilte Ansicht",
+            "short": "Geteilt"
+        },
     "decode_baud_applied": "{protocol} {baud} Baud übernommen ({valid} OK, {invalid} fehlerhaft)",
     "decode_measuring_percent": "Messung {percent} %",
     "decode_cancelled": "Abgebrochen",
@@ -1233,14 +1260,35 @@
     "measure_maximum": "Maximum",
     "measure_ac_rms": "AC-Effektivwert",
     "measure_duty": "Tastgrad",
-    "measure_pulses": "Impulse (steigende Flanken)",
-    "measure_counter_frequency": "Hardwarefrequenz / FCNT",
-    "measure_amplitude": "Amplitude (Oben - Unten)",
-    "measure_top": "Oben (robuster High-Pegel)",
-    "measure_bottom": "Unten (robuster Low-Pegel)",
+        "measure_pulses": {
+            "full": "Impulse (steigende Flanken)",
+            "short": "Impulse"
+        },
+        "measure_counter_frequency": {
+            "full": "Hardwarefrequenz / FCNT",
+            "short": "FCNT-Frequenz"
+        },
+        "measure_amplitude": {
+            "full": "Amplitude (Oben - Unten)",
+            "short": "Amplitude"
+        },
+        "measure_top": {
+            "full": "Oben (robuster High-Pegel)",
+            "short": "Oben (robust)"
+        },
+        "measure_bottom": {
+            "full": "Unten (robuster Low-Pegel)",
+            "short": "Unten (robust)"
+        },
     "measurements_title": "MESSUNGEN",
-    "basis_record": "Gesamte Aufzeichnung (jeder Punkt)",
-    "basis_screen": "Bildschirm (sichtbarer Bereich, schnell)",
+        "basis_record": {
+            "full": "Gesamte Aufzeichnung (jeder Punkt)",
+            "short": "Ganze Aufzeichnung"
+        },
+        "basis_screen": {
+            "full": "Bildschirm (sichtbarer Bereich, schnell)",
+            "short": "Bildschirm (schnell)"
+        },
     "from_counter": "Vom Zähler",
     "measure_over": {
       "full": "Messfenster",
@@ -1268,7 +1316,10 @@
     "analyze_spectrum": "FFT-Spektrum",
     "analyze_spectrum_settings": "FFT-Einstellungen",
     "analyze_center_channels": "Kanäle zentrieren",
-    "analyze_reset_pan": "Verschiebung zurücksetzen",
+    "analyze_reset_pan": {
+      "full": "Verschiebung zurücksetzen",
+      "short": "Pos. zurücksetzen"
+    },
     "analyze_trigger_midpoint": "Trigger 50 %",
     "analyze_bode": "Bode (FRA)",
     "cursor_time": "Zeit",
@@ -1349,13 +1400,8 @@
     "arbitrary_dac_codes_detail": "AWG: DAC-Codes der Signalform 0–4095",
     "arbitrary_module_codes": "8-Bit-Codes",
     "arbitrary_module_codes_detail": "AWG: Codes 0–4095 als Modulbytes 0–255 gesendet",
-    "level_module_nominal": "Amplitude {volts} V, Modul-Nennwert",
     "level_custom_range": {
       "full": "Eigener DAC-Bereich {low}–{high}"
-    },
-    "level_pwm_label": "PWM-Logikpegel, Werksangabe {label}V",
-    "level_dac_label": {
-      "full": "DAC {low}–{high}, Werksangabe {label}V"
     },
     "awg_not_text": "keine Textdatei",
     "awg_line_too_long": "Zeile zu lang",
@@ -1635,7 +1681,6 @@
     },
     "sample_rate_title": "ABTASTRATE",
     "frequency_title": "FREQUENZ",
-    "frequency_draft": "Eingabe",
     "decoder_data_line": {
       "full": "Daten",
       "note": "The SPI data line"
@@ -1664,9 +1709,201 @@
     "generator_fault_underrun": "Generator gestoppt: DAC-Unterlauf",
     "generator_fault_transfer": "Generator gestoppt: DMA-Übertragungsfehler",
     "generator_fault_limit": "Generator aus: Frequenz über dem DAC-Grenzwert dieses Takts",
+    "meter_key_volts": "Volt",
+    "meter_key_ohms": {
+        "full": "Ω Durchg. Kap.",
+        "short": "Ω Dg. Kap.",
+        "compact": "Ω C"
+    },
+    "meter_key_amps": "Strom 10A",
+    "meter_key_millivolts": "mV Temp.",
+    "meter_key_milliamps": "Strom mA",
+    "hint_range": "Bereich",
+    "hint_relative": "Null",
+    "hint_auto_range": {
+        "full": "Auto-Bereich",
+        "short": "Auto"
+    },
+    "hint_window": "Fenster",
+    "meter_move_lead": "Rote Messleitung in {jack} stecken",
+    "meter_lead_caution": "Buchse {jack} nie an eine Spannungsquelle anschließen.",
     "msg_language_fonts_missing": {
       "full": "Sprachfonts nicht gefunden; Firmware-.OSC in Recovery installieren",
       "note": "The font pack (/openosc/FONTS) of this firmware is missing or damaged. Localized fonts stay unavailable until Recovery installs the firmware .OSC again."
+    },
+    "generator_output_on": {
+      "full": "AUSGANG EIN",
+      "short": "EIN"
+    },
+    "generator_output_off": {
+      "full": "AUSGANG AUS",
+      "short": "AUS"
+    },
+    "hint_edit": "Eingabe",
+    "number_was": "vorher {value}",
+    "number_step": "Schritt {value}",
+    "settings_key_guide": "Tastenübersicht",
+    "key_guide_title": "TASTEN",
+    "key_tap": "TIPPEN",
+    "key_hold": "HALTEN {time}",
+    "key_next_trace": "nächste Spur",
+    "key_next_mode": "nächster Modus",
+    "key_next_line": "nächste Linie",
+    "key_next_function": "nächste Funktion",
+    "key_panel": {
+      "full": "Menü der gewählten Karte",
+      "short": "Kartenmenü"
+    },
+    "key_adjust_card": {
+      "full": "Gewählte Karte einstellen",
+      "short": "Karte einstellen"
+    },
+    "key_screenshot": "Screenshot",
+    "key_auto_setup": "Auto-Setup",
+    "key_zoom_pan": {
+      "full": "Zoom und Verschiebung",
+      "short": "Zoom/Verschieben"
+    },
+    "key_next_page": {
+      "full": "Nächste Messwertseite",
+      "short": "Nächste Werte"
+    },
+    "instrument_generator": "Generator",
+    "switcher_title": "INSTRUMENTE",
+    "hint_row": "Zeile",
+    "hint_change": "ändern",
+    "hint_full_list": {
+      "full": "ganze Liste",
+      "short": "Liste"
+    },
+    "hint_option": "Option",
+    "hint_take": "wählen",
+        "hint_keep": "behalten",
+    "hint_open": "öffnen",
+    "hint_run": "ausführen",
+    "panel_live_note": {
+      "full": "Live, Mitte {shown} von {total} Div",
+      "short": "Live, {shown} von {total} Div"
+    },
+    "key_go_to": "Zu {target}",
+    "key_this_row": {
+      "full": "Diese Zeile",
+      "short": "Zeile"
+    },
+    "key_default": "Standard",
+    "key_help": "Hilfe",
+    "key_keys": "Tasten",
+    "key_close": {
+      "full": "Schließen",
+      "short": "Zu"
+    },
+    "meter_rate": {
+      "full": "{count} Messungen/s",
+      "short": "{count}/s"
+    },
+    "picker_header": {
+      "full": "{key}-Gruppe, {index} von {count}",
+      "short": "{key}, {index} von {count}",
+      "compact": "{key} {index}/{count}"
+    },
+    "picker_beep": "Piep",
+    "hint_next_function": "weiter",
+    "hint_choose": "wählen",
+    "hint_take_now": "sofort",
+    "hint_cancel": {
+      "full": "abbrechen",
+      "short": "Abbr."
+    },
+    "hint_window_span": "Fenster {span}",
+    "hint_view_of": {
+      "full": "Ansicht {index} von {count}",
+      "short": "Ansicht {index}/{count}"
+    },
+    "hint_logging": {
+      "full": "Aufzeichnung",
+      "short": "Log"
+    },
+    "trend_maximum": "max {value}",
+    "trend_minimum": "min {value}",
+    "trend_log_rows": "{interval}, {rows} Zeilen",
+    "trend_log_events": "{rows} Zeilen",
+    "trend_recording": "REC {time}",
+    "trend_range_mode": "{range}, {mode}",
+    "generator_limit_applied": {
+      "full": "{shape} bis {maximum} bei diesem Modell, übernommen {frequency}",
+      "short": "{shape} bis {maximum}, übernommen {frequency}",
+      "compact": "{shape} max. {maximum}, übern. {frequency}"
+    },
+    "generator_limit_reached": {
+      "full": "{shape} bis {maximum} bei diesem Modell, am Limit",
+      "short": "{shape} bis {maximum}, am Limit",
+      "compact": "{shape} bis {maximum}, Limit"
+    },
+    "level_note_dac": {
+      "full": "Pegel ist ein DAC-Profil ({low}-{high}), keine kalibrierten Volt",
+      "short": "DAC {low}-{high}, keine kalibrierten Volt",
+      "compact": "DAC {low}-{high}, unkalibriert"
+    },
+    "level_note_pwm": {
+      "full": "Pegel ist der PWM-Logikpegel, keine kalibrierten Volt",
+      "short": "PWM-Logikpegel, keine kalibrierten Volt",
+      "compact": "PWM-Logikpegel, unkalibriert"
+    },
+    "level_note_module": {
+      "full": "{step}-V-Schritte. Ausgangspegel sind bei diesem Modell Nennwerte.",
+      "short": "{step}-V-Schritte, Nennpegel"
+    },
+    "hint_digit": "Ziffer",
+    "hint_value": "Wert",
+    "hint_output": "Ausgang",
+    "key_editing": {
+      "full": "Bearbeiten",
+      "short": "Bearb."
+    },
+    "generator_info_dac": {
+      "full": "ZT703S, DAC-Ausgang",
+      "short": "ZT703S, DAC"
+    },
+    "generator_info_module": {
+      "full": "ZT706S, Generatormodul",
+      "short": "ZT706S, Modul"
+    },
+    "generator_state": "GEN",
+        "key_step": "Schritt",
+        "key_value": "Wert",
+        "key_restore": "Alter Wert",
+        "settings_keys_shortcuts": "Tasten & Kürzel",
+        "summary_power": "Licht {light}, aus {off}",
+        "hint_adjust_now": {
+            "full": "ändern, gilt sofort",
+            "short": "ändern"
+        },
+        "key_files": "Dateien",
+        "settings_unsaved_mark": "Ungespeichert",
+        "key_key": "TASTE",
+        "hint_key": "Taste",
+        "hint_change_shortcut": {
+            "full": "markiertes Kürzel ändern",
+            "short": "Kürzel ändern"
+        },
+        "key_shortcuts": "Kürzel",
+        "key_show_for": "Zeigen für",
+        "hint_wait": "1 s warten",
+        "hint_opens_highlighted": {
+            "full": "öffnet Markiertes",
+            "short": "öffnet"
+        },
+        "hint_frame": "Frame",
+        "hint_error_step": {
+            "full": "voriger / nächster Fehler",
+            "short": "Fehler"
+        },
+        "hint_frame_detail": {
+            "full": "Frame-Details",
+            "short": "Details"
+        },
+        "key_export": "Export",
+        "decode_frames_errors": "{frames} Frames, {errors} Fehler",
+        "key_instruments": "Instrumente"
     }
-  }
 }

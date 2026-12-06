@@ -11,20 +11,24 @@ lv_obj_t *SettingsView::text(const char *value, int x, int y, int width, unsigne
     lv_obj_set_style_text_font(label, Elements::font(size), 0);
     return label;
 }
-void SettingsView::breadcrumb(const SettingsMenu &menu) {
-    // The whole path where it fits, else its nearest parts after an ellipsis.
-    constexpr int Width = 282;
-    char path[160];
-    for (unsigned depth = menu.path(path, sizeof path); depth > 1 && TextFit::width(path, Elements::font(12)) > Width;)
-        depth = menu.path(path, sizeof path, depth - 1);
-    auto *label = text(path, 10, 29, Width);
-    lv_obj_set_style_text_color(label, lv_color_hex(palette_.secondary), 0);
-}
-int SettingsView::menu(const SettingsMenu &menu, const SettingsProperties &rows, const PropertyNavigator &navigator,
-                       const char *persistence) {
-    breadcrumb(menu);
-    int firstY = 54;
+int SettingsView::menu(const SettingsMenu &menu, const SettingsProperties &rows, const PropertyNavigator &navigator, const char *persistence) {
+    MenuContent local;
+    auto &content = content_ ? *content_ : local;
     const auto shown = menu.page();
+    if (shown == SettingsPage::Root) { // The brightness with its level under it, then the categories.
+        const PropertyRows place{Top, HomePitch, HomePitch - 1, HomeVisible, X, Width};
+        const unsigned first = homeFirst(navigator.row());
+        int y = Top;
+        for (unsigned i = first; i < rows.count() && i < first + HomeVisible; ++i) {
+            const bool level = menu.entry(i).action == SettingsAction::Brightness;
+            place.row(content, parent_, rows, navigator, palette_, i, y, level ? HomeFirst : place.height, level ? 20 : 0);
+            y += level ? HomeFirst + HomeGap : HomePitch;
+        }
+        content.scrollbar(parent_, lv_obj_get_width(parent_) - PropertyRows::ScrollbarX, Top, HomeFirst + HomeGap + int(HomeVisible - 1) * HomePitch - 1,
+                          first, HomeVisible, rows.count(), palette_);
+        return Top;
+    }
+    int firstY = Top;
     const TextId id = shown == SettingsPage::Appearance ? (rows.preferences().useBuiltinTheme() ? TextId::ThemeBuiltIn : TextId::ThemeCustom)
         : shown == SettingsPage::Performance ? TextId::HeaderPerformance
         : shown == SettingsPage::Power ? TextId::HeaderPower
@@ -33,25 +37,20 @@ int SettingsView::menu(const SettingsMenu &menu, const SettingsProperties &rows,
         : shown == SettingsPage::Interleave ? TextId::HeaderInterleave
         : shown == SettingsPage::ScopeKeys ? TextId::HeaderScopeKeys : TextId::Count;
     const char *header = shown == SettingsPage::Files ? persistence : id != TextId::Count ? tr(id) : nullptr;
-    if (header) { // One line: the header's shorter version, then IBM Plex 11 condensed, then an ellipsis.
-        auto *label = text(header, 10, 46, 282);
+    // A number under its digit cursor has the whole page (NumberBox): no header line meanwhile.
+    const bool cursor = navigator.mode() == PropertyNavigator::Mode::Number && rows.digits(navigator.row());
+    if (header && header[0] && !cursor) { // One muted line: the header's shorter version, then the condensed 11, then an ellipsis.
+        constexpr int HeaderWidth = Width - 12;
+        auto *label = text(header, X + 6, Top, HeaderWidth);
         const auto candidates = id != TextId::Count && shown != SettingsPage::Files ? TextCandidates::of(id) : TextCandidates::of(header);
         const auto policy = TextPolicy::faces(Elements::font(12), Elements::font(11), true);
-        const auto choice = TextFit::choose(candidates, policy, 282, 17);
-        TextDiagnostics::report("Settings.header", candidates, policy, choice, 282, 17);
+        const auto choice = TextFit::choose(candidates, policy, HeaderWidth, Header);
+        TextDiagnostics::report("Settings.header", candidates, policy, choice, HeaderWidth, Header);
         TextFit::apply(label, choice);
-        firstY = 68;
+        lv_obj_set_style_text_color(label, lv_color_hex(palette_.secondary), 0);
+        firstY = Top + Header;
     }
-    // Four rows within the menu above the cards, also under a header line (68 + 4 x 24 = 164).
-    const PropertyRows page{firstY, 24, 22, 4};
-    if (menu.count() > page.visible) {
-        char counter[24];
-        std::snprintf(counter, sizeof counter, "%u/%u", navigator.row() / page.visible + 1, (menu.count() + page.visible - 1) / page.visible);
-        auto *label = text(counter, 252, 7, 40);
-        lv_obj_set_style_text_align(label, LV_TEXT_ALIGN_RIGHT, 0);
-    }
-    MenuContent local;
-    page.draw(content_ ? *content_ : local, parent_, rows, navigator, palette_);
+    page(firstY).draw(content, parent_, rows, navigator, palette_);
     return firstY;
 }
 } // namespace openosc::ui

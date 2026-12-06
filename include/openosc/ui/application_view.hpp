@@ -4,6 +4,11 @@
 #include "openosc/ui/components/profile_glyph.hpp"
 #include "openosc/ui/components/bode_view.hpp"
 #include "openosc/settings/scope_appearance.hpp"
+#include "openosc/settings/scope_keys.hpp"
+#include "openosc/ui/components/key_hints.hpp"
+#include "openosc/ui/components/side_panel.hpp"
+#include "openosc/ui/components/function_list.hpp"
+#include "openosc/ui/components/lead_notice.hpp"
 #include "openosc/ui/components/scope_styles.hpp"
 #include "openosc/ui/scope/controls.hpp"
 #include "openosc/ui/screens/generator_screen.hpp"
@@ -13,6 +18,10 @@
 #include "openosc/ui/editors/property_list.hpp"
 #include "openosc/ui/settings/view.hpp"
 #include "openosc/ui/components/choice_popup.hpp"
+#include "openosc/ui/components/number_box.hpp"
+#include "openosc/ui/components/key_guide.hpp"
+#include "openosc/ui/components/switcher.hpp"
+#include "openosc/ui/components/property_rows.hpp"
 #include "openosc/ui/components/battery_indicator.hpp"
 #include "openosc/ui/components/record_overview.hpp"
 #include "openosc/ui/images/browser.hpp"
@@ -44,15 +53,34 @@ public:
     bool traceDrawn() const { return host_.traceDrawn(); }
     // The protocol decoder's view (ScreenHost::decoder), then what it shows: the table (with its
     // info row) and, under the trace, the result of the record the trace shows (DecodeJob::shows).
-    void decoder(bool shown, decoding::View view) { host_.decoder(shown, view); } // The same state: nothing.
+    // The decoder on the Scope. Its own layouts (Split, Decoder only) take the status bar's line for
+    // what it decodes (decoderResults' `info`) and the hint line for the table's keys.
+    void decoder(bool shown, decoding::View view);
     bool decoderShown() const { return host_.decoderShown(); }
     void decoderResults(const ui::DecodeTable::Content &table, const char *info, const decoding::ResultSet *traced);
     const ui::DecodeTable &decodeTable() const { return host_.decodeTable(); }
     const ui::DecodeStrip &decodeStrip() const { return host_.decodeStrip(); }
     void scopeSettings(const scope::FrameMetadata &metadata, unsigned channel) { scope_.settings(metadata, channel); }
-    void scopeContext(unsigned channel, plot::Focus focus, bool panReverse = false, bool math = false) {
-        scope_.context(channel, focus, panReverse, math);
-    }
+    // Also the Scope's key hints (the hint line below): they follow the card the arrows act on.
+    void scopeContext(unsigned channel, plot::Focus focus, bool panReverse = false, bool math = false);
+    // Settings > Display > Scope shortcuts: what the F2 and F4 holds do, for the Scope's key hints.
+    void scopeShortcuts(const ScopeKeys &keys) { scopeKeys_ = keys; }
+    // The hint line (ui::KeyHints, ui::KeyHintBar): what the arrows, MENU and a hold do now, on a row
+    // of its own right above the soft keys (ScreenLayout::HintBlock, part of the keys' block in every
+    // screen order), always there: the instrument's screen says its keys, a panel or menu of rows
+    // says the navigator's, and it follows every change of either (service). A Usage tip: with
+    // Settings > Display > Tooltips > Usage tips off the row is not reserved and the screens take its
+    // rows back (ScreenHost::hintRow). Nothing is ever drawn under it.
+    // The instrument switcher (ui::Switcher): the four tiles above the keys (below them at the
+    // screen's top) for SwitcherMs after MODE changed the instrument, then gone by itself (service);
+    // any menu, another screen or dismissSwitcher() takes it away at once. A Usage tip, as the hints.
+    static constexpr uint32_t SwitcherMs = 1000; // The caller's wait before it opens the highlighted tile.
+    void switcher(const ui::Switcher::Data &data);
+    void dismissSwitcher();
+    bool switcherShowing() const { return switcher_.visible(); }
+    const ui::Switcher &switcherView() const { return switcher_; } // Tests.
+    bool keyHintsShowing() const { return keyHints_.visible(); }
+    const ui::KeyHintBar &keyHintBar() const { return keyHints_; } // Tests: its parts and place.
     // The generator note on the plot; captureHalved: DataAccess::generatorLoadsBus().
     void scopeGenerator(const generator::Snapshot &output, bool captureHalved) { scope_.generator(output, captureHalved); }
     void focusParameter(unsigned index) { host_.parameters().select(index); }
@@ -70,6 +98,8 @@ public:
     const DigitalArrangement &digitalArrangement() const { return meter_.digitalArrangement(); }
     const AnalogArrangement &analogArrangement() const { return meter_.analogArrangement(); }
     const ui::ParameterBar &softKeys() { return host_.parameters(); } // Tests.
+    lv_obj_t *generatorOutputPill() const { return host_.outputPill(); }
+    ui::FrequencyDigits &generatorDigits() { return host_.frequencyDigits(); }
     // The Scope's colours (CONTRACT.md §4, ScopeStyles): its effective theme from the base one, applied
     // without rebuilding anything (record, HOLD, zoom, readouts stay). The same value is a no-op.
     void scopeAppearance(const ScopeAppearance &appearance);
@@ -77,7 +107,8 @@ public:
     void multimeter(const dmm::Result &result, bool held, DataStatus status,
                     const dmm::Statistics *statistics = nullptr) { multimeter(result, held, status, ui::MeterContext{statistics}); }
     void multimeter(const dmm::Result &result, bool held, DataStatus status, const ui::MeterContext &context);
-    void generator(const generator::Snapshot &snapshot) { generator_.update(snapshot); }
+    // Also the generator's key hints, once each time its own screen comes in front (as the DMM's).
+    void generator(const generator::Snapshot &snapshot);
     void multimeterStatus(const dmm::Result &result, bool held, DataStatus status, bool relative = false, const char *hold = nullptr) {
         meter_.status(result, held, status, relative, hold);
     }
@@ -86,11 +117,27 @@ public:
         meter_.fastBar(result,status,relative,now);
     }
     void generatorStatus(const generator::Snapshot &snapshot) { generator_.status(snapshot); }
+    // The generator's frequency as its editor has it: the digits on its screen, the one being edited
+    // marked, in the unit chosen (F2). Kept while another screen or a panel is in front.
+    void generatorFrequency(const ui::FrequencyEditor &editor);
+    const ui::FrequencyEditor &generatorFrequency() const { return generator_.frequency(); }
     // What F1-F4 do now (ui::SoftKeys): a context over the instrument screen's cards, or (nullptr)
     // the screen's own cards again, as the screen last set them.
-    void softKeys(const ui::SoftKeys *keys) { if (keys) host_.parameters().context(*keys, menuKeys()); else host_.parameters().release(); }
+    void softKeys(const ui::SoftKeys *keys) {
+        if (keys) host_.parameters().context(*keys, menuKeys()); else host_.parameters().release();
+        screenHints(); // A context's keys on the bare screen (the decoder, Remote): the screen's hints wait.
+    }
     const ui::SoftKeys &generatorKeys(const ui::GeneratorKeys &keys) { return generator_.keys(keys); }
-    void generatorActive(bool enabled);
+    // The generator's chip in the status bar while its output is on: "GEN 1k" (`hertz` 0: "GEN").
+    void generatorActive(bool enabled, double hertz = 0);
+    // What the screen in front says about itself after its state pill, on any screen but the Scope
+    // (whose trigger, rate and depth stand there): one line in the bar's face, cut at the right
+    // flow; empty: nothing. Each screen sets its own when it comes in front; measurement() clears it.
+    void statusInfo(const char *text, const char *alert = nullptr); // `alert`: a part before it in the alert colour ("REC 00:12:41").
+    lv_obj_t *statusAlertLabel() const { return infoAlert_; }      // Tests (null until a screen had one).
+    lv_obj_t *statusInfoLabel() const { return info_; }            // Tests.
+    lv_obj_t *generatorChip() const { return generatorIndicator_; } // Tests: its place and visibility.
+    lv_obj_t *usbIcon() const { return usbIndicator_; }
     void usbConnected(bool connected);
     void battery(const power::BatteryState &state) { battery_.update(state); }
     void batteryDisplay(uint32_t mode);
@@ -106,17 +153,31 @@ public:
     const ui::MeterSummary &meterSummary() { return host_.meterSummary(); }
     const ui::FunctionIcon &functionIcon() { return host_.functionIcon(); }
     const ui::MeterCards &meterCards() { return host_.meterCards(); }
+    const ui::JackDiagram &meterJacks() { return host_.jacks(); } // The input jacks on the DMM's sign row (tests).
     const ui::AnalogDial &dial() { return host_.dial(); }
     const ui::MeterLook &meterLook() const { return meter_.look(); } // The DMM look in force (tests).
     const lv_area_t &meterReadingBox() const { return meter_.readingBox(); } // The reading row's box (tests).
     const ui::RecordOverview &recordOverview() const { return overview_; }
     lv_obj_t *element(ElementId id) { return host_.elements().get(id); }
+    ui::MeterTrend &meterTrend() { return host_.meterTrend(); }     // Tests.
     void properties(const ui::PropertyList &properties, unsigned selected); // Browsing on `selected`.
+    // The Number on show under its digit cursor (none: not active): which of F1 (a finer digit) and
+    // F2 (a coarser one) act there. For the soft keys (ui::SoftKeys::number).
+    const ui::SoftKeys::Cursor &numberCursor() const { return numberCursor_; }
     void properties(const ui::PropertyList &properties, const ui::PropertyNavigator &navigator);
-    void frequencyEditor(const ui::FrequencyEditor &editor);
+    // Settings: the whole screen under the status bar, which says the page ("SETTINGS", then the
+    // uptime on the home page and the path on any other) and, at its right, whether the settings are
+    // stored: Saved, Unsaved while changes wait for the write at power-off, Problem when a write failed.
+    enum class BarNote : uint8_t { None, Saved, Unsaved, Problem };
     void settings(const ui::SettingsMenu &menu, const ui::SettingsProperties &rows, const ui::PropertyNavigator &navigator,
-                  const char *persistence);
+                  const char *persistence, BarNote note = BarNote::Saved);
+    lv_obj_t *barInfoLabel() const { return titleInfo_; } // Tests.
+    lv_obj_t *barNoteLabel() const { return titleNote_; }
     void information(const ui::SettingsMenu &menu, const DeviceInfo &info);
+    // Settings > Key guide (ui::KeyGuide): the menu box with the instrument's keys from `model.first`.
+    // The caller shows its soft keys (ui::KeyGuide::keys).
+    void keyGuide(const ui::KeyGuide::Model &model);
+    const ui::KeyGuide &keyGuide() const { return keyGuide_; } // Tests.
     void images(const ui::ImageList &images);
     void imagePreview(const char *name,const uint16_t *pixels, bool fullSize = false, const char *keys = "");
     // The saved DMM sessions (GitHub #144): their list, and one's trend in the menu box, titled with
@@ -146,12 +207,36 @@ public:
     void channelView(const plot::ChannelView &view);
     const plot::ChannelView &channelView() const { return host_.channelView(); }
     lv_obj_t *menu() const { return menu_; } // Tests: the menu's box.
+    // A Scope side panel is on show (ui::SidePanel: the trace live beside it), and its view (tests).
+    bool sidePanelShown() const { return host_.sidePanelShown(); }
+    const ui::SidePanel &sidePanel() const { return sidePanel_; }
     const char *toast() const { return toastShowing() ? lv_label_get_text(toast_) : ""; } // On show now.
     bool toastShowing() const { return notice_ != Notice::None; } // A notice is on show (store(): none over another).
     // A confirmed local change. The editor flag allows a pop-up over a Scope Channel or Trigger panel.
     bool showAdjustment(const char *title, const char *value, uint32_t now, bool editor = false);
     void dismissAdjustment();
     lv_obj_t *adjustment() const { return adjustment_; } // Tests.
+    // The DMM's function picker (GitHub #395; ui::FunctionList, the keys are the controller's:
+    // MeterPicker): the list of key `key`'s functions above that key, row `selected` the candidate,
+    // its countdown running from `since` for `takeMs`. While it shows, the key's card names the
+    // candidate, the hint line the picker's keys; the reading is neither covered nor dimmed. Shown
+    // again with another row or key it only moves. Gone with dismissMeterPicker(), a menu or
+    // another screen. False (nothing shown): not the DMM's own screen in front, or no such row.
+    bool meterPicker(unsigned key, unsigned selected, bool currentInput, bool fahrenheit, uint32_t since, uint32_t takeMs);
+    void dismissMeterPicker();
+    // The DMM reading's digits as drawn (screen coordinates, to their baseline): what no pop-up covers.
+    lv_area_t meterDigits();
+    bool meterPickerShown() const { return functionList_.visible(); }
+    const ui::FunctionList &functionList() const { return functionList_; } // Tests.
+    // The DMM's lead notice (ui::LeadNotice): after a function change to one that measures through
+    // another jack, which jack the red lead goes to. An Advisory notice (Settings > Display >
+    // Tooltips hides it), over the DMM only, never over its function sign (the high-voltage sign),
+    // gone by itself after LeadNoticeMs, with dismissLeadNotice() (any key), a menu or another
+    // screen; the readings go on under it. It takes the function list's place. False: not shown.
+    static constexpr uint32_t LeadNoticeMs = 6000;
+    bool leadNotice(dmm::Function from, dmm::Function to, uint32_t now);
+    void dismissLeadNotice() { leadNotice_.hide(); }
+    const ui::LeadNotice &leadNoticeView() const { return leadNotice_; } // Tests; visible(): on show.
     // The frequency response plot (GitHub #72), hidden until shown. Shown as a menu is: the
     // host's overlay (no Scope elements drawn under it, the keys' bar at the bottom), the menu box hidden.
     ui::BodeView &bode() { return bode_; }
@@ -165,7 +250,19 @@ private:
         return ui::Elements::label(parent, text, x, y);
     }
     static const lv_font_t *font(unsigned size) { return ui::Elements::font(size); }
-    void menuFrame(ui::TextRef title, bool instrument = false, bool retained = false, bool showUptime = false);
+    // `bar`: the menu is the whole screen under the status bar and has no title of its own (barTitle
+    // says it there); else the framed box with `title`.
+    void menuFrame(ui::TextRef title, bool instrument = false, bool retained = false, bool showUptime = false, bool hinted = false,
+                   bool bar = false);
+    // A menu's name in the status bar while it is open: `pill` in the state pill's place, `info`
+    // after it, `note` at the right. barUntitle(): the screen's own state and line again.
+    void barTitle(ui::TextRef pill, const char *info, BarNote note = BarNote::None);
+    void barUntitle();
+    static void drawBarNote(lv_event_t *event);
+    lv_obj_t *titleInfo_ = nullptr, *titleNote_ = nullptr;
+    int16_t titleInfoWidth_ = 0, titleNoteWidth_ = 0;
+    BarNote barNote_ = BarNote::None;
+    bool uptimeTitled_ = false; // The bar's info is the uptime (Settings' home): uptime() keeps it going.
     void restoreMenuOrder();
     void raiseStatusIndicator(lv_obj_t *indicator);
     static constexpr int MenuTop = ui::ScreenLayout::MenuTop, MenuHeight = ui::ScreenLayout::MenuHeight; // Above the cards.
@@ -174,6 +271,29 @@ private:
     // cards keep the screen's colours, as under the decoder, Bode or Remote).
     const ui::MenuPalette *menuKeys() const;
     ui::ChoicePopup choicePopup_;
+    // The Number being edited, large over its row (ui::NumberBox), after the rows are drawn: with what
+    // the value was when the edit began (kept here from the first draw of the edit) and the list's step.
+    void numberBox(const ui::PropertyList &list, const ui::PropertyNavigator &navigator, const ui::PropertyRows &rows);
+    ui::NumberBox numberBox_;
+    ui::SoftKeys::Cursor numberCursor_;
+    ui::KeyGuide keyGuide_;
+    char numberWas_[40] = "";
+    int16_t numberRow_ = -1; // The row whose edit numberWas_ belongs to; -1: none in progress.
+    ui::KeyHintBar keyHints_;
+    ui::Switcher switcher_;
+    ui::SidePanel sidePanel_;
+    // The hint line's contents as given last, where and in which language: hints() redraws only
+    // when one of them changed, so every pass may give them again.
+    void hints(const ui::KeyHints &hints);
+    void screenHints();                                  // The hints of the instrument screen in front.
+    void rowHints(const ui::PropertyList &list, const ui::PropertyNavigator &navigator, bool side); // A panel's or menu's rows.
+    ui::KeyHints hintsShown_;
+    int hintsAt_ = -1;
+    uint32_t hintsRevision_ = 0;
+    ui::FunctionList functionList_;
+    ui::LeadNotice leadNotice_;
+    uint32_t leadNoticeUntil_ = 0, pickerSince_ = 0, pickerTakeMs_ = 1;
+    ScopeKeys scopeKeys_;
     ui::GeneratorPreview draftPreview_;
     lv_obj_t *draftPreviewObject_ = nullptr;
     ui::MenuContent menuContent_;
@@ -190,6 +310,7 @@ private:
     const Theme &shown() const { return mode_ == MeasurementMode::Oscilloscope ? scopeTheme_ : *theme_; }
     void paintShell(); // The status shell, menu frame and toast in shown()'s colours.
     void paintStatusIndicators();
+    void meterInfo(); // The DMM's line after the pill: the recording, or the readings a second.
     ui::ScreenHost host_;
     ui::BatteryIndicator battery_;
     ui::ImageBrowserView imageBrowser_;
@@ -198,18 +319,16 @@ private:
     ui::ScopeScreen scope_;
     ui::MeterScreen meter_;
     ui::GeneratorScreen generator_;
-    lv_obj_t *menu_ = nullptr, *toast_ = nullptr, *generatorIndicator_ = nullptr, *usbIndicator_ = nullptr, *fps_ = nullptr, *trigger_ = nullptr, *edge_ = nullptr, *channelTag_ = nullptr;
+    lv_obj_t *menu_ = nullptr, *toast_ = nullptr, *generatorIndicator_ = nullptr, *usbIndicator_ = nullptr, *fps_ = nullptr, *trigger_ = nullptr, *edge_ = nullptr, *generatorText_ = nullptr, *info_ = nullptr, *infoAlert_ = nullptr;
     int32_t previewMenuIndex_ = -1; // The menu's previous position while a 1:1 preview is in front.
     static constexpr unsigned NoTriggerChannel = 2;
     unsigned channelTagChannel_ = NoTriggerChannel;
-    uint32_t channelTagColor_ = 0, channelTagInk_ = 0;
-    static void drawChannelTag(lv_event_t *event);
+    // The widths of the bar's texts as written (the left flow is laid out from them: refreshIndicators).
+    int16_t levelWidth_ = 0, counterWidth_ = 0, infoWidth_ = 0, alertWidth_ = 0, chipWidth_ = 0, overviewWidth_ = 0;
     void refreshTriggerColors(unsigned channel);
     ui::RecordOverview overview_;
     ui::PowerHoldOverlay powerHold_;
     void refreshIndicators();
-    void placeFps(bool force = false);
-    void placeClock();
     void paintClock();
     static void drawClock(lv_event_t *event);
     int statusRight_ = -1; // The pill edge the indicators were last laid out for.
@@ -221,10 +340,8 @@ private:
     ui::BodeView bode_; // The native UI creates several independent views.
 #endif
     bool bodeHeader_ = false;
+    bool decoderBar_ = false, decoderDetail_ = false; // The decoder's own layout is in front; its table shows a frame's Detail.
     bool clockEnabled_ = false;
-    // Where the glyph and the right side are: 0 the usual places (Off, outside the Scope), 1 beside the
-    // battery icon, 2 beside a text battery with USB/GEN/overview closed up (StatusBarLayout::clock).
-    uint8_t clockLayout_ = 0;
     uint32_t clockMode_ = RunModeCount, clockInk_ = 0; // The letter and the ink drawn.
     uint32_t toastUntil_ = 0;
     lv_obj_t *adjustment_ = nullptr, *adjustmentTitle_ = nullptr, *adjustmentValue_ = nullptr;

@@ -4,7 +4,7 @@
 #include <cstdint>
 
 namespace openosc::i18n {
-inline constexpr unsigned TextCount = 1491;
+inline constexpr unsigned TextCount = 1583;
 enum class TextId : uint16_t {
     AcquisitionTitle,
     AdcCodes, // {value}
@@ -400,6 +400,7 @@ enum class TextId : uint16_t {
     DecodeDecodingRecord,
     DecodeDetailHint,
     DecodeEventsRecord, // {count}, {record}
+    DecodeFramesErrors, // {frames}, {errors}
     DecodeHoldFirst,
     DecodeMeasuringPercent, // {percent}
     DecodeMenuMeasure,
@@ -513,7 +514,6 @@ enum class TextId : uint16_t {
     Field,
     Frequency,
     FrequencyClamped,
-    FrequencyDraft,
     FrequencyMaximum, // {frequency}, {maximum}
     FrequencyTitle,
     FromCounter,
@@ -572,24 +572,27 @@ enum class TextId : uint16_t {
     GainStepReview, // {channel}
     GainStepWait, // {channel}
     GainUnstable,
-    GeneratorApplied, // {frequency}
     GeneratorAppliedPoints, // {frequency}, {points}, {rate}
     GeneratorFaultLimit,
     GeneratorFaultTransfer,
     GeneratorFaultUnderrun,
     GeneratorFixed,
+    GeneratorInfoDac,
+    GeneratorInfoModule,
     GeneratorLayoutTitle,
+    GeneratorLimitApplied, // {shape}, {maximum}, {frequency}
+    GeneratorLimitReached, // {shape}, {maximum}
     GeneratorNoAck,
     GeneratorNote, // {frequency}
     GeneratorNoteHalved, // {shape}, {frequency}
     GeneratorNoteShape, // {shape}, {frequency}
     GeneratorOn,
     GeneratorOutputError,
+    GeneratorOutputOff,
+    GeneratorOutputOn,
     GeneratorPoints, // {points}
-    GeneratorPreview,
-    GeneratorRepetitionRate,
     GeneratorSending,
-    GeneratorSetFrequency,
+    GeneratorState,
     HardwareZeroName,
     HardwareZeroRequirement,
     HardwareZeroTitle,
@@ -599,6 +602,44 @@ enum class TextId : uint16_t {
     HeaderPerformance,
     HeaderPower,
     HeaderScopeKeys,
+    HintAdjustNow,
+    HintAutoRange,
+    HintCancel,
+    HintChange,
+    HintChangeShortcut,
+    HintChoose,
+    HintDigit,
+    HintEdit,
+    HintErrorStep,
+    HintFrame,
+    HintFrameDetail,
+    HintFullList,
+    HintHold, // {key}
+    HintKeep,
+    HintKey,
+    HintLogging,
+    HintNext,
+    HintNextFunction,
+    HintOpen,
+    HintOpensHighlighted,
+    HintOption,
+    HintOutput,
+    HintPan,
+    HintRange,
+    HintRelative,
+    HintReset,
+    HintRow,
+    HintRun,
+    HintTake,
+    HintTakeNow,
+    HintTimeDiv,
+    HintValue,
+    HintViewOf, // {index}, {count}
+    HintVoltsDiv,
+    HintWait,
+    HintWindow,
+    HintWindowSpan, // {span}
+    HintZero,
     HoldDelay,
     HoldDelayed,
     HoldDigits, // {count}
@@ -615,6 +656,7 @@ enum class TextId : uint16_t {
     HoldTitle,
     HoldZeroThreshold,
     ImageTitle,
+    InstrumentGenerator,
     InterleaveActive, // {mode}
     InterleaveActiveUncalibrated, // {mode}
     InterleaveAutoCh1,
@@ -642,18 +684,47 @@ enum class TextId : uint16_t {
     JunctionStartup,
     JunctionUnknown, // {source}
     JunctionValue, // {source}, {value}
+    KeyAdjustCard,
+    KeyAutoSetup,
+    KeyClose,
+    KeyDefault,
+    KeyEditing,
+    KeyExport,
+    KeyFiles,
+    KeyGoTo, // {target}
+    KeyGuideTitle,
+    KeyHelp,
+    KeyHold, // {time}
+    KeyInstruments,
+    KeyKey,
+    KeyKeys,
+    KeyNextFunction,
+    KeyNextLine,
+    KeyNextMode,
+    KeyNextPage,
+    KeyNextTrace,
+    KeyPanel,
+    KeyRestore,
+    KeyScreenshot,
+    KeyShortcuts,
+    KeyShowFor,
+    KeyStep,
+    KeyTap,
+    KeyThisRow,
+    KeyValue,
+    KeyZoomPan,
     LayoutPosition, // {position}
     LayoutTitle,
     LeftKeyStep,
     Level,
     LevelCustom,
     LevelCustomRange, // {low}, {high}
-    LevelDacLabel, // {low}, {high}, {label}
     LevelDedicated,
     LevelHigh,
     LevelLow,
-    LevelModuleNominal, // {volts}
-    LevelPwmLabel, // {label}
+    LevelNoteDac, // {low}, {high}
+    LevelNoteModule, // {step}
+    LevelNotePwm,
     Locked,
     LogBadRecords, // {count}
     LogDuration,
@@ -741,15 +812,23 @@ enum class TextId : uint16_t {
     MeterCsvLogging,
     MeterInvalid,
     MeterJunctionSource,
+    MeterKeyAmps,
+    MeterKeyMilliamps,
+    MeterKeyMillivolts,
+    MeterKeyOhms,
+    MeterKeyVolts,
+    MeterLeadCaution, // {jack}
     MeterLive,
     MeterManualJunction,
     MeterMeasurement,
+    MeterMoveLead, // {jack}
     MeterNoValue,
     MeterOverload,
     MeterPrimary,
     MeterRange, // {value}
     MeterRangeRow,
     MeterRangeUnavailable,
+    MeterRate, // {count}
     MeterRelative,
     MeterRelativeController,
     MeterRelativeReference, // {value}
@@ -767,7 +846,6 @@ enum class TextId : uint16_t {
     MidpointPretriggerOnly,
     MinutesOld, // {minutes}
     Mode,
-    MoreBelow,
     Msg360MhzNotStartedBootGuardUnavailable,
     MsgAFileIsOpenOverUsb,
     MsgAll,
@@ -1149,6 +1227,8 @@ enum class TextId : uint16_t {
     NoneValue,
     NotAvailable,
     NotMeasured,
+    NumberStep, // {value}
+    NumberWas, // {value}
     Off,
     On,
     OutcomeCancelled,
@@ -1177,7 +1257,10 @@ enum class TextId : uint16_t {
     PalettePaper,
     PanMoveView,
     PanMoveWaveform,
+    PanelLiveNote, // {shown}, {total}
     ParametersTitle,
+    PickerBeep,
+    PickerHeader, // {key}, {index}, {count}
     PlotFftUnavailable,
     PlotMathUnavailable,
     PlotXyNeedsBoth,
@@ -1308,6 +1391,8 @@ enum class TextId : uint16_t {
     SettingsInterleaveOffset,
     SettingsInvertScaleKeys,
     SettingsKeepScopeZoom,
+    SettingsKeyGuide,
+    SettingsKeysShortcuts,
     SettingsLanguage,
     SettingsLeftKeyInMenus,
     SettingsMatchToOtherChannel,
@@ -1324,7 +1409,6 @@ enum class TextId : uint16_t {
     SettingsRecordMemory,
     SettingsRecoveryUsbFiles,
     SettingsReferenceAtTip,
-    SettingsReferenceStep,
     SettingsReloadCalibrationJson,
     SettingsReloadSettingsJson,
     SettingsReloadThemeJson,
@@ -1336,7 +1420,6 @@ enum class TextId : uint16_t {
     SettingsSaved,
     SettingsSavedTo, // {file}
     SettingsScopeCalibration,
-    SettingsScopeShortcuts,
     SettingsScreenshots,
     SettingsSoftwareZero,
     SettingsStartMeasurement,
@@ -1344,6 +1427,7 @@ enum class TextId : uint16_t {
     SettingsSwapCh1Ch2,
     SettingsTooltips,
     SettingsTopBarCounter,
+    SettingsUnsavedMark,
     SettingsUsageTips,
     SettingsUsbController,
     SettingsUsbRemote,
@@ -1390,6 +1474,8 @@ enum class TextId : uint16_t {
     StorageNorUnavailable,
     StyleBold,
     StyleThin,
+    SummaryPower, // {light}, {off}
+    SwitcherTitle,
     Temperature,
     ThemeBuiltIn,
     ThemeCustom,
@@ -1399,12 +1485,18 @@ enum class TextId : uint16_t {
     TrendAutoScale, // {low}, {high}
     TrendAverageAt, // {time}, {value}
     TrendAverageAtOverload, // {time}, {value}
+    TrendLogEvents, // {rows}
+    TrendLogRows, // {interval}, {rows}
+    TrendMaximum, // {value}
+    TrendMinimum, // {value}
     TrendMinimumMaximum, // {low}, {high}
     TrendNoData,
     TrendNoSamples,
     TrendNoValue,
     TrendNow,
     TrendOneSample,
+    TrendRangeMode, // {range}, {mode}
+    TrendRecording, // {time}
     TrendRelativeController,
     TrendRelativeReference, // {value}
     TrendSamples, // {count}
@@ -1513,18 +1605,21 @@ inline constexpr uint8_t ArgumentCounts[TextCount] = {
     1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 3, 0, 0, 0, 0, 0, 0, 2, 1, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 2, 0, 2, 0, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 3, 0, 0, 0, 0, 0, 0, 2, 1, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 2, 0, 2, 0, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 2, 0, 2, 3, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 3, 0, 0, 0, 0, 0, 0, 1, 2,
-    2, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 1, 2, 1, 0, 0, 0,
-    0, 2, 3, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 0, 0, 1,
-    0, 0, 4, 1, 0, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 2, 0, 2, 3, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 3, 0, 0, 0, 0, 0, 0, 0, 3, 2,
+    0, 1, 2, 2, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0,
+    0, 0, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 1, 0, 0, 0, 0, 2, 0, 0, 0, 2, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 1, 1, 2, 0, 0, 1, 0, 0, 4, 1, 0, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -1534,20 +1629,20 @@ inline constexpr uint8_t ArgumentCounts[TextCount] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0,
+    0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 2, 0, 0, 3, 0, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 1, 2, 1, 2, 2, 0, 1, 0, 0, 0, 0, 1, 1, 2, 2, 0, 0, 1, 1, 0, 2, 0, 1, 1, 1, 0, 0, 1,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 1, 2, 2, 0, 1, 0, 0, 0, 0, 1, 1, 2, 2,
-    0, 0, 1, 1, 0, 2, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
-    1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 1,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 0, 1, 1, 0, 0, 0, 1,
-    2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2,
+    0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 0, 0, 0, 2, 0, 0, 0,
+    0, 0, 1, 0, 2, 2, 2, 1, 2, 1, 1, 2, 0, 0, 0, 0, 0, 2, 1, 0, 1, 1, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 1, 1, 1, 1, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 0, 1, 1, 0, 0, 0, 1, 2, 2, 2, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2,
 };
 constexpr unsigned argumentCount(TextId id) { return id < TextId::Count ? ArgumentCounts[unsigned(id)] : 0; }
 inline constexpr unsigned GeneratedLanguageCount = 7;

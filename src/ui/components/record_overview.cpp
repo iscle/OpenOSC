@@ -2,6 +2,7 @@
 #include "openosc/ui/scope/format.hpp"
 #include <algorithm>
 #include <cstdio>
+#include <cstring>
 
 namespace openosc::ui {
 namespace {
@@ -108,20 +109,16 @@ void RecordOverview::create(lv_obj_t *parent, const Theme &theme) {
     channels_[0] = theme.channel1; channels_[1] = theme.channel2; math_ = theme.math;
     root_ = lv_obj_create(parent);
     lv_obj_remove_style_all(root_);
-    lv_obj_set_pos(root_, Layout::Overview.x, Top);
-    lv_obj_set_size(root_, Layout::Overview.width, MapTop + 14);
+    lv_obj_set_pos(root_, 0, Top);
+    lv_obj_set_size(root_, 40 + Layout::MapGap + Layout::MapWidth, Layout::Line);
     lv_obj_set_scrollable(root_, false);
-    caption_ = Elements::label(root_, "--", 0, MapTop);
-    lv_obj_set_size(caption_, Layout::OverviewCaption.width, 14);
-    lv_obj_set_style_text_font(caption_, Elements::font(12), 0);
-    lv_obj_set_style_text_align(caption_, LV_TEXT_ALIGN_RIGHT, 0);
-    lv_obj_set_style_text_color(caption_, lv_color_hex(theme.muted), 0);
+    caption_ = Elements::label(root_, "--", 0, 0);
+    lv_obj_set_style_text_font(caption_, Elements::font(11), 0);
+    lv_obj_set_style_text_color(caption_, lv_color_hex(theme.foreground), 0);
     // The outline is the map's own background showing around the record body.
-    const int mapX = Layout::OverviewMap.x - Layout::Overview.x;
     map_ = box(root_, theme.muted);
     lv_obj_set_hidden(map_, false);
-    lv_obj_set_pos(map_, mapX, MapTop);
-    lv_obj_set_size(map_, Layout::OverviewMap.width, Height);
+    lv_obj_set_size(map_, Layout::MapWidth, Height);
     auto *body = box(map_, theme.panel);
     lv_obj_set_hidden(body, false);
     lv_obj_set_pos(body, 1, 1); lv_obj_set_size(body, Inside, InsideHeight);
@@ -137,13 +134,20 @@ void RecordOverview::create(lv_obj_t *parent, const Theme &theme) {
     parts_[TriggerStem] = box(map_, theme.foreground);
     lv_obj_set_size(parts_[TriggerStem], 1, InsideHeight);
     parts_[TriggerHead] = box(root_, theme.foreground);
-    lv_obj_set_size(parts_[TriggerHead], 3, MapTop);
+    lv_obj_set_size(parts_[TriggerHead], 3, HeadRows);
+    arrange();
+}
+// The map MapGap after the caption as written: the whole is as wide as its text needs.
+void RecordOverview::arrange() {
+    captionWidth_ = Elements::textWidth(lv_label_get_text(caption_), 11);
+    lv_obj_set_pos(map_, captionWidth_ + Layout::MapGap, MapTop);
+    lv_obj_set_width(root_, width());
 }
 void RecordOverview::palette(const Theme &theme) {
     if (!root_) return;
     channels_[0] = theme.channel1; channels_[1] = theme.channel2; math_ = theme.math;
     const auto bg = [](lv_obj_t *o, uint32_t c) { if (o) lv_obj_set_style_bg_color(o, lv_color_hex(c), 0); };
-    lv_obj_set_style_text_color(caption_, lv_color_hex(theme.muted), 0);
+    lv_obj_set_style_text_color(caption_, lv_color_hex(theme.foreground), 0);
     bg(map_, theme.muted);
     bg(lv_obj_get_child(map_, 0), theme.panel); // The record body.
     bg(parts_[Window], theme.accent);
@@ -178,14 +182,14 @@ void RecordOverview::show(const OverviewGeometry &g, bool split, uint32_t analyz
     drawn_ = true;
     char text[12];
     captionText(g, text, sizeof text);
-    Elements::setText(caption_, text); // One font, IBM Plex Sans 12, in every state (GitHub #135).
+    if (std::strcmp(lv_label_get_text(caption_), text)) { lv_label_set_text(caption_, text); arrange(); } // One face in every state (GitHub #135).
     const auto place = [](lv_obj_t *object, int left, int width, int y, int height) {
         lv_obj_set_hidden(object, left < 0);
         if (left < 0) return;
         lv_obj_set_pos(object, 1 + left, 1 + y);
         lv_obj_set_size(object, width, height);
     };
-    place(parts_[Window], g.window, g.windowWidth, 0, split ? SplitWindow : InsideHeight);
+    place(parts_[Window], g.window, g.windowWidth, split ? 0 : WindowTop, split ? SplitWindow : WindowRows);
     if (analyzedColor != analyzedColor_) lv_obj_set_style_border_color(parts_[Analyzed], lv_color_hex(analyzedColor), 0);
     place(parts_[Analyzed], g.analyzed, g.analyzedWidth, AnalyzedTop, AnalyzedRows);
     lv_obj_set_hidden(parts_[Before], !g.before);
@@ -193,7 +197,7 @@ void RecordOverview::show(const OverviewGeometry &g, bool split, uint32_t analyz
     for (unsigned p : {TriggerStem, TriggerHead}) lv_obj_set_hidden(parts_[p], g.trigger < 0);
     if (g.trigger >= 0) {
         lv_obj_set_pos(parts_[TriggerStem], 1 + g.trigger, 1);
-        lv_obj_set_pos(parts_[TriggerHead], Layout::OverviewMap.x - Layout::Overview.x + g.trigger, 0); // Centred on the stem.
+        lv_obj_set_pos(parts_[TriggerHead], captionWidth_ + Layout::MapGap + g.trigger, MapTop - HeadRows); // Centred on the stem.
     }
     lv_obj_move_foreground(parts_[TriggerStem]);
     shown_ = g; split_ = split; analyzedColor_ = analyzedColor;

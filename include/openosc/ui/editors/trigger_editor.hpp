@@ -11,6 +11,7 @@ namespace openosc::ui {
 // field (field(row), row(field)).
 class TriggerEditor final : public PropertyList {
 public:
+    bool side() const override { return true; } // Beside the live trace (ui::SidePanel).
     enum Field : unsigned {
         Type, Source, Slope, Level, Mode, Pretrigger, Center, Reject, Midpoint,
         Level2, Condition, Lower, Upper, Standard, Event, VideoLine, Fields

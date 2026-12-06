@@ -8,6 +8,7 @@ namespace openosc::ui {
 // (a choice: Off, Time, Level, Time+Level), taken at once.
 class ScopeActions final : public PropertyList {
 public:
+    bool side() const override { return true; } // Beside the live trace (ui::SidePanel).
     // Bode: the frequency response analysis (GitHub #72), with either board's generator (ZT703S DAC, ZT706S module).
     // The waveform saves are the gzip ones only (GitHub #187); ScopeRecorder keeps its plain RAW and CSV formats.
     enum Action { Display, Measurements, Cursors, Layout, Colors, Acquisition, Decoder, ArmSingle,

@@ -61,5 +61,13 @@ void Painter::grid() {
                 path.gap();
             }
     }
+    // The plot's frame and its centre lines stand out from the divisions (not on Axes: they are all
+    // there is): one brighter shade, at the grid's brightness. In a side panel the frame is the shown
+    // part's (the plot goes on past it on both sides).
+    if (mode == Grid::Axes) return;
+    const int left = shift_, right = shift_ + lv_area_get_width(&shown_) - 1;
+    Path major(layer_, area_, ColorShade::toward(palette_.gridMajor, palette_.background, options.gridBrightness), 255, 1, model_.statistics());
+    for (const int y : {0, midY, h}) { major.vertex(left, y); major.vertex(right, y); major.gap(); }
+    for (const int x : {left, w / 2, right}) { major.vertex(x, 0); major.vertex(x, h); major.gap(); }
 }
 } // namespace openosc::plot

@@ -10,7 +10,73 @@ namespace openosc {
 void ApplicationController::openPanel(Panel panel, const ui::PropertyList &list, unsigned row) {
     panel_ = panel;
     navigator_.reset(row);
+    // A Scope side panel changes its rows in place with Left and Right (ui::SidePanel's carets).
+    navigator_.direct(list.side() && state_.mode == MeasurementMode::Oscilloscope);
     view_.properties(list, navigator_);
+}
+ui::SoftKeys ApplicationController::sidePanelSoftKeys(bool editing) {
+    auto keys = ui::SoftKeys::list(editing);
+    if (editing) return keys; // An open list or a number edit: F4 cancels it, nothing else acts.
+    keys.keys[3] = {TextId::KeyClose, TextId::Back, true};
+    if (panel_ == Panel::Channel) {
+        char name[8];
+        std::snprintf(name, sizeof name, "CH%u", view_.channelView().slot(channelEditor_.channel() ^ 1U) + 1U);
+        i18n::format<TextId::KeyGoTo>(sideTarget_, sizeof sideTarget_, name);
+        keys.keys[0] = {TextId::Channel, sideTarget_, true};
+    } else if (panel_ == Panel::Trigger) keys.keys[0] = {TextId::Level, "50%", true};
+    const bool defaults = panel_ == Panel::Channel || panel_ == Panel::Acquisition || panel_ == Panel::Trigger;
+    keys.keys[1] = {TextId::KeyThisRow, TextId::KeyDefault, defaults};
+    keys.keys[2] = {TextId::KeyHelp, TextId::KeyKeys, true};
+    return keys;
+}
+// The selected row as a new instrument has it: the same list in its default state names the value,
+// the panel's own commit applies it (one field, as if the keys had set it).
+[[gnu::noinline]] void ApplicationController::sidePanelDefault(uint32_t now) {
+    using Outcome = ui::PropertyNavigator::Outcome;
+    Outcome outcome = Outcome::None;
+    const char *notice = nullptr;
+    if (panel_ == Panel::Trigger) {
+        ui::TriggerEditor fresh;
+        fresh.begin(scope::TriggerSettings{});
+        outcome = navigator_.restoreDefault(triggerEditor_, fresh);
+        if (outcome == Outcome::Changed) { commitTrigger(now, triggerEditor_.keysLevel(navigator_.row())); return; }
+        notice = triggerEditor_.notice();
+    } else if (panel_ == Panel::Channel || panel_ == Panel::Acquisition) {
+        ui::ScopeEditor &editor = panel_ == Panel::Channel ? static_cast<ui::ScopeEditor &>(channelEditor_) : acquisitionEditor_;
+        const ScopeRequest request{};
+        const plot::Options plot{};
+        if (panel_ == Panel::Channel) {
+            ui::ChannelEditor fresh;
+            fresh.begin(request, plot, editor.channel());
+            outcome = navigator_.restoreDefault(editor, fresh);
+        } else {
+            ui::AcquisitionEditor fresh;
+            fresh.begin(request, plot, editor.channel());
+            outcome = navigator_.restoreDefault(editor, fresh);
+        }
+        if (outcome == Outcome::Changed) { commitScopeEditor(editor, now); return; }
+        notice = editor.notice();
+    }
+    if (outcome == Outcome::Refused && notice) view_.notify(Tooltip::Unavailable, notice, now);
+}
+bool ApplicationController::sidePanelKeys(uint32_t keys, uint32_t now) {
+    if (navigator_.mode() != ui::PropertyNavigator::Mode::Browse || !(keys & (Keypad::F1 | Keypad::F2 | Keypad::F3))) return false;
+    if (keys & Keypad::F3) { openKeyGuide(true); return true; }
+    if (keys & Keypad::F2) { sidePanelDefault(now); return true; }
+    if (panel_ == Panel::Channel) { // The other channel: the Channel row's next option, through the panel's own keys.
+        const unsigned row = navigator_.row();
+        navigator_.reset(ui::ChannelEditor::Channel);
+        scopeEditorKeys(Keypad::Right, now);
+        if (panel_ != Panel::Channel) return true;
+        navigator_.reset(std::min(row, channelEditor_.count() - 1));
+        view_.properties(channelEditor_, navigator_);
+    } else if (panel_ == Panel::Trigger) {
+        triggerMidpoint(now);
+        triggerEditor_.begin(data_.scopeRequest().trigger);
+        markTriggerEditor();
+        view_.properties(triggerEditor_, navigator_);
+    }
+    return true;
 }
 void ApplicationController::backPanel() {
     if (panel_ == Panel::Display && !plotControls_.listing && !sectionDirect_) { // A section: back to the list, on its row.
@@ -111,30 +177,5 @@ void ApplicationController::triggerModeStep(uint32_t now) {
     const auto active = data_.scopeRequest().trigger.mode;
     if (active != previous && scopeAdjustmentsEnabled())
         scopeChoiceAdjustment(tr(TextId::CardTrigger), tr(ui::TriggerEditor::modeName(active)), now);
-}
-void ApplicationController::frequencyKeys(uint32_t keys, uint32_t now) {
-    frequencyPanelKeys(keys, now);
-    refreshSoftKeys(); // Unit on F2, Cancel on F4; closed: the screen's own cards.
-}
-void ApplicationController::frequencyPanelKeys(uint32_t keys, uint32_t now) {
-    if (!keys) return;
-    if (keys & Keypad::F4) { closePanel(); return; }
-    if (switchGeneratorPanel(keys, now)) return; // F1 WAVEFORM, F3 PARAMETERS; F2 stays the unit key.
-    if (keys & Keypad::Left) frequencyEditor_.move(-1);
-    if (keys & Keypad::Right) frequencyEditor_.move(1);
-    if (keys & Keypad::Up) frequencyEditor_.adjust(1);
-    if (keys & Keypad::Down) frequencyEditor_.adjust(-1);
-    if (keys & Keypad::F2) frequencyEditor_.nextUnit();
-    if (keys & Keypad::Menu) {
-        auto settings = data_.generator().settings();
-        generator::Tuning::set(settings, frequencyEditor_.value());
-        if (!applyGenerator(settings, now)) {
-            view_.notify(Tooltip::Unavailable, settings.arbitrary() ? tr(TextId::MsgUnsupportedSampleRate) : tr(TextId::MsgUnsupportedOutputFrequency), now);
-            return;
-        }
-        closePanel();
-        return;
-    }
-    view_.frequencyEditor(frequencyEditor_);
 }
 } // namespace openosc

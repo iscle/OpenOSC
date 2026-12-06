@@ -1,13 +1,15 @@
 #pragma once
 
 namespace openosc::plot {
-// The waveform object is the plot plus narrow margins that hold its position markers, so no
-// marker covers the signal: left, the CH1/CH2 zero tags; right, the trigger level; top, the
-// trigger position. The model projects onto the plot only (its Viewport is the plot's size);
-// the theme places the object, so the stock layouts keep a 300-column plot.
+// The waveform object is the plot plus a left margin for the CH1/CH2 zero tags. The trigger's
+// level and position markers are drawn inside the plot, over the grid, at its right and top edges
+// (no row or column of their own). The model projects onto the plot only (its Viewport is the
+// plot's size); the screen places the object, so the stock layouts keep a 300-column plot.
 struct PlotFrame {
-    static constexpr int Left = 11, Right = 7, Top = 8, Bottom = 0;
-    static constexpr int PlotX = 12, PlotWidth = 300; // The stock plot columns on the 320-pixel panel.
+    static constexpr int Left = 10, Right = 0, Top = 0, Bottom = 0;
+    static constexpr int PlotX = 10, PlotWidth = 300; // The stock plot columns on the 320-pixel panel.
+    // The trigger markers inside the plot: the level's at the right edge, the position's at the top.
+    static constexpr int MarkDepth = 6, MarkHalf = 3;
     static constexpr int ObjectX = PlotX - Left, ObjectWidth = Left + PlotWidth + Right;
     static constexpr int objectY(int plotY) { return plotY - Top; }
     // Never negative: a custom object smaller than its margins has an empty plot.
@@ -34,7 +36,7 @@ struct PlotFrame {
     static constexpr int ArrowHeight = 4; // A zero above/below the plot: an arrow beyond its tag.
 };
 static_assert(PlotFrame::ObjectX >= 0 && PlotFrame::ObjectX + PlotFrame::ObjectWidth <= 320, "Stock object fits the panel");
-static_assert(PlotFrame::TipWidth >= 2, "Room for the zero tag's tip");
+static_assert(PlotFrame::TipWidth >= 1, "A free column between a zero tag and the plot");
 
 // Vertical places of the two zero tags in the left margin (plot coordinates). Each tag is centred
 // on its channel's zero clamped to the plot; a zero above or below the plot puts its tag at that

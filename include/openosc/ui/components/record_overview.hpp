@@ -27,7 +27,9 @@ struct OverviewGeometry {
     }
     bool operator!=(const OverviewGeometry &o) const { return !(*this == o); }
 };
-// The record map at the right of the status bar: the caption names the record budget the frame was
+// The record's depth in the status bar's left flow (StatusBarLayout): its caption, then its map MapGap
+// after it; the owner places the whole (x(), width()) and lays the bar out again when width() changes.
+// The caption names the record budget the frame was
 // captured for ("512K"), "<512K" when the capture plan reserves part of it (the DMA headroom the fastest
 // rates keep: GitHub #131, #138: FrameMetadata::budgetShort), the same for every record of that plan, held
 // or not, whatever length each record ends with (a freeze in flight varies it by a few points): "<" does not
@@ -39,10 +41,13 @@ struct OverviewGeometry {
 class RecordOverview {
 public:
     using Layout = StatusBarLayout;
-    static constexpr int Height = 12, Inside = Layout::OverviewMap.width - 2, InsideHeight = Height - 2;
+    static constexpr int Height = Layout::MapHeight, Inside = Layout::MapWidth - 2, InsideHeight = Height - 2;
+    // The window on screen: the strip's middle rows, a free row between it and the outline.
+    static constexpr int WindowTop = 1, WindowRows = InsideHeight - 2;
     // Spectrum views: the FFT's span is a bracket below; the overlay's time window keeps the rows above it.
-    static constexpr int SplitWindow = 5, AnalyzedTop = 6, AnalyzedRows = 3;
-    static constexpr int Top = 2, MapTop = 2; // The T head rises above the strip, in the bar's top rows.
+    static constexpr int SplitWindow = 2, AnalyzedTop = 3, AnalyzedRows = 2;
+    // The caption's line from the bar's TextY; the T head rises HeadRows above the strip.
+    static constexpr int Top = Layout::TextY, MapTop = Layout::MapY - Top, HeadRows = 2;
     enum Part : unsigned { Window, Analyzed, TriggerStem, TriggerHead, Before, After, Parts };
     void clear();
     void create(lv_obj_t *parent, const Theme &theme);
@@ -51,12 +56,16 @@ public:
     void update(const plot::Model &model, const plot::ChannelView &view = {}); // view: the FFT bracket's colour slot.
     static void captionText(const OverviewGeometry &geometry, char *output, size_t capacity);
     void visible(bool value) { if (root_) lv_obj_set_hidden(root_, !value); }
+    void x(int column) { if (root_ && lv_obj_get_x(root_) != column) lv_obj_set_x(root_, column); }
+    int width() const { return captionWidth_ + Layout::MapGap + Layout::MapWidth; } // As captioned now.
     const OverviewGeometry &geometry() const { return shown_; }
     lv_obj_t *root() const { return root_; }
     lv_obj_t *caption() const { return caption_; }
     lv_obj_t *part(Part index) const { return index < Parts ? parts_[index] : nullptr; } // For tests.
 private:
     void show(const OverviewGeometry &geometry, bool split, uint32_t analyzedColor);
+    void arrange();
+    int captionWidth_ = 0;
     lv_obj_t *root_ = nullptr, *caption_ = nullptr, *map_ = nullptr;
     lv_obj_t *parts_[Parts]{};
     OverviewGeometry shown_;

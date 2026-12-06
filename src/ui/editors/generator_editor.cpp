@@ -126,11 +126,14 @@ int32_t GeneratorEditor::number(unsigned index) const {
 }
 void GeneratorEditor::adjust(unsigned index, int direction) {
     if (!direction) return;
-    const int step = direction > 0 ? 1 : -1;
+    // Grid steps, 10^n of them with the digit cursor n places up. A 0.5 % duty grid: the last digit
+    // steps the grid, the digits before it their own place (1 %, 10 %), not five times that.
+    const int step = direction, places = direction < 0 ? -direction : direction;
+    const int duty = Caps::DutyStepPermille == 5 && places > 1 ? direction : direction * int(Caps::DutyStepPermille);
     switch (row(index)) {
     case Row::Duty:
         if (Caps::duty(draft_.settings.shape))
-            draft_.settings.dutyPermille = uint16_t(std::clamp<int>(int(draft_.settings.dutyPermille) + step * Caps::DutyStepPermille,
+            draft_.settings.dutyPermille = uint16_t(std::clamp<int>(int(draft_.settings.dutyPermille) + duty,
                                                               Caps::MinimumDutyPermille, Caps::MaximumDutyPermille));
         break;
     case Row::Amplitude:
@@ -142,13 +145,28 @@ void GeneratorEditor::adjust(unsigned index, int direction) {
         const auto codes = generator::Levels::codes(draft_.settings);
         draft_.settings.minimumCode = codes.minimum; draft_.settings.maximumCode = codes.maximum;
         draft_.settings.level = generator::Level::Custom;
-        if (row(index) == Row::MinimumCode) draft_.settings.minimumCode = uint16_t(std::clamp<int>(int(draft_.settings.minimumCode) + step * 25, 0, draft_.settings.maximumCode));
-        else draft_.settings.maximumCode = uint16_t(std::clamp<int>(int(draft_.settings.maximumCode) + step * 25, draft_.settings.minimumCode, 4095));
+        if (row(index) == Row::MinimumCode) draft_.settings.minimumCode = uint16_t(std::clamp<int>(int(draft_.settings.minimumCode) + step, 0, draft_.settings.maximumCode));
+        else draft_.settings.maximumCode = uint16_t(std::clamp<int>(int(draft_.settings.maximumCode) + step, draft_.settings.minimumCode, 4095));
         break;
     }
     default: break;
     }
     limit();
+}
+// What one Up/Down changes with the digit cursor at `scale` grid steps: the model's duty and
+// amplitude grids, single codes of a custom level.
+void GeneratorEditor::step(unsigned index, int scale, char *output, size_t capacity) const {
+    const unsigned n = unsigned(scale > 0 ? scale : 1);
+    switch (row(index)) {
+    case Row::Duty: {
+        const unsigned permille = Caps::DutyStepPermille == 5 && n > 1 ? n : n * Caps::DutyStepPermille;
+        std::snprintf(output, capacity, permille % 10 ? "%u.%u%%" : "%u%%", permille / 10, permille % 10);
+        break;
+    }
+    case Row::Amplitude: std::snprintf(output, capacity, "%u.%u V", n * Caps::AmplitudeStepMillivolts / 1000, n * Caps::AmplitudeStepMillivolts % 1000 / 100); break;
+    case Row::MinimumCode: case Row::MaximumCode: std::snprintf(output, capacity, "%u", n); break;
+    default: PropertyList::step(index, scale, output, capacity); break;
+    }
 }
 void GeneratorEditor::value(unsigned index, char *output, size_t capacity) const {
     char requested[24], maximum[24];

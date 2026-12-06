@@ -28,9 +28,10 @@ public:
     bool choose(unsigned row, unsigned index) override;
     bool optionSwatch(unsigned row, unsigned index, uint32_t &rgb) const override;
     bool valueSwatch(unsigned row, uint32_t &rgb) const override;
-    // Volts: Left/Right 1 V, Up/Down 10 V, clamped to VoltageWarning's limits, never wrapped.
+    // Whole volts under the digit cursor, clamped to VoltageWarning's limits, never wrapped.
     void adjust(unsigned row, int steps) override { setNumber(row, number(row) + steps); }
     int coarseStep(unsigned) const override { return 10; }
+    bool digits(unsigned row) const override { return kind(row) == PropertyKind::Number; }
     int32_t number(unsigned row) const override;
     void setNumber(unsigned row, int32_t value) override;
 

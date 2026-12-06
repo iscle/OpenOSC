@@ -310,6 +310,7 @@ bool ApplicationController::applyGenerator(const generator::Settings &settings, 
 // The panels whose handlers are functions of their own (with the deepest calls under onKeys) take
 // their keys here; the others go to editorKeys, whose inlined handlers share one frame of their own.
 [[gnu::noinline]] void ApplicationController::panelKeys(uint32_t keys, uint32_t now, bool fine, uint32_t repeated) {
+    if (view_.sidePanelShown() && sidePanelKeys(keys, now)) { refreshSoftKeys(); return; }
     switch (panel_) {
     case Panel::Trigger: triggerKeys(keys, now, fine); break;
     case Panel::Analyze: analyzeKeys(keys, now); break;
@@ -324,7 +325,6 @@ bool ApplicationController::applyGenerator(const generator::Settings &settings, 
     case Panel::Companion: companionKeys(keys, now); break;
 #endif
     case Panel::Display: plotKeys(keys, now, fine); break;
-    case Panel::Frequency: frequencyKeys(keys, now); break;
     case Panel::Meter: meterPanelKeys(keys, now); break;
     case Panel::MeterAppearance: meterAppearanceKeys(keys, now); break;
     case Panel::MeterHold: meterHoldKeys(keys, now); break;
@@ -334,6 +334,7 @@ bool ApplicationController::applyGenerator(const generator::Settings &settings, 
     case Panel::MeterLayout: meterLayoutKeys(keys, now); break;
     case Panel::ScopeLayout: scopeLayoutKeys(keys, now); break;
     case Panel::GeneratorLayout: generatorLayoutKeys(keys, now); break;
+    case Panel::KeyGuide: keyGuideKeys(keys); break;
     case Panel::ScopeColors: scopeColorsKeys(keys, now); break;
     case Panel::Channel:
     case Panel::Acquisition: scopeEditorKeys(keys, now); break;

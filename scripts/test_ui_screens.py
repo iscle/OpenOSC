@@ -52,7 +52,15 @@ def compile_one(command, source):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--screenshots", action="store_true", help="write every screen as a BMP")
+    parser.add_argument("--board", choices=("703", "706"), default="703",
+                        help="the instrument model the views are built for (706: the ZT706S generator's Amplitude and module texts); "
+                             "706 builds and writes into its own directory, <build>_706")
     args = parser.parse_args(argv)
+    if args.board != "703":  # Its own objects and screenshots: the board is a compile-time choice.
+        global BUILD
+        BUILD = BUILD.with_name(f"{BUILD.name}_{args.board}")
+        for command in (CC, CXX):
+            command[command.index("-DOPENOSC_BOARD=703")] = f"-DOPENOSC_BOARD={args.board}"
     c_sources = ui_sources.lvgl(ROOT) + list(cmsis_dsp.SOURCES)
     cpp_sources = sorted((ROOT / "test/ui_screens").glob("*.cpp")) + ui_sources.ui(ROOT) + ui_sources.COMMON + ui_sources.RESULTS
     with ThreadPoolExecutor() as pool:
