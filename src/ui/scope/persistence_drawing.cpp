@@ -1,5 +1,6 @@
 #include "openosc/ui/scope/painter.hpp"
 #include "openosc/ui/scope/plugin_choice.hpp"
+#include "src/draw/sw/blend/lv_draw_sw_blend_private.h"
 #include <algorithm>
 #include <array>
 
@@ -82,14 +83,20 @@ void Painter::persistence() {
                       unsigned(clip.y2-area_.y1+1), 0, 0, infinite};
     window.firstWord=window.left/wordPixels;
     window.endWord=(window.right+wordPixels-1)/wordPixels;
-    static constexpr uint8_t BandOpacity[] = {40, 80, 128};
     for (unsigned c : model_.traceOrder()) {
         if (o.mode==Mode::XY && c!=0) continue;
         if (c<2 && (!o.channels[c].visible || bitmap.graded(c))) continue; // A density plane: Painter::density.
         if (c==2 && (o.math==Math::Off || PluginChoice::takesMath(o) || !infinite)) continue;
-        const auto color=c<2 ? traceColor(c) : palette_.math;
         const unsigned opacity=c<2 ? o.channels[c].opacity : 255;
         if (!opacity) continue;
+        // A four-bit trail uses the same packed rows as a density plane. Submit it once
+        // with its three opacities, keeping the span path for one-bit and custom blends.
+        if (!infinite && c < 2 && layer_->color_format == LV_COLOR_FORMAT_RGB565 &&
+            !lv_draw_sw_get_blend_handler(LV_COLOR_FORMAT_RGB565)) {
+            if (bitmap.hasPixels(c)) density(c);
+            continue;
+        }
+        const auto color=c<2 ? traceColor(c) : palette_.math;
         const int offset = c < 2 ? model_.positionOffset(c) : 0;
         // A one-bit plane has only the brightest band.
         for (unsigned band = infinite ? 2 : 0; band < 3; ++band)

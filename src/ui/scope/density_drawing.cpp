@@ -166,8 +166,20 @@ void Painter::density(unsigned c) {
     task.width = uint16_t(view.width);
     task.height = uint16_t(view.height);
     task.offset = int16_t(model_.positionOffset(c));
-    const uint32_t mono = o.gradeColor == ChannelOptions::InheritColor ? palette_.channel(c) : ColorCatalog::swatch(o.gradeColor).rgb;
-    task.palette(o, mono, model_.storage().persistence.peak(c), palette_.background);
+    if (task.plane->graded(c)) {
+        const uint32_t mono = o.gradeColor == ChannelOptions::InheritColor ? palette_.channel(c) : ColorCatalog::swatch(o.gradeColor).rgb;
+        task.palette(o, mono, task.plane->peak(c), palette_.background);
+    } else {
+        // Ordinary trails have three disjoint intensity bands, independent of the peak.
+        task.mono = rgb565(traceColor(c));
+        const auto background = rgb565(palette_.background);
+        task.ink[0] = background;
+        for (unsigned level = 1; level < 16; ++level) {
+            const unsigned opacity = BandOpacity[level < 6 ? 0 : level < 11 ? 1 : 2];
+            task.alpha[level] = uint8_t(o.opacity * opacity / 255);
+            task.ink[level] = task.blend(level, background);
+        }
+    }
     task.descriptor.base.dsc_size = sizeof(task);
     task.descriptor.render = task.opaque ? DensityTask::render<true> : DensityTask::render<false>;
     lv_draw_sw_callback(layer_, &area_, &task.descriptor);
