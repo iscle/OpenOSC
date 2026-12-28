@@ -613,6 +613,33 @@ bool generatorStates(ApplicationView &view, const Theme &theme) {
     if (ok) std::puts("Generator state: localized badge and Output card, including communication and hardware status");
     return ok;
 }
+// A finite trail adds one draw batch per active channel regardless of the number of spans.
+bool finiteTrails(ApplicationView &view, lv_display_t *display, const Theme &theme, const scope::FrameView &frame) {
+    view.build(theme);
+    view.measurement(ApplicationState{});
+    auto &widget = view.waveform();
+    auto options = widget.options();
+    options.persistenceMs = 1000;
+    widget.configure(options);
+    view.capture(frame, false, 0, DataStatus::Ok);
+    const auto draw = [&]() {
+        lv_obj_invalidate(lv_screen_active());
+        lv_refr_now(display);
+        return widget.model().statistics().drawBatches;
+    };
+    const auto &plane = widget.model().storage().persistence;
+    const unsigned channels = unsigned(plane.hasPixels(0)) + unsigned(plane.hasPixels(1));
+    const auto with = draw();
+    static uint16_t saved[320 * 240];
+    std::memcpy(saved, front, sizeof saved);
+    widget.clearHistory();
+    const auto without = draw();
+    if (!channels || with != without + channels || !std::memcmp(saved, front, sizeof saved)) {
+        std::printf("Finite trails FAILED: %u channels, %u batches with trails, %u without\n", channels, with, without);
+        return false;
+    }
+    return true;
+}
 // The FFT waterfall (GitHub #571) through the real Scope view: one row per record and none for a repaint
 // or a held repaint; a new row repaints its band and the sweep marker only; the waterfall's own settings
 // and another frequency axis clear it, a trace's settings keep it; rows are drawn from its palette; the
@@ -1259,6 +1286,7 @@ int main(int argc, char **argv) {
                 (style == plot::Style::Points ? "points" : style == plot::Style::Vectors ? "vectors" : "envelope") + ".bmp");
         }
     }
+    if (!finiteTrails(view, display, theme, frame)) return 1;
     if (!waterfallView(view, display, theme, metadata, banks, Samples)) return 1;
     if (!harmonicMarkers(view, display, theme, metadata)) return 1;
     if (!cursorValues(view, theme)) return 1;
