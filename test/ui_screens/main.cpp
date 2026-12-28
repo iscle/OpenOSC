@@ -1097,11 +1097,17 @@ bool eyeView(ApplicationView &view, lv_display_t *display, const Theme &theme, c
     return ok;
 }
 
+bool lineStripPixels();
+
 int main(int argc, char **argv) {
     if (argc < 2) return 2;
     directory = argv[1];
     screenshots = argc > 2 && !std::strcmp(argv[2], "--screenshots");
     lv_init();
+    if (!lineStripPixels()) {
+        std::puts("Scope line strip differs from LVGL");
+        return 1;
+    }
     auto *display = lv_display_create(320, 240);
     lv_display_set_color_format(display, LV_COLOR_FORMAT_RGB565);
     lv_display_set_buffers(display, screens[0], screens[1], sizeof screens[0], LV_DISPLAY_RENDER_MODE_DIRECT);
