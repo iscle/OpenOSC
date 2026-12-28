@@ -109,6 +109,19 @@ void test_decode_captured_overload() {
     }
 }
 
+void test_all_segment_bytes() {
+    // The point/sign bit belongs to number(), never to a character pattern.
+    constexpr uint8_t patterns[] = {0, 0x0a, 0x2f, 0x4e, 0x61, 0x67, 0x8a, 0x8f, 0xad,
+                                    0xc7, 0xcf, 0xe1, 0xe4, 0xe5, 0xe7, 0xeb, 0xee, 0xef};
+    constexpr char glyphs[] = " 1d4Lb73259cfe60a8";
+    for (unsigned byte = 0; byte < 256; ++byte) {
+        char expected = '-';
+        for (unsigned i = 0; i < sizeof patterns; ++i)
+            if (byte == patterns[i]) expected = glyphs[i];
+        TEST_ASSERT_EQUAL_CHAR(expected, Decoder::character(uint8_t(byte)));
+    }
+}
+
 void test_segment_patterns() {
     TEST_ASSERT_EQUAL_CHAR('0', Decoder::character(0xeb));
     TEST_ASSERT_EQUAL_CHAR('8', Decoder::character(0xef));
@@ -129,5 +142,6 @@ int main() {
     RUN_TEST(test_decode_negative_sign);
     RUN_TEST(test_decode_captured_overload);
     RUN_TEST(test_segment_patterns);
+    RUN_TEST(test_all_segment_bytes);
     return UNITY_END();
 }
