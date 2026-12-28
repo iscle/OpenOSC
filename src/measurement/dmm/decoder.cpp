@@ -1,19 +1,25 @@
 #include "openosc/measurement/dmm/function.hpp"
 #include "openosc/measurement/dmm/packet.hpp"
 #include "openosc/measurement/dmm/result.hpp"
+#include <array>
 #include <cctype>
 #include <cstdio>
 #include <cstring>
 
 namespace openosc::dmm {
 char Decoder::character(uint8_t segment) {
-    static constexpr uint8_t patterns[] = {0,    0x0a, 0x24, 0x2f, 0x4e, 0x61, 0x67, 0x8a, 0x8f, 0xad,
-                                           0xc7, 0xcf, 0xe1, 0xe4, 0xe5, 0xe7, 0xeb, 0xee, 0xef};
-    static constexpr char chars[] = " 1-d4Lb73259cfe60a8";
-    for (unsigned i = 0; i < sizeof patterns; ++i)
-        if (segment == patterns[i])
-            return chars[i];
-    return '-';
+    // Build the inverse map in flash. Unknown patterns (including the point bit) stay '-'.
+    static constexpr auto glyph = [] {
+        constexpr uint8_t patterns[] = {0, 0x0a, 0x24, 0x2f, 0x4e, 0x61, 0x67, 0x8a, 0x8f, 0xad,
+                                        0xc7, 0xcf, 0xe1, 0xe4, 0xe5, 0xe7, 0xeb, 0xee, 0xef};
+        constexpr char chars[] = " 1-d4Lb73259cfe60a8";
+        static_assert(sizeof chars == sizeof patterns + 1);
+        std::array<char, 256> table{};
+        for (auto &ch : table) ch = '-';
+        for (unsigned i = 0; i < sizeof patterns; ++i) table[patterns[i]] = chars[i];
+        return table;
+    }();
+    return glyph[segment];
 }
 Decoder::Digits Decoder::positions(const char *characters) {
     bool digit = false, dash = false, other = false;
