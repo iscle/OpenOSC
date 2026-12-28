@@ -21,6 +21,7 @@ import unicodedata
 
 ZWNJ, ZWJ, LRM, TATWEEL, LAM = "‌", "‍", "‎", "ـ", "ل"
 BLOCK = range(0x0600, 0x0700)
+BLOCK_CHAR = re.compile(f"[{chr(BLOCK.start)}-{chr(BLOCK.stop - 1)}]")
 PRESENTATION = (range(0xFE70, 0xFF00), range(0xFB50, 0xFE00))  # Forms-B first: the classic letters.
 TAGS = {"<isolated>": "isolated", "<final>": "final", "<initial>": "initial", "<medial>": "medial"}
 # A named placeholder; {{ and }} are literal braces (scripts/i18n.py).
@@ -50,7 +51,7 @@ class ScriptError(ValueError):
 
 
 def uses_script(text):
-    return any(ord(ch) in BLOCK for ch in text)
+    return not text.isascii() and BLOCK_CHAR.search(text) is not None
 
 
 def joining(ch):
