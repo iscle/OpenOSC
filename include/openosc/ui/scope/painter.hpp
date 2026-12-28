@@ -58,7 +58,9 @@ private:
     void traces();
     void filterTags(); // Channel > Filter over the bottom left (traces.cpp).
     void glow(unsigned channel);
-    void density(unsigned channel); // A graded channel's density plane, from its own palette (GitHub #85).
+    // A four-bit plane, from its density palette or the three trail intensity bands.
+    void density(unsigned channel);
+    static constexpr uint8_t BandOpacity[] = {40, 80, 128};
     bool densityShown(unsigned channel) const; // Graded with levels to draw: no trace, no glow over it.
     void spectrum();
     // The harmonics in the distortion readout, marked over the FFT trace. Last: clear of every text drawn.
