@@ -123,8 +123,11 @@ public:
         const Steepness steepness(dx, dy);
         const int32_t len = x2 - x1 + 1;
         for (int32_t y = y1; y <= y2; ++y) {
-            lv_opa_t mask[MaxWindow];
-            std::memset(mask, LV_OPA_COVER, len);
+            // Start the whole row opaque with four word stores. A variable-length memset
+            // here costs a library call for every scanline, even for a four-pixel window.
+            static_assert(MaxWindow == 16 && std::is_same_v<lv_opa_t, unsigned char>);
+            uint32_t row[] = {UINT32_MAX, UINT32_MAX, UINT32_MAX, UINT32_MAX};
+            auto *mask = reinterpret_cast<lv_opa_t *>(row);
             if (steepMask<false>(mask, x1 - (p1.x + 1), y - p1.y, len, steepness) &&
                 steepMask<true>(mask, x1 - p1.x, y - p1.y, len, steepness))
                 blend(reinterpret_cast<uint16_t *>(base + uint32_t(y - y1) * buffer.header.stride), mask, len);
