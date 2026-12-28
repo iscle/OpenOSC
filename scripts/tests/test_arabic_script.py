@@ -17,6 +17,12 @@ def codes(text):
 
 
 class Shaping(unittest.TestCase):
+    def test_script_detection_uses_the_whole_arabic_block(self):
+        for text in ("", "ASCII", "a\u05ff\u0700", "é漢字", "\ufefb"):
+            self.assertFalse(arabic_script.uses_script(text))
+        for ch in ("\u0600", "\u064e", "ل", "\u06ff"):
+            self.assertTrue(arabic_script.uses_script("Up {time} " + ch))
+
     def test_contextual_forms(self):
         # fa (initial) + alef (final) | reh (isolated: alef does not join forward) | seen (initial) + yeh (final).
         self.assertEqual(codes(arabic_script.shape("فارسی")), ["FED3", "FE8E", "FEAD", "FEB3", "FBFD"])
